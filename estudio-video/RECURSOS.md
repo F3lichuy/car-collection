@@ -1,0 +1,48 @@
+# Recursos: modelos 3D y fotos con licencia
+
+Todo lo de esta lista permite uso comercial dando crédito. El crédito va en `creditosFotos` del episodio
+(los modelos .glb de Sketchfab ya traen su crédito y salen solos en la descripción).
+Se evitaron a propósito los modelos "NonCommercial" (NC): no sirven para una cuenta que monetiza.
+
+## Modelos 3D (Sketchfab · CC BY · gratis)
+
+Descarga: abre el enlace → **Download 3D Model** → formato **glTF (.glb)** → ponlo en `models/` con el nombre indicado.
+
+| Coche | Enlace | Guardar como | Notas |
+|---|---|---|---|
+| Alfa Romeo Giulia GTA "scalino" (1967) | https://sketchfab.com/3d-models/4f9a2482b2d14300904488fc989cb686 | `models/alfa-gta.glb` | por tonielpro520. GTA con escalón |
+| Alfa Romeo Giulia Sprint (coupé Bertone, 1965) | ya está: `models/alfa-giulia.glb` | — | por dagtholander. Carrocería del Sprint GT |
+| Alfa Romeo Giulia (coupé Bertone) | https://sketchfab.com/3d-models/a121a52e78924c5f9037f4a41a4a8f6a | `models/alfa-giulia-2.glb` | por jpo1703. Alternativa, revisar calidad |
+| Mercedes-Benz 300 SLR de carreras (1955) | https://sketchfab.com/3d-models/4f0a45e5381b45f3a1bf37dc88fc6d30 | `models/mercedes-300-slr.glb` | por dagtholander (mismo autor que el Alfa). Para Mille Miglia y Le Mans |
+| Porsche 917 K Gulf | https://sketchfab.com/3d-models/abb07de409db42178e3df943dd009103 | `models/porsche-917k.glb` | por JUSTGAME |
+| Porsche 917 | https://sketchfab.com/3d-models/dbd0d4db0a95463ca4e74a136420b87d | `models/porsche-917.glb` | por DRIVER-FIRE |
+| Ferrari 250 GTO (1962) | https://sketchfab.com/3d-models/b12954e759df43e882a0136c1403a800 | `models/ferrari-250-gto.glb` | por Tyler_Dave |
+| Ferrari 250 GTO (alternativa) | https://sketchfab.com/3d-models/23271422dd334530a506124c513ec5a9 | `models/ferrari-250-gto-2.glb` | por niev |
+
+**No hay versión gratis con licencia comercial** de: Mercedes 300 SLR **Uhlenhaut Coupé**, Ferrari 250 GT SWB
+**Breadvan** (solo existe el "Breadvan Hommage" moderno, NC), Porsche **917/20 Pink Pig**, Alfa **2600 Sprint**.
+Opciones: comprarlos (CGTrader / Hum3D, ~20–110 USD) o contar esas historias con el modelo más cercano.
+
+Se descartó el "Mercedes-Benz 300SLR (W196S)" de niev: trae la placa de un vendedor comercial (Hum3D), su licencia es dudosa.
+
+## Fotos (Wikimedia Commons)
+
+Abre la página, botón **Descargar**, y guárdala en `estudio-video/episodios/fotos/`.
+
+| Foto | Licencia · autor | Página |
+|---|---|---|
+| GTA de carreras en Dijon (serie de 9 fotos, en acción) | CC BY-SA 3.0 · François de Dijon | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_1600_GTA_Tour_Auto_2014_Circuit_de_Dijon-Prenois_01.jpg (cambia 01 por 02…09) |
+| GTA FIA Competition Saloon by Autodelta | **CC0** (sin crédito obligatorio) · Calreyn88 | https://commons.wikimedia.org/wiki/File:1965_Alfa_Romeo_Giulia_Sprint_GTA_FIA_Competition_Saloon_by_Autodelta.jpg |
+| GTA Corse 1965 | CC BY 2.0 · Dave Hamster | https://commons.wikimedia.org/wiki/File:1965_Alfa_Romeo_Giulia_1600_GTA_Corse.jpg |
+| GTA en el Museo Alfa Romeo de Arese | CC BY-SA 4.0 · Zairon | https://commons.wikimedia.org/wiki/File:Arese_Museo_Storico_Alfa_Romeo_1965_Giulia_Sprint_GTA_1.jpg |
+| GTA en Pau 2015 | CC BY-SA 4.0 · Handelsgeselschaft | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_GTA,_Pau_2015.jpg |
+| GTA 1300 Junior, Solitude Revival 2022 | CC BY-SA 4.0 · Alexander Migl | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_GTA1300_Junior_(1968)_Solitude_Revival_2022_1X7A0304.jpg |
+| GTA en el museo de Spa-Francorchamps | CC BY-SA 4.0 · Paul Hermans | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_GTA_1965_Guilia_Sprint_Mus%C3%A9e_du_Circuit_de_Spa-Francorchamps_1-02-2024.jpg |
+| Giulia Sprint GT 1964 (estudio) | **CC0** · Calreyn88 | https://commons.wikimedia.org/wiki/File:1964_Alfa_Romeo_Giulia_Sprint_GT.jpg |
+| Giulia Sprint GT en Pau 2015 | CC BY-SA 4.0 · Handelsgeselschaft | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Giulia_Sprint_GT,_Pau_2015.jpg |
+| Emblema "Giulia Sprint GT" | **CC0** · Corvettec6r | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Giulia_Sprint_GT_logo.JPG |
+
+**La foto icónica del GTA en tres ruedas** (años 60) no es libre: son fotos de archivo con derechos
+(de Alfa Romeo / fotógrafos de la época, se licencian por agencias como Getty o Motorsport Images).
+Opciones: licenciarla, pedir permiso al Museo Alfa Romeo, o usar fotos libres de GTA en carreras históricas
+(la serie de Dijon) y recrear el momento en 3D con la cámara "baja" de pista.

@@ -1,0 +1,201 @@
+// Mundos 3D: el estudio blanco con piso espejo y la pista (día o atardecer).
+// Todo se calcula a partir del tiempo, sin animaciones propias, para que cada cuadro salga igual siempre.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+// ---------- utilidades ----------
+export function lerp(a, b, t) { return a + (b - a) * t; }
+export function suave(t) { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }
+export function suaveLargo(t) { t = Math.min(1, Math.max(0, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function azar(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+function texturaLienzo(w, h, dibujar, repetir = true) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  dibujar(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  if (repetir) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+  t.anisotropy = 8;
+  return t;
+}
+
+function sombraContacto() {
+  // mancha oscura difusa bajo el coche
+  return texturaLienzo(256, 256, (g, w, h) => {
+    const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    r.addColorStop(0, "rgba(0,0,0,0.85)"); r.addColorStop(0.45, "rgba(0,0,0,0.45)"); r.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = r; g.fillRect(0, 0, w, h);
+  }, false);
+}
+
+// ---------- ESTUDIO ----------
+// Fondo gris claro sin horizonte, piso que refleja el coche (copia en espejo bajo un piso semitransparente).
+export function crearEstudio(renderer, opciones = {}) {
+  const fondo = new THREE.Color(opciones.fondo || "#e6e7e9");
+  const escena = new THREE.Scene();
+  escena.background = fondo;
+  escena.fog = new THREE.Fog(fondo, 14, 46);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  escena.environmentIntensity = 1.0;
+
+  const piso = new THREE.Mesh(
+    new THREE.CircleGeometry(80, 64),
+    new THREE.MeshBasicMaterial({ color: fondo.clone().offsetHSL(0, 0, 0.015), transparent: true, opacity: opciones.reflejo != null ? 1 - opciones.reflejo : 0.8, depthWrite: false })
+  );
+  piso.rotation.x = -Math.PI / 2; piso.renderOrder = 1;
+  escena.add(piso);
+
+  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sombraContacto(), transparent: true, opacity: 0.55, depthWrite: false }));
+  sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.004; sombra.renderOrder = 2;
+  escena.add(sombra);
+
+  const clave = new THREE.DirectionalLight(0xffffff, 1.4); clave.position.set(4, 9, 5); escena.add(clave);
+  const relleno = new THREE.HemisphereLight(0xffffff, 0xcfd2d6, 0.6); escena.add(relleno);
+
+  const coches = new THREE.Group(); escena.add(coches);
+  return { escena, piso, sombra, coches, tipo: "estudio" };
+}
+
+// Pone en el estudio los coches de la toma: cada uno con su copia en espejo.
+export function colocarEnEstudio(estudio, lista) {
+  estudio.coches.clear();
+  let minX = Infinity, maxX = -Infinity, maxL = 0, maxA = 0;
+  for (const c of lista) {
+    const g = new THREE.Group();
+    g.add(c.objeto);
+    const espejo = c.objeto.clone(); espejo.scale.y *= -1; espejo.position.y = -espejo.position.y; g.add(espejo);
+    g.position.set(c.x || 0, 0, c.z || 0);
+    g.rotation.y = c.giro || 0;
+    estudio.coches.add(g);
+    minX = Math.min(minX, (c.x || 0) - c.ancho / 2); maxX = Math.max(maxX, (c.x || 0) + c.ancho / 2);
+    maxL = Math.max(maxL, c.largo); maxA = Math.max(maxA, c.ancho);
+  }
+  estudio.sombra.scale.set((maxX - minX) * 1.25, 1, maxL * 1.15);
+  estudio.sombra.position.x = (minX + maxX) / 2;
+}
+
+// ---------- PISTA ----------
+const CIELOS = {
+  dia:       { alto: "#5d8fd6", horizonte: "#dfe9f3", sol: "#fff6e0", solAltura: 0.55, suelo: "#55773f", luz: "#ffffff", luzI: 2.2, niebla: [60, 420], asfalto: 74, exposicion: 1.0 },
+  atardecer: { alto: "#3b3f73", horizonte: "#f59a5a", sol: "#ffcf8a", solAltura: 0.06, suelo: "#3b4a2c", luz: "#ffb070", luzI: 2.6, niebla: [40, 360], asfalto: 48, exposicion: 1.05 },
+  nublado:   { alto: "#8a9099", horizonte: "#d2d5d9", sol: "#ffffff", solAltura: 0.4, suelo: "#4d6340", luz: "#f2f4f7", luzI: 1.4, niebla: [30, 300], asfalto: 62, exposicion: 1.0 },
+  noche:     { alto: "#05070f", horizonte: "#1b2440", sol: "#cfd8ff", solAltura: 0.3, suelo: "#141a12", luz: "#a9b8ff", luzI: 0.6, niebla: [20, 200], asfalto: 30, exposicion: 1.1 },
+};
+
+function cieloShader(c) {
+  const sol = new THREE.Vector3(-0.35, c.solAltura, 1).normalize();
+  return new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { alto: { value: new THREE.Color(c.alto) }, horiz: { value: new THREE.Color(c.horizonte) }, colSol: { value: new THREE.Color(c.sol) }, dirSol: { value: sol } },
+    vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `uniform vec3 alto; uniform vec3 horiz; uniform vec3 colSol; uniform vec3 dirSol; varying vec3 vDir;
+      void main(){ float h = max(vDir.y, 0.0); vec3 col = mix(horiz, alto, pow(h, 0.55));
+        float s = max(dot(normalize(vDir), dirSol), 0.0);
+        col += colSol * (smoothstep(0.9993, 0.9996, s) * 1.6 + pow(s, 60.0) * 0.35 + pow(s, 8.0) * 0.18);
+        if (vDir.y < 0.0) col = horiz;
+        gl_FragColor = vec4(col, 1.0); }`,
+  });
+}
+
+export function crearPista(renderer, cieloNombre = "dia") {
+  const c = CIELOS[cieloNombre] || CIELOS.dia;
+  const escena = new THREE.Scene();
+  const horizonte = new THREE.Color(c.horizonte);
+  escena.fog = new THREE.Fog(horizonte, c.niebla[0], c.niebla[1]);
+
+  const cielo = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), cieloShader(c));
+  escena.add(cielo);
+
+  // reflejos del coche: el mismo cielo convertido en mapa de entorno
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const escenaCielo = new THREE.Scene(); escenaCielo.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), cieloShader(c)));
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshBasicMaterial({ color: c.suelo })); piso.rotation.x = -Math.PI / 2; piso.position.y = -1; escenaCielo.add(piso);
+  escena.environment = pmrem.fromScene(escenaCielo, 0.02).texture;
+
+  const sol = new THREE.DirectionalLight(c.luz, c.luzI);
+  sol.position.set(-30, 10 + c.solAltura * 60, 80); escena.add(sol); escena.add(sol.target);
+  escena.add(new THREE.HemisphereLight(c.alto, c.suelo, 0.5));
+
+  // pasto
+  const pasto = texturaLienzo(256, 256, (g, w, h) => {
+    g.fillStyle = c.suelo; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2500; i++) { const v = azar(i) * 30 - 15; g.fillStyle = `rgba(${v > 0 ? 255 : 0},${v > 0 ? 255 : 0},${v > 0 ? 200 : 0},${Math.abs(v) / 300})`; g.fillRect(azar(i + 1) * w, azar(i + 2) * h, 2, 2); }
+  });
+  pasto.repeat.set(60, 60);
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshStandardMaterial({ map: pasto, roughness: 1 }));
+  suelo.rotation.x = -Math.PI / 2; suelo.position.y = -0.02; escena.add(suelo);
+
+  // asfalto con líneas: la textura se repite cada 20 m
+  const ANCHO = 13, TRAMO = 20;
+  const asf = texturaLienzo(512, 512, (g, w, h) => {
+    const b = c.asfalto; g.fillStyle = `rgb(${b + 2},${b},${b - 2})`; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const v = azar(i * 3) ; g.fillStyle = `rgba(${v > .5 ? 255 : 0},${v > .5 ? 255 : 0},${v > .5 ? 255 : 0},${0.05 + azar(i) * 0.06})`; g.fillRect(azar(i + 5) * w, azar(i + 9) * h, 1.5, 1.5); }
+    // marcas de llanta oscuras
+    g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(w * 0.27, 0, w * 0.06, h); g.fillRect(w * 0.67, 0, w * 0.06, h);
+    g.fillStyle = "rgba(245,245,245,0.92)";
+    g.fillRect(w * 0.035, 0, w * 0.018, h); g.fillRect(w * (1 - 0.053), 0, w * 0.018, h); // orillas
+    g.fillRect(w * 0.494, 0, w * 0.012, h * 0.45); // línea central discontinua
+  });
+  asf.repeat.set(1, 6);
+  const camino = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO, TRAMO * 6), new THREE.MeshStandardMaterial({ map: asf, roughness: 0.85, metalness: 0 }));
+  camino.rotation.x = -Math.PI / 2; camino.position.y = 0; escena.add(camino);
+
+  // pianos rojo y blanco
+  const piano = texturaLienzo(64, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#f2f2f2" : "#c8202a"; g.fillRect(0, i * h / 8, w, h / 8); } });
+  piano.repeat.set(1, 30);
+  const pianos = [];
+  for (const lado of [-1, 1]) {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, TRAMO * 6), new THREE.MeshStandardMaterial({ map: piano, roughness: 0.7 }));
+    p.rotation.x = -Math.PI / 2; p.position.set(lado * (ANCHO / 2 + 0.55), 0.01, 0); escena.add(p); pianos.push(p);
+  }
+
+  // postes y barrera, árboles: se reacomodan alrededor del coche cada cuadro
+  const N_POSTES = 60, SEP = 12;
+  const postes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.9, 0.12), new THREE.MeshStandardMaterial({ color: "#e9e9e9", roughness: 0.6 }), N_POSTES * 2);
+  escena.add(postes);
+  const barrera = [];
+  for (const lado of [-1, 1]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.32, TRAMO * 30), new THREE.MeshStandardMaterial({ color: "#b9bec4", metalness: 0.8, roughness: 0.35 }));
+    b.position.set(lado * (ANCHO / 2 + 3.2), 0.6, 0); escena.add(b); barrera.push(b);
+  }
+  const N_ARB = 140, SEP_ARB = 9;
+  const arbolGeo = new THREE.ConeGeometry(1.6, 6, 7); arbolGeo.translate(0, 3, 0);
+  const arboles = new THREE.InstancedMesh(arbolGeo, new THREE.MeshStandardMaterial({ color: cieloNombre === "atardecer" ? "#2b3a24" : "#2f5a2a", roughness: 1, flatShading: true }), N_ARB);
+  escena.add(arboles);
+
+  // montañas lejanas
+  const montes = new THREE.Group();
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2, r = 520 + azar(i) * 80, alto = 40 + azar(i + 40) * 90;
+    const m = new THREE.Mesh(new THREE.ConeGeometry(90 + azar(i + 7) * 90, alto, 5), new THREE.MeshBasicMaterial({ color: new THREE.Color(c.suelo).lerp(horizonte, 0.45 + azar(i + 21) * 0.2), fog: false }));
+    m.position.set(Math.cos(a) * r, alto / 2 - 4, Math.sin(a) * r); m.rotation.y = azar(i + 3) * 3; montes.add(m);
+  }
+  escena.add(montes);
+
+  const coches = new THREE.Group(); escena.add(coches);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
+
+  function seguir(z) {
+    camino.position.z = z; asf.offset.y = -z / TRAMO; // la textura queda fija en el mundo
+    for (const pi of pianos) { pi.position.z = z; piano.offset.y = -z / (TRAMO * 6 / 30); }
+    for (const b of barrera) b.position.z = z;
+    const base = Math.floor(z / SEP) - N_POSTES / 2;
+    for (let i = 0; i < N_POSTES; i++) for (let l = 0; l < 2; l++) {
+      p.set((l ? 1 : -1) * (ANCHO / 2 + 3.2), 0.45, (base + i) * SEP); m4.compose(p, q, s); postes.setMatrixAt(i * 2 + l, m4);
+    }
+    postes.instanceMatrix.needsUpdate = true;
+    const baseA = Math.floor(z / SEP_ARB) - N_ARB / 3;
+    for (let i = 0; i < N_ARB; i++) {
+      const k = baseA + i, lado = azar(k) > 0.5 ? 1 : -1, d = 14 + azar(k + 11) * 60, e = 0.7 + azar(k + 5) * 0.9;
+      p.set(lado * (ANCHO / 2 + d), 0, k * SEP_ARB + azar(k + 2) * 6); m4.compose(p, q, new THREE.Vector3(e, e * (0.8 + azar(k + 8) * 0.6), e)); arboles.setMatrixAt(i, m4);
+    }
+    arboles.instanceMatrix.needsUpdate = true;
+    montes.position.z = z; cielo.position.z = z;
+    sol.position.set(-30, 10 + c.solAltura * 60, z + 80); sol.target.position.set(0, 0, z);
+  }
+  seguir(0);
+
+  return { escena, coches, seguir, tipo: "pista", cielo: cieloNombre, exposicion: c.exposicion };
+}

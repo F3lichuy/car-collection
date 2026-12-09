@@ -1,0 +1,5 @@
+Pon aquí las fotos reales de los episodios (jpg o png) y úsalas en una toma así:
+  { "tipo": "foto", "foto": "fotos/mi-foto.jpg", "pie": "Foto: autor / fuente" }
+
+Usa solo fotos con permiso: tuyas, de prensa del fabricante o con licencia libre (Wikimedia Commons).
+Anota el crédito en "creditosFotos" del episodio para que salga en la descripción.

@@ -1,0 +1,79 @@
+# Estudio de video · Bespoke Icons
+
+Videos 3D de historias de coches, al estilo de los Reels de estudio blanco con piso espejo:
+el coche girando, tomas en pista, datos animados y subtítulos palabra por palabra.
+Cada episodio es **un archivo JSON con el guion**. El sistema lo convierte en video vertical
+(Reels / TikTok) u horizontal (YouTube) sin tocar código.
+
+## Cómo se hace un episodio
+
+1. **Consigue el modelo 3D** (`.glb`) y ponlo en `models/` del repo.
+   Sketchfab tiene muchos coches con licencia CC BY (permite uso comercial dando crédito).
+   El crédito sale solo en `salida/<episodio>-descripcion.txt`.
+2. **Copia `episodios/plantilla.json`** y escribe la historia: una toma por idea, con su `texto` (lo que dirá la voz).
+3. **Revisa el encuadre** sin esperar el render completo:
+   ```
+   node render.mjs episodios/mi-episodio.json --miniaturas
+   ```
+   Te deja una sola imagen con un cuadro de cada toma.
+4. **Graba tu voz** leyendo `salida/<episodio>-guion.txt`. Deja **~1 segundo de silencio entre toma y toma**.
+5. **Render final con tu voz y música**:
+   ```
+   node render.mjs episodios/mi-episodio.json --voz voz.m4a --musica musica.mp3
+   node render.mjs episodios/mi-episodio.json --voz voz.m4a --formato horizontal
+   ```
+   El sistema detecta las pausas de tu grabación, ajusta la duración de cada toma a lo que hablaste
+   y sincroniza los subtítulos. Si las partes no coinciden con las tomas, te dice cuál sobra o falta.
+
+Sin `--voz`, las tomas duran lo que tardaría en leerse el texto (`palabrasPorSegundo`) y el video sale mudo.
+
+## Opciones
+
+| Opción | Qué hace |
+|---|---|
+| `--formato horizontal` | 1920×1080 para YouTube (por defecto: vertical 1080×1920) |
+| `--miniaturas` | una imagen con todas las tomas, en segundos |
+| `--borrador` | mitad de tamaño y 15 fps: para revisar movimiento rápido |
+| `--toma 5` | renderiza solo la toma 5 |
+| `--voz archivo` | tu voz en off; acomoda tiempos y subtítulos |
+| `--musica archivo` | música de fondo; baja sola bajo la voz y se desvanece al final |
+| `--silencio 0.55` | pausa mínima (s) que separa una toma de otra en la voz |
+| `--hilos 3` | navegadores en paralelo (más rápido si la máquina tiene núcleos) |
+| `--solo-guion` | solo escribe guion, `.srt` y descripción |
+
+Todo sale en `salida/`: el `.mp4`, el guion para leer, los subtítulos `.srt` y la descripción con créditos.
+
+## Tipos de toma
+
+| `tipo` | Qué muestra | Campos propios |
+|---|---|---|
+| `estudio` | coche en estudio blanco con reflejo | `camara`: orbita, acercamiento, alejamiento, frente, trasera, lateral, cenital, detalle (`punto`: frente, trasera, rueda, perfil). Ajustes: `angulo`, `giro`, `distancia`, `altura` |
+| `pista` | coche rodando, ruedas girando | `cielo`: dia, atardecer, nublado, noche · `velocidad` (km/h) · `camara`: persecucion, lateral, frontal, baja, aerea, paso, giro |
+| `comparar` | dos coches lado a lado | `coches`: [id, id] · `etiquetas`: [{arriba, valor, destacar}] |
+| `dato` | número grande animado | `valor`, `unidad`, `etiqueta`, `barras` opcionales |
+| `velocimetro` | aguja que sube | `valor`, `maximo`, `unidad` |
+| `produccion` | cuadrícula de coches que se llena | `cantidad` + `etiqueta`, o `grupos`; `porIcono` |
+| `foto` | foto real enmarcada con zoom lento | `foto` (ruta desde el episodio), `pie`, `proporcion` |
+| `cierre` | marca y lema sobre el coche | `marca`, `lema` |
+
+En cualquier toma: `titulo`, `subtitulo`, `texto` (voz y subtítulos), `duracion` (mínima), `coche` (id),
+`entrada`/`salida` ("blanco" o "negro" para fundidos), `ficha` ({titulo, filas: [[dato, valor]]}), `sinSubtitulos`.
+
+En el episodio: `coches` (cada uno con `modelo`, `largo` en metros, `color` opcional, `girar` en grados si el modelo
+viene al revés, `llantas` si no detecta las ruedas), `subtitulos` ("palabra" o "frase"; por defecto palabra en
+vertical y frase en horizontal), `estudio.fondo`, `estudio.reflejo` (0 a 1).
+
+## Instalar en otra computadora
+
+```
+cd estudio-video
+npm install
+npx playwright install chromium
+```
+Necesita Node 18+ y `ffmpeg` en el PATH.
+
+## Notas
+
+- Verifica cifras y fechas antes de publicar: el guion de ejemplo está escrito de memoria.
+- Fotos: solo propias, de prensa del fabricante o con licencia libre, con su crédito en `creditosFotos`.
+- Los modelos `.glb` comprimidos (meshopt o draco) funcionan tal cual.

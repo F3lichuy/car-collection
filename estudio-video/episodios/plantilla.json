@@ -1,0 +1,46 @@
+{
+  "titulo": "Marca Modelo · Título de la historia",
+  "marca": "BESPOKE ICONS",
+  "descripcion": "Texto para el caption de TikTok / Instagram / YouTube.",
+  "hashtags": ["#bespokeicons", "#carhistory"],
+  "palabrasPorSegundo": 2.9,
+  "creditosFotos": ["Nombre del autor · licencia · enlace"],
+
+  "coches": {
+    "principal": { "modelo": "../../models/mi-coche.glb", "largo": 4.5, "color": "#b0b3b8" },
+    "rival":     { "modelo": "../../models/otro-coche.glb", "largo": 4.3 }
+  },
+
+  "tomas": [
+    {"tipo": "estudio", "camara": "orbita", "entrada": "blanco", "titulo": "Marca", "subtitulo": "Modelo · Año", "texto": "El gancho: la frase que hace que se queden a ver."},
+
+    {"tipo": "pista", "camara": "lateral", "cielo": "dia", "velocidad": 110, "texto": "El coche rodando en pista. Cámaras: persecucion, lateral, frontal, baja, aerea, paso, giro."},
+
+    {"tipo": "estudio", "camara": "acercamiento", "titulo": "Diseño", "subtitulo": "Quién lo dibujó", "texto": "Cámaras de estudio: orbita, acercamiento, alejamiento, frente, trasera, lateral, cenital, detalle."},
+
+    {"tipo": "estudio", "camara": "detalle", "punto": "rueda", "texto": "Detalle: punto puede ser frente, trasera, rueda o perfil."},
+
+    {"tipo": "dato", "valor": "570", "unidad": "CV", "etiqueta": "V8 atmosférico", "titulo": "Motor",
+     "barras": [{"etiqueta": "Este coche", "valor": 570, "texto": "570 CV", "destacar": true}, {"etiqueta": "Su rival", "valor": 500, "texto": "500 CV"}],
+     "texto": "Un número grande. Las barras son opcionales."},
+
+    {"tipo": "velocimetro", "valor": 325, "maximo": 360, "unidad": "km/h", "titulo": "Velocidad máxima", "texto": "La aguja sube hasta el valor."},
+
+    {"tipo": "estudio", "camara": "orbita", "angulo": 120,
+     "ficha": {"titulo": "Ficha", "filas": [["Motor", "4.5 L V8"], ["Potencia", "570 CV"], ["Peso", "1,380 kg"]]},
+     "texto": "Una ficha técnica encima de cualquier toma 3D."},
+
+    {"tipo": "comparar", "coches": ["principal", "rival"],
+     "etiquetas": [{"arriba": "Este", "valor": "570 CV", "destacar": true}, {"arriba": "Rival", "valor": "500 CV"}],
+     "texto": "Dos coches lado a lado con su dato."},
+
+    {"tipo": "produccion", "titulo": "Producción", "grupos": [{"cantidad": 100, "etiqueta": "Coupé"}, {"cantidad": 80, "etiqueta": "Cabrio", "color": "#2f5fa8"}],
+     "texto": "Cuántos se hicieron. Con grupos o con cantidad y etiqueta."},
+
+    {"tipo": "foto", "foto": "fotos/mi-foto.jpg", "titulo": "1966", "subtitulo": "Le Mans", "pie": "Foto: autor · licencia", "texto": "Una foto real en un marco, con movimiento lento."},
+
+    {"tipo": "pista", "cielo": "atardecer", "camara": "giro", "texto": "Cielos: dia, atardecer, nublado, noche."},
+
+    {"tipo": "cierre", "marca": "BESPOKE ICONS", "lema": "Historias de coches únicos", "salida": "negro", "duracion": 3.5}
+  ]
+}

@@ -1,0 +1,229 @@
+#!/usr/bin/env node
+// Renderiza un episodio (episodios/*.json) a MP4.
+//
+//   node render.mjs episodios/alfa-giulia.json                     vertical 1080x1920 (Reels/TikTok)
+//   node render.mjs episodios/alfa-giulia.json --formato horizontal  1920x1080 (YouTube)
+//   node render.mjs episodios/alfa-giulia.json --borrador           mitad de tamaño y 15 fps, para revisar rápido
+//   node render.mjs episodios/alfa-giulia.json --miniaturas         una imagen con un cuadro de cada toma
+//   node render.mjs episodios/alfa-giulia.json --toma 5             solo la toma 5
+//   node render.mjs episodios/alfa-giulia.json --voz voz.m4a        acomoda las tomas a tu grabación
+//   node render.mjs episodios/alfa-giulia.json --musica pista.mp3   música de fondo (baja sola bajo la voz)
+//   node render.mjs episodios/alfa-giulia.json --solo-guion         solo escribe el guion, subtítulos y descripción
+//
+// Otras opciones: --fps 30, --hilos 2, --silencio 0.55 (pausa mínima entre tomas en la voz, en segundos).
+
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+import { spawn, spawnSync, execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright"); // require respeta NODE_PATH (Playwright global)
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const RAIZ = path.resolve(AQUI, "..");            // el servidor sirve el repo completo (para usar models/)
+const SALIDA = path.join(AQUI, "salida");
+
+// ---------- opciones ----------
+const args = process.argv.slice(2);
+const opt = { formato: "vertical", fps: 30, hilos: 2, silencio: 0.55 };
+let archivo = null;
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
+  if (!a.startsWith("--")) { archivo = a; continue; }
+  const k = a.slice(2);
+  if (["borrador", "miniaturas", "solo-guion"].includes(k)) opt[k] = true;
+  else opt[k] = args[++i];
+}
+if (!archivo) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 15).map((l) => l.replace(/^\/\/ ?/, "")).join("\n")); process.exit(1); }
+opt.fps = Number(opt.fps); opt.hilos = Math.max(1, Number(opt.hilos));
+if (opt.borrador) opt.fps = 15;
+
+const rutaEp = path.resolve(archivo);
+const dirEp = path.dirname(rutaEp);
+const nombre = path.basename(rutaEp, ".json");
+const ep = JSON.parse(fs.readFileSync(rutaEp, "utf8"));
+const url = (abs) => "/" + path.relative(RAIZ, abs).split(path.sep).map(encodeURIComponent).join("/");
+fs.mkdirSync(SALIDA, { recursive: true });
+
+// ---------- coches y créditos ----------
+const creditos = [];
+for (const [id, c] of Object.entries(ep.coches)) {
+  const abs = path.resolve(dirEp, c.modelo);
+  if (!fs.existsSync(abs)) throw new Error(`No encuentro el modelo de '${id}': ${abs}`);
+  c.modelo = url(abs);
+  try { // el crédito viene dentro del .glb (Sketchfab lo pone en asset.extras)
+    const b = fs.readFileSync(abs), largo = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + largo).toString());
+    const x = j.asset?.extras;
+    if (x?.title) { const cr = `Modelo 3D: "${x.title}" por ${String(x.author).replace(/\s*\(.*\)/, "")} (${x.license?.split(" ")[0] || "ver licencia"}) ${x.source || ""}`.trim(); if (!creditos.includes(cr)) creditos.push(cr); }
+  } catch {}
+}
+ep.cocheDefault = ep.cocheDefault || Object.keys(ep.coches)[0];
+ep.base = url(dirEp) + "/";
+for (const t of ep.tomas) if (t.foto && !fs.existsSync(path.resolve(dirEp, t.foto))) { console.warn(`⚠ Falta la foto ${t.foto} (toma "${t.titulo || t.texto?.slice(0, 30) || t.tipo}"): sale un recuadro gris.`); t.fotoFalta = t.foto; delete t.foto; }
+for (const f of ep.creditosFotos || []) creditos.push("Foto: " + f);
+
+// ---------- tiempos ----------
+const palabrasDe = (s) => String(s || "").trim().split(/\s+/).filter(Boolean);
+const PPS = ep.palabrasPorSegundo || 2.6;   // ritmo de lectura para calcular tiempos sin voz
+for (const t of ep.tomas) {
+  const n = palabrasDe(t.texto).length;
+  t._durTexto = n ? n / PPS + 0.5 : 0;
+  t.duracion = Math.max(t.duracion || 0, t._durTexto, t.texto ? 0 : 2.5);
+}
+
+let segmentosVoz = null;
+if (opt.voz) {
+  const voz = path.resolve(opt.voz);
+  const total = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voz]).toString());
+  const err = spawnSync("ffmpeg", ["-hide_banner", "-i", voz, "-af", `silencedetect=noise=${opt.ruido || "-35dB"}:d=${opt.silencio}`, "-f", "null", "-"]).stderr.toString();
+  const sil = [...err.matchAll(/silence_(start|end): ([\d.]+)/g)].map((m) => [m[1], Number(m[2])]);
+  const segs = []; let ini = 0;
+  for (const [k, v] of sil) { if (k === "start") { if (v - ini > 0.2) segs.push([ini, v]); } else ini = v; }
+  if (total - ini > 0.2) segs.push([ini, total]);
+  const conTexto = ep.tomas.filter((t) => t.texto);
+  if (segs.length !== conTexto.length) {
+    console.error(`\nLa voz tiene ${segs.length} partes separadas por pausas y el guion tiene ${conTexto.length} tomas con texto.`);
+    console.error(`Graba cada toma con una pausa de ~1 segundo entre una y otra, o ajusta --silencio (ahora ${opt.silencio}).`);
+    segs.forEach((s, i) => console.error(`  parte ${i + 1}: ${s[0].toFixed(2)}–${s[1].toFixed(2)} s   ${conTexto[i] ? "→ " + conTexto[i].texto.slice(0, 50) : "(sobra)"}`));
+    process.exit(2);
+  }
+  conTexto.forEach((t, i) => { t._voz = segs[i]; t.duracion = Math.max(t.duracionMinima || 0, segs[i][1] - segs[i][0] + 0.45 + (t.pausa || 0)); });
+  segmentosVoz = voz;
+}
+
+let reloj = 0;
+ep.palabras = [];
+ep.tomas.forEach((t, i) => {
+  t.inicio = reloj; reloj += t.duracion;
+  const ws = palabrasDe(t.texto);
+  if (!ws.length) return;
+  const a = t.inicio + (t._voz ? 0.15 : 0.2), b = t._voz ? a + (t._voz[1] - t._voz[0]) : t.inicio + t.duracion - 0.3;
+  const pesos = ws.map((w) => w.length + 2 + (/[.,;:]$/.test(w) ? 3 : 0)), suma = pesos.reduce((x, y) => x + y, 0);
+  let c = a;
+  ws.forEach((w, k) => { const d = ((b - a) * pesos[k]) / suma; ep.palabras.push({ w, t0: c, t1: c + d, toma: i }); c += d; });
+});
+const DURACION = reloj;
+
+// ---------- guion, subtítulos y descripción ----------
+const tc = (s) => { const m = Math.floor(s / 60), x = s - m * 60; return `${m}:${x.toFixed(1).padStart(4, "0")}`; };
+const srtT = (s) => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = Math.floor(s % 60), ms = Math.round((s % 1) * 1000); return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")},${String(ms).padStart(3, "0")}`; };
+let guion = `${ep.titulo}\nDuración: ${tc(DURACION)} · ${ep.tomas.length} tomas\n\nPara grabar la voz: lee cada bloque y deja ~1 segundo de silencio entre uno y otro.\nLuego: node render.mjs ${path.relative(AQUI, rutaEp)} --voz tu-voz.m4a\n\n`;
+ep.tomas.forEach((t, i) => { guion += `[${String(i + 1).padStart(2, "0")}] ${tc(t.inicio)}  ${t.tipo}${t.camara ? " · " + t.camara : ""}${t.titulo ? " · «" + t.titulo + "»" : ""}\n${t.texto ? "     " + t.texto + "\n" : "     (sin voz)\n"}\n`; });
+fs.writeFileSync(path.join(SALIDA, `${nombre}-guion.txt`), guion);
+let srt = "", n = 1;
+const grupos = []; let g = null;
+for (const p of ep.palabras) { if (!g || g.toma !== p.toma || g.ws.length >= 7) { g = { toma: p.toma, ws: [] }; grupos.push(g); } g.ws.push(p); }
+for (const x of grupos) srt += `${n++}\n${srtT(x.ws[0].t0)} --> ${srtT(x.ws.at(-1).t1)}\n${x.ws.map((w) => w.w).join(" ")}\n\n`;
+fs.writeFileSync(path.join(SALIDA, `${nombre}.srt`), srt);
+fs.writeFileSync(path.join(SALIDA, `${nombre}-descripcion.txt`), [ep.descripcion || ep.titulo, "", (ep.hashtags || []).join(" "), "", ...(creditos.length ? ["Créditos:", ...creditos] : [])].join("\n") + "\n");
+console.log(`Guion: salida/${nombre}-guion.txt  ·  duración ${tc(DURACION)}`);
+if (opt["solo-guion"]) process.exit(0);
+
+// ---------- servidor local ----------
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".glb": "model/gltf-binary", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".wasm": "application/wasm" };
+const servidor = http.createServer((req, res) => {
+  const p = path.join(RAIZ, decodeURIComponent(new URL(req.url, "http://x").pathname));
+  if (!p.startsWith(RAIZ) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "Content-Type": MIME[path.extname(p).toLowerCase()] || "application/octet-stream" });
+  fs.createReadStream(p).pipe(res);
+});
+await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
+const PUERTO = servidor.address().port;
+
+const [W0, H0] = opt.formato === "horizontal" ? [1920, 1080] : [1080, 1920];
+const ESC = opt.borrador || opt.miniaturas ? 0.5 : 1;
+const W = Math.round(W0 * ESC / 2) * 2, H = Math.round(H0 * ESC / 2) * 2;
+
+async function abrir() {
+  const nav = await chromium.launch({ args: ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--use-angle=swiftshader"] });
+  const pag = await nav.newPage({ viewport: { width: W, height: H } });
+  pag.on("pageerror", (e) => console.error("Error en la página:", e.message));
+  pag.on("console", (m) => { if (m.type() === "error") console.error("Consola:", m.text()); else if (m.type() === "info" && !abrir.dicho?.has(m.text())) { (abrir.dicho ??= new Set()).add(m.text()); console.log(m.text()); } });
+  await pag.goto(`http://127.0.0.1:${PUERTO}/estudio-video/motor/index.html`);
+  await pag.waitForFunction(() => window.__listo === true);
+  await pag.evaluate((d) => window.__preparar(d), { episodio: ep, ancho: W, alto: H });
+  return { nav, pag };
+}
+
+const sufijo = opt.formato === "horizontal" ? "horizontal" : "vertical";
+
+// ---------- miniaturas ----------
+if (opt.miniaturas) {
+  const { nav, pag } = await abrir();
+  const dir = path.join(SALIDA, `${nombre}-miniaturas`); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
+  for (const [i, t] of ep.tomas.entries()) {
+    await pag.evaluate((x) => window.__cuadro(x), t.inicio + Math.min(t.duracion * 0.7, t.duracion - 0.05));
+    await pag.screenshot({ path: path.join(dir, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 85 });
+  }
+  await nav.close(); servidor.close();
+  const cols = opt.formato === "horizontal" ? 4 : 6;
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-pattern_type", "glob", "-i", path.join(dir, "*.jpg"), "-vf", `scale=${opt.formato === "horizontal" ? 480 : 270}:-1,tile=${cols}x${Math.ceil(ep.tomas.length / cols)}:padding=6:color=white`, "-frames:v", "1", path.join(SALIDA, `${nombre}-miniaturas-${sufijo}.jpg`)]);
+  console.log(`Listo: salida/${nombre}-miniaturas-${sufijo}.jpg`);
+  process.exit(0);
+}
+
+// ---------- video ----------
+let t0 = 0, t1 = DURACION;
+if (opt.toma) { const t = ep.tomas[Number(opt.toma) - 1]; t0 = t.inicio; t1 = t.inicio + t.duracion; }
+const totalCuadros = Math.round((t1 - t0) * opt.fps);
+const hilos = Math.min(opt.hilos, Math.max(1, Math.floor(totalCuadros / 30)));
+const tmp = fs.mkdtempSync(path.join(SALIDA, ".tmp-"));
+const inicioReloj = Date.now();
+let hechos = 0;
+
+async function trabajar(h) {
+  const desde = Math.floor((totalCuadros * h) / hilos), hasta = Math.floor((totalCuadros * (h + 1)) / hilos);
+  const { nav, pag } = await abrir();
+  const seg = path.join(tmp, `parte-${h}.mp4`);
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(opt.fps), "-i", "-", "-c:v", "libx264", "-preset", opt.borrador ? "veryfast" : "medium", "-crf", opt.borrador ? "24" : "17", "-pix_fmt", "yuv420p", seg], { stdio: ["pipe", "inherit", "inherit"] });
+  for (let f = desde; f < hasta; f++) {
+    await pag.evaluate((x) => window.__cuadro(x), t0 + f / opt.fps);
+    const img = await pag.screenshot({ type: "jpeg", quality: 93 });
+    if (!ff.stdin.write(img)) await new Promise((ok) => ff.stdin.once("drain", ok));
+    hechos++;
+    if (h === 0 && hechos % 30 === 0) {
+      const s = (Date.now() - inicioReloj) / 1000, falta = (s / hechos) * (totalCuadros - hechos);
+      process.stdout.write(`\r${hechos}/${totalCuadros} cuadros · faltan ~${Math.ceil(falta / 60)} min   `);
+    }
+  }
+  ff.stdin.end();
+  await new Promise((ok) => ff.on("close", ok));
+  await nav.close();
+  return seg;
+}
+
+const partes = await Promise.all(Array.from({ length: hilos }, (_, h) => trabajar(h)));
+servidor.close();
+const lista = path.join(tmp, "lista.txt");
+fs.writeFileSync(lista, partes.map((p) => `file '${p}'`).join("\n"));
+const mudo = path.join(tmp, "mudo.mp4");
+execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo]);
+
+const final = path.join(SALIDA, `${nombre}-${sufijo}${opt.toma ? "-toma" + opt.toma : ""}${opt.borrador ? "-borrador" : ""}.mp4`);
+const entradas = ["-i", mudo], filtros = []; let mezcla = [];
+if (segmentosVoz && !opt.toma) {
+  entradas.push("-i", segmentosVoz);
+  ep.tomas.filter((t) => t._voz).forEach((t, k) => {
+    const ms = Math.round((t.inicio + 0.15) * 1000);
+    filtros.push(`[1:a]atrim=start=${t._voz[0]}:end=${t._voz[1]},asetpts=PTS-STARTPTS,adelay=${ms}|${ms}[v${k}]`);
+    mezcla.push(`[v${k}]`);
+  });
+  filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0[voz]`);
+  mezcla = ["[voz]"];
+}
+if (opt.musica && !opt.toma) {
+  const idx = entradas.length / 2;
+  entradas.push("-stream_loop", "-1", "-i", path.resolve(opt.musica));
+  filtros.push(`[${idx}:a]volume=${mezcla.length ? 0.18 : 0.6},atrim=0:${DURACION},afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, DURACION - 2.5)}:d=2.5[mus]`);
+  mezcla.push("[mus]");
+}
+if (mezcla.length) {
+  if (mezcla.length > 1) filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0[aout]`);
+  const salidaAudio = mezcla.length > 1 ? "[aout]" : mezcla[0];
+  execFileSync("ffmpeg", ["-v", "error", "-y", ...entradas, "-filter_complex", filtros.join(";"), "-map", "0:v", "-map", salidaAudio, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(DURACION), "-movflags", "+faststart", final]);
+} else {
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-c", "copy", "-movflags", "+faststart", final]);
+}
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log(`\nListo: ${path.relative(process.cwd(), final)} · ${tc(t1 - t0)} · ${Math.round((Date.now() - inicioReloj) / 1000)} s de render`);

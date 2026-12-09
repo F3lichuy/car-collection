@@ -1,0 +1,41 @@
+{
+  "titulo": "Porsche 917/20 Pink Pig · El cerdo rosa de Le Mans",
+  "tema": "taller",
+  "acento": "#f08fb0",
+  "marca": "Bespoke Icons",
+  "descripcion": "Porsche pintó un coche de Le Mans de rosa y lo dividió como en una carnicería. La historia del Pink Pig.",
+  "hashtags": ["#porsche", "#porsche917", "#pinkpig", "#lemans", "#bespokeicons", "#carhistory"],
+  "palabrasPorSegundo": 2.9,
+
+  "coches": {
+    "pig": { "modelo": "../../models/porsche-917-20.glb", "largo": 4.2 }
+  },
+
+  "tomas": [
+    {"tipo": "estudio", "camara": "acercamiento", "angulo": 35, "entrada": "negro", "subtitulo": "Porsche · 1971", "titulo": "917/20 | *Pink Pig*", "texto": "Porsche pintó uno de sus coches de Le Mans de rosa... y lo dividió como en una carnicería."},
+
+    {"tipo": "capitulo", "numero": "01", "titulo": "El *experimento*", "subtitulo": "SERA · Francia", "texto": "Todo empezó como un experimento."},
+
+    {"tipo": "estudio", "camara": "cenital", "texto": "El 917/20 quería juntar lo mejor de la cola corta y de la cola larga del 917."},
+
+    {"tipo": "boceto", "plano": "917/20 · carrocería SERA", "texto": "La carrocería la diseñó la firma francesa SERA. Muy ancha. Muy redonda."},
+
+    {"tipo": "estudio", "camara": "frente", "texto": "Tan redonda, que en Porsche decían que parecía un cerdo."},
+
+    {"tipo": "capitulo", "numero": "02", "titulo": "La *broma*", "subtitulo": "Anatole Lapine", "texto": "Y el jefe de diseño decidió llevar la broma hasta el final."},
+
+    {"tipo": "estudio", "camara": "lateral", "subtitulo": "El cazador de trufas", "titulo": "*Der Trüffeljäger*", "texto": "Anatole Lapine lo pintó de rosa y marcó los cortes de carne en alemán, como en el mapa de un carnicero."},
+
+    {"tipo": "estudio", "camara": "detalle", "punto": "perfil", "texto": "Le pusieron un apodo: el cazador de trufas de Zuffenhausen."},
+
+    {"tipo": "capitulo", "numero": "03", "titulo": "Le *Mans*", "subtitulo": "1971", "texto": "Y así salió a correr en Le Mans."},
+
+    {"tipo": "pista", "camara": "persecucion", "cielo": "atardecer", "velocidad": 200, "texto": "Lo manejaron Reinhold Joest y Willi Kauhsen."},
+
+    {"tipo": "pista", "camara": "paso", "cielo": "atardecer", "velocidad": 180, "texto": "Ya de noche, una falla en los frenos lo sacó de la carrera."},
+
+    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "Solo hicieron uno. Hoy vive en el Museo Porsche. Y sigue siendo rosa."},
+
+    {"tipo": "cierre", "marca": "Bespoke Icons", "lema": "Coches hechos a medida", "salida": "negro", "duracion": 3.5}
+  ]
+}

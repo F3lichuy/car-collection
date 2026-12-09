@@ -199,3 +199,73 @@ export function crearPista(renderer, cieloNombre = "dia") {
 
   return { escena, coches, seguir, tipo: "pista", cielo: cieloNombre, exposicion: c.exposicion };
 }
+
+// ---------- TALLER ----------
+// Estudio oscuro de carrocero: piso negro brillante, una franja de luz arriba que dibuja líneas en la pintura
+// y un círculo de luz bajo el coche. Mismo formato que el estudio blanco (piso, sombra, coches).
+export function crearTaller(renderer, opciones = {}) {
+  const fondo = new THREE.Color(opciones.fondo || "#0c0d10");
+  const escena = new THREE.Scene();
+  escena.background = fondo;
+  escena.fog = new THREE.Fog(fondo, 9, 26);
+
+  // reflejos: caja negra con tiras de luz (como un estudio de fotografía de coches)
+  const cuarto = new THREE.Scene();
+  cuarto.add(new THREE.Mesh(new THREE.BoxGeometry(30, 14, 30), new THREE.MeshBasicMaterial({ color: "#050506", side: THREE.BackSide })));
+  const tira = (w, h, x, y, z, rx, ry, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i, i), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); cuarto.add(m); };
+  tira(2.2, 18, 0, 6.5, 0, Math.PI / 2, 0, 6);          // franja larga arriba, a lo largo del coche
+  tira(1.2, 4, -9, 2.5, 3, 0, Math.PI / 2, 2.2);        // caja lateral izquierda
+  tira(1.2, 4, 9, 2.5, -3, 0, -Math.PI / 2, 2.2);       // caja lateral derecha
+  tira(10, 0.5, 0, 1.2, -13, 0, 0, 1.5);                // línea de contraluz al fondo
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  escena.environment = pmrem.fromScene(cuarto, 0.02).texture;
+  escena.environmentIntensity = 1.15;
+
+  const piso = new THREE.Mesh(new THREE.CircleGeometry(80, 64), new THREE.MeshBasicMaterial({ color: fondo, transparent: true, opacity: opciones.reflejo != null ? 1 - opciones.reflejo : 0.86, depthWrite: false }));
+  piso.rotation.x = -Math.PI / 2; piso.renderOrder = 1; escena.add(piso);
+
+  // círculo de luz en el piso
+  const charco = texturaLienzo(512, 512, (g, w, h) => {
+    const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    r.addColorStop(0, "rgba(120,124,132,0.55)"); r.addColorStop(0.5, "rgba(70,72,78,0.25)"); r.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = r; g.fillRect(0, 0, w, h);
+  }, false);
+  const luzPiso = new THREE.Mesh(new THREE.PlaneGeometry(13, 13), new THREE.MeshBasicMaterial({ map: charco, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  luzPiso.rotation.x = -Math.PI / 2; luzPiso.position.y = 0.002; luzPiso.renderOrder = 2; escena.add(luzPiso);
+
+  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sombraContacto(), transparent: true, opacity: 0.9, depthWrite: false }));
+  sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.004; sombra.renderOrder = 3; escena.add(sombra);
+
+  const arriba = new THREE.SpotLight(0xffffff, 60, 20, Math.PI / 5, 0.8, 1.2); arriba.position.set(0, 7, 0); escena.add(arriba); escena.add(arriba.target);
+  const contra = new THREE.DirectionalLight(opciones.contraluz || "#9fb4ff", 0.8); contra.position.set(-3, 3, -8); escena.add(contra);
+
+  const coches = new THREE.Group(); escena.add(coches);
+  return { escena, piso, sombra, coches, tipo: "taller" };
+}
+
+// ---------- BOCETO ----------
+// Plano de diseño: el coche dibujado solo con líneas blancas sobre papel azul grafito, que se van trazando.
+export function crearBoceto(opciones = {}) {
+  const escena = new THREE.Scene();
+  escena.background = new THREE.Color(opciones.papel || "#121a26");
+  const rejilla = new THREE.GridHelper(40, 80, "#2a3a52", "#1c2738");
+  escena.add(rejilla);
+  const coches = new THREE.Group(); escena.add(coches);
+  return { escena, coches, tipo: "boceto" };
+}
+
+// Convierte un coche en líneas (aristas marcadas); el plano de corte las va revelando de adelante hacia atrás.
+export function cocheEnLineas(plantilla, color = "#e8edf5") {
+  const plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 10);
+  const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9, clippingPlanes: [plano] });
+  const grupo = new THREE.Group();
+  plantilla.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(plantilla.matrixWorld).invert();
+  plantilla.traverse((o) => {
+    if (!o.isMesh) return;
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 24), mat);
+    l.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+    grupo.add(l);
+  });
+  return { grupo, plano };
+}

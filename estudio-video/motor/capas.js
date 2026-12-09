@@ -11,6 +11,9 @@ const ICONO = `<svg viewBox="0 0 48 20" xmlns="http://www.w3.org/2000/svg"><path
 
 export function crearCapas(raiz, ep, { W, H, vertical }) {
   const u = Math.min(W, H) / 100;
+  const taller = ep.tema === "taller";
+  if (taller) raiz.classList.add("tema-taller");
+  raiz.style.setProperty("--acento", ep.acento || (taller ? "#e8b04a" : "#c8202a"));
   const css = document.createElement("style");
   css.textContent = `
     #capas { --u: ${u}px; }
@@ -58,16 +61,87 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     .cierre-txt { font-size:calc(var(--u)*2.8); letter-spacing:.3em; text-transform:uppercase; color:#7b7e83; }
     .viñeta { position:absolute; inset:0; background:radial-gradient(130% 95% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,.18) 100%); }
     .fundido { position:absolute; inset:0; opacity:0; }
+    .t-kicker { font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.9); letter-spacing:.16em; text-transform:uppercase; color:var(--acento); display:flex; align-items:center; gap:calc(var(--u)*1.6); margin-bottom:calc(var(--u)*1.8); }
+    .t-kicker::before { content:""; width:calc(var(--u)*6); height:1px; background:var(--acento); }
+    .cap { position:absolute; left:8%; right:8%; top:${vertical ? 34 : 28}%; }
+    .cap-num { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*${vertical ? 30 : 24}); line-height:.8; color:transparent; -webkit-text-stroke:1.5px var(--acento); }
+    .cap-linea { height:1px; background:var(--acento); margin:calc(var(--u)*3) 0 calc(var(--u)*2.4); transform-origin:left; }
+    .cap-tit { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*${vertical ? 12 : 9}); line-height:1; color:#3c3e42; }
+    .cap-sub { margin-top:calc(var(--u)*2); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.9); letter-spacing:.16em; text-transform:uppercase; color:#8a8d92; }
+    .cita { position:absolute; left:9%; right:9%; top:${vertical ? 26 : 22}%; }
+    .cita-txt { font-family:"Instrument Serif", serif; font-style:italic; font-size:calc(var(--u)*${vertical ? 8.4 : 6.4}); line-height:1.12; color:#3c3e42; }
+    .cita-txt::before { content:"“"; display:block; font-style:normal; font-size:2.2em; line-height:.6; color:var(--acento); margin-bottom:calc(var(--u)*1); }
+    .cita-autor { margin-top:calc(var(--u)*4); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.5); letter-spacing:.14em; text-transform:uppercase; color:var(--acento); }
+    .cita-rol { margin-top:calc(var(--u)*.8); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.1); letter-spacing:.1em; color:#8a8d92; }
+    .crono { position:absolute; left:12%; right:8%; top:${vertical ? 26 : 22}%; }
+    .crono-eje { position:absolute; left:0; top:calc(var(--u)*1.6); width:1px; background:rgba(128,128,128,.35); transform-origin:top; }
+    .crono-ev { position:relative; padding-left:calc(var(--u)*6); margin-bottom:calc(var(--u)*${vertical ? 5 : 3}); }
+    .crono-ev::before { content:""; position:absolute; left:calc(var(--u)*-1.1); top:calc(var(--u)*3.4); width:calc(var(--u)*2.2); height:calc(var(--u)*2.2); border-radius:50%; background:#8a8d92; }
+    .crono-ev.dest::before { background:var(--acento); box-shadow:0 0 0 calc(var(--u)*.9) color-mix(in srgb, var(--acento) 30%, transparent); }
+    .crono-año { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*${vertical ? 12 : 8}); line-height:1; color:#3c3e42; }
+    .crono-ev.dest .crono-año { color:var(--acento); }
+    .crono-txt { margin-top:calc(var(--u)*.6); font-size:calc(var(--u)*${vertical ? 4 : 3}); color:#6b6e73; }
+    .tablero { position:absolute; left:7%; right:7%; top:${vertical ? 24 : 20}%; font-family:"JetBrains Mono", monospace; }
+    .tab-tit { font-size:calc(var(--u)*2.4); letter-spacing:.16em; text-transform:uppercase; color:var(--acento); margin-bottom:calc(var(--u)*2.4); }
+    .tab-fila { display:grid; grid-template-columns:calc(var(--u)*7) 1fr auto; align-items:center; gap:calc(var(--u)*2); padding:calc(var(--u)*1.7) calc(var(--u)*2); margin-bottom:calc(var(--u)*.8); background:rgba(128,128,128,.12); font-size:calc(var(--u)*${vertical ? 3.2 : 2.6}); color:#55585d; }
+    .tab-fila .pos { font-weight:500; text-align:center; }
+    .tab-fila .det { color:#8a8d92; font-size:.8em; }
+    .tab-fila.dest { background:var(--acento); color:#111; } .tab-fila.dest .det { color:#111; opacity:.75; }
+    .plano-etq { position:absolute; left:7%; bottom:${vertical ? 20 : 9}%; font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.8); letter-spacing:.14em; text-transform:uppercase; color:#7f93b3; }
+    .grano { position:absolute; inset:-60px; opacity:0; pointer-events:none; mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 -.3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+    .img-archivo { filter: grayscale(1) contrast(1.18) brightness(.93) sepia(.18); }
+    /* ---- tema taller: oscuro, serif, acentos ---- */
+    .tema-taller .papel { background: radial-gradient(120% 80% at 50% 35%, #1b1d22 0%, #0f1013 58%, #08090b 100%); }
+    .tema-taller .t-bloque { left:7%; right:7%; text-align:left; top:${vertical ? 7.5 : 7}%; }
+    .tema-taller .t-titulo { font-family:"Instrument Serif", serif; font-weight:400; font-size:calc(var(--u)*${vertical ? 14 : 10}); line-height:.95; letter-spacing:-0.01em; padding:0; color:#f3f1ec; text-shadow:0 2px 24px rgba(0,0,0,.4); }
+    .tema-taller .t-titulo i { color:var(--acento); }
+    .tema-taller .sub-frase { font-family:"Inter", sans-serif; font-weight:600; color:#fff; font-size:calc(var(--u)*${vertical ? 5.6 : 4.2}); letter-spacing:-0.01em; text-shadow:0 2px calc(var(--u)*2.5) rgba(0,0,0,.7); top:${vertical ? 66 : 80}%; }
+    .tema-taller .sub-frase b { color:var(--acento); font-weight:600; }
+    .tema-taller .sub-frase span { opacity:.55; }
+    .tema-taller .d-valor, .tema-taller .prod-num, .tema-taller .cap-tit, .tema-taller .crono-año, .tema-taller .cita-txt { color:#f3f1ec; font-family:"Instrument Serif", serif; font-weight:400; }
+    .tema-taller .d-etq, .tema-taller .prod-etq, .tema-taller .foto-pie, .tema-taller .cap-sub, .tema-taller .cita-rol, .tema-taller .etq-coche .a, .tema-taller .cierre-txt { color:#9a9ca3; font-family:"JetBrains Mono", monospace; letter-spacing:.14em; }
+    .tema-taller .crono-txt { color:#b5b3ad; } .tema-taller .tab-fila { color:#e6e3dc; background:rgba(255,255,255,.06); } .tema-taller .tab-fila.dest { color:#111; background:var(--acento); }
+    .tema-taller .barra { color:#d9d6cf; } .tema-taller .barra-pista { background:#2a2c31; } .tema-taller .barra-lleno { background:#d9d6cf; } .tema-taller .barra.dest .barra-lleno { background:var(--acento); } .tema-taller .barra.dest { color:var(--acento); }
+    .tema-taller .rejilla span { color:#d9d6cf; }
+    .tema-taller .foto-marco { background:#16171a; box-shadow:0 calc(var(--u)*2) calc(var(--u)*7) rgba(0,0,0,.7); }
+    .tema-taller .ficha { background:rgba(12,13,16,.8); color:#eceae4; border:1px solid rgba(255,255,255,.08); }
+    .tema-taller .ficha h3 { color:var(--acento); font-family:"JetBrains Mono", monospace; font-weight:500; }
+    .tema-taller .ficha-fila { border-top-color:rgba(255,255,255,.08); } .tema-taller .ficha-fila span:first-child { color:#9a9ca3; }
+    .tema-taller .etq-coche .v { color:#f3f1ec; font-family:"Instrument Serif", serif; font-weight:400; } .tema-taller .etq-coche.dest .v { color:var(--acento); }
+    .tema-taller .cierre-marca { color:#f3f1ec; font-family:"Instrument Serif", serif; font-weight:400; letter-spacing:.01em; font-size:calc(var(--u)*${vertical ? 12.5 : 10}); }
+    .tema-taller .cierre-linea { background:var(--acento); }
+    .tema-taller .viñeta { background:radial-gradient(130% 95% at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%); }
+    .tema-taller .grano { opacity:.12; }
   `;
   document.head.appendChild(css);
 
   const imagenes = [];
   const capas = ep.tomas.map((toma, i) => {
     const el = document.createElement("div"); el.className = "capa"; el.style.display = "none";
-    const tono = OSCUROS.has(toma.tipo) ? "oscuro" : "claro";
+    const tono = taller || OSCUROS.has(toma.tipo) || toma.tipo === "boceto" ? "oscuro" : "claro";
     let html = "";
-    if (["dato", "velocimetro", "produccion", "foto"].includes(toma.tipo)) html += `<div class="papel"></div>`;
-    if (toma.titulo || toma.subtitulo) html += `<div class="t-bloque ${tono}" data-a="0">${toma.titulo ? `<div class="t-titulo">${esc(toma.titulo)}</div>` : ""}${toma.subtitulo ? `<div class="t-sub">${esc(toma.subtitulo)}</div>` : ""}</div>`;
+    if (["dato", "velocimetro", "produccion", "foto", "capitulo", "cita", "cronologia", "tablero"].includes(toma.tipo)) html += `<div class="papel"></div>`;
+    const conTitulo = (toma.titulo || toma.subtitulo) && toma.tipo !== "capitulo";
+    // *palabra* en el título sale en itálica de color acento (en el tema taller)
+    const tit = (x) => esc(x).replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\s*\|\s*/g, "<br>");
+    if (conTitulo && taller) html += `<div class="t-bloque" data-a="0">${toma.subtitulo ? `<div class="t-kicker">${esc(toma.subtitulo)}</div>` : ""}${toma.titulo ? `<div class="t-titulo">${tit(toma.titulo)}</div>` : ""}</div>`;
+    else if (conTitulo) html += `<div class="t-bloque ${tono}" data-a="0">${toma.titulo ? `<div class="t-titulo">${tit(toma.titulo)}</div>` : ""}${toma.subtitulo ? `<div class="t-sub">${esc(toma.subtitulo)}</div>` : ""}</div>`;
+
+    if (toma.tipo === "capitulo") {
+      html += `<div class="cap"><div class="cap-num" data-a=".05">${esc(toma.numero ?? "")}</div><div class="cap-linea" data-linea=".3"></div><div class="cap-tit" data-a=".45">${tit(toma.titulo || "")}</div>${toma.subtitulo ? `<div class="cap-sub" data-a=".7">${esc(toma.subtitulo)}</div>` : ""}</div>`;
+    }
+    if (toma.tipo === "cita") {
+      html += `<div class="cita"><div class="cita-txt" data-a=".1">${esc(toma.cita)}</div><div class="cita-autor" data-a=".6">${esc(toma.autor || "")}</div>${toma.rol ? `<div class="cita-rol" data-a=".8">${esc(toma.rol)}</div>` : ""}</div>`;
+    }
+    if (toma.tipo === "cronologia") {
+      const ev = toma.eventos || [], paso = Math.max(0.35, (toma.duracion - 1) / Math.max(1, ev.length));
+      html += `<div class="crono"><div class="crono-eje" data-eje="1"></div>${ev.map((e, k) => `<div class="crono-ev ${e.destacar ? "dest" : ""}" data-a="${0.2 + k * paso}"><div class="crono-año">${esc(e.año)}</div><div class="crono-txt">${esc(e.texto || "")}</div></div>`).join("")}</div>`;
+    }
+    if (toma.tipo === "tablero") {
+      html += `<div class="tablero">${toma.encabezado ? `<div class="tab-tit" data-a=".05">${esc(toma.encabezado)}</div>` : ""}${(toma.filas || []).map((f, k) => `<div class="tab-fila ${toma.destacar === k ? "dest" : ""}" data-a="${0.25 + k * 0.18}"><span class="pos">${esc(f[0])}</span><span>${esc(f[1])}</span><span class="det">${esc(f[2] || "")}</span></div>`).join("")}</div>`;
+    }
+    if (toma.tipo === "boceto" && toma.plano) html += `<div class="plano-etq" data-a=".4">${esc(toma.plano)}</div>`;
 
     if (toma.tipo === "dato") {
       html += `<div class="centro" style="top:${vertical ? 30 : 30}%"><div class="d-valor" data-a=".15" data-cuenta="${esc(toma.valor)}">${esc(toma.valor)}<span class="d-unidad">${esc(toma.unidad || "")}</span></div>
@@ -114,7 +188,7 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
       const ancho = vertical ? 82 : 52, alto = ancho / (toma.proporcion || 1.5);
       const src = toma.foto ? ep.base + toma.foto : null;
       html += `<div class="centro" style="top:${vertical ? 27 : 24}%" data-a=".05"><div class="foto-marco"><div class="foto-vent" style="width:calc(var(--u)*${ancho});height:calc(var(--u)*${alto})">
-        ${src ? `<img data-ken="1" src="${esc(src)}">` : ""}<div class="foto-falta" style="display:${src ? "none" : "flex"}">Falta la foto<br>${esc(toma.fotoFalta || "(pon \"foto\": \"fotos/archivo.jpg\")")}</div></div></div>
+        ${src ? `<img data-ken="1" class="${toma.filtro === "archivo" ? "img-archivo" : ""}" src="${esc(src)}">` : ""}<div class="foto-falta" style="display:${src ? "none" : "flex"}">Falta la foto<br>${esc(toma.fotoFalta || "(pon \"foto\": \"fotos/archivo.jpg\")")}</div></div></div>
         ${toma.pie ? `<div class="foto-pie" data-a=".35">${esc(toma.pie)}</div>` : ""}</div>`;
       if (src) imagenes.push({ i, src });
     }
@@ -130,12 +204,14 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     html += `<div class="viñeta"></div><div class="fundido"></div>`;
     el.innerHTML = html;
     raiz.appendChild(el);
-    return { el, tono, anim: [...el.querySelectorAll("[data-a]")], barras: [...el.querySelectorAll("[data-barra]")], iconos: [...el.querySelectorAll("[data-icono]")], contar: [...el.querySelectorAll("[data-contar]")], ken: el.querySelector("[data-ken]"), fundido: el.querySelector(".fundido"), etqs: [...el.querySelectorAll("[data-lado]")], vel: el.querySelector(".vel svg") };
+    return { el, tono, lineas: [...el.querySelectorAll("[data-linea]")], eje: el.querySelector("[data-eje]"), anim: [...el.querySelectorAll("[data-a]")], barras: [...el.querySelectorAll("[data-barra]")], iconos: [...el.querySelectorAll("[data-icono]")], contar: [...el.querySelectorAll("[data-contar]")], ken: el.querySelector("[data-ken]"), fundido: el.querySelector(".fundido"), etqs: [...el.querySelectorAll("[data-lado]")], vel: el.querySelector(".vel svg") };
   });
 
+  const grano = document.createElement("div"); grano.className = "grano"; raiz.appendChild(grano);
+  if (ep.grano != null) grano.style.opacity = ep.grano;
   // subtítulos
   const sub = document.createElement("div"); raiz.appendChild(sub);
-  const modo = ep.subtitulos || (vertical ? "palabra" : "frase");
+  const modo = ep.subtitulos || (vertical && !taller ? "palabra" : "frase");
   sub.className = modo === "frase" ? "sub-frase" : "sub-palabra";
   const palabras = ep.palabras || [];
   // frases de hasta 6 palabras sin cruzar de una toma a otra
@@ -158,6 +234,9 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     if (idx !== visible) { if (visible >= 0) capas[visible].el.style.display = "none"; capas[idx].el.style.display = "block"; visible = idx; }
     const c = capas[idx];
     for (const a of c.anim) { const d = parseFloat(a.dataset.a), k = salida((tl - d) / 0.45); a.style.opacity = k; a.style.transform = `translateY(${(1 - k) * u * 2}px)`; }
+    for (const l of c.lineas) l.style.transform = `scaleX(${salida((tl - parseFloat(l.dataset.linea)) / 0.8)})`;
+    if (c.eje) { const evs = c.el.querySelectorAll(".crono-ev"); const ult = evs[evs.length - 1]; const alto = ult ? ult.offsetTop : 0; c.eje.style.height = alto * salida((tl - 0.2) / Math.max(0.5, toma.duracion - 1.2)) + "px"; }
+    { const r = (k) => { const x = Math.sin(Math.floor(t * 24) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }; grano.style.transform = `translate(${(r(1) - 0.5) * 60}px, ${(r(2) - 0.5) * 60}px)`; }
     for (const b of c.barras) b.style.width = salida((tl - parseFloat(b.dataset.d) - 0.15) / 1.1) * parseFloat(b.dataset.barra) * 100 + "%";
     for (const s of c.iconos) s.style.opacity = tl >= parseFloat(s.dataset.icono) ? 1 : 0.08;
     for (const n of c.contar) { const k = salida((tl - parseFloat(n.dataset.d)) / 1.6); n.textContent = Math.round(parseFloat(n.dataset.contar) * k).toLocaleString("es-MX"); }
@@ -187,7 +266,7 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     if (!p || t > p.t1 + 0.35 || toma.sinSubtitulos) { sub.textContent = ""; return; }
     if (modo === "frase") {
       const fr = frases[p.frase];
-      sub.innerHTML = fr.idx.map((j) => (j === k ? `<b>${esc(palabras[j].w)}</b>` : esc(palabras[j].w))).join(" ");
+      sub.innerHTML = fr.idx.map((j) => (j === k ? `<b>${esc(palabras[j].w)}</b>` : j > k && taller ? `<span>${esc(palabras[j].w)}</span>` : esc(palabras[j].w))).join(" ");
       sub.style.opacity = 1;
     } else {
       sub.textContent = p.w.replace(/[.,;:!?¿¡"“”]/g, "").toLowerCase();

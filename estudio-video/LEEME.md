@@ -43,6 +43,16 @@ Sin `--voz`, las tomas duran lo que tardaría en leerse el texto (`palabrasPorSe
 
 Todo sale en `salida/`: el `.mp4`, el guion para leer, los subtítulos `.srt` y la descripción con créditos.
 
+## Estilos
+
+En el episodio, `"tema"` elige el look:
+
+- `"taller"` (el de Bespoke Icons): estudio oscuro de carrocero con franjas de luz que dibujan la pintura,
+  piso negro brillante, títulos en serif con *palabras en itálica de color* (`"titulo": "300 SLR | *Uhlenhaut*"`,
+  `|` = salto de línea), etiquetas en mono, subtítulos por frase con la palabra actual en color, grano de película.
+  `"acento"` cambia el color (uno por coche: dorado, azul plata, rosa...).
+- sin `tema`: el estudio blanco del primer Reel.
+
 ## Tipos de toma
 
 | `tipo` | Qué muestra | Campos propios |
@@ -55,9 +65,15 @@ Todo sale en `salida/`: el `.mp4`, el guion para leer, los subtítulos `.srt` y 
 | `produccion` | cuadrícula de coches que se llena | `cantidad` + `etiqueta`, o `grupos`; `porIcono` |
 | `foto` | foto real enmarcada con zoom lento | `foto` (ruta desde el episodio), `pie`, `proporcion` |
 | `cierre` | marca y lema sobre el coche | `marca`, `lema` |
+| `boceto` | el coche dibujado en líneas sobre papel de plano, trazándose | `plano` (texto de la esquina), `coche` |
+| `capitulo` | número grande y título de capítulo | `numero`, `titulo`, `subtitulo` |
+| `cronologia` | línea de tiempo que se va llenando | `eventos`: [{año, texto, destacar}] |
+| `tablero` | tabla de resultados tipo torre de tiempos | `encabezado`, `filas`: [[pos, nombre, detalle]], `destacar` (índice) |
+| `cita` | frase célebre en grande | `cita`, `autor`, `rol` (solo citas reales y verificadas) |
 
 En cualquier toma: `titulo`, `subtitulo`, `texto` (voz y subtítulos), `duracion` (mínima), `coche` (id),
 `entrada`/`salida` ("blanco" o "negro" para fundidos), `ficha` ({titulo, filas: [[dato, valor]]}), `sinSubtitulos`.
+En `foto`: `"filtro": "archivo"` la pasa a blanco y negro con tono de película.
 
 En el episodio: `coches` (cada uno con `modelo`, `largo` en metros, `color` opcional, `girar` en grados si el modelo
 viene al revés, `llantas` si no detecta las ruedas), `subtitulos` ("palabra" o "frase"; por defecto palabra en
@@ -71,6 +87,16 @@ npm install
 npx playwright install chromium
 ```
 Necesita Node 18+ y `ffmpeg` en el PATH.
+
+## Episodios listos (faltan los modelos 3D)
+
+| Guion | Modelo que hay que poner en `models/` |
+|---|---|
+| `mercedes-300-slr-uhlenhaut.json` | `mercedes-300-slr-coupe.glb` |
+| `ferrari-250-breadvan.json` | `ferrari-250-breadvan.glb` |
+| `porsche-917-20-pink-pig.json` | `porsche-917-20.glb` |
+
+`node render.mjs episodios/<guion>.json --solo-guion` escribe el guion para grabar aunque falte el modelo.
 
 ## Notas
 

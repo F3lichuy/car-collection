@@ -11,7 +11,9 @@
     "borrador": "node render.mjs --borrador"
   },
   "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "playwright": "^1.49.0",
     "three": "^0.170.0"
   }

@@ -1,0 +1,41 @@
+{
+  "titulo": "Ferrari 250 GT SWB Breadvan · El Ferrari de la venganza",
+  "tema": "taller",
+  "acento": "#e8b04a",
+  "marca": "Bespoke Icons",
+  "descripcion": "Enzo Ferrari no le quiso vender un GTO. Así que él se hizo uno mejor. La historia del Breadvan.",
+  "hashtags": ["#ferrari", "#breadvan", "#250gto", "#bizzarrini", "#lemans", "#bespokeicons", "#carhistory"],
+  "palabrasPorSegundo": 2.9,
+
+  "coches": {
+    "breadvan": { "modelo": "../../models/ferrari-250-breadvan.glb", "largo": 4.3 }
+  },
+
+  "tomas": [
+    {"tipo": "estudio", "camara": "acercamiento", "angulo": 35, "entrada": "negro", "subtitulo": "Ferrari · 1962", "titulo": "250 GT SWB | *Breadvan*", "texto": "Enzo Ferrari se negó a venderle un GTO. Así que él se hizo el suyo."},
+
+    {"tipo": "capitulo", "numero": "01", "titulo": "La *venganza*", "subtitulo": "Scuderia Serenissima", "texto": "El conde Giovanni Volpi tenía su propio equipo de carreras."},
+
+    {"tipo": "estudio", "camara": "frente", "texto": "Y había apoyado a los ingenieros que salieron peleados de Ferrari. Enzo no se lo perdonó."},
+
+    {"tipo": "estudio", "camara": "cenital", "subtitulo": "El padre del GTO", "titulo": "Giotto | *Bizzarrini*", "texto": "Sin GTO, Volpi tomó un 250 GT SWB y se lo dio a Giotto Bizzarrini, el ingeniero que había creado el GTO."},
+
+    {"tipo": "capitulo", "numero": "02", "titulo": "El *diseño*", "subtitulo": "Bizzarrini · Drogo", "texto": "Bizzarrini lo rehízo por completo."},
+
+    {"tipo": "boceto", "plano": "Motor más bajo y más atrás · cola recortada", "texto": "Bajó el motor, lo movió hacia atrás y cortó la cola de golpe."},
+
+    {"tipo": "estudio", "camara": "trasera", "subtitulo": "La cola", "titulo": "*Kamm*", "texto": "Una cola recta, como la que proponía Wunibald Kamm: menos turbulencia, más velocidad."},
+
+    {"tipo": "estudio", "camara": "lateral", "texto": "Visto de lado parecía una camioneta de reparto de pan. La prensa inglesa lo bautizó Breadvan."},
+
+    {"tipo": "capitulo", "numero": "03", "titulo": "Le *Mans*", "subtitulo": "1962", "texto": "Y llegó a Le Mans."},
+
+    {"tipo": "pista", "camara": "persecucion", "cielo": "atardecer", "velocidad": 190, "texto": "En las primeras horas, corrió por delante de los GTO de la fábrica."},
+
+    {"tipo": "pista", "camara": "giro", "cielo": "atardecer", "velocidad": 160, "texto": "Hasta que, tras unas cuatro horas, se rompió la transmisión."},
+
+    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "No ganó Le Mans. Pero se convirtió en el Ferrari más rebelde de la historia."},
+
+    {"tipo": "cierre", "marca": "Bespoke Icons", "lema": "Coches hechos a medida", "salida": "negro", "duracion": 3.5}
+  ]
+}

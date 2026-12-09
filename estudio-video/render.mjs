@@ -50,7 +50,7 @@ fs.mkdirSync(SALIDA, { recursive: true });
 const creditos = [];
 for (const [id, c] of Object.entries(ep.coches)) {
   const abs = path.resolve(dirEp, c.modelo);
-  if (!fs.existsSync(abs)) throw new Error(`No encuentro el modelo de '${id}': ${abs}`);
+  if (!fs.existsSync(abs)) { if (opt["solo-guion"]) { console.warn(`⚠ Falta el modelo de '${id}': ${path.relative(RAIZ, abs)}`); continue; } throw new Error(`No encuentro el modelo de '${id}': ${abs}\nDescárgalo (.glb) y ponlo en esa ruta.`); }
   c.modelo = url(abs);
   try { // el crédito viene dentro del .glb (Sketchfab lo pone en asset.extras)
     const b = fs.readFileSync(abs), largo = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + largo).toString());
@@ -136,10 +136,13 @@ const ESC = opt.borrador || opt.miniaturas ? 0.5 : 1;
 const W = Math.round(W0 * ESC / 2) * 2, H = Math.round(H0 * ESC / 2) * 2;
 
 async function abrir() {
-  const nav = await chromium.launch({ args: ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--use-angle=swiftshader"] });
+  const flags = { args: ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--use-angle=swiftshader"] };
+  // si el Chromium de esta versión de Playwright no está instalado, usa CHROMIUM_PATH o el de /opt/pw-browsers
+  const otro = process.env.CHROMIUM_PATH || (fs.existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : null);
+  const nav = await chromium.launch(flags).catch((e) => { if (!otro) throw e; return chromium.launch({ ...flags, executablePath: otro }); });
   const pag = await nav.newPage({ viewport: { width: W, height: H } });
   pag.on("pageerror", (e) => console.error("Error en la página:", e.message));
-  pag.on("console", (m) => { if (m.type() === "error") console.error("Consola:", m.text()); else if (m.type() === "info" && !abrir.dicho?.has(m.text())) { (abrir.dicho ??= new Set()).add(m.text()); console.log(m.text()); } });
+  pag.on("console", (m) => { if (m.type() === "error" && !/404/.test(m.text())) console.error("Consola:", m.text()); else if (m.type() === "info" && !abrir.dicho?.has(m.text())) { (abrir.dicho ??= new Set()).add(m.text()); console.log(m.text()); } });
   await pag.goto(`http://127.0.0.1:${PUERTO}/estudio-video/motor/index.html`);
   await pag.waitForFunction(() => window.__listo === true);
   await pag.evaluate((d) => window.__preparar(d), { episodio: ep, ancho: W, alto: H });

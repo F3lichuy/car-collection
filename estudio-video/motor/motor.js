@@ -4,13 +4,14 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { crearEstudio, colocarEnEstudio, crearPista, lerp, suave, suaveLargo } from "./mundos.js";
+import { crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, crearPista, lerp, suave, suaveLargo } from "./mundos.js";
 import { crearCapas } from "./capas.js";
 
-const TIPOS_3D = new Set(["estudio", "pista", "comparar", "cierre"]);
+const TIPOS_3D = new Set(["estudio", "pista", "comparar", "cierre", "boceto"]);
 let renderer, camara, ep, W, H, capas;
 const autos = {};          // id -> { plantilla, largo, ancho, alto }
-let estudio = null;
+let estudio = null, boceto = null, lineasActuales = null;
+const lineas = {};    // id -> líneas del coche para el boceto
 const pistas = {};         // cielo -> mundo
 let tomaActual = null, cocheEnPista = null;
 const rad = THREE.MathUtils.degToRad;
@@ -208,6 +209,12 @@ function prepararToma(toma) {
     colocarEnEstudio(estudio, [a, b]);
     Object.assign(info, { escala: Math.max(a.largo, b.largo) * 1.25, alto: Math.max(a.alto, b.alto), largo: Math.max(a.largo, b.largo), ancho: sep * 2 + a.ancho, sep });
     toma.camara = toma.camara || "frente"; toma.angulo = toma.angulo ?? 14; toma.altura = toma.altura ?? 0.22; toma.distancia = toma.distancia || 1.3;
+  } else if (toma.tipo === "boceto") {
+    const id = toma.coche || ep.cocheDefault, a = autos[id];
+    if (!lineas[id]) lineas[id] = cocheEnLineas(a.plantilla, toma.color || ep.colorLineas);
+    boceto.coches.clear(); boceto.coches.add(lineas[id].grupo); lineasActuales = lineas[id];
+    Object.assign(info, { escala: a.largo, alto: a.alto, largo: a.largo, ancho: a.ancho });
+    toma.camara = toma.camara || "orbita"; toma.angulo = toma.angulo ?? 72; toma.giro = toma.giro ?? 22; toma.altura = toma.altura ?? 0.16; toma.distancia = toma.distancia || 0.85;
   } else if (toma.tipo === "pista") {
     const mundo = pistas[toma.cielo || "dia"];
     mundo.coches.clear();
@@ -226,6 +233,7 @@ window.__preparar = async (datos) => {
   ep = datos.episodio; W = datos.ancho; H = datos.alto;
   renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(1); renderer.setSize(W, H);
+  renderer.localClippingEnabled = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
   document.getElementById("lienzo").appendChild(renderer.domElement);
   const vertical = H > W;
@@ -237,11 +245,13 @@ window.__preparar = async (datos) => {
   camara.updateProjectionMatrix();
 
   for (const [id, def] of Object.entries(ep.coches)) await cargarCoche(id, def);
-  estudio = crearEstudio(renderer, ep.estudio || {});
+  estudio = ep.tema === "taller" ? crearTaller(renderer, ep.estudio || {}) : crearEstudio(renderer, ep.estudio || {});
+  boceto = crearBoceto(ep.boceto || {});
   for (const t of ep.tomas) if (t.tipo === "pista" && !pistas[t.cielo || "dia"]) pistas[t.cielo || "dia"] = crearPista(renderer, t.cielo || "dia");
 
   capas = crearCapas(document.getElementById("capas"), ep, { W, H, vertical });
   await capas.listo;
+  await Promise.all(["200 20px Inter", "300 20px Inter", "400 20px Inter", "600 20px Inter", "20px \"Instrument Serif\"", "italic 20px \"Instrument Serif\"", "400 20px \"JetBrains Mono\"", "500 20px \"JetBrains Mono\""].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   return true;
 };
@@ -264,10 +274,16 @@ window.__cuadro = (t) => {
       mundo.seguir(z);
       cam = camaraPista(toma, p, infoToma, z, tl, toma.duracion);
       renderer.toneMappingExposure = mundo.exposicion;
+    } else if (toma.tipo === "boceto") {
+      mundo = boceto;
+      const L = infoToma.largo;
+      lineasActuales.plano.constant = lerp(-L / 2 - 0.05, L / 2 + 0.05, suaveLargo(tl / Math.max(1, toma.duracion * 0.75)));
+      cam = camaraEstudio(toma, p, infoToma);
+      renderer.toneMappingExposure = 1.0;
     } else {
       mundo = estudio;
       cam = camaraEstudio(toma, p, infoToma);
-      renderer.toneMappingExposure = 1.0;
+      renderer.toneMappingExposure = ep.tema === "taller" ? 1.1 : 1.0;
     }
     camara.position.copy(cam.pos); camara.lookAt(cam.mira);
     renderer.domElement.style.visibility = "visible";

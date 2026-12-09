@@ -1,0 +1,35 @@
+{
+  "titulo": "Prueba de estilo · Taller",
+  "tema": "taller",
+  "acento": "#e8b04a",
+  "marca": "Bespoke Icons",
+  "descripcion": "Prueba del estilo nuevo: taller oscuro, boceto de diseño, capítulos y cronología.",
+  "palabrasPorSegundo": 2.9,
+
+  "coches": {
+    "sprint": { "modelo": "../../models/alfa-giulia.glb", "largo": 4.08, "color": "#7d1518" },
+    "gta":    { "modelo": "../../models/alfa-giulia.glb", "largo": 4.08, "color": "#e9e6dc" }
+  },
+
+  "tomas": [
+    {"tipo": "estudio", "camara": "acercamiento", "angulo": 35, "entrada": "negro", "subtitulo": "Alfa Romeo · 1965", "titulo": "Giulia | *GTA*", "texto": "Un coupé de cuatro plazas convertido en arma de carreras."},
+
+    {"tipo": "capitulo", "numero": "01", "titulo": "El *diseño*", "subtitulo": "Bertone · 1963", "texto": "Primero, el diseño."},
+
+    {"tipo": "boceto", "plano": "Giugiaro · Bertone · 1963", "texto": "Lo dibujó en Bertone un Giugiaro de apenas veinticinco años."},
+
+    {"tipo": "estudio", "camara": "detalle", "punto": "frente", "subtitulo": "La firma", "titulo": "*Scalino*", "texto": "Y le dejó una firma: el cofre que no llega hasta la nariz."},
+
+    {"tipo": "capitulo", "numero": "02", "titulo": "Las *carreras*", "subtitulo": "Autodelta · 1965", "texto": "Luego, las carreras."},
+
+    {"tipo": "estudio", "coche": "gta", "camara": "cenital", "subtitulo": "Gran Turismo", "titulo": "*Alleggerita*", "texto": "Para el GTA cambiaron el acero por aluminio."},
+
+    {"tipo": "pista", "coche": "gta", "camara": "persecucion", "cielo": "atardecer", "velocidad": 140, "texto": "Autodelta lo preparó para correr en toda Europa."},
+
+    {"tipo": "cronologia", "subtitulo": "Campeonato Europeo de Turismos", "eventos": [{"año": "1966", "texto": "Campeón", "destacar": true}, {"año": "1967", "texto": "Campeón", "destacar": true}, {"año": "1968", "texto": "Campeón", "destacar": true}], "texto": "Y ganó el campeonato europeo de turismos tres años seguidos."},
+
+    {"tipo": "pista", "coche": "gta", "camara": "giro", "cielo": "atardecer", "velocidad": 120, "texto": "Contra coches con mucho más motor."},
+
+    {"tipo": "cierre", "marca": "Bespoke Icons", "lema": "Coches hechos a medida", "salida": "negro", "duracion": 3.5}
+  ]
+}

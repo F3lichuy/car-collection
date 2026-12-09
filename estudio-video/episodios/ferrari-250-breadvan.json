@@ -3,7 +3,7 @@
   "tema": "taller",
   "acento": "#e8b04a",
   "marca": "Bespoke Icons",
-  "descripcion": "Enzo Ferrari no le quiso vender un GTO. Así que él se hizo uno mejor. La historia del Breadvan.",
+  "descripcion": "Enzo Ferrari no le quiso vender un GTO. Así que él se hizo uno a medida. La historia del Breadvan.",
   "hashtags": ["#ferrari", "#breadvan", "#250gto", "#bizzarrini", "#lemans", "#bespokeicons", "#carhistory"],
   "palabrasPorSegundo": 2.9,
 
@@ -12,30 +12,28 @@
   },
 
   "tomas": [
-    {"tipo": "estudio", "camara": "acercamiento", "angulo": 35, "entrada": "negro", "subtitulo": "Ferrari · 1962", "titulo": "250 GT SWB | *Breadvan*", "texto": "Enzo Ferrari se negó a venderle un GTO. Así que él se hizo el suyo."},
-
-    {"tipo": "capitulo", "numero": "01", "titulo": "La *venganza*", "subtitulo": "Scuderia Serenissima", "texto": "El conde Giovanni Volpi tenía su propio equipo de carreras."},
-
-    {"tipo": "estudio", "camara": "frente", "texto": "Y había apoyado a los ingenieros que salieron peleados de Ferrari. Enzo no se lo perdonó."},
-
-    {"tipo": "estudio", "camara": "cenital", "subtitulo": "El padre del GTO", "titulo": "Giotto | *Bizzarrini*", "texto": "Sin GTO, Volpi tomó un 250 GT SWB y se lo dio a Giotto Bizzarrini, el ingeniero que había creado el GTO."},
-
-    {"tipo": "capitulo", "numero": "02", "titulo": "El *diseño*", "subtitulo": "Bizzarrini · Drogo", "texto": "Bizzarrini lo rehízo por completo."},
-
-    {"tipo": "boceto", "plano": "Motor más bajo y más atrás · cola recortada", "texto": "Bajó el motor, lo movió hacia atrás y cortó la cola de golpe."},
-
-    {"tipo": "estudio", "camara": "trasera", "subtitulo": "La cola", "titulo": "*Kamm*", "texto": "Una cola recta, como la que proponía Wunibald Kamm: menos turbulencia, más velocidad."},
-
-    {"tipo": "estudio", "camara": "lateral", "texto": "Visto de lado parecía una camioneta de reparto de pan. La prensa inglesa lo bautizó Breadvan."},
-
-    {"tipo": "capitulo", "numero": "03", "titulo": "Le *Mans*", "subtitulo": "1962", "texto": "Y llegó a Le Mans."},
-
-    {"tipo": "pista", "camara": "persecucion", "cielo": "atardecer", "velocidad": 190, "texto": "En las primeras horas, corrió por delante de los GTO de la fábrica."},
-
-    {"tipo": "pista", "camara": "giro", "cielo": "atardecer", "velocidad": 160, "texto": "Hasta que, tras unas cuatro horas, se rompió la transmisión."},
-
-    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "No ganó Le Mans. Pero se convirtió en el Ferrari más rebelde de la historia."},
-
+    {"tipo": "estudio", "camara": "revelar", "entrada": "negro", "subtitulo": "Ferrari · 1962", "titulo": "250 GT SWB | *Breadvan*", "texto": "Enzo Ferrari se negó a venderle un 250 GTO. Así que él se hizo el suyo."},
+    {"tipo": "estudio", "camara": "barrido", "texto": "Y con ese coche fue a Le Mans a pelear contra los GTO de la fábrica."},
+    {"tipo": "pista", "camara": "rasante", "cielo": "atardecer", "velocidad": 160, "texto": "Esta es la historia del Breadvan, el Ferrari más rebelde que existe."},
+    {"tipo": "estudio", "camara": "rodando", "subtitulo": "Scuderia Serenissima", "titulo": "Giovanni | *Volpi*", "texto": "El conde Giovanni Volpi era joven, millonario, y tenía su propio equipo de carreras: la Scuderia Serenissima."},
+    {"tipo": "estudio", "camara": "frente", "texto": "Era uno de los mejores clientes de Ferrari."},
+    {"tipo": "cronologia", "subtitulo": "Maranello", "eventos": [{"año": "1961", "texto": "Varios ingenieros salen de Ferrari"}, {"año": "1962", "texto": "Fundan ATS, con dinero de Volpi"}, {"año": "1962", "texto": "Ferrari le niega el GTO", "destacar": true}], "texto": "En 1961, varios ingenieros salieron peleados de Ferrari. Volpi ayudó a financiar su nueva marca."},
+    {"tipo": "estudio", "camara": "cenital", "texto": "Enzo no lo perdonó. Cuando Volpi pidió sus GTO, la respuesta fue no."},
+    {"tipo": "estudio", "camara": "giro360", "subtitulo": "El padre del GTO", "titulo": "Giotto | *Bizzarrini*", "texto": "Pero Volpi tenía un 250 GT SWB. Y tenía a Giotto Bizzarrini, el ingeniero que había desarrollado el GTO."},
+    {"tipo": "boceto", "plano": "Motor más bajo y más atrás", "texto": "Bizzarrini bajó el motor de doce cilindros y lo movió hacia atrás, para repartir mejor el peso."},
+    {"tipo": "estudio", "camara": "detalle", "punto": "perfil", "texto": "Le puso cárter seco y seis carburadores Weber."},
+    {"tipo": "estudio", "camara": "trasera", "subtitulo": "La cola", "titulo": "*Kamm*", "texto": "Y cortó la cola en seco. Una cola Kamm: recta, alta y muy eficiente en el aire."},
+    {"tipo": "estudio", "camara": "lateral", "texto": "La carrocería la hizo Piero Drogo en Módena, con el techo largo hasta atrás."},
+    {"tipo": "estudio", "camara": "descenso", "texto": "De lado parecía una camioneta de reparto. La prensa inglesa lo llamó Breadvan: la camioneta del pan."},
+    {"tipo": "pista", "camara": "persecucion", "cielo": "atardecer", "velocidad": 200, "subtitulo": "Le Mans · 1962", "titulo": "Abate | *Davis*", "texto": "En Le Mans 1962 lo manejaron Carlo Abate y Colin Davis."},
+    {"tipo": "pista", "camara": "giro", "cielo": "atardecer", "velocidad": 180, "texto": "Era más ligero que un GTO. Y en las primeras horas, corrió por delante de ellos."},
+    {"tipo": "pista", "camara": "dron", "cielo": "atardecer", "velocidad": 200, "texto": "Ferrari veía a su propio coche, rehecho por su exingeniero, adelante de sus coches oficiales."},
+    {"tipo": "pista", "camara": "paso", "cielo": "atardecer", "velocidad": 190, "texto": "Después de unas cuatro horas, se rompió la transmisión. Fin de la carrera."},
+    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "No ganó Le Mans. Pero ganó algo más difícil: una leyenda."},
+    {"tipo": "estudio", "camara": "faros", "texto": "Hoy sigue vivo, y aparece en eventos de clásicos alrededor del mundo."},
+    {"tipo": "valor", "puntos": [["2014", 38.1], ["2018", 48.4], ["2023", 51.7]], "prefijo": "$", "sufijo": " M", "etiqueta": "Ferrari 250 GTO en subasta", "nota": "Bonhams 2014 · RM Sotheby's 2018 y 2023", "texto": "Su hermano, el 250 GTO, es hoy uno de los coches más caros del mundo: más de cincuenta millones de dólares en subasta."},
+    {"tipo": "estudio", "camara": "alejamiento", "texto": "El Breadvan es único. No hay otro. Su precio, si algún día se vende, es una incógnita."},
+    {"tipo": "estudio", "camara": "barrido", "lado": "izquierdo", "texto": "Todo porque a Enzo Ferrari no le gustó con quién se juntaba un cliente."},
     {"tipo": "cierre", "marca": "Bespoke Icons", "lema": "Coches hechos a medida", "salida": "negro", "duracion": 3.5}
   ]
 }

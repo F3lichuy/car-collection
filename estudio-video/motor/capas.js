@@ -92,6 +92,15 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
       background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 -.3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
     .img-archivo { filter: grayscale(1) contrast(1.18) brightness(.93) sepia(.18); }
     /* ---- tema taller: oscuro, serif, acentos ---- */
+    .valor { position:absolute; left:7%; right:7%; top:${vertical ? 24 : 22}%; }
+    .valor-num { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*${vertical ? 17 : 12}); line-height:1; color:#3c3e42; }
+    .valor-etq { margin-top:calc(var(--u)*1); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.8); letter-spacing:.14em; text-transform:uppercase; color:var(--acento); }
+    .valor-svg { display:block; width:100%; height:calc(var(--u)*${vertical ? 52 : 26}); margin-top:calc(var(--u)*4); overflow:visible; }
+    .valor-ejes { position:relative; height:calc(var(--u)*9); }
+    .valor-ejes span { position:absolute; transform:translateX(-50%); text-align:center; font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.3); color:#8a8d92; white-space:nowrap; }
+    .valor-ejes b { display:block; font-weight:500; color:#55585d; margin-bottom:calc(var(--u)*.5); }
+    .valor-nota { margin-top:calc(var(--u)*2); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.2); color:#8a8d92; }
+    .tema-taller .valor-num { color:#f3f1ec; } .tema-taller .valor-ejes b { color:#e6e3dc; }
     .tema-taller .papel { background: radial-gradient(120% 80% at 50% 35%, #1b1d22 0%, #0f1013 58%, #08090b 100%); }
     .tema-taller .t-bloque { left:7%; right:7%; text-align:left; top:${vertical ? 7.5 : 7}%; }
     .tema-taller .t-titulo { font-family:"Instrument Serif", serif; font-weight:400; font-size:calc(var(--u)*${vertical ? 14 : 10}); line-height:.95; letter-spacing:-0.01em; padding:0; color:#f3f1ec; text-shadow:0 2px 24px rgba(0,0,0,.4); }
@@ -121,7 +130,7 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     const el = document.createElement("div"); el.className = "capa"; el.style.display = "none";
     const tono = taller || OSCUROS.has(toma.tipo) || toma.tipo === "boceto" ? "oscuro" : "claro";
     let html = "";
-    if (["dato", "velocimetro", "produccion", "foto", "capitulo", "cita", "cronologia", "tablero"].includes(toma.tipo)) html += `<div class="papel"></div>`;
+    if (["dato", "velocimetro", "produccion", "foto", "capitulo", "cita", "cronologia", "tablero", "valor"].includes(toma.tipo)) html += `<div class="papel"></div>`;
     const conTitulo = (toma.titulo || toma.subtitulo) && toma.tipo !== "capitulo";
     // *palabra* en el título sale en itálica de color acento (en el tema taller)
     const tit = (x) => esc(x).replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\s*\|\s*/g, "<br>");
@@ -140,6 +149,21 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     }
     if (toma.tipo === "tablero") {
       html += `<div class="tablero">${toma.encabezado ? `<div class="tab-tit" data-a=".05">${esc(toma.encabezado)}</div>` : ""}${(toma.filas || []).map((f, k) => `<div class="tab-fila ${toma.destacar === k ? "dest" : ""}" data-a="${0.25 + k * 0.18}"><span class="pos">${esc(f[0])}</span><span>${esc(f[1])}</span><span class="det">${esc(f[2] || "")}</span></div>`).join("")}</div>`;
+    }
+    if (toma.tipo === "valor") {
+      // gráfica del precio en el tiempo: [[año, valor], ...]
+      const pts = toma.puntos || [], max = Math.max(...pts.map((q) => q[1])) * 1.12, n = pts.length;
+      const X = (k) => 8 + (k / Math.max(1, n - 1)) * 84, Y = (v) => 92 - (v / max) * 80;
+      const fmt = (v) => `${toma.prefijo ?? "$"}${String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}${toma.sufijo ?? ""}`;
+      const d = pts.map((q, k) => `${k ? "L" : "M"} ${X(k).toFixed(2)} ${Y(q[1]).toFixed(2)}`).join(" ");
+      const ult = pts[n - 1] || [0, 0];
+      html += `<div class="valor"><div class="valor-num" data-a=".2" data-contar="${ult[1]}" data-d=".3" data-fmt="1">${fmt(0)}</div>
+        <div class="valor-etq" data-a=".35">${esc(toma.etiqueta || "")}</div>
+        <svg class="valor-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="var(--acento)" stroke-width="0.9" vector-effect="non-scaling-stroke" pathLength="1" data-trazo="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>
+        <path d="${d} L ${X(n - 1)} 92 L ${X(0)} 92 Z" fill="var(--acento)" opacity=".10" data-area="1"/></svg>
+        <div class="valor-ejes">${pts.map((q, k) => `<span style="left:${X(k)}%" data-a="${0.4 + (k / n) * 1.6}"><b>${esc(fmt(q[1]))}</b>${esc(q[0])}</span>`).join("")}</div>
+        ${toma.nota ? `<div class="valor-nota" data-a="1.2">${esc(toma.nota)}</div>` : ""}</div>`;
+      toma._fmt = fmt;
     }
     if (toma.tipo === "boceto" && toma.plano) html += `<div class="plano-etq" data-a=".4">${esc(toma.plano)}</div>`;
 
@@ -239,7 +263,8 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     { const r = (k) => { const x = Math.sin(Math.floor(t * 24) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }; grano.style.transform = `translate(${(r(1) - 0.5) * 60}px, ${(r(2) - 0.5) * 60}px)`; }
     for (const b of c.barras) b.style.width = salida((tl - parseFloat(b.dataset.d) - 0.15) / 1.1) * parseFloat(b.dataset.barra) * 100 + "%";
     for (const s of c.iconos) s.style.opacity = tl >= parseFloat(s.dataset.icono) ? 1 : 0.08;
-    for (const n of c.contar) { const k = salida((tl - parseFloat(n.dataset.d)) / 1.6); n.textContent = Math.round(parseFloat(n.dataset.contar) * k).toLocaleString("es-MX"); }
+    for (const n of c.contar) { const k = salida((tl - parseFloat(n.dataset.d)) / 1.6), v = parseFloat(n.dataset.contar) * k; n.textContent = n.dataset.fmt ? toma._fmt(Number.isInteger(parseFloat(n.dataset.contar)) ? Math.round(v) : v.toFixed(1)) : Math.round(v).toLocaleString("es-MX"); }
+    const trazo = c.el.querySelector("[data-trazo]"); if (trazo) { const k = suave((tl - 0.4) / Math.max(1, toma.duracion * 0.65)); trazo.style.strokeDashoffset = 1 - k; c.el.querySelector("[data-area]").style.opacity = 0.1 * k; }
     if (c.ken) { const k = tl / toma.duracion; c.ken.style.transform = `scale(${1.02 + k * 0.08}) translate(${(k - 0.5) * -1.5}%, ${(k - 0.5) * -0.8}%)`; }
     if (c.vel) {
       const k = suave((tl - 0.3) / Math.max(0.8, toma.duracion * 0.6)), v = toma.valor * k, frac = v / toma._max, ang = -225 + frac * 270;

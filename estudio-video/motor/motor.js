@@ -163,6 +163,16 @@ function camaraEstudio(toma, p, info) {
       else { mira.set(cx, A * 0.45, info.largo * 0.45); pos = orbital(c, lerp(-28, -6, e) + (toma.angulo || 0), info.largo * 0.82 * d, A * 0.6); }
       break;
     }
+    case "barrido": { // pasada baja y cerca a lo largo del costado, de adelante hacia atrás
+      const lado = toma.lado === "izquierdo" ? -1 : 1;
+      pos = new THREE.Vector3(cx + lado * (info.ancho * 0.5 + 2.1 * d), (alt ?? 0.1) * L, lerp(0.65, -0.65, e) * info.largo);
+      mira.set(cx, A * 0.42, pos.z * 0.6); break;
+    }
+    case "giro360": pos = orbital(c, (toma.angulo ?? 0) + 360 * suaveLargo(p), 1.3 * L * d, (alt ?? 0.22) * L); break;
+    case "descenso": pos = orbital(c, (toma.angulo ?? 40) + 25 * e, lerp(1.0, 1.3, e) * L * d, lerp(1.6, 0.12, suaveLargo(p)) * L); break;
+    case "faros": { mira.set(cx - info.ancho * 0.3, A * 0.5, info.largo * 0.46); pos = orbital(c, lerp(-48, -30, e), info.largo * 0.68 * d, A * 0.55); break; }
+    case "rodando": pos = orbital(c, toma.angulo ?? 28, 1.35 * L * d, (alt ?? 0.14) * L); break;
+    case "revelar": pos = orbital(c, (toma.angulo ?? 20) + (toma.giro ?? 30) * e, lerp(1.5, 1.25, e) * L * d, (alt ?? 0.18) * L); break;
     default: { // orbita
       const th = (toma.angulo ?? 35) + (toma.giro ?? 55) * e;
       pos = orbital(c, th, 1.28 * L * d, (alt ?? 0.2) * L);
@@ -185,6 +195,9 @@ function camaraPista(toma, p, info, z, tLocal, dur) {
       const v = info.v, zMedio = z - v * tLocal + v * dur * 0.62;
       pos = new THREE.Vector3(6.5, 1.05, zMedio); break;
     }
+    case "dron": pos = new THREE.Vector3(lerp(-1.2, 1.2, e), 9, z + 1.2); mira.set(0, 0, z + 1.6); break;
+    case "rasante": pos = new THREE.Vector3(0.55, 0.22, z + lerp(1.05, 0.85, e) * L + 1.2); mira.set(0, 0.45, z); break;
+    case "helicoptero": pos = orbital(c, (toma.angulo ?? 60) + (toma.giro ?? 120) * e, 16, 9); mira.set(0, 0.4, z); break;
     case "giro": pos = orbital(c, (toma.angulo ?? 140) + (toma.giro ?? -80) * e, 1.45 * L, 0.28 * L + vaiven); break;
     default: // persecucion
       pos = new THREE.Vector3(0.6 + Math.sin(tLocal * 0.6) * 0.35, 1.3 + vaiven, z - 1.55 * L);
@@ -257,6 +270,7 @@ window.__preparar = async (datos) => {
 };
 
 let infoToma = null;
+const salidaSuave = (t) => 1 - Math.pow(1 - t, 3);
 window.__cuadro = (t) => {
   const i = ep.tomas.findIndex((x) => t >= x.inicio && t < x.inicio + x.duracion);
   const toma = ep.tomas[i < 0 ? ep.tomas.length - 1 : i];
@@ -282,8 +296,12 @@ window.__cuadro = (t) => {
       renderer.toneMappingExposure = 1.0;
     } else {
       mundo = estudio;
+      // "rodando": el coche entra al estudio y se detiene; las ruedas giran lo que avanza
+      let zc = 0;
+      if (toma.camara === "rodando") zc = -(1 - salidaSuave(Math.min(1, tl / Math.max(1.2, toma.duracion * 0.8)))) * infoToma.largo * 2.2;
+      estudio.coches.position.z = zc; estudio.sombra.position.z = zc; rodar(estudio.coches, zc);
       cam = camaraEstudio(toma, p, infoToma);
-      renderer.toneMappingExposure = ep.tema === "taller" ? 1.1 : 1.0;
+      renderer.toneMappingExposure = (ep.tema === "taller" ? 1.1 : 1.0) * (toma.camara === "revelar" ? lerp(0.04, 1, suave(tl / 2)) : 1);
     }
     camara.position.copy(cam.pos); camara.lookAt(cam.mira);
     renderer.domElement.style.visibility = "visible";

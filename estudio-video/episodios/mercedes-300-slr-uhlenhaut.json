@@ -12,32 +12,29 @@
   },
 
   "tomas": [
-    {"tipo": "estudio", "camara": "acercamiento", "angulo": 35, "entrada": "negro", "subtitulo": "Mercedes-Benz · 1955", "titulo": "300 SLR | *Uhlenhaut*", "texto": "El coche más caro de la historia nunca corrió una sola carrera."},
-
-    {"tipo": "capitulo", "numero": "01", "titulo": "La *carrera*", "subtitulo": "Mille Miglia · 1955", "texto": "Su historia empieza en las carreras."},
-
-    {"tipo": "pista", "camara": "persecucion", "cielo": "dia", "velocidad": 170, "texto": "En 1955, el 300 SLR de carreras ganó la Mille Miglia, con Stirling Moss al volante."},
-
-    {"tipo": "tablero", "encabezado": "Mille Miglia · 1955", "filas": [["1", "Moss / Jenkinson", "300 SLR"], ["2", "Fangio", "300 SLR"], ["3", "Maglioli", "Ferrari"]], "destacar": 0, "texto": "Mil seiscientos kilómetros en poco más de diez horas. Un récord."},
-
-    {"tipo": "capitulo", "numero": "02", "titulo": "Le *Mans*", "subtitulo": "Junio · 1955", "texto": "Semanas después llegó Le Mans."},
-
-    {"tipo": "estudio", "camara": "trasera", "texto": "Un 300 SLR se estrelló contra el público. Fue el peor accidente en la historia del automovilismo."},
-
-    {"tipo": "cronologia", "subtitulo": "1955", "eventos": [{"año": "Mayo", "texto": "Gana la Mille Miglia"}, {"año": "Junio", "texto": "Se retira de Le Mans"}, {"año": "Fin de año", "texto": "Deja las carreras", "destacar": true}], "texto": "Mercedes retiró sus coches esa misma noche. Y al terminar el año, dejó las carreras."},
-
-    {"tipo": "capitulo", "numero": "03", "titulo": "El *coupé*", "subtitulo": "Rudolf Uhlenhaut", "texto": "Pero ya habían construido dos versiones cerradas."},
-
-    {"tipo": "boceto", "plano": "300 SLR Coupé · alas de gaviota", "texto": "Dos coupés con puertas de alas de gaviota, hechos para la temporada que nunca llegó."},
-
-    {"tipo": "estudio", "camara": "lateral", "subtitulo": "Jefe de pruebas", "titulo": "Rudolf | *Uhlenhaut*", "texto": "Sin carreras que correr, el ingeniero Rudolf Uhlenhaut se quedó uno como coche de la empresa."},
-
-    {"tipo": "pista", "camara": "paso", "cielo": "atardecer", "velocidad": 200, "texto": "Un coche de carreras con placas, para ir a juntas. Le pusieron su nombre."},
-
-    {"tipo": "dato", "valor": "135", "unidad": "M€", "etiqueta": "Subasta privada · mayo 2022", "subtitulo": "Récord mundial", "titulo": "*2022*", "texto": "En 2022, Mercedes vendió uno de los dos por ciento treinta y cinco millones de euros."},
-
-    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "El coche más caro jamás vendido. Y nunca compitió."},
-
+    {"tipo": "estudio", "camara": "revelar", "entrada": "negro", "subtitulo": "Mercedes-Benz · 1955", "titulo": "300 SLR | *Uhlenhaut*", "texto": "Este es el coche más caro jamás vendido. Y nunca corrió una sola carrera."},
+    {"tipo": "estudio", "camara": "barrido", "texto": "Ciento treinta y cinco millones de euros. Para entender por qué, hay que volver a 1955."},
+    {"tipo": "pista", "camara": "persecucion", "cielo": "dia", "velocidad": 180, "texto": "Ese año, Mercedes-Benz dominaba el automovilismo."},
+    {"tipo": "estudio", "camara": "giro360", "subtitulo": "W196 S", "titulo": "300 *SLR*", "texto": "El 300 SLR de carreras usaba el motor de ocho cilindros en línea del Mercedes de Fórmula 1."},
+    {"tipo": "boceto", "plano": "Chasis tubular · carrocería de magnesio", "texto": "Chasis de tubos, y una carrocería de aleación de magnesio, ligerísima."},
+    {"tipo": "pista", "camara": "dron", "cielo": "dia", "velocidad": 190, "subtitulo": "Mille Miglia · 1955", "titulo": "Moss | *Jenkinson*", "texto": "En la Mille Miglia de 1955, Stirling Moss y el periodista Denis Jenkinson cruzaron Italia a fondo."},
+    {"tipo": "pista", "camara": "rasante", "cielo": "dia", "velocidad": 200, "texto": "Jenkinson le cantaba la ruta con notas escritas en un rollo de papel de varios metros."},
+    {"tipo": "tablero", "encabezado": "Mille Miglia · 1955", "filas": [["1", "Moss / Jenkinson", "300 SLR"], ["2", "Fangio", "300 SLR"], ["3", "Maglioli", "Ferrari"]], "destacar": 0, "texto": "Mil seiscientos kilómetros en diez horas y siete minutos. Un récord que nadie rompió jamás."},
+    {"tipo": "estudio", "camara": "trasera", "texto": "Semanas después llegó Le Mans."},
+    {"tipo": "estudio", "camara": "descenso", "texto": "Durante la carrera, un 300 SLR se estrelló contra el público. Murieron más de ochenta personas."},
+    {"tipo": "estudio", "camara": "lateral", "texto": "Fue el peor accidente en la historia del automovilismo. Mercedes retiró sus coches esa misma noche."},
+    {"tipo": "cronologia", "subtitulo": "1955", "eventos": [{"año": "Mayo", "texto": "Gana la Mille Miglia"}, {"año": "Junio", "texto": "Se retira de Le Mans"}, {"año": "Octubre", "texto": "Campeón del mundo de sport"}, {"año": "Diciembre", "texto": "Deja las carreras", "destacar": true}], "texto": "Aun así terminó el año como campeón del mundo de autos sport. Y después, se fue."},
+    {"tipo": "estudio", "camara": "rodando", "subtitulo": "Dos unidades", "titulo": "El *coupé*", "texto": "Pero en Stuttgart ya habían construido dos versiones cerradas del 300 SLR."},
+    {"tipo": "estudio", "camara": "cenital", "texto": "Techo cerrado, puertas de ala de gaviota y los escapes saliendo por el costado."},
+    {"tipo": "estudio", "camara": "faros", "texto": "Iban a correr la temporada siguiente. Esa temporada nunca llegó."},
+    {"tipo": "estudio", "camara": "lateral", "lado": "izquierdo", "subtitulo": "Ingeniero en jefe", "titulo": "Rudolf | *Uhlenhaut*", "texto": "Así que el ingeniero detrás del coche, Rudolf Uhlenhaut, se quedó uno como auto de la empresa."},
+    {"tipo": "pista", "camara": "paso", "cielo": "atardecer", "velocidad": 220, "texto": "Un coche de carreras con placas, capaz de pasar de doscientos ochenta kilómetros por hora."},
+    {"tipo": "pista", "camara": "helicoptero", "cielo": "atardecer", "velocidad": 200, "texto": "Por eso hoy lleva su nombre: el Uhlenhaut Coupé."},
+    {"tipo": "dato", "valor": "135", "unidad": "M€", "etiqueta": "RM Sotheby's · Museo Mercedes-Benz", "subtitulo": "Mayo · 2022", "titulo": "Subasta *secreta*", "texto": "En mayo de 2022, Mercedes vendió uno de los dos en una subasta privada, dentro de su propio museo."},
+    {"tipo": "tablero", "encabezado": "Los coches más caros vendidos", "filas": [["1", "300 SLR Uhlenhaut", "€135 M · 2022"], ["2", "Ferrari 250 GTO", "$70 M · 2018 · privada"], ["3", "Ferrari 250 GTO", "$51.7 M · 2023"]], "destacar": 0, "texto": "Casi el doble que el Ferrari 250 GTO, que tenía el récord."},
+    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "El dinero se fue a un fondo de becas para estudiantes de ciencia y medio ambiente."},
+    {"tipo": "estudio", "camara": "alejamiento", "texto": "El otro coupé sigue en el museo de Mercedes. Y no está a la venta."},
+    {"tipo": "estudio", "camara": "barrido", "lado": "izquierdo", "texto": "El coche más caro del mundo nació para competir. Y nunca lo dejaron."},
     {"tipo": "cierre", "marca": "Bespoke Icons", "lema": "Coches hechos a medida", "salida": "negro", "duracion": 3.5}
   ]
 }

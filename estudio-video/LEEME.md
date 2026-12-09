@@ -57,8 +57,8 @@ En el episodio, `"tema"` elige el look:
 
 | `tipo` | Qué muestra | Campos propios |
 |---|---|---|
-| `estudio` | coche en estudio blanco con reflejo | `camara`: orbita, acercamiento, alejamiento, frente, trasera, lateral, cenital, detalle (`punto`: frente, trasera, rueda, perfil). Ajustes: `angulo`, `giro`, `distancia`, `altura` |
-| `pista` | coche rodando, ruedas girando | `cielo`: dia, atardecer, nublado, noche · `velocidad` (km/h) · `camara`: persecucion, lateral, frontal, baja, aerea, paso, giro |
+| `estudio` | coche en estudio blanco con reflejo | `camara`: revelar (se encienden las luces), rodando (el coche entra rodando), orbita, giro360, acercamiento, alejamiento, descenso, barrido (pasada baja por el costado), frente, trasera, lateral, cenital, faros, detalle (`punto`: frente, trasera, rueda, perfil). Ajustes: `angulo`, `giro`, `distancia`, `altura` |
+| `pista` | coche rodando, ruedas girando | `cielo`: dia, atardecer, nublado, noche · `velocidad` (km/h) · `camara`: persecucion, lateral, frontal, baja, rasante, aerea, dron, helicoptero, paso, giro |
 | `comparar` | dos coches lado a lado | `coches`: [id, id] · `etiquetas`: [{arriba, valor, destacar}] |
 | `dato` | número grande animado | `valor`, `unidad`, `etiqueta`, `barras` opcionales |
 | `velocimetro` | aguja que sube | `valor`, `maximo`, `unidad` |
@@ -66,7 +66,8 @@ En el episodio, `"tema"` elige el look:
 | `foto` | foto real enmarcada con zoom lento | `foto` (ruta desde el episodio), `pie`, `proporcion` |
 | `cierre` | marca y lema sobre el coche | `marca`, `lema` |
 | `boceto` | el coche dibujado en líneas sobre papel de plano, trazándose | `plano` (texto de la esquina), `coche` |
-| `capitulo` | número grande y título de capítulo | `numero`, `titulo`, `subtitulo` |
+| `valor` | gráfica de precio en el tiempo | `puntos`: [[año, valor]], `prefijo`, `sufijo`, `etiqueta`, `nota` |
+| `capitulo` | número grande y título de capítulo (frena el ritmo: úsalo poco) | `numero`, `titulo`, `subtitulo` |
 | `cronologia` | línea de tiempo que se va llenando | `eventos`: [{año, texto, destacar}] |
 | `tablero` | tabla de resultados tipo torre de tiempos | `encabezado`, `filas`: [[pos, nombre, detalle]], `destacar` (índice) |
 | `cita` | frase célebre en grande | `cita`, `autor`, `rol` (solo citas reales y verificadas) |
@@ -93,6 +94,7 @@ Necesita Node 18+ y `ffmpeg` en el PATH.
 | Guion | Modelo que hay que poner en `models/` |
 |---|---|
 | `mercedes-300-slr-uhlenhaut.json` | `mercedes-300-slr-coupe.glb` |
+| `alfa-giulia-gta.json` | ya está (`alfa-giulia.glb`) |
 | `ferrari-250-breadvan.json` | `ferrari-250-breadvan.glb` |
 | `porsche-917-20-pink-pig.json` | `porsche-917-20.glb` |
 

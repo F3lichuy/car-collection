@@ -12,30 +12,27 @@
   },
 
   "tomas": [
-    {"tipo": "estudio", "camara": "acercamiento", "angulo": 35, "entrada": "negro", "subtitulo": "Porsche · 1971", "titulo": "917/20 | *Pink Pig*", "texto": "Porsche pintó uno de sus coches de Le Mans de rosa... y lo dividió como en una carnicería."},
-
-    {"tipo": "capitulo", "numero": "01", "titulo": "El *experimento*", "subtitulo": "SERA · Francia", "texto": "Todo empezó como un experimento."},
-
-    {"tipo": "estudio", "camara": "cenital", "texto": "El 917/20 quería juntar lo mejor de la cola corta y de la cola larga del 917."},
-
-    {"tipo": "boceto", "plano": "917/20 · carrocería SERA", "texto": "La carrocería la diseñó la firma francesa SERA. Muy ancha. Muy redonda."},
-
-    {"tipo": "estudio", "camara": "frente", "texto": "Tan redonda, que en Porsche decían que parecía un cerdo."},
-
-    {"tipo": "capitulo", "numero": "02", "titulo": "La *broma*", "subtitulo": "Anatole Lapine", "texto": "Y el jefe de diseño decidió llevar la broma hasta el final."},
-
-    {"tipo": "estudio", "camara": "lateral", "subtitulo": "El cazador de trufas", "titulo": "*Der Trüffeljäger*", "texto": "Anatole Lapine lo pintó de rosa y marcó los cortes de carne en alemán, como en el mapa de un carnicero."},
-
+    {"tipo": "estudio", "camara": "revelar", "entrada": "negro", "subtitulo": "Porsche · 1971", "titulo": "917/20 | *Pink Pig*", "texto": "Porsche pintó uno de sus coches de Le Mans de rosa, y lo dividió como en una carnicería."},
+    {"tipo": "estudio", "camara": "barrido", "texto": "Parece un chiste. Y sí era un chiste. Pero también era un experimento muy serio."},
+    {"tipo": "pista", "camara": "rasante", "cielo": "atardecer", "velocidad": 200, "texto": "Para entenderlo, hay que entender al 917."},
+    {"tipo": "estudio", "camara": "giro360", "subtitulo": "Le Mans · 1970", "titulo": "Porsche | *917*", "texto": "En 1970, el 917 le dio a Porsche su primera victoria absoluta en Le Mans."},
+    {"tipo": "pista", "camara": "persecucion", "cielo": "dia", "velocidad": 220, "texto": "Había dos versiones: la cola corta, estable en las curvas, y la cola larga, rapidísima en las rectas."},
+    {"tipo": "estudio", "camara": "cenital", "texto": "En 1971 quisieron juntar las dos ideas en un solo coche."},
+    {"tipo": "boceto", "plano": "917/20 · carrocería SERA", "texto": "El encargo fue a SERA, una firma francesa de aerodinámica."},
+    {"tipo": "estudio", "camara": "frente", "texto": "El resultado fue ancho, bajo y muy redondo. Tan redondo, que en el taller le decían el cerdo."},
+    {"tipo": "estudio", "camara": "rodando", "subtitulo": "Diseño Porsche", "titulo": "Anatole | *Lapine*", "texto": "El jefe de diseño de Porsche, Anatole Lapine, decidió llevar la broma hasta el final."},
+    {"tipo": "estudio", "camara": "lateral", "subtitulo": "El cazador de trufas", "titulo": "*Trüffeljäger*", "texto": "Lo pintó de rosa y dibujó encima los cortes de carne, con sus nombres en alemán, como en el mapa de un carnicero."},
     {"tipo": "estudio", "camara": "detalle", "punto": "perfil", "texto": "Le pusieron un apodo: el cazador de trufas de Zuffenhausen."},
-
-    {"tipo": "capitulo", "numero": "03", "titulo": "Le *Mans*", "subtitulo": "1971", "texto": "Y así salió a correr en Le Mans."},
-
-    {"tipo": "pista", "camara": "persecucion", "cielo": "atardecer", "velocidad": 200, "texto": "Lo manejaron Reinhold Joest y Willi Kauhsen."},
-
-    {"tipo": "pista", "camara": "paso", "cielo": "atardecer", "velocidad": 180, "texto": "Ya de noche, una falla en los frenos lo sacó de la carrera."},
-
-    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "Solo hicieron uno. Hoy vive en el Museo Porsche. Y sigue siendo rosa."},
-
+    {"tipo": "estudio", "camara": "faros", "texto": "Los periodistas no lo podían creer. El público lo amó al instante."},
+    {"tipo": "pista", "camara": "dron", "cielo": "atardecer", "velocidad": 210, "subtitulo": "Le Mans · 1971", "titulo": "Joest | *Kauhsen*", "texto": "En Le Mans lo manejaron Reinhold Joest y Willi Kauhsen."},
+    {"tipo": "pista", "camara": "giro", "cielo": "atardecer", "velocidad": 190, "texto": "La idea funcionaba: más estable que la cola larga y más rápido que la cola corta en las rectas."},
+    {"tipo": "pista", "camara": "paso", "cielo": "atardecer", "velocidad": 220, "texto": "Pero ya de noche, una falla en los frenos lo sacó de la carrera."},
+    {"tipo": "pista", "camara": "helicoptero", "cielo": "atardecer", "velocidad": 180, "texto": "Fue su primera y única carrera."},
+    {"tipo": "estudio", "camara": "descenso", "texto": "Solo existe uno. Y Porsche nunca lo vendió."},
+    {"tipo": "dato", "valor": "14", "unidad": "M USD", "etiqueta": "917 K Gulf · subasta 2017", "subtitulo": "Referencia", "titulo": "Un *917*", "texto": "Para darte una idea: un 917 K con los colores de Gulf se vendió en 2017 por catorce millones de dólares."},
+    {"tipo": "estudio", "camara": "orbita", "angulo": 200, "giro": 70, "texto": "El Pink Pig no tiene precio. Vive en el Museo Porsche, en Stuttgart."},
+    {"tipo": "estudio", "camara": "alejamiento", "texto": "Y cada tanto sale a eventos, con su pintura rosa intacta."},
+    {"tipo": "estudio", "camara": "barrido", "lado": "izquierdo", "texto": "Un coche que Porsche pintó como broma, y que se volvió uno de sus íconos más queridos."},
     {"tipo": "cierre", "marca": "Bespoke Icons", "lema": "Coches hechos a medida", "salida": "negro", "duracion": 3.5}
   ]
 }

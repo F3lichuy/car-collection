@@ -221,7 +221,7 @@ if (segmentosVoz && !opt.toma) {
     filtros.push(`[1:a]atrim=start=${t._voz[0]}:end=${t._voz[1]},asetpts=PTS-STARTPTS,adelay=${ms}|${ms}[v${k}]`);
     mezcla.push(`[v${k}]`);
   });
-  filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,asplit[voz][clave]`);
+  filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,apad,asplit[voz][clave]`);
   mezcla = ["[voz]"];
 }
 if (opt.musica && !opt.toma) {

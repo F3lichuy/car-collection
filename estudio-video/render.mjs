@@ -8,6 +8,7 @@
 //   node render.mjs episodios/alfa-giulia.json --toma 5             solo la toma 5
 //   node render.mjs episodios/alfa-giulia.json --voz voz.m4a        acomoda las tomas a tu grabación
 //   node render.mjs episodios/alfa-giulia.json --musica pista.mp3   música de fondo (baja sola bajo la voz)
+//   node render.mjs episodios/alfa-giulia.json --voz v.m4a --solo-audio salida/video.mp4   rehace solo el audio
 //   node render.mjs episodios/alfa-giulia.json --solo-guion         solo escribe el guion, subtítulos y descripción
 //
 // Otras opciones: --fps 30, --hilos 2, --silencio 0.55 (pausa mínima entre tomas en la voz, en segundos).
@@ -196,12 +197,20 @@ async function trabajar(h) {
   return seg;
 }
 
-const partes = await Promise.all(Array.from({ length: hilos }, (_, h) => trabajar(h)));
-servidor.close();
-const lista = path.join(tmp, "lista.txt");
-fs.writeFileSync(lista, partes.map((p) => `file '${p}'`).join("\n"));
-const mudo = path.join(tmp, "mudo.mp4");
-execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo]);
+// --solo-audio video.mp4: no vuelve a dibujar, solo rehace la mezcla de audio sobre ese video
+let mudo;
+if (opt["solo-audio"]) {
+  servidor.close();
+  mudo = path.join(tmp, "mudo.mp4");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.resolve(opt["solo-audio"]), "-map", "0:v", "-c", "copy", mudo]);
+} else {
+  const partes = await Promise.all(Array.from({ length: hilos }, (_, h) => trabajar(h)));
+  servidor.close();
+  const lista = path.join(tmp, "lista.txt");
+  fs.writeFileSync(lista, partes.map((p) => `file '${p}'`).join("\n"));
+  mudo = path.join(tmp, "mudo.mp4");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo]);
+}
 
 const final = path.join(SALIDA, `${nombre}-${sufijo}${opt.toma ? "-toma" + opt.toma : ""}${opt.borrador ? "-borrador" : ""}.mp4`);
 const entradas = ["-i", mudo], filtros = []; let mezcla = [];
@@ -212,18 +221,22 @@ if (segmentosVoz && !opt.toma) {
     filtros.push(`[1:a]atrim=start=${t._voz[0]}:end=${t._voz[1]},asetpts=PTS-STARTPTS,adelay=${ms}|${ms}[v${k}]`);
     mezcla.push(`[v${k}]`);
   });
-  filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0[voz]`);
+  filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,asplit[voz][clave]`);
   mezcla = ["[voz]"];
 }
 if (opt.musica && !opt.toma) {
   const idx = entradas.length / 2;
   entradas.push("-stream_loop", "-1", "-i", path.resolve(opt.musica));
-  filtros.push(`[${idx}:a]volume=${mezcla.length ? 0.18 : 0.6},atrim=0:${DURACION},afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, DURACION - 2.5)}:d=2.5[mus]`);
+  // con voz, la música baja sola cuando hablas (sidechain) y vuelve a subir en las pausas
+  const conVoz = mezcla.length > 0;
+  filtros.push(`[${idx}:a]volume=${conVoz ? 0.45 : 0.6},atrim=0:${DURACION},afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, DURACION - 2.5)}:d=2.5${conVoz ? "[musb]" : "[mus]"}`);
+  if (conVoz) filtros.push(`[musb][clave]sidechaincompress=threshold=0.02:ratio=8:attack=40:release=600:makeup=1[mus]`);
   mezcla.push("[mus]");
 }
 if (mezcla.length) {
-  if (mezcla.length > 1) filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0[aout]`);
-  const salidaAudio = mezcla.length > 1 ? "[aout]" : mezcla[0];
+  if (segmentosVoz && !opt.musica) filtros.push("[clave]anullsink");
+  filtros.push(`${mezcla.join("")}amix=inputs=${mezcla.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]`);
+  const salidaAudio = "[aout]";
   execFileSync("ffmpeg", ["-v", "error", "-y", ...entradas, "-filter_complex", filtros.join(";"), "-map", "0:v", "-map", salidaAudio, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(DURACION), "-movflags", "+faststart", final]);
 } else {
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-c", "copy", "-movflags", "+faststart", final]);

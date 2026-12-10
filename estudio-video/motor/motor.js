@@ -19,7 +19,7 @@ const rad = THREE.MathUtils.degToRad;
 async function cargarCoche(id, def) {
   const draco = new DRACOLoader().setDecoderPath("../node_modules/three/examples/jsm/libs/draco/gltf/");
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(draco).loadAsync(def.modelo);
-  const raiz = gltf.scene;
+  const raiz = def.parte != null ? separarParte(gltf.scene, def.parte) : gltf.scene;
   let caja = new THREE.Box3().setFromObject(raiz), t = caja.getSize(new THREE.Vector3());
   const g = new THREE.Group(); g.add(raiz);
   // el largo del coche queda sobre el eje z con el frente hacia +z
@@ -54,6 +54,46 @@ async function cargarCoche(id, def) {
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
   autos[id] = { plantilla: envoltura, largo: t.z, ancho: t.x, alto: t.y, ruedas };
   console.info(`Coche "${id}": ${t.z.toFixed(2)} m de largo · ruedas que giran: ${ruedas ? "sí" : "no (no encontré las llantas; usa \"llantas\": \"nombre-del-material\")"}`);
+}
+
+// Algunos archivos traen dos coches juntos en las mismas mallas (p. ej. alfa-pair.glb: uno de carreras
+// y otro con cofre y puertas abiertas). Busca el hueco más grande entre ellos sobre el piso y se queda
+// con un lado: "parte": 1 es el de coordenada menor, 2 el de mayor.
+function separarParte(escena, parte) {
+  escena.updateMatrixWorld(true);
+  const planas = [];
+  escena.traverse((o) => {
+    if (!o.isMesh) return;
+    const geo = aFlotantes(o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld);
+    planas.push({ geo, material: o.material, nombre: o.name });
+  });
+  const centros = { x: [], z: [] };
+  const cen = (a, t, eje) => (a.getComponent(t * 3, eje) + a.getComponent(t * 3 + 1, eje) + a.getComponent(t * 3 + 2, eje)) / 3;
+  for (const p of planas) {
+    const a = p.geo.attributes.position;
+    for (let t = 0; t < a.count / 3; t++) { centros.x.push(cen(a, t, 0)); centros.z.push(cen(a, t, 2)); }
+  }
+  let mejor = { hueco: -1 };
+  for (const [eje, lista] of Object.entries(centros)) {
+    const s = Float32Array.from(lista).sort();
+    for (let i = 1; i < s.length; i++) if (s[i] - s[i - 1] > mejor.hueco) mejor = { eje, hueco: s[i] - s[i - 1], corte: (s[i] + s[i - 1]) / 2 };
+  }
+  const k = mejor.eje === "x" ? 0 : 2;
+  const salida = new THREE.Group();
+  for (const p of planas) {
+    const a = p.geo.attributes.position, tris = [];
+    for (let t = 0; t < a.count / 3; t++) if ((cen(a, t, k) < mejor.corte) === (Number(parte) === 1)) tris.push(t);
+    if (!tris.length) continue;
+    const geo = new THREE.BufferGeometry();
+    for (const [nombre, attr] of Object.entries(p.geo.attributes)) {
+      const n = attr.itemSize, arr = new attr.array.constructor(tris.length * 3 * n);
+      tris.forEach((t, i) => arr.set(attr.array.subarray(t * 3 * n, t * 3 * n + 3 * n), i * 3 * n));
+      geo.setAttribute(nombre, new THREE.BufferAttribute(arr, n, attr.normalized));
+    }
+    const m = new THREE.Mesh(geo, p.material); m.name = p.nombre; salida.add(m);
+  }
+  console.info(`Separé la parte ${parte} del archivo (hueco de ${mejor.hueco.toFixed(2)} en ${mejor.eje})`);
+  return salida;
 }
 
 // Para que las ruedas giren: busca las llantas, calcula el centro de cada una y separa en su propio

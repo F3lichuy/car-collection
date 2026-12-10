@@ -8,8 +8,9 @@
   "palabrasPorSegundo": 2.9,
 
   "coches": {
-    "sprint": { "modelo": "../../models/alfa-giulia.glb", "largo": 4.08, "color": "#7d1518" },
-    "gta":    { "modelo": "../../models/alfa-giulia.glb", "largo": 4.08, "color": "#e9e6dc" }
+    "sprint":  { "modelo": "../../models/alfa-pair.glb", "parte": 1, "largo": 4.08, "color": "#7d1518" },
+    "abierto": { "modelo": "../../models/alfa-pair.glb", "parte": 2, "girar": 180, "largo": 4.08, "color": "#7d1518" },
+    "gta":     { "modelo": "../../models/alfa-pair.glb", "parte": 1, "largo": 4.08 }
   },
 
   "tomas": [
@@ -25,7 +26,7 @@
     {"tipo": "estudio", "camara": "detalle", "punto": "frente", "subtitulo": "La firma", "titulo": "*Scalino*", "texto": "Y tenía un detalle raro: el cofre no llegaba hasta la nariz. Dejaba un escalón."},
     {"tipo": "estudio", "camara": "descenso", "texto": "En Italia lo llamaron scalino. Al principio a muchos no les gustó."},
     {"tipo": "estudio", "camara": "trasera", "texto": "Años después, Alfa lo quitó. Y justo por eso, hoy los coleccionistas buscan los que sí lo tienen."},
-    {"tipo": "pista", "camara": "lateral", "cielo": "dia", "velocidad": 100, "texto": "Cuatro asientos de verdad y cajuela para maletas. Un coche para la familia que manejaba como deportivo."},
+    {"tipo": "estudio", "coche": "abierto", "camara": "orbita", "texto": "Cuatro asientos de verdad y cajuela para maletas. Un coche para la familia que manejaba como deportivo."},
     {"tipo": "dato", "valor": "1.6", "unidad": "L", "etiqueta": "Doble árbol de levas · bloque de aluminio", "subtitulo": "Motor", "titulo": "*Twin Cam*", "texto": "Debajo, un cuatro cilindros de aluminio con doble árbol de levas. Tecnología de carreras en un coche de calle."},
     {"tipo": "pista", "camara": "persecucion", "cielo": "dia", "velocidad": 140, "texto": "Pero Alfa Romeo quería volver a ganar en las pistas."},
 

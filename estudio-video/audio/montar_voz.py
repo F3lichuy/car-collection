@@ -7,8 +7,44 @@ import numpy as np
 
 grab, cortes_ruta, ep_ruta, salida = sys.argv[1:5]
 SR = 48000
-crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", grab, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
-audio = np.frombuffer(crudo, dtype=np.float32)
+crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", grab, "-af", "highpass=f=80", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+audio = np.frombuffer(crudo, dtype=np.float32).copy()
+
+
+def limpiar(x, sr):
+    """Quita el ruido de fondo constante (sonido sucio): aprende el ruido de los cuadros más callados
+    y lo resta del espectro, con un piso para que la voz no suene metálica. Trabaja por bloques."""
+    n, h = 2048, 512
+    ventana = np.hanning(n).astype(np.float32)
+    cuadros = 1 + (len(x) - n) // h
+    bloque = 2000
+
+    def espectros(c0, c1):
+        idx = np.arange(n)[None, :] + h * np.arange(c0, c1)[:, None]
+        return idx, np.fft.rfft(x[idx] * ventana, axis=1)
+
+    # 1) perfil de ruido: energía de cada cuadro y promedio del 10 % más callado
+    energias = np.concatenate([np.abs(espectros(c, min(c + bloque, cuadros))[1]).sum(axis=1) for c in range(0, cuadros, bloque)])
+    umbral = np.percentile(energias, 10)
+    suma, cuenta = 0, 0
+    for c in range(0, cuadros, bloque):
+        _, e = espectros(c, min(c + bloque, cuadros)); m = np.abs(e)
+        sel = energias[c:c + len(m)] <= umbral
+        suma = suma + m[sel].sum(axis=0); cuenta += sel.sum()
+    ruido = suma / max(cuenta, 1)
+    # 2) resta espectral
+    y = np.zeros(len(x), dtype=np.float32); peso = np.zeros(len(x), dtype=np.float32)
+    for c in range(0, cuadros, bloque):
+        idx, e = espectros(c, min(c + bloque, cuadros))
+        g = np.clip(1 - 1.6 * ruido / (np.abs(e) + 1e-9), 0.12, 1)
+        g = (np.roll(g, 1, 0) + g + np.roll(g, -1, 0)) / 3  # suaviza en el tiempo
+        limpio = (np.fft.irfft(e * g, n=n, axis=1) * ventana).astype(np.float32)
+        for k in range(len(idx)):
+            i0 = idx[k, 0]; y[i0:i0 + n] += limpio[k]; peso[i0:i0 + n] += ventana ** 2
+    return y / np.maximum(peso, 1e-3)
+
+
+audio = limpiar(audio, SR)
 cortes = json.load(open(cortes_ruta, encoding="utf-8"))
 
 

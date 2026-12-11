@@ -77,11 +77,17 @@ let segmentosVoz = null;
 if (opt.voz) {
   const voz = path.resolve(opt.voz);
   const total = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voz]).toString());
-  const err = spawnSync("ffmpeg", ["-hide_banner", "-i", voz, "-af", `silencedetect=noise=${opt.ruido || "-35dB"}:d=${opt.silencio}`, "-f", "null", "-"]).stderr.toString();
-  const sil = [...err.matchAll(/silence_(start|end): ([\d.]+)/g)].map((m) => [m[1], Number(m[2])]);
-  const segs = []; let ini = 0;
-  for (const [k, v] of sil) { if (k === "start") { if (v - ini > 0.2) segs.push([ini, v]); } else ini = v; }
-  if (total - ini > 0.2) segs.push([ini, total]);
+  // si la voz la armó audio/montar_voz.py, ya trae el tramo exacto de cada toma; si no, se parte por silencios
+  const tramos = voz + ".tramos.json";
+  let segs = [];
+  if (fs.existsSync(tramos)) segs = JSON.parse(fs.readFileSync(tramos, "utf8"));
+  else {
+    const err = spawnSync("ffmpeg", ["-hide_banner", "-i", voz, "-af", `silencedetect=noise=${opt.ruido || "-35dB"}:d=${opt.silencio}`, "-f", "null", "-"]).stderr.toString();
+    const sil = [...err.matchAll(/silence_(start|end): ([\d.]+)/g)].map((m) => [m[1], Number(m[2])]);
+    let ini = 0;
+    for (const [k, v] of sil) { if (k === "start") { if (v - ini > 0.2) segs.push([ini, v]); } else ini = v; }
+    if (total - ini > 0.2) segs.push([ini, total]);
+  }
   const conTexto = ep.tomas.filter((t) => t.texto);
   if (segs.length !== conTexto.length) {
     console.error(`\nLa voz tiene ${segs.length} partes separadas por pausas y el guion tiene ${conTexto.length} tomas con texto.`);

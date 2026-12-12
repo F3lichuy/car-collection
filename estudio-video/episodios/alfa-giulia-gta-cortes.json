@@ -2,8 +2,8 @@
 {
 "t": [
 [
-1.0,
-5.61
+0.76,
+5.04
 ]
 ],
 "texto": "Este coupé de cuatro plazas fue campeón en Europa. Tres veces"
@@ -11,8 +11,8 @@
 {
 "t": [
 [
-5.61,
-9.35
+5.04,
+8.13
 ]
 ],
 "texto": "y lo hizo contra coches con mucho más motor."
@@ -20,8 +20,8 @@
 {
 "t": [
 [
-9.68,
-15.54
+8.63,
+14.01
 ]
 ],
 "texto": "Esta es la historia del Giulia Sprint GT y de cómo Alfa Romeo lo convirtió en el GTA."
@@ -29,8 +29,8 @@
 {
 "t": [
 [
-16.34,
-23.06
+14.95,
+20.75
 ]
 ],
 "texto": "En 1963 Alfa Romeo estrenó una fábrica enorme en Arese, a las afueras de Milano."
@@ -38,8 +38,8 @@
 {
 "t": [
 [
-23.06,
-26.88
+21.14,
+24.44
 ]
 ],
 "texto": "Uno de los primeros coches en salir de ahí fue este coupé."
@@ -47,17 +47,17 @@
 {
 "t": [
 [
-26.88,
-32.47
+24.44,
+27.28
 ]
 ],
-"texto": "Nada extra, solamente dos faros redondos, el escudo de Alfa Romeo y un diseño simple."
+"texto": "Nada de adornos, solo lo esencial y bien hecho."
 },
 {
 "t": [
 [
-33.3,
-38.35
+27.28,
+32.66
 ]
 ],
 "texto": "Lo dibujó Giorgetto Giugiaro en Bertone, teniendo apenas 25 años."
@@ -65,66 +65,66 @@
 {
 "t": [
 [
-39.04,
-45.0
+32.87,
+37.36
 ],
 [
-45.18,
-50.87
+38.02,
+42.97
 ]
 ],
-"texto": "Antes él ya había trabajado para Alfa Romeo haciendo diseños, el 2600 Sprint. Este era su versión más chica, más ligera y más limpia"
+"texto": "Antes él ya había trabajado para Alfa Romeo, el 2600 Sprint. Esta era su versión más chica, más limpia y más ligera."
 },
 {
 "t": [
 [
-50.87,
-57.21
+43.55,
+49.07
 ]
 ],
-"texto": "y tenía un detalle raro. El cofre no llegaba hasta la nariz, dejaba un escalón."
+"texto": "Y tenía un detalle raro: el cofre no llegaba hasta la nariz, dejaba un escalón."
 },
 {
 "t": [
 [
-57.68,
-62.59
+49.51,
+54.3
 ]
 ],
-"texto": "En Italia lo llamaron scalino, al principio a muchos no les gustó,"
+"texto": "En Italia lo llamaron scalino. Al principio a muchos no les gustó."
 },
 {
 "t": [
 [
-62.78,
-70.38
+54.3,
+61.15
 ]
 ],
-"texto": "pero años después Alfa Romeo se deshizo este diseño y justo por eso hoy los coleccionistas lo buscan más que antes."
+"texto": "Años después Alfa Romeo se deshizo de este diseño, y justo por eso hoy los coleccionistas lo buscan más que antes."
 },
 {
 "t": [
 [
-71.15,
-78.04
+61.8,
+67.45
 ]
 ],
-"texto": "Cuatro asientos, una cajuela para maletas, es un coche familiar que se maneja como deportivo."
+"texto": "Cuatro asientos, una cajuela para maletas, es un coche familiar que se manejaba como deportivo."
 },
 {
 "t": [
 [
-78.39,
-85.18
+67.95,
+74.79
 ]
 ],
-"texto": "Debajo tenían cuatro cilindros de aluminio con doble árbol de levas, una tecnología de carreras para un coche de calle."
+"texto": "Debajo tenía un cuatro cilindros de aluminio con doble árbol de levas, una tecnología de carreras para un coche de calle."
 },
 {
 "t": [
 [
-86.12,
-89.75
+75.12,
+78.49
 ]
 ],
 "texto": "Para Alfa Romeo era importante volver a ganar carreras,"
@@ -132,21 +132,17 @@
 {
 "t": [
 [
-89.75,
-94.18
-],
-[
-94.87,
-99.04
+78.52,
+86.88
 ]
 ],
-"texto": "así que en 1965 presentó el GTA. Gran Turismo Alleggerita, un coche más aligerado."
+"texto": "así que en 1965 presentó el GTA. Gran Turismo Alleggerita, un coche mucho más aligerado."
 },
 {
 "t": [
 [
-99.04,
-104.57
+87.73,
+92.72
 ]
 ],
 "texto": "Cambiaron los paneles de acero por paneles de aluminio y le quitaron alrededor de 200 kilos."
@@ -154,8 +150,8 @@
 {
 "t": [
 [
-112.23,
-117.04
+93.24,
+97.52
 ]
 ],
 "texto": "También le pusieron una culata nueva con dos bujías por cilindro."
@@ -163,8 +159,8 @@
 {
 "t": [
 [
-128.48,
-132.51
+107.67,
+112.03
 ]
 ],
 "texto": "Para poder correrlo tenían que fabricar alrededor de 500 unidades."
@@ -172,12 +168,8 @@
 {
 "t": [
 [
-132.51,
-138.33
-],
-[
-139.55,
-143.4
+122.75,
+130.97
 ]
 ],
 "texto": "La preparación quedó en manos de Autodelta, el equipo de Carlo Chiti, que luego se volvería el departamento de carreras de Alfa Romeo."
@@ -185,17 +177,17 @@
 {
 "t": [
 [
-150.02,
-154.39
+139.77,
+143.53
 ]
 ],
-"texto": "En su motor de carreras el motor pasaba los 160 caballos,"
+"texto": "En su versión de carreras el motor pasaba los 160 caballos,"
 },
 {
 "t": [
 [
-154.39,
-159.65
+143.53,
+148.89
 ]
 ],
 "texto": "y en las curvas hacía lo que lo volvió icónico: levantaba una de sus ruedas delanteras."
@@ -203,17 +195,17 @@
 {
 "t": [
 [
-160.12,
-164.77
+148.89,
+153.86
 ]
 ],
-"texto": "Era un coche ligero, ágil y casi imposible de alcanzar en un circuito con curvas."
+"texto": "Era un coche ligero, ágil y casi imposible de alcanzar en circuito con curvas."
 },
 {
 "t": [
 [
-168.64,
-176.93
+153.86,
+162.3
 ]
 ],
 "texto": "Ganó el campeonato europeo de turismos en 1966, 67 y 68, demostrando que era un coche muy capaz."
@@ -221,8 +213,8 @@
 {
 "t": [
 [
-177.33,
-181.8
+162.87,
+167.28
 ]
 ],
 "texto": "Y en Estados Unidos ganó la categoría de menos de dos litros en Trans-Am."
@@ -230,8 +222,8 @@
 {
 "t": [
 [
-182.58,
-187.19
+167.39,
+171.58
 ]
 ],
 "texto": "Pocas marcas han ganado tanto con un coche que se puede utilizar de día a día."
@@ -239,8 +231,8 @@
 {
 "t": [
 [
-221.5,
-228.46
+171.58,
+177.95
 ]
 ],
 "texto": "Hoy un Sprint GT scalino cuesta entre 40 y 90 mil dólares, según el estado del coche."
@@ -248,30 +240,30 @@
 {
 "t": [
 [
-228.64,
-231.87
+178.33,
+180.98
 ],
 [
-231.87,
-236.18
+181.32,
+185.67
 ]
 ],
-"texto": "Un GTA vale mucho más que eso. Cuando aparece un coche con historias de carreras, se subastan como piezas de museo."
+"texto": "Un GTA vale mucho más que eso. Cuando aparece un coche con historial de carreras, se subasta como pieza de museo."
 },
 {
 "t": [
 [
-245.9,
-248.83
+191.82,
+194.54
 ]
 ],
-"texto": "Y tú, ¿qué piensas de este coche familiar?"
+"texto": "¿Y tú? ¿Qué piensas de este coche familiar?"
 },
 {
 "t": [
 [
-251.26,
-257.56
+194.8,
+200.71
 ]
 ],
 "texto": "Un diseñador joven que pasa a la historia, un diseño simple pero ganador y un equipo obsesionado con el peso."

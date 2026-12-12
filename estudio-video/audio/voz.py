@@ -6,21 +6,8 @@ import json, re, sys, wave, io
 import numpy as np
 from piper_tts import PiperVoice, SynthesisConfig
 
-# cómo escribir los nombres para que la voz los diga bien
-PRONUNCIA = {
-    r"\bGTA\b": "ge te a", r"\bGTV\b": "ge te ve", r"\bGT\b": "ge te", r"\bGTAm\b": "ge te a eme",
-    r"\bGiulia\b": "Yulia", r"\bGiulietta\b": "Yulieta", r"\bGiorgetto\b": "Yoryeto", r"\bGiugiaro\b": "Yuyaro",
-    r"\bAlleggerita\b": "Aleyerita", r"\bChiti\b": "Kiti", r"\bscalino\b": "escalino", r"\bcoupé\b": "cupé",
-    r"\bTrans-Am\b": "Trans Am", r"\bSprint\b": "Esprint", r"\bZagato\b": "Tsagato", r"\bQuadrifoglio\b": "Cuadrifolio",
-    r"\bBreadvan\b": "Bred van", r"\bUhlenhaut\b": "Ulenhaut", r"\bPorsche\b": "Porshe",
-}
-
-
-def preparar(texto, extra):
-    for patron, dice in {**PRONUNCIA, **extra}.items():
-        texto = re.sub(patron, dice, texto)
-    return texto
-
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from pronuncia import preparar
 
 args = sys.argv[1:]
 ep_ruta, salida = args[0], args[1]

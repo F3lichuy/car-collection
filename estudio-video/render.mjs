@@ -44,7 +44,7 @@ const rutaEp = path.resolve(archivo);
 const dirEp = path.dirname(rutaEp);
 const nombre = path.basename(rutaEp, ".json");
 const ep = JSON.parse(fs.readFileSync(rutaEp, "utf8"));
-if (opt.normal) for (const c of Object.values(ep.coches || {})) delete c.ancho; // --normal: sin salpicaderas anchas
+if (opt.normal) for (const c of Object.values(ep.coches || {})) if (!c.siempreAncho) delete c.ancho; // --normal: sin salpicaderas anchas
 const url = (abs) => "/" + path.relative(RAIZ, abs).split(path.sep).map(encodeURIComponent).join("/");
 fs.mkdirSync(SALIDA, { recursive: true });
 

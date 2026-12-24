@@ -1,7 +1,7 @@
 // Motor de render: arma las escenas 3D y los textos de cada toma y dibuja el cuadro del segundo que le pidan.
 // render.mjs lo maneja desde Chromium: llama __preparar(datos) una vez y __cuadro(t) para cada cuadro.
 import * as THREE from "three";
-import { abultar, ensancharRueda, medirFitment } from "./ensanchar.js";
+import { abultar, ensancharRueda, medirFitment, cuatroFaros } from "./ensanchar.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
@@ -61,6 +61,7 @@ async function cargarCoche(id, def) {
   envoltura.updateMatrixWorld(true);
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
+  if (def.faros4 && ruedas) cuatroFaros(envoltura, def.faros4);
   if (def.ancho && ruedas) t.x += 2 * def.ancho.frente;
   if (def.ancho && ruedas) console.info(`Coche "${id}" fitment: ` + medirFitment(envoltura));
   autos[id] = { plantilla: envoltura, largo: t.z, ancho: t.x, alto: t.y, ruedas };
@@ -244,6 +245,7 @@ function camaraEstudio(toma, p, info) {
       pos = orbital(c, th, 1.28 * L * d, (alt ?? 0.2) * L);
     }
   }
+  if (info.vitrina) { pos = orbital(c, lerp(toma.angulo ?? 28, (toma.angulo ?? 28) + (toma.giro ?? 14), e), lerp(6.3, 6.0, e) * L * d, toma.altoCamara ?? 3.4); mira.set(0, toma.miraY ?? 1.05, 0); }
   return { pos, mira };
 }
 
@@ -284,6 +286,12 @@ function prepararToma(toma) {
     colocarEnEstudio(estudio, [c]);
     Object.assign(info, { escala: c.largo, alto: c.alto, largo: c.largo, ancho: c.ancho });
     if (toma.tipo === "cierre") Object.assign(toma, { camara: toma.camara || "orbita", distancia: toma.distancia || 1.45, altura: toma.altura ?? 0.32 });
+  } else if (toma.tipo === "comparar" && toma.coches?.length > 2) { // vitrina: uno sobre otro, el primero hasta arriba
+    const l = toma.coches.map((c) => instancia(c)), n = l.length, piso = toma.piso ?? 1.8;
+    l.forEach((a, i) => { a.x = 0; a.y = (n - 1 - i) * piso; });
+    colocarEnEstudio(estudio, l);
+    info.sinNiebla = true;
+    Object.assign(info, { escala: l[0].largo, alto: l[0].alto, largo: l[0].largo, ancho: l[0].ancho, vitrina: true, puestos: l.map((a) => [0, a.y + a.alto, 0]) });
   } else if (toma.tipo === "comparar") {
     const ids = toma.coches || [ep.cocheDefault, ep.cocheDefault];
     const a = instancia(ids[0]), b = instancia(ids[1]);
@@ -404,6 +412,7 @@ function posar(toma, tl, i) {
   camara.position.x += onda(t, 1.7, 2.9, 4.3) * mano; camara.position.y += onda(t + 9, 1.9, 3.1, 4.7) * mano;
   camara.lookAt(cam.mira);
   // cada corte entra con un pequeño empujón de lente
+  if (estudio?.escena.fog) { const n = estudio.escena.fog; n.lejos ??= [n.near, n.far, n.density]; if (infoToma?.sinNiebla) { n.near = 500; n.far = 900; n.density = 0; } else [n.near, n.far, n.density] = n.lejos; }
   camara.zoom = (cam.zoom || 1) * (toma.zoom || 1) * (1 + (toma.golpe ?? 0.07) * Math.exp(-tl * 7));
   camara.updateProjectionMatrix();
   // foco: mueve la cámara dentro del lente alrededor del punto enfocado

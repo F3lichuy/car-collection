@@ -77,3 +77,24 @@ export function medirFitment(envoltura) {
   }
   return sal.join(" · ");
 }
+
+// cara de GTAm: copia los dos faros hacia adentro (quedan cuatro) y oscurece el fondo de la parrilla
+export function cuatroFaros(envoltura, def) {
+  const chasis = envoltura.getObjectByName("chasis"), nuevas = [];
+  chasis.traverse((o) => {
+    if (!o.isMesh || /body/i.test(o.material.name || "")) return;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, p = g.attributes.position;
+    for (const lado of [-1, 1]) {
+      const tris = [], cx = lado * def.x;
+      for (let t = 0; t < p.count / 3; t++) if ([0, 1, 2].every((j) => { const i = t * 3 + j; return p.getZ(i) > def.z && Math.hypot(p.getX(i) - cx, p.getY(i) - def.y) < def.r; })) tris.push(t);
+      if (!tris.length) continue;
+      const q = new THREE.BufferGeometry();
+      for (const [k, a] of Object.entries(g.attributes)) { const n = a.itemSize, arr = new Float32Array(tris.length * 3 * n); tris.forEach((t, i) => arr.set(a.array.subarray(t * 3 * n, (t + 1) * 3 * n), i * 3 * n)); q.setAttribute(k, new THREE.BufferAttribute(arr, n)); }
+      const e = def.escala ?? 0.88, m = new THREE.Mesh(q, o.material);
+      m.scale.set(e, e, 1); m.position.set(lado * def.x - lado * def.adentro - cx * e, def.y * (1 - e), 0.012); nuevas.push(m);
+    }
+  });
+  const fondo = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.17), new THREE.MeshStandardMaterial({ color: "#08090a", roughness: 0.8 })); fondo.position.set(0, def.y + 0.005, def.fondo ?? 1.87); nuevas.push(fondo);
+  for (const m of nuevas) { m.castShadow = false; chasis.add(m); }
+  return nuevas.length;
+}

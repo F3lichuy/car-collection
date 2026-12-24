@@ -40,6 +40,26 @@
         "frente": 0.085,
         "atras": 0.1
       }
+    },
+    "gtam": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 1,
+      "largo": 4.08,
+      "color": "#a30d12",
+      "metalico": 0.15,
+      "aspereza": 0.3,
+      "ancho": {
+        "frente": 0.085,
+        "atras": 0.1
+      },
+      "siempreAncho": true,
+      "faros4": {
+        "x": 0.566,
+        "y": 0.636,
+        "z": 1.86,
+        "r": 0.118,
+        "adentro": 0.222
+      }
     }
   },
   "fotosReales": {
@@ -342,23 +362,32 @@
     },
     {
       "tipo": "comparar",
-      "distancia": 1.16,
       "coches": [
         "sprint",
-        "gta"
+        "gta",
+        "gtam"
       ],
       "etiquetas": [
         {
-          "arriba": "Sprint GT",
-          "valor": "Acero"
+          "arriba": "Acero",
+          "valor": "Sprint GT"
         },
         {
-          "arriba": "GTA",
-          "valor": "Aluminio",
+          "arriba": "Aluminio",
+          "valor": "GTA",
           "destacar": true
+        },
+        {
+          "arriba": "1970",
+          "valor": "GTAm"
         }
       ],
-      "texto": "Cambiaron los paneles de acero por paneles de aluminio y le quitaron alrededor de 200 kilos."
+      "texto": "Cambiaron los paneles de acero por paneles de aluminio y le quitaron alrededor de 200 kilos.",
+      "zoom": 3.65,
+      "piso": 1.95,
+      "angulo": 30,
+      "giro": 16,
+      "miraY": 0.8
     },
     {
       "tipo": "estudio",

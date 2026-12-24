@@ -1,7 +1,7 @@
 // Motor de render: arma las escenas 3D y los textos de cada toma y dibuja el cuadro del segundo que le pidan.
 // render.mjs lo maneja desde Chromium: llama __preparar(datos) una vez y __cuadro(t) para cada cuadro.
 import * as THREE from "three";
-import { abultar, ensancharRueda, medirFitment, cuatroFaros } from "./ensanchar.js";
+import { abultar, ensancharRueda, medirFitment, cuatroFaros, taparParrilla } from "./ensanchar.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
@@ -61,6 +61,7 @@ async function cargarCoche(id, def) {
   envoltura.updateMatrixWorld(true);
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
+  if (def.parrilla) taparParrilla(envoltura, def.parrilla);
   if (def.faros4 && ruedas) cuatroFaros(envoltura, def.faros4);
   if (def.ancho && ruedas) t.x += 2 * def.ancho.frente;
   if (def.ancho && ruedas) console.info(`Coche "${id}" fitment: ` + medirFitment(envoltura));

@@ -78,7 +78,7 @@ export function medirFitment(envoltura) {
   return sal.join(" · ");
 }
 
-// cara de GTAm: copia los dos faros hacia adentro (quedan cuatro) y oscurece el fondo de la parrilla
+// cara de GTAm: copia los dos faros hacia adentro (quedan cuatro)
 export function cuatroFaros(envoltura, def) {
   const chasis = envoltura.getObjectByName("chasis"), nuevas = [];
   chasis.traverse((o) => {
@@ -94,7 +94,26 @@ export function cuatroFaros(envoltura, def) {
       m.scale.set(e, e, 1); m.position.set(lado * def.x - lado * def.adentro - cx * e, def.y * (1 - e), 0.012); nuevas.push(m);
     }
   });
-  const fondo = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.17), new THREE.MeshStandardMaterial({ color: "#08090a", roughness: 0.8 })); fondo.position.set(0, def.y + 0.005, def.fondo ?? 1.87); nuevas.push(fondo);
   for (const m of nuevas) { m.castShadow = false; chasis.add(m); }
   return nuevas.length;
+}
+
+// parrilla opaca: malla de alambre sobre fondo negro, para que no se vea el motor a través
+let telaMalla = null;
+export function taparParrilla(envoltura, zonas) {
+  if (!telaMalla) {
+    const n = 64, c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d");
+    g.fillStyle = "#030304"; g.fillRect(0, 0, n, n); g.lineCap = "round";
+    for (const [color, ancho] of [["#1d1f22", 13], ["#5b5e63", 6]]) { g.strokeStyle = color; g.lineWidth = ancho; g.beginPath(); g.moveTo(0, n / 2); g.lineTo(n, n / 2); g.moveTo(n / 2, 0); g.lineTo(n / 2, n); g.stroke(); }
+    telaMalla = new THREE.CanvasTexture(c); telaMalla.colorSpace = THREE.SRGBColorSpace; telaMalla.wrapS = telaMalla.wrapT = THREE.RepeatWrapping; telaMalla.anisotropy = 8;
+  }
+  const chasis = envoltura.getObjectByName("chasis") || envoltura;
+  const mat = new THREE.MeshStandardMaterial({ name: "parrilla", map: telaMalla, roughness: 0.75, metalness: 0.2, envMapIntensity: 0.4 });
+  // medido desde las ruedas: con puertas o cofre abiertos la caja del coche queda corrida
+  const r = envoltura.children.filter((o) => o.name.startsWith("rueda-")).map((o) => o.position), x0 = r.reduce((n, v) => n + v.x, 0) / (r.length || 1), z0 = Math.max(...r.map((v) => v.z)), y0 = Math.min(...r.map((v) => v.y));
+  for (const [x, y, z, ancho, alto] of zonas) {
+    const q = new THREE.PlaneGeometry(ancho, alto), uv = q.attributes.uv, paso = 0.0115; // un cuadro cada 11.5 mm
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * ancho / paso, uv.getY(i) * alto / paso);
+    const m = new THREE.Mesh(q, mat); m.position.set(x0 + x, y0 + y, z0 + z); chasis.add(m);
+  }
 }

@@ -133,7 +133,7 @@ export function pintarRines(envoltura, color, limite = 0.7, cepillado = false) {
     const p = o.geometry.attributes.position, ix = o.geometry.index.array, R = g.userData.radio * limite, rin = [], resto = [];
     for (let i = 0; i < ix.length; i += 3) { const t = [ix[i], ix[i + 1], ix[i + 2]]; (t.every((k) => Math.hypot(p.getY(k), p.getZ(k)) < R) ? rin : resto).push(...t); }
     if (!rin.length) continue;
-    const m = o.material.clone(); m.name = "rin"; m.color.set(color); if (cepillado && m.map) m.map = grisear(m.map); m.metalness = cepillado ? 0.35 : 0.5; m.roughness = cepillado ? 0.72 : 0.32; m.metalnessMap = m.roughnessMap = null; if (cepillado) m.envMapIntensity = 0.7;
+    const m = o.material.clone(); m.name = "rin"; m.color.set(color); if (cepillado && m.map) m.map = grisear(m.map); m.metalness = cepillado ? 0.12 : 0.5; m.roughness = cepillado ? 0.55 : 0.32; m.metalnessMap = m.roughnessMap = null; if (cepillado) m.envMapIntensity = 0.7;
     const q = o.geometry.clone(); q.setIndex(rin); g.add(new THREE.Mesh(q, m)); o.geometry.setIndex(resto);
   }
 }

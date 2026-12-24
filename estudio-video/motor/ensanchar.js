@@ -127,13 +127,13 @@ function grisear(tex) {
 }
 
 // pinta los rines (lo que está dentro del radio del rin) sin tocar el hule
-export function pintarRines(envoltura, color, limite = 0.7) {
+export function pintarRines(envoltura, color, limite = 0.7, cepillado = false) {
   for (const g of envoltura.children.filter((o) => o.name.startsWith("rueda-"))) for (const o of [...g.children]) {
     if (!o.isMesh || !o.geometry.index) continue;
     const p = o.geometry.attributes.position, ix = o.geometry.index.array, R = g.userData.radio * limite, rin = [], resto = [];
     for (let i = 0; i < ix.length; i += 3) { const t = [ix[i], ix[i + 1], ix[i + 2]]; (t.every((k) => Math.hypot(p.getY(k), p.getZ(k)) < R) ? rin : resto).push(...t); }
     if (!rin.length) continue;
-    const m = o.material.clone(); m.name = "rin"; m.color.set(color); if (m.map) { m.map = grisear(m.map); } m.metalness = 0.35; m.roughness = 0.72; m.metalnessMap = m.roughnessMap = null; m.envMapIntensity = 0.7; // satinado, como metal cepillado
+    const m = o.material.clone(); m.name = "rin"; m.color.set(color); if (cepillado && m.map) m.map = grisear(m.map); m.metalness = cepillado ? 0.35 : 0.5; m.roughness = cepillado ? 0.72 : 0.32; m.metalnessMap = m.roughnessMap = null; if (cepillado) m.envMapIntensity = 0.7;
     const q = o.geometry.clone(); q.setIndex(rin); g.add(new THREE.Mesh(q, m)); o.geometry.setIndex(resto);
   }
 }

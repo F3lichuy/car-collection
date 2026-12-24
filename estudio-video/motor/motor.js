@@ -61,7 +61,7 @@ async function cargarCoche(id, def) {
   envoltura.updateMatrixWorld(true);
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
-  if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta);
+  if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta, def.rinCepillado);
   if (def.parrilla) taparParrilla(envoltura, def.parrilla);
   if (def.faros4 && ruedas) cuatroFaros(envoltura, def.faros4);
   if (def.ancho && ruedas) t.x += 2 * def.ancho.frente;

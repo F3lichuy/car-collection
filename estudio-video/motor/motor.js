@@ -295,7 +295,7 @@ function prepararToma(toma) {
     Object.assign(info, { escala: a.largo, alto: a.alto, largo: a.largo, ancho: a.ancho });
     toma.camara = toma.camara || "orbita"; toma.angulo = toma.angulo ?? 72; toma.giro = toma.giro ?? 22; toma.altura = toma.altura ?? 0.16; toma.distancia = toma.distancia || 0.85;
   } else if (toma.tipo === "pista" || toma.tipo === "lugar") {
-    const mundo = toma.tipo === "pista" ? pistas[toma.fondo || "circuito-recta"] : lugares[toma.lugar];
+    const mundo = toma.tipo === "pista" ? pistas[toma.fondo || "circuito-recta"] : lugares[toma.sitio];
     mundo.coches.clear();
     const c = instancia(toma.coche || ep.cocheDefault);
     const g = new THREE.Group(); g.add(c.objeto);
@@ -306,7 +306,8 @@ function prepararToma(toma) {
     for (let i = 1; i < (toma.fila || 1); i++) {
       const o = g.clone(true), lado = i % 2 ? 1 : -1, n = Math.ceil(i / 2);
       const gr = rad(toma.giroCoche ?? 0), x = lado * n * (toma.sepX ?? 2.5), z = n * (toma.sepZ ?? 0);
-      o.position.set((toma.x ?? 0) + x, 0, (toma.z ?? 5.4) + z); o.rotation.y = gr; mundo.coches.add(o);
+      if (toma.parrilla) o.position.set((toma.x ?? 0) + (i % 2 ? toma.sepX ?? 3 : 0), 0, (toma.z ?? 5.4) + i * (toma.sepZ ?? 3.4)); // formación de salida, dos filas
+      else o.position.set((toma.x ?? 0) + x, 0, (toma.z ?? 5.4) + z); o.rotation.y = gr; mundo.coches.add(o);
     }
     Object.assign(info, { largo: c.largo, escala: c.largo, alto: c.alto, ancho: c.ancho, v: (toma.velocidad ?? 110) / 3.6 });
   }
@@ -334,9 +335,11 @@ window.__preparar = async (datos) => {
   for (const [id, def] of Object.entries(ep.coches)) await cargarCoche(id, def);
   estudio = ep.tema === "taller" ? crearTaller(renderer, ep.estudio || {}) : crearEstudio(renderer, ep.estudio || {});
   boceto = crearBoceto(ep.boceto || {});
-  for (const t of ep.tomas) {
+  // "luego": segundo plano dentro de la misma toma (corte a otro ángulo mientras sigue la misma frase)
+  for (const t of ep.tomas) if (t.luego) { const en = t.luego.en ?? 0.5; t.sub = { ...t.luego, inicio: t.inicio + en * t.duracion, duracion: (1 - en) * t.duracion }; }
+  for (const t of ep.tomas.flatMap((x) => (x.sub ? [x, x.sub] : [x]))) {
     if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= await crearCarretera(renderer, t.fondo); }
-    if (t.tipo === "lugar") lugares[t.lugar] ??= await crearLugar(renderer, t.lugar);
+    if (t.tipo === "lugar") { t.sitio = t.lugar + (t.hacia ?? ""); lugares[t.sitio] ??= await crearLugar(renderer, t.lugar, t.hacia); }
   }
 
   capas = crearCapas(document.getElementById("capas"), ep, { W, H, vertical });
@@ -369,7 +372,7 @@ function posar(toma, tl, i) {
     cam = camaraPista(toma, p, infoToma, 0, tl, toma.duracion);
     mano = 0.012;
   } else if (toma.tipo === "lugar") {
-    mundo = lugares[toma.lugar];
+    mundo = lugares[toma.sitio];
     const r = recorrido(toma, tl, p);
     cocheEnPista.position.set(r.x, 0, r.z); cocheEnPista.rotation.y = r.rumbo;
     rodar(cocheEnPista, r.metros);
@@ -443,9 +446,9 @@ function camaraLugar(toma, p, tl, info, r) {
 
 window.__cuadro = (t) => {
   const i = ep.tomas.findIndex((x) => t >= x.inicio && t < x.inicio + x.duracion);
-  const toma = ep.tomas[i < 0 ? ep.tomas.length - 1 : i];
+  const entera = ep.tomas[i < 0 ? ep.tomas.length - 1 : i], toma = entera.sub && t >= entera.sub.inicio ? entera.sub : entera;
   // si una foto tapa toda la pantalla no hace falta dibujar el 3D
-  const tapa = toma.fotos?.some((f, k) => { const n = toma.fotos.length, a = (f.en?.[0] ?? k / n) * toma.duracion, b = (f.en?.[1] ?? (k + 1) / n) * toma.duracion, x = t - toma.inicio; return x > a + 0.42 && (x < b || b >= toma.duracion - 0.01); });
+  const tapa = entera.fotos?.some((f, k) => { const n = entera.fotos.length, a = (f.en?.[0] ?? k / n) * entera.duracion, b = (f.en?.[1] ?? (k + 1) / n) * entera.duracion, x = t - entera.inicio; return x > a + 0.42 && (x < b || b >= entera.duracion - 0.01); });
   if (toma !== tomaActual) { tomaActual = toma; infoToma = TIPOS_3D.has(toma.tipo) ? prepararToma(toma) : null; }
   const tl = t - toma.inicio;
 
@@ -463,7 +466,7 @@ window.__cuadro = (t) => {
   } else {
     renderer.domElement.style.visibility = "hidden";
   }
-  capas.actualizar(toma, tl, t, { proyectar, info: infoToma });
+  capas.actualizar(entera, t - entera.inicio, t, { proyectar, info: infoToma });
 };
 window.__listo = true;
 

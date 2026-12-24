@@ -7,7 +7,7 @@ import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 // fondo: hacia qué punto de la panorámica (0–1) mira +z · sol: [u, v] en la foto · alto: metros a los que se tomó
 // luz: fuerza del sol · amb: fuerza del reflejo · gan: brillo de la foto
 export const LUGARES = {
-  "circuito-recta":     { fondo: 0.485, sol: [0.6, 0.47], luz: 3.0, color: "#ffc793", amb: 1.0, gan: 1.25, alto: 1.7, radio: 70 },
+  "circuito-recta":     { fondo: 0.507, sol: [0.6, 0.47], luz: 3.0, color: "#ffc793", amb: 1.0, gan: 1.25, alto: 1.7, radio: 70 },
   "circuito-recta-dia": { fondo: 0.297, sol: [0.6, 0.206], luz: 4.2, color: "#fff3e0", amb: 0.9, gan: 1.15, alto: 1.7, radio: 70 },
   "circuito-curva":     { fondo: 0.12, sol: [0.6, 0.45], luz: 3.0, color: "#ffc793", amb: 1.0, gan: 1.25, alto: 1.7, radio: 60 },
   "circuito-salida":    { fondo: 0.7, sol: [0.6, 0.444], luz: 3.0, color: "#ffd0a0", amb: 1.0, gan: 1.2, alto: 1.7, radio: 60 },
@@ -56,8 +56,8 @@ function texRuido() {
 }
 
 // lugar fijo: la cámara se queda cerca del centro de la foto y el coche se mueve
-export async function crearLugar(renderer, id, manchaSombra) {
-  const def = LUGARES[id]; if (!def) throw new Error("No existe el lugar '" + id + "'");
+export async function crearLugar(renderer, id, hacia) {
+  const def = LUGARES[id] && { ...LUGARES[id], ...(hacia != null ? { fondo: hacia } : {}) }; if (!def) throw new Error("No existe el lugar '" + id + "'");
   const { foto, luz } = await cargar(renderer, id);
   const escena = new THREE.Scene();
   const giro = giroPara(def.fondo);

@@ -113,6 +113,7 @@ ep.tomas.forEach((t, i) => {
   const a = t.inicio + (t._voz ? 0.15 : 0.2), b = t._voz ? a + (t._voz[1] - t._voz[0]) : t.inicio + t.duracion - 0.3;
   const pesos = ws.map((w) => w.length + 2 + (/[.,;:]$/.test(w) ? 3 : 0)), suma = pesos.reduce((x, y) => x + y, 0);
   let c = a;
+  if (t._voz?.[3]?.length === ws.length + 1) { const q = t._voz[3]; ws.forEach((w, k) => ep.palabras.push({ w, t0: t.inicio + 0.15 + q[k], t1: t.inicio + 0.15 + Math.max(q[k + 1], q[k] + 0.08), toma: i })); return; }
   ws.forEach((w, k) => { const d = ((b - a) * pesos[k]) / suma; ep.palabras.push({ w, t0: c, t1: c + d, toma: i }); c += d; });
 });
 const DURACION = reloj;
@@ -197,29 +198,31 @@ let t0 = 0, t1 = DURACION;
 if (opt.toma) { const t = ep.tomas[Number(opt.toma) - 1]; t0 = t.inicio; t1 = t.inicio + t.duracion; }
 const totalCuadros = Math.round((t1 - t0) * opt.fps);
 const hilos = Math.min(opt.hilos, Math.max(1, Math.floor(totalCuadros / 30)));
-const tmp = fs.mkdtempSync(path.join(SALIDA, ".tmp-"));
+// por bloques: cada proceso toma el siguiente que falte; con --seguir carpeta se retoma un render cortado
+const tmp = opt.seguir ? path.resolve(opt.seguir) : fs.mkdtempSync(path.join(SALIDA, ".tmp-")); fs.mkdirSync(tmp, { recursive: true });
+const BLOQUE = 60, bloques = Array.from({ length: Math.ceil(totalCuadros / BLOQUE) }, (_, b) => b);
 const inicioReloj = Date.now();
 let hechos = 0;
 
-async function trabajar(h) {
-  const desde = Math.floor((totalCuadros * h) / hilos), hasta = Math.floor((totalCuadros * (h + 1)) / hilos);
-  const { nav, pag } = await abrir();
-  const seg = path.join(tmp, `parte-${h}.mp4`);
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(opt.fps), "-i", "-", "-c:v", "libx264", "-preset", opt.borrador ? "veryfast" : "medium", "-crf", opt.borrador ? "24" : "17", "-pix_fmt", "yuv420p", seg], { stdio: ["pipe", "inherit", "inherit"] });
-  for (let f = desde; f < hasta; f++) {
-    await pag.evaluate((x) => window.__cuadro(x), t0 + f / opt.fps);
-    const img = await pag.screenshot({ type: "jpeg", quality: 93 });
-    if (!ff.stdin.write(img)) await new Promise((ok) => ff.stdin.once("drain", ok));
-    hechos++;
-    if (h === 0 && hechos % 30 === 0) {
-      const s = (Date.now() - inicioReloj) / 1000, falta = (s / hechos) * (totalCuadros - hechos);
-      process.stdout.write(`\r${hechos}/${totalCuadros} cuadros · faltan ~${Math.ceil(falta / 60)} min   `);
+async function trabajar(cola) {
+  let nav, pag;
+  for (let b; (b = cola.shift()) != null;) {
+    const seg = path.join(tmp, `parte-${String(b).padStart(4, "0")}.mp4`), desde = b * BLOQUE, hasta = Math.min(totalCuadros, desde + BLOQUE);
+    if (fs.existsSync(seg)) { hechos += hasta - desde; continue; }
+    if (!pag) ({ nav, pag } = await abrir());
+    const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(opt.fps), "-i", "-", "-c:v", "libx264", "-preset", opt.borrador ? "veryfast" : "medium", "-crf", opt.borrador ? "24" : "17", "-pix_fmt", "yuv420p", "-f", "mp4", seg + ".haciendo"], { stdio: ["pipe", "inherit", "inherit"] });
+    for (let f = desde; f < hasta; f++) {
+      await pag.evaluate((x) => window.__cuadro(x), t0 + f / opt.fps);
+      const img = await pag.screenshot({ type: "jpeg", quality: 93 });
+      if (!ff.stdin.write(img)) await new Promise((ok) => ff.stdin.once("drain", ok));
+      hechos++;
     }
+    const fin = new Promise((ok) => ff.on("close", ok)); ff.stdin.end();
+    if (await fin) throw new Error("ffmpeg falló en el bloque " + b);
+    fs.renameSync(seg + ".haciendo", seg);
+    console.log(`${hechos}/${totalCuadros} cuadros · ${Math.round((Date.now() - inicioReloj) / 1000)} s`);
   }
-  ff.stdin.end();
-  await new Promise((ok) => ff.on("close", ok));
-  await nav.close();
-  return seg;
+  await nav?.close();
 }
 
 // --solo-audio video.mp4: no vuelve a dibujar, solo rehace la mezcla de audio sobre ese video
@@ -229,7 +232,8 @@ if (opt["solo-audio"]) {
   mudo = path.join(tmp, "mudo.mp4");
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.resolve(opt["solo-audio"]), "-map", "0:v", "-c", "copy", mudo]);
 } else {
-  const partes = await Promise.all(Array.from({ length: hilos }, (_, h) => trabajar(h)));
+  const cola = [...bloques]; await Promise.all(Array.from({ length: hilos }, () => trabajar(cola)));
+  const partes = bloques.map((b) => path.join(tmp, `parte-${String(b).padStart(4, "0")}.mp4`));
   servidor.close();
   const lista = path.join(tmp, "lista.txt");
   fs.writeFileSync(lista, partes.map((p) => `file '${p}'`).join("\n"));

@@ -68,10 +68,6 @@
       "modelo": "../../models/alfa-pair.glb",
       "parte": 1,
       "largo": 4.08,
-      "ancho": {
-        "frente": 0.085,
-        "atras": 0.1
-      },
       "parrilla": [
         [
           0,

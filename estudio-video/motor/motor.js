@@ -3,16 +3,19 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, crearPista, lerp, suave, suaveLargo } from "./mundos.js";
+import { crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, lerp, suave, suaveLargo } from "./mundos.js";
+import { crearLugar, crearCarretera, crearRevelado } from "./lugares.js";
 import { crearCapas } from "./capas.js";
 
-const TIPOS_3D = new Set(["estudio", "pista", "comparar", "cierre", "boceto"]);
+const TIPOS_3D = new Set(["estudio", "pista", "comparar", "cierre", "boceto", "lugar"]);
 let renderer, camara, ep, W, H, capas;
 const autos = {};          // id -> { plantilla, largo, ancho, alto }
 let estudio = null, boceto = null, lineasActuales = null;
 const lineas = {};    // id -> líneas del coche para el boceto
-const pistas = {};         // cielo -> mundo
+const pistas = {}, lugares = {};  // carreteras en movimiento y lugares fijos
+let revelar = null, claveMundo = null;
 let tomaActual = null, cocheEnPista = null;
 const rad = THREE.MathUtils.degToRad;
 
@@ -40,6 +43,10 @@ async function cargarCoche(id, def) {
   raiz.traverse((o) => {
     if (!o.isMesh) return;
     const m = o.material;
+    if (m?.transmission > 0) { // el vidrio con transmisión dibuja la escena dos veces: se usa cristal ahumado
+      o.material = new THREE.MeshStandardMaterial({ name: m.name, color: "#0b0f12", metalness: 0, roughness: 0.04, transparent: true, opacity: 0.42, depthWrite: false });
+      return;
+    }
     if (m && pintura.test(m.name || "") && m.isMeshStandardMaterial) {
       const nuevo = new THREE.MeshPhysicalMaterial();
       THREE.MeshStandardMaterial.prototype.copy.call(nuevo, m);
@@ -52,6 +59,7 @@ async function cargarCoche(id, def) {
   });
   envoltura.updateMatrixWorld(true);
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
+  envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
   autos[id] = { plantilla: envoltura, largo: t.z, ancho: t.x, alto: t.y, ruedas };
   console.info(`Coche "${id}": ${t.z.toFixed(2)} m de largo · ruedas que giran: ${ruedas ? "sí" : "no (no encontré las llantas; usa \"llantas\": \"nombre-del-material\")"}`);
 }
@@ -124,7 +132,8 @@ function separarRuedas(envoltura, def) {
   // arma la nueva jerarquía
   for (const m of mallas) m.removeFromParent();
   envoltura.clear();
-  const pivotes = ruedas.map((w, k) => { const g = new THREE.Group(); g.name = "rueda-" + k; g.position.copy(w.c); g.userData.radio = w.r; envoltura.add(g); return g; });
+  const chasis = new THREE.Group(); chasis.name = "chasis"; envoltura.add(chasis);
+  const pivotes = ruedas.map((w, k) => { const g = new THREE.Group(); g.name = "rueda-" + k; g.position.copy(w.c); g.rotation.order = "YXZ"; g.userData.radio = w.r; g.userData.y0 = w.c.y; envoltura.add(g); return g; });
   const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
   for (const p of planas) {
     const a = p.geo.attributes.position, nTri = a.count / 3;
@@ -142,9 +151,9 @@ function separarRuedas(envoltura, def) {
         tris.forEach((t, i) => arr.set(attr.array.subarray(t * 3 * n, t * 3 * n + 3 * n), i * 3 * n));
         geo.setAttribute(nombre, new THREE.BufferAttribute(arr, n, attr.normalized));
       }
-      const malla = new THREE.Mesh(geo, p.material);
-      if (k < 0) envoltura.add(malla);
-      else { geo.translate(-ruedas[k].c.x, -ruedas[k].c.y, -ruedas[k].c.z); pivotes[k].add(malla); }
+      if (k >= 0) geo.translate(-ruedas[k].c.x, -ruedas[k].c.y, -ruedas[k].c.z);
+      const malla = new THREE.Mesh(mergeVertices(geo, 1e-5), p.material); // con índice se dibuja mucho más rápido
+      (k < 0 ? chasis : pivotes[k]).add(malla);
     }
   }
   return 4;
@@ -164,6 +173,19 @@ function aFlotantes(geo) {
 // gira las ruedas según los metros recorridos
 function rodar(objeto, metros) {
   objeto.traverse((o) => { if (o.name.startsWith("rueda-")) o.rotation.x = metros / o.userData.radio; });
+}
+
+// postura de carrera: ladeo (rad, + sube el lado izquierdo), cabeceo, volante (rad, + a la izquierda) y
+// cuánto levanta la rueda delantera interior (m)
+function postura(objeto, { ladeo = 0, cabeceo = 0, volante = 0, alza = 0 }) {
+  const izq = ladeo >= 0 ? 3 : 1;
+  objeto.traverse((o) => {
+    if (o.name === "chasis") { o.rotation.set(cabeceo, 0, ladeo); o.position.y = alza * 0.42; }
+    const m = /^rueda-(\d)$/.exec(o.name); if (!m) return;
+    const k = Number(m[1]), del = k % 2 === 1;
+    o.position.y = o.userData.y0 + (k === izq ? alza : 0);
+    o.rotation.y = del ? volante : 0; o.rotation.z = ladeo * 0.55;
+  });
 }
 
 function instancia(id) {
@@ -238,6 +260,10 @@ function camaraPista(toma, p, info, z, tLocal, dur) {
     case "dron": pos = new THREE.Vector3(lerp(-1.2, 1.2, e), 9, z + 1.2); mira.set(0, 0, z + 1.6); break;
     case "rasante": pos = new THREE.Vector3(0.55, 0.22, z + lerp(1.05, 0.85, e) * L + 1.2); mira.set(0, 0.45, z); break;
     case "helicoptero": pos = orbital(c, (toma.angulo ?? 60) + (toma.giro ?? 120) * e, 16, 9); mira.set(0, 0.4, z); break;
+    case "curva": { // al ras del piso, por dentro de la curva: se ve la rueda en el aire
+      const lado = (toma.radio || 1) > 0 ? 1 : -1;
+      pos = new THREE.Vector3(lado * lerp(2.3, 1.75, e), lerp(0.3, 0.24, e), lerp(3.9, 2.9, e)); mira.set(lado * 0.25, 0.5, lerp(0.2, 0.75, e)); break;
+    }
     case "giro": pos = orbital(c, (toma.angulo ?? 140) + (toma.giro ?? -80) * e, 1.45 * L, 0.28 * L + vaiven); break;
     default: // persecucion
       pos = new THREE.Vector3(0.6 + Math.sin(tLocal * 0.6) * 0.35, 1.3 + vaiven, z - 1.55 * L);
@@ -268,15 +294,21 @@ function prepararToma(toma) {
     boceto.coches.clear(); boceto.coches.add(lineas[id].grupo); lineasActuales = lineas[id];
     Object.assign(info, { escala: a.largo, alto: a.alto, largo: a.largo, ancho: a.ancho });
     toma.camara = toma.camara || "orbita"; toma.angulo = toma.angulo ?? 72; toma.giro = toma.giro ?? 22; toma.altura = toma.altura ?? 0.16; toma.distancia = toma.distancia || 0.85;
-  } else if (toma.tipo === "pista") {
-    const mundo = pistas[toma.cielo || "dia"];
+  } else if (toma.tipo === "pista" || toma.tipo === "lugar") {
+    const mundo = toma.tipo === "pista" ? pistas[toma.fondo || "circuito-recta"] : lugares[toma.lugar];
     mundo.coches.clear();
     const c = instancia(toma.coche || ep.cocheDefault);
     const g = new THREE.Group(); g.add(c.objeto);
-    const sombra = new THREE.Mesh(new THREE.PlaneGeometry(c.ancho * 1.3, c.largo * 1.12), estudio.sombra.material.clone());
-    sombra.material.opacity = 0.75; sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.02; g.add(sombra);
+    const sombra = new THREE.Mesh(new THREE.PlaneGeometry(c.ancho * 1.75, c.largo * 1.38), estudio.sombra.material.clone());
+    sombra.material.opacity = 0.85; sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.012; sombra.renderOrder = 2; g.add(sombra);
     mundo.coches.add(g); cocheEnPista = g;
-    Object.assign(info, { largo: c.largo, alto: c.alto, ancho: c.ancho, v: (toma.velocidad ?? 110) / 3.6 });
+    // "fila": más coches formados detrás, como recién salidos de la fábrica
+    for (let i = 1; i < (toma.fila || 1); i++) {
+      const o = g.clone(true), lado = i % 2 ? 1 : -1, n = Math.ceil(i / 2);
+      const gr = rad(toma.giroCoche ?? 0), x = lado * n * (toma.sepX ?? 2.5), z = n * (toma.sepZ ?? 0);
+      o.position.set((toma.x ?? 0) + x, 0, (toma.z ?? 5.4) + z); o.rotation.y = gr; mundo.coches.add(o);
+    }
+    Object.assign(info, { largo: c.largo, escala: c.largo, alto: c.alto, ancho: c.ancho, v: (toma.velocidad ?? 110) / 3.6 });
   }
   return info;
 }
@@ -284,10 +316,12 @@ function prepararToma(toma) {
 // ---------- API para render.mjs ----------
 window.__preparar = async (datos) => {
   ep = datos.episodio; W = datos.ancho; H = datos.alto;
-  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+  renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(1); renderer.setSize(W, H);
   renderer.localClippingEnabled = true;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  revelar = crearRevelado(renderer, W, H);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   document.getElementById("lienzo").appendChild(renderer.domElement);
   const vertical = H > W;
   camara = new THREE.PerspectiveCamera(30, W / H, 0.05, 2500);
@@ -300,7 +334,10 @@ window.__preparar = async (datos) => {
   for (const [id, def] of Object.entries(ep.coches)) await cargarCoche(id, def);
   estudio = ep.tema === "taller" ? crearTaller(renderer, ep.estudio || {}) : crearEstudio(renderer, ep.estudio || {});
   boceto = crearBoceto(ep.boceto || {});
-  for (const t of ep.tomas) if (t.tipo === "pista" && !pistas[t.cielo || "dia"]) pistas[t.cielo || "dia"] = crearPista(renderer, t.cielo || "dia");
+  for (const t of ep.tomas) {
+    if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= await crearCarretera(renderer, t.fondo); }
+    if (t.tipo === "lugar") lugares[t.lugar] ??= await crearLugar(renderer, t.lugar);
+  }
 
   capas = crearCapas(document.getElementById("capas"), ep, { W, H, vertical });
   await capas.listo;
@@ -311,41 +348,117 @@ window.__preparar = async (datos) => {
 
 let infoToma = null;
 const salidaSuave = (t) => 1 - Math.pow(1 - t, 3);
+const onda = (t, a, b, c) => Math.sin(t * a) * 0.5 + Math.sin(t * b + 1.7) * 0.3 + Math.sin(t * c + 4.1) * 0.2; // pulso de cámara en mano
+
+// deja la escena y la cámara de esta toma como están en el instante tl; devuelve qué mundo dibujar
+function posar(toma, tl, i) {
+  const p = Math.min(1, Math.max(0, tl / toma.duracion)), t = toma.inicio + tl;
+  let mundo, cam, exp = 1, mano = 0.004;
+  if (toma.tipo === "pista") {
+    mundo = pistas[toma.fondo];
+    const L = infoToma, v = L.v, s = v * t, radio = toma.radio ? 1 / toma.radio : 0;
+    // la curva entra y sale con el tiempo de la toma
+    const ent = radio ? suave(tl / 0.7) : 0, k = radio * ent, fuerza = Math.min(1, Math.abs(v * v * radio) / 9) * ent * Math.sign(radio || 1);
+    const rumbo = v * radio * Math.max(0, tl - 0.35) + rad(toma.rumbo || 0);
+    mundo.seguir(s, k, rumbo);
+    const alza = toma.tresRuedas ? toma.tresRuedas * suave((tl - toma.duracion * 0.22) / 0.55) * (1 + 0.12 * Math.sin(t * 7)) : 0;
+    cocheEnPista.position.set((toma.carril || 0) + onda(t, 1.1, 0.7, 1.9) * 0.05, 0, 0);
+    cocheEnPista.rotation.y = fuerza * -0.05 + onda(t, 1.3, 2.1, 0.6) * 0.004;
+    rodar(cocheEnPista, s);
+    postura(cocheEnPista, { ladeo: fuerza * 0.05 + (alza ? 0.022 * Math.sign(fuerza || 1) : 0) + onda(t, 9, 13, 21) * 0.0035, cabeceo: -alza * 0.16 + onda(t, 8, 14.5, 23) * 0.0035, volante: k * 2.35 * 1.6 - fuerza * 0.03, alza });
+    cam = camaraPista(toma, p, infoToma, 0, tl, toma.duracion);
+    mano = 0.012;
+  } else if (toma.tipo === "lugar") {
+    mundo = lugares[toma.lugar];
+    const r = recorrido(toma, tl, p);
+    cocheEnPista.position.set(r.x, 0, r.z); cocheEnPista.rotation.y = r.rumbo;
+    rodar(cocheEnPista, r.metros);
+    postura(cocheEnPista, r);
+    mundo.seguirSol(cocheEnPista.position);
+    cam = camaraLugar(toma, p, tl, infoToma, r);
+    mano = r.metros ? 0.012 : 0.005;
+  } else if (toma.tipo === "boceto") {
+    mundo = boceto;
+    const L = infoToma.largo;
+    lineasActuales.plano.constant = lerp(-L / 2 - 0.05, L / 2 + 0.05, suaveLargo(tl / Math.max(1, toma.duracion * 0.75)));
+    cam = camaraEstudio(toma, p, infoToma);
+  } else {
+    mundo = estudio;
+    // "rodando": el coche entra al estudio y se detiene; las ruedas giran lo que avanza
+    let zc = 0;
+    if (toma.camara === "rodando") zc = -(1 - salidaSuave(Math.min(1, tl / Math.max(1.2, toma.duracion * 0.8)))) * infoToma.largo * 2.2;
+    estudio.coches.position.z = zc; estudio.sombra.position.z = zc; rodar(estudio.coches, zc);
+    // las luces del estudio se mueven: el brillo recorre la carrocería
+    estudio.escena.environmentRotation.set(lerp(-0.55, 0.55, suave(p)), (toma.luz ?? 0) + lerp(-0.35, 0.35, p), 0);
+    cam = camaraEstudio(toma, p, infoToma);
+    exp = (ep.tema === "taller" ? 1.5 : 1.0) * (toma.camara === "revelar" ? lerp(0.03, 1, suave(tl / 1.6)) : 1);
+  }
+  camara.position.copy(cam.pos);
+  camara.position.x += onda(t, 1.7, 2.9, 4.3) * mano; camara.position.y += onda(t + 9, 1.9, 3.1, 4.7) * mano;
+  camara.lookAt(cam.mira);
+  // cada corte entra con un pequeño empujón de lente
+  camara.zoom = (cam.zoom || 1) * (toma.zoom || 1) * (1 + (toma.golpe ?? 0.07) * Math.exp(-tl * 7));
+  camara.updateProjectionMatrix();
+  // foco: mueve la cámara dentro del lente alrededor del punto enfocado
+  if (toma.desenfoque && i != null) {
+    const a = i * 2.39996, r = Math.sqrt((i + 0.5) / MUESTRAS_FOCO) * toma.desenfoque * 0.012;
+    const der = new THREE.Vector3(1, 0, 0).applyQuaternion(camara.quaternion), arr = new THREE.Vector3(0, 1, 0).applyQuaternion(camara.quaternion);
+    camara.position.addScaledVector(der, Math.cos(a) * r).addScaledVector(arr, Math.sin(a) * r); camara.lookAt(cam.mira);
+  }
+  camara.updateMatrixWorld(true);
+  return { mundo, exp };
+}
+const MUESTRAS_FOCO = 10;
+
+// por dónde va el coche en un lugar fijo
+function recorrido(toma, tl, p) {
+  const v = infoToma.v, x0 = toma.x ?? 0, z0 = toma.z ?? 5.4, giro = rad(toma.giroCoche ?? 0);
+  if (toma.mueve === "pasa") { // cruza frente a la cámara a lo largo de z
+    const s = toma.haciaFondo ? 1 : -1, paso = toma.paso ?? 0.6, z = s * v * (tl - toma.duracion * paso);
+    return { x: x0, z, rumbo: s > 0 ? 0 : Math.PI, metros: v * tl + 0.001, ladeo: onda(tl, 9, 13, 21) * 0.004, cabeceo: onda(tl, 8, 14, 23) * 0.004 };
+  }
+  if (toma.mueve === "curva") { // arco alrededor de un centro: entra lejos, pasa cerca, sale
+    const R = toma.radio ?? 22, sen = toma.sentido ?? 1, th = sen * (v / R) * (tl - toma.duracion * (toma.paso ?? 0.5));
+    const cx = toma.cx ?? 0, cz = toma.cz ?? (5 + R), al = (toma.tresRuedas || 0) * suave((tl - toma.duracion * 0.12) / 0.5);
+    return { x: cx + Math.sin(th) * R, z: cz - Math.cos(th) * R, rumbo: Math.PI / 2 * sen - th, metros: v * tl + 0.001, ladeo: -sen * (0.05 + (al ? 0.022 : 0)), cabeceo: -al * 0.16, volante: -sen * 0.09, alza: al };
+  }
+  if (toma.mueve === "llega") {
+    const f = salidaSuave(Math.min(1, tl / (toma.duracion * 0.7))), d = (1 - f) * (toma.desde ?? 9);
+    return { x: x0 - Math.sin(giro) * d, z: z0 - Math.cos(giro) * d, rumbo: giro, metros: -d, cabeceo: 0.012 * Math.sin(Math.min(1, tl / (toma.duracion * 0.7)) * Math.PI) };
+  }
+  return { x: x0, z: z0, rumbo: giro, metros: 0 };
+}
+
+function camaraLugar(toma, p, tl, info, r) {
+  const e = suave(p), c = new THREE.Vector3(r.x, info.alto * (toma.miraAlto ?? 0.45), r.z);
+  c.x += Math.sin(r.rumbo) * info.largo * (toma.miraLargo || 0); c.z += Math.cos(r.rumbo) * info.largo * (toma.miraLargo || 0);
+  const de = toma.de || [-0.8, 1.15, 0], a = toma.a || [0.8, 0.95, 0.4];
+  const pos = new THREE.Vector3(lerp(de[0], a[0], e), lerp(de[1], a[1], e), lerp(de[2], a[2], e));
+  if (toma.mueve === "pasa" || toma.mueve === "curva") { // persigue al coche y cierra el lente cuando está lejos
+    const d = pos.distanceTo(c); c.y += Math.min(0.25, d * 0.01);
+    return { pos, mira: c, zoom: Math.min(toma.zoomMax ?? 3.2, Math.max(1, d / (toma.encuadre ?? 7))) };
+  }
+  return { pos, mira: c };
+}
+
 window.__cuadro = (t) => {
   const i = ep.tomas.findIndex((x) => t >= x.inicio && t < x.inicio + x.duracion);
   const toma = ep.tomas[i < 0 ? ep.tomas.length - 1 : i];
+  // si una foto tapa toda la pantalla no hace falta dibujar el 3D
+  const tapa = toma.fotos?.some((f, k) => { const n = toma.fotos.length, a = (f.en?.[0] ?? k / n) * toma.duracion, b = (f.en?.[1] ?? (k + 1) / n) * toma.duracion, x = t - toma.inicio; return x > a + 0.42 && (x < b || b >= toma.duracion - 0.01); });
   if (toma !== tomaActual) { tomaActual = toma; infoToma = TIPOS_3D.has(toma.tipo) ? prepararToma(toma) : null; }
-  const tl = t - toma.inicio, p = Math.min(1, tl / toma.duracion);
+  const tl = t - toma.inicio;
 
   let proyectar = null;
-  if (infoToma) {
-    let mundo, cam;
-    if (toma.tipo === "pista") {
-      mundo = pistas[toma.cielo || "dia"];
-      const z = infoToma.v * t;
-      cocheEnPista.position.set(0, Math.sin(t * 9) * 0.004, z);
-      rodar(cocheEnPista, z);
-      mundo.seguir(z);
-      cam = camaraPista(toma, p, infoToma, z, tl, toma.duracion);
-      renderer.toneMappingExposure = mundo.exposicion;
-    } else if (toma.tipo === "boceto") {
-      mundo = boceto;
-      const L = infoToma.largo;
-      lineasActuales.plano.constant = lerp(-L / 2 - 0.05, L / 2 + 0.05, suaveLargo(tl / Math.max(1, toma.duracion * 0.75)));
-      cam = camaraEstudio(toma, p, infoToma);
-      renderer.toneMappingExposure = 1.0;
-    } else {
-      mundo = estudio;
-      // "rodando": el coche entra al estudio y se detiene; las ruedas giran lo que avanza
-      let zc = 0;
-      if (toma.camara === "rodando") zc = -(1 - salidaSuave(Math.min(1, tl / Math.max(1.2, toma.duracion * 0.8)))) * infoToma.largo * 2.2;
-      estudio.coches.position.z = zc; estudio.sombra.position.z = zc; rodar(estudio.coches, zc);
-      cam = camaraEstudio(toma, p, infoToma);
-      renderer.toneMappingExposure = (ep.tema === "taller" ? 1.1 : 1.0) * (toma.camara === "revelar" ? lerp(0.04, 1, suave(tl / 2)) : 1);
-    }
-    camara.position.copy(cam.pos); camara.lookAt(cam.mira);
+  if (infoToma && !tapa) {
+    const corre = toma.tipo === "pista" || (toma.tipo === "lugar" && (toma.mueve === "pasa" || toma.mueve === "curva"));
+    const n = Math.max(1, ep.rapido ? 1 : corre ? (toma.muestras ?? 5) : toma.desenfoque ? MUESTRAS_FOCO : 1);
+    const { exp } = posar(toma, tl, null);
+    const obturador = corre ? 0.55 / (ep.fps || 30) : 0;
+    revelar(n, (k) => { const r = posar(toma, tl + (n > 1 ? (k / n - 0.5) * obturador : 0), n > 1 ? k : null); return { escena: r.mundo.escena, camara }; },
+      { exposicion: exp * (toma.exposicion ?? 1), brillo: toma.brillo ?? (toma.tipo === "boceto" ? 0.5 : toma.tipo === "lugar" ? 0.16 : 0.28), vineta: ep.vineta ?? 0.45 });
+    posar(toma, tl, null);
     renderer.domElement.style.visibility = "visible";
-    renderer.render(mundo.escena, camara);
     proyectar = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camara); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; };
   } else {
     renderer.domElement.style.visibility = "hidden";
@@ -353,3 +466,13 @@ window.__cuadro = (t) => {
   capas.actualizar(toma, tl, t, { proyectar, info: infoToma });
 };
 window.__listo = true;
+
+// medición: cuánto cuesta cada parte (render.mjs --medir <segundo>)
+window.__medir = (t) => {
+  window.__cuadro(t); const gl = renderer.getContext(), px = new Uint8Array(4), mundo = posar(tomaActual, t - tomaActual.inicio, null).mundo, r = {};
+  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+  const cron = (n) => { const a = performance.now(); for (let i = 0; i < 2; i++) { renderer.setRenderTarget(rt); renderer.render(mundo.escena, camara); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.HALF_FLOAT, new Uint16Array(4)); gl.finish(); } r[n] = Math.round((performance.now() - a) / 2) + " ms · " + renderer.info.render.triangles + " tri · " + renderer.info.render.calls; };
+  renderer.shadowMap.autoUpdate = false; cron("todo");
+  mundo.escena.children.forEach((o, i) => { if (!o.visible) return; o.visible = false; cron("sin " + (o.name || o.type) + i); o.visible = true; });
+  return r;
+};

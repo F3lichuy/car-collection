@@ -33,7 +33,7 @@ for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (!a.startsWith("--")) { archivo = a; continue; }
   const k = a.slice(2);
-  if (["borrador", "miniaturas", "solo-guion"].includes(k)) opt[k] = true;
+  if (["borrador", "miniaturas", "solo-guion", "rapido"].includes(k)) opt[k] = true;
   else opt[k] = args[++i];
 }
 if (!archivo) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 15).map((l) => l.replace(/^\/\/ ?/, "")).join("\n")); process.exit(1); }
@@ -62,6 +62,11 @@ for (const [id, c] of Object.entries(ep.coches)) {
 ep.cocheDefault = ep.cocheDefault || Object.keys(ep.coches)[0];
 ep.base = url(dirEp) + "/";
 for (const t of ep.tomas) if (t.foto && !fs.existsSync(path.resolve(dirEp, t.foto))) { console.warn(`⚠ Falta la foto ${t.foto} (toma "${t.titulo || t.texto?.slice(0, 30) || t.tipo}"): sale un recuadro gris.`); t.fotoFalta = t.foto; delete t.foto; }
+for (const t of ep.tomas) for (const f of t.fotos || []) {
+  if (!fs.existsSync(path.resolve(dirEp, f.src))) throw new Error(`No encuentro la foto ${f.src} (toma "${t.texto?.slice(0, 40)}")`);
+  const d = ep.fotosReales?.[path.basename(f.src, ".jpg")];
+  if (d) { f.credito ??= `Foto: ${d.autor} · ${d.licencia}`; const c = `Foto: "${d.titulo}" por ${d.autor} (${d.licencia}) ${d.pagina}`; if (!creditos.includes(c)) creditos.push(c); }
+}
 for (const f of ep.creditosFotos || []) creditos.push("Foto: " + f);
 
 // ---------- tiempos ----------
@@ -116,7 +121,7 @@ const DURACION = reloj;
 const tc = (s) => { const m = Math.floor(s / 60), x = s - m * 60; return `${m}:${x.toFixed(1).padStart(4, "0")}`; };
 const srtT = (s) => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = Math.floor(s % 60), ms = Math.round((s % 1) * 1000); return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")},${String(ms).padStart(3, "0")}`; };
 let guion = `${ep.titulo}\nDuración: ${tc(DURACION)} · ${ep.tomas.length} tomas\n\nPara grabar la voz: lee cada bloque y deja ~1 segundo de silencio entre uno y otro.\nLuego: node render.mjs ${path.relative(AQUI, rutaEp)} --voz tu-voz.m4a\n\n`;
-ep.tomas.forEach((t, i) => { guion += `[${String(i + 1).padStart(2, "0")}] ${tc(t.inicio)}  ${t.tipo}${t.camara ? " · " + t.camara : ""}${t.titulo ? " · «" + t.titulo + "»" : ""}\n${t.texto ? "     " + t.texto + "\n" : "     (sin voz)\n"}\n`; });
+ep.tomas.forEach((t, i) => { guion += `[${String(i + 1).padStart(2, "0")}] ${tc(t.inicio)}  ${t.mueve === "pasa" ? "pista · paso" : t.tipo + (t.camara ? " · " + t.camara : "")}${t.titulo ? " · «" + t.titulo + "»" : ""}\n${t.texto ? "     " + t.texto + "\n" : "     (sin voz)\n"}\n`; });
 fs.writeFileSync(path.join(SALIDA, `${nombre}-guion.txt`), guion);
 let srt = "", n = 1;
 const grupos = []; let g = null;
@@ -152,18 +157,32 @@ async function abrir() {
   pag.on("console", (m) => { if (m.type() === "error" && !/404/.test(m.text())) console.error("Consola:", m.text()); else if (m.type() === "info" && !abrir.dicho?.has(m.text())) { (abrir.dicho ??= new Set()).add(m.text()); console.log(m.text()); } });
   await pag.goto(`http://127.0.0.1:${PUERTO}/estudio-video/motor/index.html`);
   await pag.waitForFunction(() => window.__listo === true);
-  await pag.evaluate((d) => window.__preparar(d), { episodio: ep, ancho: W, alto: H });
+  await pag.evaluate((d) => window.__preparar(d), { episodio: Object.assign(ep, { fps: opt.fps, rapido: !!opt.rapido }), ancho: W, alto: H });
   return { nav, pag };
 }
 
 const sufijo = opt.formato === "horizontal" ? "horizontal" : "vertical";
+
+if (opt.medir) { const { nav, pag } = await abrir(); console.log(await pag.evaluate((x) => window.__medir(x), Number(opt.medir))); await nav.close(); process.exit(0); }
+
+// ---------- cuadros sueltos a tamaño real: --ver 21:0.8,24:0.6 (toma:fracción) ----------
+if (opt.ver) {
+  const { nav, pag } = await abrir();
+  for (const q of opt.ver.split(",")) {
+    const [n, f] = q.split(":").map(Number), t = ep.tomas[n - 1], r0 = Date.now();
+    await pag.evaluate((x) => window.__cuadro(x), t.inicio + t.duracion * f);
+    await pag.screenshot({ path: path.join(SALIDA, `ver-${n}-${f}.jpg`), type: "jpeg", quality: 93 });
+    console.log(`salida/ver-${n}-${f}.jpg · ${Date.now() - r0} ms`);
+  }
+  await nav.close(); servidor.close(); process.exit(0);
+}
 
 // ---------- miniaturas ----------
 if (opt.miniaturas) {
   const { nav, pag } = await abrir();
   const dir = path.join(SALIDA, `${nombre}-miniaturas`); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
   for (const [i, t] of ep.tomas.entries()) {
-    await pag.evaluate((x) => window.__cuadro(x), t.inicio + Math.min(t.duracion * 0.7, t.duracion - 0.05));
+    await pag.evaluate((x) => window.__cuadro(x), t.inicio + Math.min(t.duracion * Number(opt.en || 0.7), t.duracion - 0.05));
     await pag.screenshot({ path: path.join(dir, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 85 });
   }
   await nav.close(); servidor.close();

@@ -2,3 +2,5 @@ node_modules/
 salida/
 voces/
 __pycache__/
+escenarios/
+episodios/_*.json

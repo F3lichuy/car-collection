@@ -121,7 +121,23 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     .tema-taller .cierre-marca { color:#f3f1ec; font-family:"Instrument Serif", serif; font-weight:400; letter-spacing:.01em; font-size:calc(var(--u)*${vertical ? 12.5 : 10}); }
     .tema-taller .cierre-linea { background:var(--acento); }
     .tema-taller .viñeta { background:radial-gradient(130% 95% at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%); }
-    .tema-taller .grano { opacity:.12; }
+    .tema-taller .grano { opacity:.1; }
+    .tema-taller .t-titulo i, .tema-taller .t-kicker { text-shadow:none; }
+    .velo { position:absolute; left:0; right:0; top:0; height:46%; background:linear-gradient(rgba(6,8,12,.72), rgba(6,8,12,.45) 45%, transparent); }
+    .real { position:absolute; inset:0; overflow:hidden; background:#08090b; }
+    .real-fondo { position:absolute; inset:-12%; background-size:cover; background-position:center; filter:blur(calc(var(--u)*5)) brightness(.34) saturate(1.15); }
+    .real-vent { position:absolute; left:0; right:0; top:${vertical ? 19 : 0}%; height:${vertical ? 45 : 100}%; overflow:hidden; box-shadow:0 0 calc(var(--u)*9) rgba(0,0,0,.65); }
+    .real-vent img { position:absolute; left:50%; top:50%; transform-origin:0 0; filter:contrast(1.06) saturate(1.05); }
+    .real-luz { position:absolute; inset:0; background:linear-gradient(100deg, transparent 42%, rgba(255,255,255,.28) 50%, transparent 58%); mix-blend-mode:screen; }
+    .real-pie { position:absolute; left:6%; right:6%; top:${vertical ? 15.4 : 5}%; color:#f3f1ec; font-family:"Instrument Serif", serif; font-size:calc(var(--u)*5.2); line-height:1; }
+    .real-cred { position:absolute; right:3%; top:${vertical ? 62.2 : 96}%; color:rgba(255,255,255,.72); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*1.75); text-shadow:0 1px 6px #000; }
+    .cifra { position:absolute; left:6.5%; right:6.5%; top:${vertical ? 9 : 8}%; color:#f3f1ec; text-shadow:0 2px 26px rgba(0,0,0,.55); }
+    .cifra-n { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*26); line-height:.86; letter-spacing:-.03em; }
+    .cifra-n small { font-size:.3em; margin-left:.14em; color:var(--acento); letter-spacing:0; text-shadow:none; }
+    .cifra-t { margin-top:calc(var(--u)*1.6); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.5); letter-spacing:.14em; text-transform:uppercase; }
+    .anios { position:absolute; left:6.5%; right:6.5%; top:${vertical ? 9 : 8}%; display:flex; justify-content:space-between; color:#f3f1ec; text-shadow:0 2px 22px rgba(0,0,0,.6); }
+    .anio { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*14.5); line-height:.95; } .anio div { font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.2); letter-spacing:.16em; text-transform:uppercase; color:var(--acento); margin-top:calc(var(--u)*1); }
+    .sello { display:block; height:calc(var(--u)*.5); background:var(--acento); margin-bottom:calc(var(--u)*1.6); transform-origin:left; }
   `;
   document.head.appendChild(css);
 
@@ -143,6 +159,10 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     if (toma.tipo === "cita") {
       html += `<div class="cita"><div class="cita-txt" data-a=".1">${esc(toma.cita)}</div><div class="cita-autor" data-a=".6">${esc(toma.autor || "")}</div>${toma.rol ? `<div class="cita-rol" data-a=".8">${esc(toma.rol)}</div>` : ""}</div>`;
     }
+    if (["pista", "lugar"].includes(toma.tipo) && (toma.titulo || toma.cifra || toma.anios)) html = `<div class="velo"></div>` + html;
+    if (toma.fotos) html += toma.fotos.map((f, k) => `<div class="real" data-real="${k}"><div class="real-fondo" style="background-image:url('${esc(ep.base + f.src)}')"></div><div class="real-vent"><img src="${esc(ep.base + f.src)}"><div class="real-luz"></div></div>${f.pie ? `<div class="real-pie">${esc(f.pie)}</div>` : ""}<div class="real-cred">${esc(f.credito || "")}</div></div>`).join("");
+    if (toma.cifra) html += `<div class="cifra"><div class="cifra-n" data-golpe=".1"><span data-cifra="${esc(toma.cifra.valor)}">${esc(toma.cifra.valor)}</span><small>${esc(toma.cifra.unidad || "")}</small></div>${toma.cifra.etiqueta ? `<div class="cifra-t" data-a=".45">${esc(toma.cifra.etiqueta)}</div>` : ""}</div>`;
+    if (toma.anios) html += `<div class="anios">${toma.anios.map((a, k) => `<div class="anio" data-golpe="${a.en ?? 0.3 + k * 0.6}"><span class="sello"></span>${esc(a.n)}<div>${esc(a.t || "")}</div></div>`).join("")}</div>`;
     if (toma.tipo === "cronologia") {
       const ev = toma.eventos || [], paso = Math.max(0.35, (toma.duracion - 1) / Math.max(1, ev.length));
       html += `<div class="crono"><div class="crono-eje" data-eje="1"></div>${ev.map((e, k) => `<div class="crono-ev ${e.destacar ? "dest" : ""}" data-a="${0.2 + k * paso}"><div class="crono-año">${esc(e.año)}</div><div class="crono-txt">${esc(e.texto || "")}</div></div>`).join("")}</div>`;
@@ -228,7 +248,8 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     html += `<div class="viñeta"></div><div class="fundido"></div>`;
     el.innerHTML = html;
     raiz.appendChild(el);
-    return { el, tono, lineas: [...el.querySelectorAll("[data-linea]")], eje: el.querySelector("[data-eje]"), anim: [...el.querySelectorAll("[data-a]")], barras: [...el.querySelectorAll("[data-barra]")], iconos: [...el.querySelectorAll("[data-icono]")], contar: [...el.querySelectorAll("[data-contar]")], ken: el.querySelector("[data-ken]"), fundido: el.querySelector(".fundido"), etqs: [...el.querySelectorAll("[data-lado]")], vel: el.querySelector(".vel svg") };
+    const reales = [...el.querySelectorAll("[data-real]")].map((e, k) => { const n = toma.fotos.length, f = toma.fotos[k]; const img = e.querySelector("img"); imagenes.push({ i, src: img.src, img }); return { e, img, f, a: (f.en?.[0] ?? k / n) * toma.duracion, b: (f.en?.[1] ?? (k + 1) / n) * toma.duracion, vent: e.querySelector(".real-vent"), luz: e.querySelector(".real-luz"), pie: e.querySelector(".real-pie"), cred: e.querySelector(".real-cred") }; });
+    return { reales, golpes: [...el.querySelectorAll("[data-golpe]")], cifra: el.querySelector("[data-cifra]"), el, tono, lineas: [...el.querySelectorAll("[data-linea]")], eje: el.querySelector("[data-eje]"), anim: [...el.querySelectorAll("[data-a]")], barras: [...el.querySelectorAll("[data-barra]")], iconos: [...el.querySelectorAll("[data-icono]")], contar: [...el.querySelectorAll("[data-contar]")], ken: el.querySelector("[data-ken]"), fundido: el.querySelector(".fundido"), etqs: [...el.querySelectorAll("[data-lado]")], vel: el.querySelector(".vel svg") };
   });
 
   const grano = document.createElement("div"); grano.className = "grano"; raiz.appendChild(grano);
@@ -245,10 +266,10 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     actual.idx.push(k); p.frase = frases.length - 1;
   });
 
-  const listo = Promise.all(imagenes.map(({ i, src }) => new Promise((ok) => {
-    const img = capas[i].el.querySelector("img");
+  const listo = Promise.all(imagenes.map(({ i, src, img: suya }) => new Promise((ok) => {
+    const img = suya || capas[i].el.querySelector("img");
     const fin = () => ok();
-    img.onload = fin; img.onerror = () => { img.remove(); capas[i].el.querySelector(".foto-falta").style.display = "flex"; fin(); };
+    img.onload = fin; img.onerror = () => { if (suya) { console.error("No abrió la foto " + src); return fin(); } img.remove(); capas[i].el.querySelector(".foto-falta").style.display = "flex"; fin(); };
     if (img.complete) fin();
   })));
 
@@ -258,6 +279,24 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     if (idx !== visible) { if (visible >= 0) capas[visible].el.style.display = "none"; capas[idx].el.style.display = "block"; visible = idx; }
     const c = capas[idx];
     for (const a of c.anim) { const d = parseFloat(a.dataset.a), k = salida((tl - d) / 0.45); a.style.opacity = k; a.style.transform = `translateY(${(1 - k) * u * 2}px)`; }
+    for (const x of c.reales) {
+      const ve = tl >= x.a - 1e-6 && (tl < x.b || x.b >= toma.duracion - 0.01);
+      x.e.style.display = ve ? "block" : "none"; if (!ve) continue;
+      const q = tl - x.a, k = q / Math.max(0.1, x.b - x.a), en = 1 - Math.pow(1 - Math.min(1, q / 0.38), 4);
+      // entra barriendo de un lado, y luego el paneo recorre el coche
+      const lado = x.f.lado === "izq" ? -1 : 1;
+      x.e.style.clipPath = x.a > 0.01 || !toma.entrada ? (lado > 0 ? `inset(0 0 0 ${(1 - en) * 100}%)` : `inset(0 ${(1 - en) * 100}% 0 0)`) : "none";
+      const vw = W, vh = x.vent.clientHeight, iw = x.img.naturalWidth || 3, ih = x.img.naturalHeight || 2;
+      const z = (x.f.z?.[0] ?? 1.0) + ((x.f.z?.[1] ?? 1.1) - (x.f.z?.[0] ?? 1.0)) * k + 0.12 * (1 - en), esc0 = Math.max(vw / iw, vh / ih) * z;
+      const de = x.f.de || [0.4, 0.5], a = x.f.a || [0.6, 0.5], m = k * 0.75 + suave(k) * 0.25;
+      let fx = de[0] + (a[0] - de[0]) * m, fy = de[1] + (a[1] - de[1]) * m; // punto de la foto que queda al centro
+      const mx = vw / 2 / (iw * esc0), my = vh / 2 / (ih * esc0); fx = Math.min(1 - mx, Math.max(mx, fx)); fy = Math.min(1 - my, Math.max(my, fy));
+      x.img.style.transform = `scale(${esc0}) translate(${-fx * iw}px, ${-fy * ih}px)`;
+      x.luz.style.transform = `translateX(${-110 + 260 * suave((q - 0.15) / 0.9)}%)`;
+      if (x.pie) { const kp = salida((q - 0.25) / 0.5); x.pie.style.opacity = kp; x.pie.style.transform = `translateX(${(1 - kp) * -u * 5}px)`; }
+    }
+    for (const g of c.golpes) { const q = (tl - parseFloat(g.dataset.golpe)) / 0.5, k = salida(q); g.style.opacity = Math.min(1, k * 1.6); g.style.transform = `translateY(${(1 - k) * u * 5}px) scale(${1.25 - 0.25 * k})`; g.style.transformOrigin = "left bottom"; const s = g.querySelector(".sello"); if (s) s.style.transform = `scaleX(${salida(q * 0.6)})`; }
+    if (c.cifra) { const m = /^(\D*)([\d.]+)(.*)$/.exec(c.cifra.dataset.cifra), k = salida((tl - 0.15) / 1.1); if (m) { const dec = (m[2].split(".")[1] || "").length; c.cifra.textContent = m[1] + (parseFloat(m[2]) * k).toFixed(dec) + m[3]; } }
     for (const l of c.lineas) l.style.transform = `scaleX(${salida((tl - parseFloat(l.dataset.linea)) / 0.8)})`;
     if (c.eje) { const evs = c.el.querySelectorAll(".crono-ev"); const ult = evs[evs.length - 1]; const alto = ult ? ult.offsetTop : 0; c.eje.style.height = alto * salida((tl - 0.2) / Math.max(0.5, toma.duracion - 1.2)) + "px"; }
     { const r = (k) => { const x = Math.sin(Math.floor(t * 24) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }; grano.style.transform = `translate(${(r(1) - 0.5) * 60}px, ${(r(2) - 0.5) * 60}px)`; }

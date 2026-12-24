@@ -118,6 +118,14 @@ export function taparParrilla(envoltura, zonas) {
   }
 }
 
+// deja la textura en grises con líneas finas de cepillado, para que el color sea parejo
+function grisear(tex) {
+  const im = tex.image, c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height), a = d.data; let azar = 7;
+  for (let y = 0; y < c.height; y++) { azar = (azar * 16807) % 2147483647; const raya = 0.93 + 0.14 * (azar / 2147483647); for (let x = 0; x < c.width; x++) { const i = (y * c.width + x) * 4, v = Math.min(255, (a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11) * raya); a[i] = a[i + 1] = a[i + 2] = v; } }
+  g.putImageData(d, 0, 0); const t = tex.clone(); t.image = c; t.needsUpdate = true; return t;
+}
+
 // pinta los rines (lo que está dentro del radio del rin) sin tocar el hule
 export function pintarRines(envoltura, color, limite = 0.7) {
   for (const g of envoltura.children.filter((o) => o.name.startsWith("rueda-"))) for (const o of [...g.children]) {
@@ -125,7 +133,7 @@ export function pintarRines(envoltura, color, limite = 0.7) {
     const p = o.geometry.attributes.position, ix = o.geometry.index.array, R = g.userData.radio * limite, rin = [], resto = [];
     for (let i = 0; i < ix.length; i += 3) { const t = [ix[i], ix[i + 1], ix[i + 2]]; (t.every((k) => Math.hypot(p.getY(k), p.getZ(k)) < R) ? rin : resto).push(...t); }
     if (!rin.length) continue;
-    const m = o.material.clone(); m.name = "rin"; m.color.set(color); m.metalness = 0.5; m.roughness = 0.32; m.metalnessMap = m.roughnessMap = null;
+    const m = o.material.clone(); m.name = "rin"; m.color.set(color); if (m.map) { m.map = grisear(m.map); } m.metalness = 0.35; m.roughness = 0.72; m.metalnessMap = m.roughnessMap = null; m.envMapIntensity = 0.7; // satinado, como metal cepillado
     const q = o.geometry.clone(); q.setIndex(rin); g.add(new THREE.Mesh(q, m)); o.geometry.setIndex(resto);
   }
 }

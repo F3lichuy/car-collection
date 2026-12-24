@@ -290,7 +290,7 @@ function prepararToma(toma) {
     const l = toma.coches.map((c) => instancia(c)), n = l.length, piso = toma.piso ?? 1.8;
     l.forEach((a, i) => { a.x = 0; a.y = (n - 1 - i) * piso; });
     colocarEnEstudio(estudio, l);
-    info.sinNiebla = true;
+    info.niebla = toma.niebla ?? [20, 30]; // penumbra: el fondo del coche se pierde en lo oscuro
     Object.assign(info, { escala: l[0].largo, alto: l[0].alto, largo: l[0].largo, ancho: l[0].ancho, vitrina: true, puestos: l.map((a) => [0, a.y + a.alto, 0]) });
   } else if (toma.tipo === "comparar") {
     const ids = toma.coches || [ep.cocheDefault, ep.cocheDefault];
@@ -412,7 +412,7 @@ function posar(toma, tl, i) {
   camara.position.x += onda(t, 1.7, 2.9, 4.3) * mano; camara.position.y += onda(t + 9, 1.9, 3.1, 4.7) * mano;
   camara.lookAt(cam.mira);
   // cada corte entra con un pequeño empujón de lente
-  if (estudio?.escena.fog) { const n = estudio.escena.fog; n.lejos ??= [n.near, n.far, n.density]; if (infoToma?.sinNiebla) { n.near = 500; n.far = 900; n.density = 0; } else [n.near, n.far, n.density] = n.lejos; }
+  if (estudio?.escena.fog) { const n = estudio.escena.fog; n.lejos ??= [n.near, n.far, n.density]; if (infoToma?.niebla) [n.near, n.far] = infoToma.niebla; else [n.near, n.far, n.density] = n.lejos; }
   camara.zoom = (cam.zoom || 1) * (toma.zoom || 1) * (1 + (toma.golpe ?? 0.07) * Math.exp(-tl * 7));
   camara.updateProjectionMatrix();
   // foco: mueve la cámara dentro del lente alrededor del punto enfocado

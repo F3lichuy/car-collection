@@ -67,7 +67,7 @@ export function colocarEnEstudio(estudio, lista) {
     g.add(c.objeto);
     if (c.y) { // sobre una repisa: sin reflejo en el piso
       const rep = new THREE.Mesh(new THREE.BoxGeometry(c.ancho + 0.7, 0.035, c.largo + 0.5), new THREE.MeshStandardMaterial({ color: "#15171b", roughness: 0.35, metalness: 0.6 })); rep.position.y = -0.02; rep.receiveShadow = true; g.add(rep);
-      const luz = new THREE.SpotLight("#fff4e6", 160, 14, 0.75, 0.9, 2); luz.position.set(2.6, 3.4, 4.6); luz.target.position.set(0, 0.6, 0.6); g.add(luz, luz.target);
+      const luz = new THREE.SpotLight("#fff4e6", 110, 14, 0.75, 0.9, 2); luz.position.set(2.6, 3.4, 4.6); luz.target.position.set(0, 0.6, 0.6); g.add(luz, luz.target);
     } else { const espejo = c.objeto.clone(); espejo.scale.y *= -1; espejo.position.y = -espejo.position.y; g.add(espejo); }
     g.position.set(c.x || 0, c.y || 0, c.z || 0);
     g.rotation.y = c.giro || 0;

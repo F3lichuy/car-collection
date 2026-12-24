@@ -387,7 +387,11 @@
       "piso": 1.95,
       "angulo": 30,
       "giro": 16,
-      "miraY": 0.8
+      "miraY": 0.8,
+      "niebla": [
+        14,
+        28
+      ]
     },
     {
       "tipo": "estudio",

@@ -117,3 +117,15 @@ export function taparParrilla(envoltura, zonas) {
     const m = new THREE.Mesh(q, mat); m.position.set(x0 + x, y0 + y, z0 + z); chasis.add(m);
   }
 }
+
+// pinta los rines (lo que está dentro del radio del rin) sin tocar el hule
+export function pintarRines(envoltura, color, limite = 0.7) {
+  for (const g of envoltura.children.filter((o) => o.name.startsWith("rueda-"))) for (const o of [...g.children]) {
+    if (!o.isMesh || !o.geometry.index) continue;
+    const p = o.geometry.attributes.position, ix = o.geometry.index.array, R = g.userData.radio * limite, rin = [], resto = [];
+    for (let i = 0; i < ix.length; i += 3) { const t = [ix[i], ix[i + 1], ix[i + 2]]; (t.every((k) => Math.hypot(p.getY(k), p.getZ(k)) < R) ? rin : resto).push(...t); }
+    if (!rin.length) continue;
+    const m = o.material.clone(); m.name = "rin"; m.color.set(color); m.metalness = 0.5; m.roughness = 0.32; m.metalnessMap = m.roughnessMap = null;
+    const q = o.geometry.clone(); q.setIndex(rin); g.add(new THREE.Mesh(q, m)); o.geometry.setIndex(resto);
+  }
+}

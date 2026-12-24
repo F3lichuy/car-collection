@@ -137,7 +137,8 @@
           0.25,
           0.08
         ]
-      ]
+      ],
+      "rines": "#ffc64f"
     }
   },
   "fotosReales": {
@@ -436,7 +437,8 @@
         "coche": "gta",
         "en": 0.6
       },
-      "texto": "así que en 1965 presentó el GTA. Gran Turismo Alleggerita, un coche mucho más aligerado."
+      "texto": "así que en 1965 presentó el GTA. Gran Turismo Alleggerita, un coche mucho más aligerado.",
+      "decir": "así que en 1965 presentó el G.T.A.. Gran Turismo Aleyerita, un coche mucho más aligerado."
     },
     {
       "tipo": "comparar",
@@ -575,15 +577,15 @@
       "anios": [
         {
           "n": "1966",
-          "en": 2.4
+          "en": 2.24
         },
         {
           "n": "1967",
-          "en": 4.2
+          "en": 3.84
         },
         {
           "n": "1968",
-          "en": 5.0
+          "en": 4.58
         }
       ],
       "coche": "gta",

@@ -125,8 +125,9 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     .tema-taller .t-titulo i, .tema-taller .t-kicker { text-shadow:none; }
     .velo { position:absolute; left:0; right:0; top:0; height:46%; background:linear-gradient(rgba(6,8,12,.72), rgba(6,8,12,.45) 45%, transparent); }
     .real { position:absolute; inset:0; overflow:hidden; background:#08090b; }
-    .real-fondo { position:absolute; inset:-12%; background-size:cover; background-position:center; filter:blur(calc(var(--u)*5)) brightness(.34) saturate(1.15); }
-    .real-vent { position:absolute; left:0; right:0; top:${vertical ? 19 : 0}%; height:${vertical ? 45 : 100}%; overflow:hidden; box-shadow:0 0 calc(var(--u)*9) rgba(0,0,0,.65); }
+/* fondo de la serie para las fotos: el mismo estudio oscuro con piso iluminado en todos los episodios ("fondoFotos" en el episodio lo cambia) */
+    .real-fondo { position:absolute; inset:0; background:${ep.fondoFotos || `radial-gradient(120% 15% at 50% 70%, rgba(92,98,116,.50) 0%, rgba(58,62,76,.30) 38%, rgba(20,22,28,0) 100%), linear-gradient(180deg, #050608 0%, #0a0b0e 40%, #0d0e12 66%, #15171c 71%, #0b0c0f 84%, #050607 100%)`}; }
+    .real-vent { position:absolute; left:0; right:0; top:${vertical ? 19 : 0}%; height:${vertical ? 45 : 100}%; overflow:hidden; box-shadow:0 calc(var(--u)*2) calc(var(--u)*7) rgba(0,0,0,.7); }
     .real-vent img { position:absolute; left:50%; top:50%; transform-origin:0 0; filter:contrast(1.06) saturate(1.05); }
     .real-luz { position:absolute; inset:0; background:linear-gradient(100deg, transparent 42%, rgba(255,255,255,.28) 50%, transparent 58%); mix-blend-mode:screen; }
     .real-pie { position:absolute; left:6%; right:6%; top:${vertical ? 15.4 : 5}%; color:#f3f1ec; font-family:"Instrument Serif", serif; font-size:calc(var(--u)*5.2); line-height:1; }
@@ -160,7 +161,7 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
       html += `<div class="cita"><div class="cita-txt" data-a=".1">${esc(toma.cita)}</div><div class="cita-autor" data-a=".6">${esc(toma.autor || "")}</div>${toma.rol ? `<div class="cita-rol" data-a=".8">${esc(toma.rol)}</div>` : ""}</div>`;
     }
     if (["pista", "lugar"].includes(toma.tipo) && (toma.titulo || toma.cifra || toma.anios)) html = `<div class="velo"></div>` + html;
-    if (toma.fotos) html += toma.fotos.map((f, k) => `<div class="real" data-real="${k}"><div class="real-fondo" style="background-image:url('${esc(ep.base + f.src)}')"></div><div class="real-vent"><img src="${esc(ep.base + f.src)}"><div class="real-luz"></div></div>${f.pie ? `<div class="real-pie">${esc(f.pie)}</div>` : ""}<div class="real-cred">${esc(f.credito || "")}</div></div>`).join("");
+    if (toma.fotos) html += toma.fotos.map((f, k) => `<div class="real" data-real="${k}"><div class="real-fondo"></div><div class="real-vent"><img src="${esc(ep.base + f.src)}"><div class="real-luz"></div></div>${f.pie ? `<div class="real-pie">${esc(f.pie)}</div>` : ""}<div class="real-cred">${esc(f.credito || "")}</div></div>`).join("");
     if (toma.cifra) html += `<div class="cifra"><div class="cifra-n" data-golpe=".1"><span data-cifra="${esc(toma.cifra.valor)}">${esc(toma.cifra.valor)}</span><small>${esc(toma.cifra.unidad || "")}</small></div>${toma.cifra.etiqueta ? `<div class="cifra-t" data-a=".45">${esc(toma.cifra.etiqueta)}</div>` : ""}</div>`;
     if (toma.anios) html += `<div class="anios">${toma.anios.map((a, k) => `<div class="anio" data-golpe="${a.en ?? 0.3 + k * 0.6}"><span class="sello"></span>${esc(a.n)}<div>${esc(a.t || "")}</div></div>`).join("")}</div>`;
     if (toma.tipo === "cronologia") {

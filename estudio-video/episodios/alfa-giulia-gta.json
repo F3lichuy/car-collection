@@ -171,7 +171,7 @@
       "titulo": "Giulia | *GTA*",
       "zoom": 1.12,
       "coche": "gta",
-      "texto": "Este coupé de cuatro plazas fue campeón en Europa. Tres veces"
+      "texto": "Este coupé de cuatro plazas fue campeón en Europa tres veces,"
     },
     {
       "tipo": "pista",
@@ -320,8 +320,7 @@
         ],
         "en": 0.578
       },
-      "texto": "Antes él ya había trabajado para Alfa Romeo, el 2600 Sprint. Esta era su versión más chica, más limpia y más ligera.",
-      "decir": "Antes él ya había trabajado para Alfa Romeo, el dos mil seiscientos Sprint. Esta era su versión más chica, más limpia y más ligera."
+      "texto": "Antes él ya había trabajado para Alfa Romeo el 2600 Sprint. Esta era su versión más chica, más limpia y más ligera."
     },
     {
       "tipo": "estudio",
@@ -434,8 +433,7 @@
         "coche": "gta",
         "en": 0.6
       },
-      "texto": "así que en 1965 presentó el GTA. Gran Turismo Alleggerita, un coche mucho más aligerado.",
-      "decir": "así que en 1965 presentó el G.T.A.. Gran Turismo Aleyerita, un coche mucho más aligerado."
+      "texto": "así que en 1965 presentó el GTA, Gran Turismo Alleggerita, un coche mucho más aligerado."
     },
     {
       "tipo": "comparar",
@@ -698,7 +696,7 @@
         0.9,
         0.6
       ],
-      "texto": "¿Y tú? ¿Qué piensas de este coche familiar?"
+      "texto": "¿Y tú qué piensas de este coche familiar?"
     },
     {
       "tipo": "boceto",

@@ -33,7 +33,7 @@ for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (!a.startsWith("--")) { archivo = a; continue; }
   const k = a.slice(2);
-  if (["borrador", "miniaturas", "solo-guion", "rapido"].includes(k)) opt[k] = true;
+  if (["borrador", "miniaturas", "solo-guion", "rapido", "normal"].includes(k)) opt[k] = true;
   else opt[k] = args[++i];
 }
 if (!archivo) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 15).map((l) => l.replace(/^\/\/ ?/, "")).join("\n")); process.exit(1); }

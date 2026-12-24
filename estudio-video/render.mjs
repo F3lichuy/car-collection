@@ -44,6 +44,7 @@ const rutaEp = path.resolve(archivo);
 const dirEp = path.dirname(rutaEp);
 const nombre = path.basename(rutaEp, ".json");
 const ep = JSON.parse(fs.readFileSync(rutaEp, "utf8"));
+if (opt.normal) for (const c of Object.values(ep.coches || {})) delete c.ancho; // --normal: sin salpicaderas anchas
 const url = (abs) => "/" + path.relative(RAIZ, abs).split(path.sep).map(encodeURIComponent).join("/");
 fs.mkdirSync(SALIDA, { recursive: true });
 
@@ -270,5 +271,5 @@ if (mezcla.length) {
 } else {
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-c", "copy", "-movflags", "+faststart", final]);
 }
-fs.rmSync(tmp, { recursive: true, force: true });
+if (!opt.seguir) fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\nListo: ${path.relative(process.cwd(), final)} · ${tc(t1 - t0)} · ${Math.round((Date.now() - inicioReloj) / 1000)} s de render`);

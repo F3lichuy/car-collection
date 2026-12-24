@@ -60,7 +60,20 @@ export function abultar(geo, ruedas, def) {
 
 // llanta más ancha: crece hacia afuera hasta quedar al ras de la salpicadera
 export function ensancharRueda(geo, w, def) {
-  const s = w.c.z < 0 ? def.atras : def.frente, lado = Math.sign(w.c.x), a = w.x1 - w.x0, k = (a + s * 0.6) / a;
-  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * k + lado * s * 0.32);
+  const s = w.c.z < 0 ? def.atras : def.frente, lado = Math.sign(w.c.x), a = w.x1 - w.x0, k = (a + s * 0.9) / a;
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * k + lado * s * (def.saque ?? 0.88));
   return geo;
+}
+
+// distancia (mm) entre el filo de la salpicadera y la cara de la llanta arriba de cada rueda: positivo = llanta metida
+export function medirFitment(envoltura) {
+  envoltura.updateMatrixWorld(true); const v = new THREE.Vector3(), sal = [];
+  const puntos = (g, fn) => g.traverse((o) => { if (!o.isMesh) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) fn(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld), o); });
+  for (const g of envoltura.children.filter((o) => o.name.startsWith("rueda-"))) {
+    const c = g.position, r = g.userData.radio; let llanta = 0, arriba = 0, filo = 0, alto = 9;
+    puntos(g, (q) => { llanta = Math.max(llanta, Math.abs(q.x)); if (q.y - c.y > r * 0.75) arriba = Math.max(arriba, Math.abs(q.x)); });
+    puntos(envoltura.getObjectByName("chasis"), (q) => { if (Math.sign(q.x) === Math.sign(c.x) && Math.abs(q.z - c.z) < r * 0.3 && q.y > c.y + r * 0.8 && q.y < c.y + r * 1.25 && Math.abs(q.x) > Math.abs(c.x) * 0.8) { filo = Math.max(filo, Math.abs(q.x)); alto = Math.min(alto, q.y); } });
+    sal.push(`${g.name} ${Math.round((filo - llanta) * 1000)} mm (arriba ${Math.round((filo - arriba) * 1000)}, hueco ${Math.round((alto - c.y - r) * 1000)})`);
+  }
+  return sal.join(" · ");
 }

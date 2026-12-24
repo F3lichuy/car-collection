@@ -1,0 +1,66 @@
+// Salpicaderas anchas estilo Autodelta: abulta la carrocería alrededor de cada rueda y ensancha las llantas.
+import * as THREE from "three";
+const paso = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * k * (k * (k * 6 - 15) + 10); };
+
+// cuánto sale hacia afuera (m) el punto (x,y,z) de la lámina
+function salida(ruedas, def, x, y, z) {
+  const media = Math.max(...ruedas.map((w) => Math.abs(w.c.x))) + 0.1; let s = 0;
+  for (const w of ruedas) {
+    if (Math.sign(w.c.x) !== Math.sign(x)) continue;
+    const atras = w.c.z < 0, dy = y - w.c.y, dz = z - w.c.z;
+    // el bulto se alarga hacia atrás de cada rueda y casi no sube al filo del cofre
+    const q = Math.hypot(dy / (dy > 0 ? 1.02 : 1.0), dz / (dz < 0 ? 1.28 : 1.08)) / w.r;
+    s = Math.max(s, (atras ? def.atras : def.frente) * (1 - paso(1.1, 2.05, q)));
+  }
+  return s * paso(media * 0.62, media * 0.86, Math.abs(x)) * Math.sign(x);
+}
+
+// parte las aristas largas cerca de las ruedas; la decisión depende solo de la arista, así no se abren grietas
+function subdividir(geo, cerca, limite) {
+  const nombres = Object.keys(geo.attributes); let datos = Object.fromEntries(nombres.map((n) => [n, Array.from(geo.attributes[n].array)]));
+  for (let vuelta = 0; vuelta < 5; vuelta++) {
+    const p = datos.position, n = p.length / 9, sal = Object.fromEntries(nombres.map((k) => [k, []])); let partidas = 0;
+    const larga = (i, j) => {
+      const d = Math.hypot(p[i * 3] - p[j * 3], p[i * 3 + 1] - p[j * 3 + 1], p[i * 3 + 2] - p[j * 3 + 2]);
+      return d > limite && cerca((p[i * 3] + p[j * 3]) / 2, (p[i * 3 + 1] + p[j * 3 + 1]) / 2, (p[i * 3 + 2] + p[j * 3 + 2]) / 2, d);
+    };
+    const mete = (v) => { for (const k of nombres) { const m = geo.attributes[k].itemSize, a = datos[k]; for (let c = 0; c < m; c++) sal[k].push(v.length === 1 ? a[v[0] * m + c] : (a[v[0] * m + c] + a[v[1] * m + c]) / 2); } };
+    const tri = (a, b, c) => { mete(a); mete(b); mete(c); };
+    for (let t = 0; t < n; t++) {
+      let v = [t * 3, t * 3 + 1, t * 3 + 2], e = [larga(v[0], v[1]), larga(v[1], v[2]), larga(v[2], v[0])]; const c = e.filter(Boolean).length;
+      if (!c) { tri([v[0]], [v[1]], [v[2]]); continue; }
+      partidas++;
+      while (!(c === 3 || (c === 1 && e[0]) || (c === 2 && !e[2]))) { v = [v[1], v[2], v[0]]; e = [e[1], e[2], e[0]]; }
+      const [a, b, d] = v, ab = [a, b], bd = [b, d], da = [d, a];
+      if (c === 3) { tri([a], ab, da); tri(ab, [b], bd); tri(da, bd, [d]); tri(ab, bd, da); }
+      else if (c === 1) { tri([a], ab, [d]); tri(ab, [b], [d]); }
+      else { tri(ab, [b], bd); tri([a], ab, bd); tri([a], bd, [d]); }
+    }
+    datos = sal; if (!partidas) break;
+  }
+  const g = new THREE.BufferGeometry();
+  for (const k of nombres) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(datos[k]), geo.attributes[k].itemSize));
+  return g;
+}
+
+export function abultar(geo, ruedas, def) {
+  const cerca = (x, y, z, d) => ruedas.some((w) => Math.sign(w.c.x) === Math.sign(x) && Math.abs(x) > Math.abs(w.c.x) * 0.6 && Math.hypot(y - w.c.y, z - w.c.z) < w.r * 2.7 + d / 2);
+  const g = subdividir(geo, cerca, 0.045), p = g.attributes.position, n = g.attributes.normal, h = 1e-3, f = (x, y, z) => salida(ruedas, def, x, y, z);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), s = f(x, y, z);
+    if (Math.abs(s) < 1e-6) continue;
+    if (n) { // la normal gira con la lámina: así el reflejo dibuja el bulto
+      const fx = 1 + (f(x + h, y, z) - f(x - h, y, z)) / (2 * h), fy = (f(x, y + h, z) - f(x, y - h, z)) / (2 * h), fz = (f(x, y, z + h) - f(x, y, z - h)) / (2 * h);
+      const nx = n.getX(i) / fx, v = new THREE.Vector3(nx, n.getY(i) - fy * nx, n.getZ(i) - fz * nx).normalize(); n.setXYZ(i, v.x, v.y, v.z);
+    }
+    p.setX(i, x + s);
+  }
+  return g;
+}
+
+// llanta más ancha: crece hacia afuera hasta quedar al ras de la salpicadera
+export function ensancharRueda(geo, w, def) {
+  const s = w.c.z < 0 ? def.atras : def.frente, lado = Math.sign(w.c.x), a = w.x1 - w.x0, k = (a + s * 0.6) / a;
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * k + lado * s * 0.32);
+  return geo;
+}

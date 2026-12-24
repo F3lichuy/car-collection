@@ -1,6 +1,7 @@
 // Motor de render: arma las escenas 3D y los textos de cada toma y dibuja el cuadro del segundo que le pidan.
 // render.mjs lo maneja desde Chromium: llama __preparar(datos) una vez y __cuadro(t) para cada cuadro.
 import * as THREE from "three";
+import { abultar, ensancharRueda } from "./ensanchar.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
@@ -60,6 +61,7 @@ async function cargarCoche(id, def) {
   envoltura.updateMatrixWorld(true);
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
+  if (def.ancho && ruedas) t.x += 2 * def.ancho.frente;
   autos[id] = { plantilla: envoltura, largo: t.z, ancho: t.x, alto: t.y, ruedas };
   console.info(`Coche "${id}": ${t.z.toFixed(2)} m de largo · ruedas que giran: ${ruedas ? "sí" : "no (no encontré las llantas; usa \"llantas\": \"nombre-del-material\")"}`);
 }
@@ -145,13 +147,14 @@ function separarRuedas(envoltura, def) {
     for (let k = -1; k < 4; k++) {
       const tris = []; for (let t = 0; t < nTri; t++) if (destino[t] === k) tris.push(t);
       if (!tris.length) continue;
-      const geo = new THREE.BufferGeometry();
+      let geo = new THREE.BufferGeometry();
       for (const [nombre, attr] of Object.entries(p.geo.attributes)) {
         const n = attr.itemSize, arr = new attr.array.constructor(tris.length * 3 * n);
         tris.forEach((t, i) => arr.set(attr.array.subarray(t * 3 * n, t * 3 * n + 3 * n), i * 3 * n));
         geo.setAttribute(nombre, new THREE.BufferAttribute(arr, n, attr.normalized));
       }
       if (k >= 0) geo.translate(-ruedas[k].c.x, -ruedas[k].c.y, -ruedas[k].c.z);
+      if (def.ancho) { if (k < 0) geo = abultar(geo, ruedas, def.ancho); else ensancharRueda(geo, ruedas[k], def.ancho); }
       const malla = new THREE.Mesh(mergeVertices(geo, 1e-5), p.material); // con índice se dibuja mucho más rápido
       (k < 0 ? chasis : pivotes[k]).add(malla);
     }

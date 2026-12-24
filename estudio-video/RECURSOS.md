@@ -60,3 +60,8 @@ Las de Wikimedia de la tabla de arriba no se han podido bajar desde aquí (lími
 ## Voz de narrador
 
 `audio/voz_disenada.py` (Qwen3-TTS, Apache 2.0) y `audio/palabras.py` para sincronizar los subtítulos.
+
+## Salpicaderas anchas (widebody)
+
+`"ancho": {"frente": 0.085, "atras": 0.1}` en un coche del episodio abulta la carrocería alrededor de las ruedas y ensancha las llantas (metros por lado; `motor/ensanchar.js`).
+Buscado el 24 dic 2026: no hay un GTAm clásico gratis y descargable en Sketchfab. El de V3D-TECH (GTAm 1750, 1970) es el correcto, pero no permite descarga.

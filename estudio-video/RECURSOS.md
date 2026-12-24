@@ -46,3 +46,17 @@ Abre la página, botón **Descargar**, y guárdala en `estudio-video/episodios/f
 (de Alfa Romeo / fotógrafos de la época, se licencian por agencias como Getty o Motorsport Images).
 Opciones: licenciarla, pedir permiso al Museo Alfa Romeo, o usar fotos libres de GTA en carreras históricas
 (la serie de Dijon) y recrear el momento en 3D con la cámara "baja" de pista.
+
+## Escenarios reales (Poly Haven · CC0)
+
+`./escenarios.sh` baja a `escenarios/` las panorámicas del circuito, las calles, el hangar y el taller, y el asfalto. En el episodio:
+`{"tipo": "lugar", "lugar": "palermo"}` (coche en el sitio) o `{"tipo": "pista", "fondo": "circuito-recta", "radio": 42, "tresRuedas": 0.13}` (en marcha).
+
+## Fotos ya descargadas
+
+Están en `episodios/fotos/`; autor, licencia y página de cada una en `fotosReales` de `episodios/alfa-giulia-gta.json`. El crédito sale solo.
+Las de Wikimedia de la tabla de arriba no se han podido bajar desde aquí (límite de peticiones).
+
+## Voz de narrador
+
+`audio/voz_disenada.py` (Qwen3-TTS, Apache 2.0) y `audio/palabras.py` para sincronizar los subtítulos.

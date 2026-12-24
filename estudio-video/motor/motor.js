@@ -380,7 +380,7 @@ function posar(toma, tl, i) {
   } else if (toma.tipo === "boceto") {
     mundo = boceto;
     const L = infoToma.largo;
-    lineasActuales.plano.constant = lerp(-L / 2 - 0.05, L / 2 + 0.05, suaveLargo(tl / Math.max(1, toma.duracion * 0.75)));
+    lineasActuales.plano.constant = lerp(-L * 0.3, L / 2 + 0.05, suave(tl / Math.max(1, toma.duracion * 0.6)));
     cam = camaraEstudio(toma, p, infoToma);
   } else {
     mundo = estudio;

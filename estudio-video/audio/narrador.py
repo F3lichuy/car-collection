@@ -3,7 +3,7 @@
   1) vox/bin/python audio/narrador.py grabar episodios/X.json voces/X-a2 [--semilla 3] [bloque…]
   2) python3 audio/narrador.py revisar episodios/X.json voces/X-a2      (compara lo dicho con el guion)
   3) python3 audio/narrador.py armar episodios/X.json voces/X-a2 voces/X-a2.wav [--tempo 1.06]
-     --tempo 0.92 la hace más pausada; `--tema 1.0` es el silencio al cambiar de tema y `--frase 0.45` el mínimo entre oraciones
+     --tempo 0.92 la hace más pausada; `--tema 1.0` es el silencio al cambiar de tema, `--ritmo 172` empareja la velocidad de los bloques y `--frase 0.45` el mínimo entre oraciones
   4) node render.mjs episodios/X.json --voz voces/X-a2.wav
 Graba por párrafos. `"tema": true` en una toma abre un tema nuevo: ahí empieza otro bloque y se deja una pausa larga. En una toma, `decir` cambia solo la
 pronunciación (números y siglas con letra). Entorno: python3 -m venv vox && vox/bin/pip install voxcpm "torch==2.9.1" "torchaudio==2.9.1"
@@ -53,13 +53,14 @@ def revisar(ep, carpeta, todas=False):
             print(f"{os.path.basename(f)} {len(x) / 16000:.1f}s {len(txt.split()) / len(x) * 960000:.0f}ppm parecido {difflib.SequenceMatcher(None, [limpia(p) for p in txt.split()], [limpia(p) for p in o.split()]).ratio():.2f} fondo {piso:.0f}dB | {o}", flush=True)
 
 
-def armar(ep, carpeta, salida, tempo, tema=1.0, frase=.45):
+def armar(ep, carpeta, salida, tempo, tema=1.0, frase=.45, ritmo=0):
     import soundfile as sf
     from faster_whisper import WhisperModel
-    T, g = bloques(ep); m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4); sr = 48000; fil = f"rubberband=tempo={tempo}:formant=preserved,highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1:g=2"
+    T, g = bloques(ep); m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4); sr = 48000; fil = lambda v: f"rubberband=tempo={v:.3f}:formant=preserved,highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1:g=2"
     out, tr, t = [np.zeros(int(.3 * sr))], [], .3
     for b, q in enumerate(g, 1):
-        x = leer(tomas_de(carpeta, b)[-1], sr, fil); h = sr // 100; e = np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x) - h, h)]); v = np.where(e > max(e.max() * .03, .003))[0]
+        f = tomas_de(carpeta, b)[-1]; ppm = sum(len(T[i].get("decir", T[i]["texto"]).split()) for i in q) / len(leer(f, 16000)) * 960000
+        v = min(tempo, max(.84, ritmo / ppm)) if ritmo else tempo; x = leer(f, sr, fil(v)); h = sr // 100; e = np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x) - h, h)]); v = np.where(e > max(e.max() * .03, .003))[0]
         x = x[max(0, v[0] - 4) * h:(v[-1] + 12) * h].copy(); act = np.abs(x) > .02; x *= min(.09 / np.sqrt((x[act] ** 2).mean()), .9 / np.abs(x).max()); k = int(.01 * sr); x[:k] *= np.linspace(0, 1, k); x[-5 * k:] *= np.linspace(1, 0, 5 * k)
         e = np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x) - h, h)]); mudo = e < max(e.max() * .035, .003); i = 0
         largos = []  # ninguna pausa interna pasa de 0.65 s
@@ -96,6 +97,6 @@ if __name__ == "__main__":
     if "--semilla" in a: k = a.index("--semilla"); sem = int(a[k + 1]); del a[k:k + 2]
     if "--tempo" in a: k = a.index("--tempo"); tem = float(a[k + 1]); del a[k:k + 2]
     par = {}
-    for o in ("tema", "frase"):
+    for o in ("tema", "frase", "ritmo"):
         if "--" + o in a: k = a.index("--" + o); par[o] = float(a[k + 1]); del a[k:k + 2]
     {"grabar": lambda: grabar(a[1], a[2], sem, [int(v) for v in a[3:]]), "revisar": lambda: revisar(a[1], a[2]), "armar": lambda: armar(a[1], a[2], a[3], tem, **par)}[a[0]]()

@@ -339,7 +339,7 @@
             1.35,
             1.2
           ],
-          "pie": "Sin escalón y con escalón"
+          "pie": "Sin escalón"
         }
       ],
       "texto": "Años después, Alfa Romeo lo quitó y dejó el cofre liso."
@@ -484,6 +484,6 @@
   ],
   "banda": {
     "carreras": 14,
-    "calma": 25
+    "calma": 18
   }
 }

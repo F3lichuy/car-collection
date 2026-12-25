@@ -260,15 +260,31 @@ export function crearBoceto(opciones = {}) {
 // Convierte un coche en líneas (aristas marcadas); el plano de corte las va revelando de adelante hacia atrás.
 export function cocheEnLineas(plantilla, color = "#e8edf5") {
   const plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 10);
-  const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9, clippingPlanes: [plano] });
+  const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.75, clippingPlanes: [plano] });
   const grupo = new THREE.Group();
   plantilla.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(plantilla.matrixWorld).invert();
   plantilla.traverse((o) => {
-    if (!o.isMesh) return;
-    const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 24), mat);
+    if (!o.isMesh || /^(interior|disc)/.test(o.material?.name || o.name || "")) return;
+    const l = new THREE.LineSegments(aristas(o.geometry, 24), mat);
     l.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
     grupo.add(l);
   });
   return { grupo, plano };
+}
+
+// Aristas vivas aunque el modelo traiga caras volteadas o repetidas (EdgesGeometry las dibujaría todas).
+function aristas(g, grados) {
+  const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, ids = new Map(), id = new Int32Array(p.count), lim = Math.cos((grados * Math.PI) / 180);
+  for (let i = 0; i < p.count; i++) { const k = `${Math.round(p.getX(i) * 2e3)},${Math.round(p.getY(i) * 2e3)},${Math.round(p.getZ(i) * 2e3)}`; if (!ids.has(k)) ids.set(k, i); id[i] = ids.get(k); }
+  const E = new Map(), vistas = new Set(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let i = 0; i < n; i += 3) {
+    const t = [0, 1, 2].map((k) => id[ix ? ix.getX(i + k) : i + k]), llave = [...t].sort((x, y) => x - y).join();
+    if (t[0] === t[1] || t[1] === t[2] || t[0] === t[2] || vistas.has(llave)) continue; vistas.add(llave);
+    a.fromBufferAttribute(p, t[0]); b.fromBufferAttribute(p, t[1]).sub(a); c.fromBufferAttribute(p, t[2]).sub(a); const nn = b.clone().cross(c).normalize(); if (!nn.lengthSq()) continue;
+    for (let k = 0; k < 3; k++) { const u = Math.min(t[k], t[(k + 1) % 3]), v = Math.max(t[k], t[(k + 1) % 3]), q = u * 1e7 + v; if (!E.has(q)) E.set(q, { u, v, ns: [] }); E.get(q).ns.push(nn); }
+  }
+  const out = [];
+  for (const { u, v, ns } of E.values()) if (ns.length === 1 || ns.some((x) => Math.abs(x.dot(ns[0])) < lim)) out.push(p.getX(u), p.getY(u), p.getZ(u), p.getX(v), p.getY(v), p.getZ(v));
+  return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
 }

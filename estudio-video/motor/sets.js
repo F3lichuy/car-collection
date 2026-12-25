@@ -1,6 +1,7 @@
 // Escenarios construidos en 3D cuando no hay una foto del lugar correcto. Se usan igual que un lugar real:
 //   {"tipo": "lugar", "lugar": "rodillos"}   laboratorio de emisiones con banco de rodillos
 //   {"tipo": "lugar", "lugar": "terreno"}    terreno del desierto lleno de coches estacionados
+//   {"tipo": "lugar", "lugar": "suburbio"}   calle residencial de Estados Unidos; el coche queda en la entrada de la cochera
 //   {"tipo": "lugar", "lugar": "fabrica60"}  línea de producción italiana de los 60
 //   {"tipo": "lugar", "lugar": "carreras60"} taller de un equipo de carreras de los 60
 // El coche va cerca de (0, 0, 5.4) y la cámara cerca del origen, viendo hacia +z.
@@ -116,4 +117,48 @@ async function carreras60(R) {
   e.add(new THREE.HemisphereLight("#ffe9c8", "#6b5f50", 1.35)); const s = new THREE.DirectionalLight("#ffe6bf", 1.9); s.shadow.radius = 7;
   return terminar(R, e, { sol: s, dir: [-0.35, 1, -0.3], amb: 1.05, exposicion: 0.95 });
 }
-export const SETS = { rodillos, terreno, fabrica60, carreras60 };
+
+async function suburbio(R) {
+  const e = new THREE.Scene(), r = azar(21), carga = (u, rep) => new THREE.TextureLoader().loadAsync(u).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; return t; });
+  const cielo = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 32), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, toneMapped: false, map: lienzo(2048, 1024, (g, w, h, r) => {
+    const d = g.createLinearGradient(0, 0, 0, h * 0.5); d.addColorStop(0, "#3d78b8"); d.addColorStop(0.6, "#8fbbe0"); d.addColorStop(1, "#f1e3cd"); g.fillStyle = d; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 15; i++) { const x = r() * w, y = h * (0.2 + 0.25 * r()), a = 60 + r() * 170; for (let k = 0; k < 26; k++) { const s = a * (0.12 + 0.2 * r()), px = x + (r() - 0.5) * a * 2, py = y + (r() - 0.5) * a * 0.22, q = g.createRadialGradient(px, py, 0, px, py, s); q.addColorStop(0, "rgba(255,250,242,.16)"); q.addColorStop(1, "rgba(255,250,242,0)"); g.fillStyle = q; g.fillRect(px - s, py - s, 2 * s, 2 * s); } } }) })); cielo.material.color.setScalar(0.82); e.add(cielo); mBruma(e, "#dfe0d8", 45, 260);
+  const plano = (m, w, l, x, y, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, l), m); o.rotation.x = -Math.PI / 2; o.position.set(x, y, z); o.receiveShadow = true; e.add(o); return o; };
+  const pasto = M("#b9c48c", 1, 0, { map: await carga("../escenarios/pasto.jpg", [90, 60]) }), asf = M("#a3a3a3", 0.95, 0, { map: await carga("../escenarios/asfalto.jpg", [70, 3]) });
+  plano(pasto, 260, 160, 0, -0.02, 60); plano(asf, 260, 9.5, 0, -0.005, -2.9); plano(pasto, 260, 60, 0, -0.02, -38);
+  const cem = (rep, c = "#8f8b82") => M("#ffffff", 0.9, 0, { map: concreto(c, rep) });
+  caja(e, cem([170, 1]), 260, 0.1, 1.5, 0, -0.035, 2.75); caja(e, cem([170, 1], "#7d7a73"), 260, 0.12, 0.18, 0, -0.045, 1.92); plano(cem([3, 6]), 6.4, 12.6, 0, 0.004, 8.6);
+  // casas de madera con cochera al frente
+  const teja = (c) => M("#ffffff", 0.95, 0, { side: THREE.DoubleSide, map: lienzo(512, 512, (g, w, h, r) => { g.fillStyle = c; g.fillRect(0, 0, w, h); for (let y = 0; y < 16; y++) for (let x = -1; x < 12; x++) { const v = r(); g.fillStyle = v < 0.5 ? `rgba(0,0,0,${0.28 * r()})` : `rgba(255,255,255,${0.12 * r()})`; g.fillRect(x * 46 + (y % 2) * 23, y * 32, 44, 30); g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(0, y * 32 + 29, w, 3); } }, [0.32, 0.32]) });
+  const tabla = (c, a, h) => M("#ffffff", 0.8, 0, { map: lienzo(256, 256, (g, w, hh) => { g.fillStyle = c; g.fillRect(0, 0, w, hh); for (let y = 0; y < 8; y++) { g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(0, y * 32 + 28, w, 4); g.fillStyle = "rgba(255,255,255,.16)"; g.fillRect(0, y * 32, w, 5); } }, [a / 1.4, h / 1.4]) });
+  const blanco = M("#dcd8cd", 0.6), vid = M("#26333d", 0.06, 0.55), cobre = M("#3a3a38", 0.4, 0.6);
+  const techo = (G, m, w, l, y, alto, z, sobre = 0.45) => { // dos aguas con la cumbrera hacia el frente o a lo ancho
+    const a = Math.atan2(alto, w / 2), L = Math.hypot(alto, w / 2) + sobre; for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(L, 0.12, l + 0.7), m); const u = o.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getY(i) * l, u.getX(i) * L); o.position.set(s * (L / 2) * Math.cos(a), y + alto - (L / 2) * Math.sin(a) + 0.07, z); o.rotation.z = -s * a; o.castShadow = o.receiveShadow = true; G.add(o); } };
+  const pico = (G, m, w, y, alto, z) => { const f = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, alto)]), g = new THREE.ShapeGeometry(f), o = new THREE.Mesh(g, m.clone()); o.material.side = THREE.DoubleSide; o.material.map = m.map.clone(); o.material.map.repeat.set(1 / 1.4, 1 / 1.4); o.position.set(0, y, z); o.receiveShadow = true; G.add(o); };
+  const ventana = (G, x, y, z, w, h, post) => { caja(G, blanco, w + 0.2, h + 0.2, 0.08, x, y, z - 0.03); caja(G, vid, w, h, 0.06, x, y, z - 0.06); caja(G, blanco, 0.05, h, 0.05, x, y, z - 0.09); caja(G, blanco, w, 0.05, 0.05, x, y, z - 0.09); if (post) for (const s of [-1, 1]) { caja(G, post, 0.36, h + 0.12, 0.05, x + s * (w / 2 + 0.32), y, z - 0.03); for (let k = 0; k < 9; k++) caja(G, post, 0.29, 0.03, 0.03, x + s * (w / 2 + 0.32), y - h / 2 + 0.1 + k * (h / 9), z - 0.065); } };
+  const casa = (x, z, espejo, cp, ct, cpost, ry = 0) => {
+    const G = new THREE.Group(); G.position.set(x, 0, z); G.rotation.y = ry; G.scale.x = 1; e.add(G); const p = tabla(cp, 9, 5.6), t = teja(ct), post = M(cpost, 0.7), s = espejo ? -1 : 1;
+    const C = new THREE.Group(); G.add(C); caja(C, tabla(cp, 6.6, 3), 6.6, 3.0, 8, 0, 1.5, 4); techo(C, t, 6.6, 8, 3.0, 2.1, 4); pico(C, p, 6.6, 3.0, 2.1, -0.01); // cochera
+    caja(C, blanco, 5.2, 2.5, 0.06, 0, 1.25, -0.02); for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) { const o = caja(C, i === 3 ? vid : M("#dedad0", 0.6), 0.7, 0.42, 0.05, -2.1 + k * 0.84, 0.36 + i * 0.6, -0.055); o.castShadow = false; } for (let i = 1; i < 4; i++) caja(C, M("#8f8c85", 0.8), 5.0, 0.02, 0.05, 0, 0.06 + i * 0.6, -0.04);
+    for (const a of [-2.95, 2.95]) { caja(C, cobre, 0.16, 0.34, 0.16, a, 2.05, -0.1); caja(C, luzPlana("#ffdca0", 1.6), 0.1, 0.18, 0.1, a, 2.05, -0.13); } ventana(C, 0, 3.75, 0, 0.8, 0.8);
+    const B = new THREE.Group(); B.position.set(s * 8, 0, 1.6); G.add(B); caja(B, tabla(cp, 9.6, 5.6), 9.6, 5.6, 8, 0, 2.8, 4); const H = new THREE.Group(); H.rotation.y = Math.PI / 2; H.position.set(0, 0, 4); B.add(H); techo(H, t, 8, 9.6, 5.6, 2.4, 0); // cuerpo de dos pisos
+    for (const a of [-3, 0, 3]) ventana(B, a, 4.25, 0, 1.15, 1.35, post); ventana(B, s * 2.4, 1.6, 0, 1.9, 1.5, post); caja(B, blanco, 1.35, 2.4, 0.08, -s * 1.7, 1.3, -0.02); caja(B, post, 1.0, 2.1, 0.08, -s * 1.7, 1.15, -0.06);
+    caja(B, cem([3, 1]), 9.2, 0.2, 1.9, 0, 0.06, -0.95); caja(B, t, 9.6, 0.1, 2.2, 0, 2.95, -1.0).rotation.x = -0.12; caja(B, blanco, 9.5, 0.18, 0.12, 0, 2.72, -1.95); for (const a of [-4.6, -1.55, 1.55, 4.6]) caja(B, blanco, 0.15, 2.6, 0.15, a, 1.4, -1.85);
+    caja(B, M("#8a4a3a", 0.9), 0.9, 3.2, 0.7, s * 3.4, 7.3, 5.2); };
+  casa(0, 15, false, "#c9d2d6", "#4b4a4c", "#27394a"); casa(-23, 16, false, "#e2d8bf", "#5a4a40", "#3f4d3a"); casa(26, 15.5, false, "#a9b7a2", "#4a4744", "#2d2d2d"); casa(48, 16, true, "#d9d6cf", "#5a4a40", "#6b2a24"); casa(-46, 15.5, false, "#b7c4cf", "#4b4a4c", "#22303c");
+  for (const x of [-23, 26, 48, -46]) plano(cem([2, 5]), 5.6, 13, x, 0.003, 9.6);
+  // árboles y arbustos: muchas hojas recortadas, con sombra
+  const hoja = lienzo(256, 256, (g, w, h, r) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 210; i++) { const x = w / 2 + (r() - 0.5) * w * 0.86, y = h / 2 + (r() - 0.5) * h * 0.86; if (Math.hypot(x - w / 2, y - h / 2) > w * 0.44) continue; const v = 0.55 + r() * 0.6; g.fillStyle = `rgb(${78 * v},${108 * v},${44 * v})`; g.beginPath(); g.ellipse(x, y, 12, 5.5, r() * 6.3, 0, 6.3); g.fill(); } });
+  const mh = new THREE.MeshStandardMaterial({ map: hoja, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.9 }), puntos = [], Y = new THREE.Vector3(0, 1, 0);
+  const bola = (x, y, z, rx, ry, rz, n, s) => { for (let i = 0; i < n; i++) { const a = r() * 6.283, b = Math.acos(2 * r() - 1), k = 0.55 + 0.45 * Math.cbrt(r()); const d = new THREE.Vector3(Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)); puntos.push([x + d.x * rx * k, y + d.y * ry * k, z + d.z * rz * k, s * (0.7 + 0.6 * r()), d, 0.55 + 0.45 * k * (0.65 + 0.35 * d.y)]); } };
+  const arbol = (x, z, h) => { const c = cil(e, M("#5a4736", 1), 0.16 * h / 7, h * 0.55, x, h * 0.27, z, "y", 10); c.scale.x = 1.1; for (let k = 0; k < 7; k++) { const a = k * 0.9, q = k ? 0.2 * h : 0; bola(x + Math.cos(a) * q, h * (0.62 + 0.14 * r() + (k ? 0 : 0.16)), z + Math.sin(a) * q, h * 0.2, h * 0.17, h * 0.2, 95, 0.13 * h); } };
+  for (const [x, z, h] of [[-6.8, 7.5, 7], [15.5, 6.2, 8], [-15.5, 7.2, 8.5], [34, 7, 7.5], [-33, 6.8, 8], [-10, 34, 14], [6, 36, 13], [20, 35, 15], [-26, 36, 14], [40, 34, 14], [-44, 34, 15], [58, 30, 13], [-62, 28, 13], [30, 40, 16], [-2, 42, 16], [-17, 40, 16]]) arbol(x, z, h);
+  for (let i = 0; i < 9; i++) bola(4.4 + i * 1.0, 0.42, 14.1 - (i > 3 ? 0.4 : 0), 0.6, 0.5, 0.5, 34, 0.42); for (const x of [-3.9, -4.6, 22, 21, -27]) bola(x, 0.45, 14.4, 0.55, 0.55, 0.55, 34, 0.42);
+  const I = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), mh, puntos.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(); const nor = I.geometry.attributes.normal; for (let i = 0; i < nor.count; i++) nor.setXYZ(i, 0, 0.8, 0.6);
+  puntos.forEach(([x, y, z, s, d, v], i) => { q.setFromEuler(new THREE.Euler(r() * 6.3, r() * 6.3, r() * 6.3)); m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(s, s, s)); I.setMatrixAt(i, m4); I.setColorAt(i, c.setRGB(v * (1 + r() * 0.25), v * 1.05, v * 0.9)); }); I.castShadow = true; I.receiveShadow = true; e.add(I);
+  // buzón en la banqueta y bote de basura
+  caja(e, M("#6d5137", 0.9), 0.1, 1.05, 0.1, -3.9, 0.5, 3.9); const bz = cil(e, M("#e8e6e0", 0.5, 0.2), 0.12, 0.48, -3.9, 1.16, 3.85, "z"); bz.scale.y = 1; caja(e, M("#a3211d", 0.6), 0.02, 0.18, 0.05, -3.77, 1.27, 3.9);
+  e.add(new THREE.HemisphereLight("#cfe0f2", "#7d8262", 1.15)); const s = new THREE.DirectionalLight("#ffdba6", 3.4); s.shadow.radius = 3;
+  return terminar(R, e, { sol: s, dir: [-0.62, 0.62, -0.55], ancho: 17, lejos: 90, amb: 0.95, exposicion: 0.88, centro: [0, 1.4, 3] });
+}
+export const SETS = { rodillos, terreno, suburbio, fabrica60, carreras60 };

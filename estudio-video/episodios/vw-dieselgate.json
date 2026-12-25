@@ -101,11 +101,11 @@
     },
     {
       "tipo": "lugar",
-      "lugar": "colonia",
+      "lugar": "suburbio",
       "mueve": "llega",
-      "x": 0.1,
-      "z": 5.4,
-      "giroCoche": 152,
+      "x": 0.3,
+      "z": 5.8,
+      "giroCoche": 165,
       "desde": 6,
       "de": [
         -0.5,
@@ -127,10 +127,10 @@
     },
     {
       "tipo": "lugar",
-      "lugar": "colonia",
-      "x": 0.1,
-      "z": 5.4,
-      "giroCoche": 212,
+      "lugar": "suburbio",
+      "x": 0.2,
+      "z": 5.8,
+      "giroCoche": 207,
       "de": [
         0.9,
         0.8,
@@ -468,7 +468,7 @@
     },
     {
       "tipo": "lugar",
-      "lugar": "colonia",
+      "lugar": "estacionamiento",
       "x": 0.1,
       "z": 5.4,
       "giroCoche": 28,
@@ -502,9 +502,9 @@
     },
     {
       "tipo": "lugar",
-      "lugar": "colonia",
-      "x": 0,
-      "z": 5.4,
+      "lugar": "suburbio",
+      "x": -0.1,
+      "z": 5.8,
       "giroCoche": 150,
       "de": [
         -0.8,

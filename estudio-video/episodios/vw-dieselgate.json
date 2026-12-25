@@ -3,7 +3,7 @@
   "tema": "taller",
   "acento": "#8fc26a",
   "marca": "Bespoke Icons",
-  "descripcion": "El auto verde del año contaminaba hasta 40 veces más de lo permitido. La historia del Dieselgate.",
+  "descripcion": "Este coche sabía cuándo lo estaban examinando. La historia del Dieselgate, contada con el Jetta que ganó (y perdió) el premio al auto verde del año.",
   "hashtags": [
     "#dieselgate",
     "#volkswagen",
@@ -37,36 +37,67 @@
   ],
   "tomas": [
     {
-      "tipo": "pista",
-      "camara": "rasante",
-      "velocidad": 90,
+      "tipo": "lugar",
+      "lugar": "rodillos",
+      "mueve": "rodillos",
+      "velocidad": 70,
+      "x": 0,
+      "z": 5.4,
+      "giroCoche": 0,
+      "de": [
+        3.4,
+        1.0,
+        11.6
+      ],
+      "a": [
+        2.5,
+        0.85,
+        10.8
+      ],
       "entrada": "negro",
       "subtitulo": "Volkswagen · 2009",
       "titulo": "Jetta | *TDI*",
-      "zoom": 1.12,
-      "texto": "Este Jetta fue nombrado el auto verde del año en Estados Unidos,",
-      "fondo": "carretera-seca"
+      "texto": "Este coche sabía cuándo lo estaban examinando,"
     },
     {
-      "tipo": "estudio",
-      "camara": "acercamiento",
-      "texto": "y en realidad soltaba hasta 40 veces más óxidos de nitrógeno de lo permitido.",
-      "cifra": {
-        "valor": "40",
-        "unidad": "×",
-        "etiqueta": "sobre el límite"
-      },
-      "decir": "y en realidad soltaba hasta cuarenta veces más óxidos de nitrógeno de lo permitido."
+      "tipo": "lugar",
+      "lugar": "rodillos",
+      "mueve": "rodillos",
+      "velocidad": 70,
+      "x": 0,
+      "z": 5.4,
+      "giroCoche": 0,
+      "de": [
+        -3.3,
+        0.6,
+        5.2
+      ],
+      "a": [
+        -2.8,
+        0.55,
+        6.0
+      ],
+      "miraAlto": 0.3,
+      "texto": "y solo en ese momento contaminaba lo permitido.",
+      "miraLargo": 0.27
     },
     {
       "tipo": "pista",
       "camara": "lateral",
       "velocidad": 110,
+      "fondo": "carretera-seca",
       "titulo": "*Dieselgate*",
       "subtitulo": "2015",
-      "texto": "Esta es la historia del Dieselgate, la trampa que le costó a Volkswagen más de 30 mil millones de dólares.",
-      "decir": "Esta es la historia del Dísel Gueit, la trampa que le costó a Volksvaguen más de treinta mil millones de dólares.",
-      "fondo": "carretera-seca"
+      "texto": "En la calle podía soltar hasta 40 veces más, y esa mentira le costó a Volkswagen más de 30 mil millones de dólares.",
+      "decir": "En la calle podía soltar hasta cuarenta veces más, y esa mentira le costó a Volksvaguen más de treinta mil millones de dólares.",
+      "luego": {
+        "tipo": "pista",
+        "camara": "persecucion",
+        "velocidad": 110,
+        "radio": 160,
+        "fondo": "carretera-seca",
+        "en": "y"
+      }
     },
     {
       "tipo": "lugar",
@@ -86,8 +117,8 @@
         0.75,
         0.5
       ],
-      "texto": "A finales de los 2000, Volkswagen quería convencer a Estados Unidos de comprar coches diésel.",
-      "decir": "A finales de los dos mil, Volksvaguen quería convencer a Estados Unidos de comprar coches diésel."
+      "texto": "A finales de los 2000, Volkswagen quería convencer a Estados Unidos de comprar diésel.",
+      "decir": "A finales de los dos mil, Volksvaguen quería convencer a Estados Unidos de comprar diésel."
     },
     {
       "tipo": "estudio",
@@ -110,16 +141,15 @@
         0.9,
         0.8
       ],
-      "texto": "El Jetta TDI parecía justo eso: un sedán familiar, sencillo, para usarse todos los días.",
-      "decir": "El Jetta te de i parecía justo eso: un sedán familiar, sencillo, para usarse todos los días."
+      "texto": "El Jetta TDI parecía justo eso: un sedán familiar para usarse todos los días.",
+      "decir": "El Yeta te de i parecía justo eso: un sedán familiar para usarse todos los días."
     },
     {
       "tipo": "estudio",
       "camara": "trasera",
       "subtitulo": "Green Car of the Year",
       "titulo": "*2009*",
-      "texto": "Y en 2009 le dieron el premio al auto verde del año.",
-      "decir": "Y en dos mil nueve le dieron el premio al auto verde del año."
+      "texto": "Hasta le dieron el premio al auto verde del año."
     },
     {
       "tipo": "boceto",
@@ -130,11 +160,10 @@
       "texto": "El truco estaba escondido en la computadora del motor."
     },
     {
-      "texto": "Las pruebas oficiales se hacían en un laboratorio, con el coche sobre unos rodillos.",
       "tipo": "lugar",
       "lugar": "rodillos",
       "mueve": "rodillos",
-      "velocidad": 50,
+      "velocidad": 70,
       "x": 0,
       "z": 5.4,
       "giroCoche": 0,
@@ -147,14 +176,14 @@
         -2.2,
         1.5,
         2.0
-      ]
+      ],
+      "texto": "Las pruebas oficiales se hacían en un laboratorio, con el coche sobre unos rodillos."
     },
     {
-      "texto": "El programa revisaba la velocidad, el tiempo encendido y hasta la posición del volante.",
       "tipo": "lugar",
       "lugar": "rodillos",
       "mueve": "rodillos",
-      "velocidad": 80,
+      "velocidad": 70,
       "x": 0,
       "z": 5.4,
       "giroCoche": 0,
@@ -167,20 +196,54 @@
         2.6,
         0.8,
         9.0
-      ]
+      ],
+      "texto": "El programa revisaba la velocidad, el tiempo encendido y hasta la posición del volante.",
+      "chequeo": {
+        "titulo": "Lo que leía el programa",
+        "filas": [
+          {
+            "t": "Velocidad",
+            "en": "velocidad"
+          },
+          {
+            "t": "Tiempo encendido",
+            "en": "tiempo"
+          },
+          {
+            "t": "Posición del volante",
+            "en": "posición"
+          }
+        ]
+      }
     },
     {
       "tipo": "estudio",
       "camara": "barrido",
-      "texto": "Así sabía que lo estaban probando, y entonces sí limpiaba los gases."
+      "texto": "Con eso entendía que era una prueba, y entonces sí limpiaba los gases.",
+      "chequeo": {
+        "titulo": "Resultado",
+        "filas": [],
+        "fin": {
+          "t": "Modo prueba",
+          "en": "prueba"
+        }
+      }
     },
     {
       "tipo": "pista",
-      "camara": "persecucion",
-      "velocidad": 110,
-      "radio": 160,
+      "camara": "baja",
+      "velocidad": 100,
+      "rumbo": 95,
+      "fondo": "carretera-seca",
       "texto": "Pero al salir a la calle, ese control se relajaba y el coche contaminaba de más.",
-      "fondo": "carretera-seca"
+      "chequeo": {
+        "titulo": "Resultado",
+        "filas": [],
+        "fin": {
+          "t": "Modo calle",
+          "en": "calle"
+        }
+      }
     },
     {
       "tipo": "lugar",
@@ -200,11 +263,15 @@
       ],
       "subtitulo": "West Virginia University",
       "titulo": "*2013*",
-      "texto": "Quien lo notó fue un equipo de la Universidad de West Virginia, con un presupuesto de 70 mil dólares.",
-      "decir": "Quien lo notó fue un equipo de la Universidad de Güest Viryinia, con un presupuesto de setenta mil dólares."
+      "texto": "¿Y quién lo descubrió? Un equipo de la Universidad de West Virginia, con un presupuesto de 70 mil dólares.",
+      "decir": "¿Y quién lo descubrió? Un equipo de la Universidad de Güest Viryinia, con un presupuesto de setenta mil dólares."
     },
     {
-      "texto": "Le conectaron un medidor al escape y salieron a manejar por California.",
+      "tipo": "estudio",
+      "camara": "lateral",
+      "texto": "Lo curioso es que no buscaban una trampa: esperaban que los coches pasaran la prueba."
+    },
+    {
       "tipo": "lugar",
       "lugar": "california",
       "mueve": "llega",
@@ -221,27 +288,33 @@
         -0.4,
         0.9,
         0.4
-      ]
+      ],
+      "texto": "Les conectaron un medidor al escape y salieron a manejar por California."
     },
     {
       "tipo": "estudio",
       "camara": "detalle",
       "punto": "trasera",
-      "cifra": {
-        "valor": "35",
-        "unidad": "×",
-        "etiqueta": "Jetta · óxidos de nitrógeno"
-      },
       "texto": "Un Jetta rebasó el límite entre 15 y 35 veces.",
-      "decir": "Un Jetta rebasó el límite entre quince y treinta y cinco veces."
-    },
-    {
-      "tipo": "pista",
-      "camara": "baja",
-      "velocidad": 100,
-      "rumbo": 95,
-      "texto": "Repitieron las pruebas una y otra vez, y el resultado no cambiaba.",
-      "fondo": "carretera-seca"
+      "decir": "Un Yeta rebasó el límite entre quince y treinta y cinco veces.",
+      "comparativa": {
+        "titulo": "Óxidos de nitrógeno",
+        "filas": [
+          {
+            "t": "Límite legal",
+            "valor": "1×",
+            "v": 1,
+            "en": "límite"
+          },
+          {
+            "t": "Jetta en la calle",
+            "valor": "15–35×",
+            "v": 35,
+            "en": "15",
+            "destacar": true
+          }
+        ]
+      }
     },
     {
       "tipo": "lugar",
@@ -262,32 +335,29 @@
         1.35,
         0.1
       ],
-      "texto": "Volkswagen dijo que era un problema técnico, y mandó a revisión casi medio millón de coches.",
-      "decir": "Volksvaguen dijo que era un problema técnico, y mandó a revisión casi medio millón de coches."
+      "texto": "Volkswagen dijo que era un problema técnico, y llamó a revisión a casi medio millón de coches.",
+      "decir": "Volksvaguen dijo que era un problema técnico, y llamó a revisión a casi medio millón de coches."
     },
     {
-      "tipo": "estudio",
-      "camara": "lateral",
+      "tipo": "pista",
+      "camara": "baja",
+      "velocidad": 100,
+      "zoom": 1.12,
+      "fondo": "carretera-seca",
+      "rumbo": 95,
       "texto": "Pero los números seguían sin cuadrar."
     },
     {
       "tipo": "pista",
       "camara": "frontal",
       "velocidad": 100,
+      "fondo": "carretera-seca",
       "subtitulo": "18 de septiembre",
       "titulo": "*2015*",
       "texto": "El 18 de septiembre de 2015, la agencia ambiental de Estados Unidos lo hizo público.",
-      "decir": "El dieciocho de septiembre de dos mil quince, la agencia ambiental de Estados Unidos lo hizo público.",
-      "fondo": "carretera-seca"
+      "decir": "El dieciocho de septiembre de dos mil quince, la agencia ambiental de Estados Unidos lo hizo público."
     },
     {
-      "cifra": {
-        "valor": "11",
-        "unidad": "millones",
-        "etiqueta": "en todo el mundo"
-      },
-      "texto": "Eran 482 mil coches en ese país, y unos 11 millones en todo el mundo.",
-      "decir": "Eran cuatrocientos ochenta y dos mil coches en ese país, y unos once millones en todo el mundo.",
       "tipo": "lugar",
       "lugar": "terreno",
       "x": 0,
@@ -302,14 +372,26 @@
         1.5,
         1.9,
         -1.4
-      ]
+      ],
+      "cifra": {
+        "valor": "11",
+        "unidad": "millones",
+        "etiqueta": "en todo el mundo"
+      },
+      "texto": "Eran 482 mil coches en ese país, y unos 11 millones en todo el mundo.",
+      "decir": "Eran cuatrocientos ochenta y dos mil coches en ese país, y unos once millones en todo el mundo."
     },
     {
       "tipo": "estudio",
       "camara": "cenital",
       "exposicion": 0.42,
       "distancia": 0.86,
-      "texto": "En pocos días, la empresa perdió un tercio de su valor en la bolsa,"
+      "cifra": {
+        "valor": "1",
+        "unidad": "/3",
+        "etiqueta": "de su valor en bolsa, en dos días"
+      },
+      "texto": "En dos días, la empresa perdió un tercio de su valor en la bolsa,"
     },
     {
       "tipo": "estudio",
@@ -320,15 +402,10 @@
       "tipo": "estudio",
       "camara": "detalle",
       "punto": "frente",
-      "texto": "Al Jetta, claro, le quitaron el premio."
+      "texto": "Al Jetta, claro, le quitaron el premio.",
+      "decir": "Al Yeta, claro, le quitaron el premio."
     },
     {
-      "cifra": {
-        "valor": "37",
-        "etiqueta": "terrenos llenos de coches"
-      },
-      "texto": "Volkswagen recompró cientos de miles de coches y los guardó en 37 terrenos.",
-      "decir": "Volksvaguen recompró cientos de miles de coches y los guardó en treinta y siete terrenos.",
       "tipo": "lugar",
       "lugar": "terreno",
       "x": 0,
@@ -343,11 +420,15 @@
         2.0,
         7.5,
         -7
-      ]
+      ],
+      "cifra": {
+        "valor": "37",
+        "etiqueta": "terrenos llenos de coches"
+      },
+      "texto": "Volkswagen recompró cientos de miles de coches, y los guardó en 37 terrenos.",
+      "decir": "Volksvaguen recompró cientos de miles de coches, y los guardó en treinta y siete terrenos."
     },
     {
-      "texto": "Llegó a tener casi 300 mil parados, algunos afuera de un estadio abandonado.",
-      "decir": "Llegó a tener casi trescientos mil parados, algunos afuera de un estadio abandonado.",
       "tipo": "lugar",
       "lugar": "estadio",
       "x": 0,
@@ -365,23 +446,25 @@
         -1.0,
         1.7,
         -0.2
-      ]
+      ],
+      "texto": "Llegó a tener casi 300 mil parados, algunos afuera de un estadio abandonado.",
+      "decir": "Llegó a tener casi trescientos mil parados, algunos afuera de un estadio abandonado."
     },
     {
       "tipo": "estudio",
       "camara": "descenso",
       "subtitulo": "Braunschweig, Alemania",
       "titulo": "*2025*",
-      "texto": "En 2025, un tribunal alemán declaró culpables de fraude a cuatro exdirectivos.",
-      "decir": "En dos mil veinticinco, un tribunal alemán declaró culpables de fraude a cuatro exdirectivos."
+      "texto": "En 2025, un tribunal alemán condenó en primera instancia a cuatro exdirectivos por fraude.",
+      "decir": "En dos mil veinticinco, un tribunal alemán condenó en primera instancia a cuatro exdirectivos por fraude."
     },
     {
       "tipo": "pista",
       "camara": "curva",
       "velocidad": 60,
       "radio": 60,
-      "texto": "Pero también cambió las reglas: hoy en Europa las emisiones se miden también en la calle,",
-      "fondo": "carretera-seca"
+      "fondo": "carretera-seca",
+      "texto": "Pero también cambió las reglas: hoy en Europa las emisiones se miden también en la calle,"
     },
     {
       "tipo": "lugar",
@@ -408,11 +491,14 @@
       "giro": 20,
       "angulo": 40,
       "luego": {
-        "tipo": "estudio",
-        "camara": "frente",
-        "en": "y"
+        "tipo": "pista",
+        "camara": "curva",
+        "velocidad": 60,
+        "radio": 60,
+        "fondo": "carretera-seca",
+        "en": "cayó"
       },
-      "texto": "Un coche común, un programa escondido y un equipo universitario que no dejó de medir."
+      "texto": "Una trampa perfecta en el laboratorio, que se cayó en cuanto alguien sacó el coche a la calle."
     },
     {
       "tipo": "lugar",
@@ -430,8 +516,8 @@
         1.0,
         0.5
       ],
-      "texto": "¿Y tú, le volverías a comprar un diésel a Volkswagen?",
-      "decir": "¿Y tú, le volverías a comprar un diésel a Volksvaguen?"
+      "texto": "¿Tú le volverías a comprar un diésel a Volkswagen?",
+      "decir": "¿Tú le volverías a comprar un diésel a Volksvaguen?"
     },
     {
       "tipo": "cierre",

@@ -15,6 +15,15 @@ hace la música, dibuja el video, lo comprime y lo revisa. Si se corta, vuelve a
 - `"banda": {"carreras": 14, "calma": 25}`: en qué toma sube y en cuál baja la música.
 - Escribe frases corridas: un punto a media idea se oye como pausa.
 
+- Gráficos sobre la toma, anclados a palabras: `"chequeo": {"titulo", "filas": [{"t", "en"}], "fin": {"t", "en"}}` y `"comparativa": {"titulo", "filas": [{"t", "valor", "v", "en", "destacar"}]}`.
+
+### El gancho (los primeros 3 segundos)
+
+Abre con una **contradicción o situación concreta**, no con el año ni la marca ("Este coche sabía cuándo lo estaban examinando").
+En la cuenta de referencia, los que abren con situación juntan 13 mil–152 mil likes; los de "En 2008, la marca…", entre 400 y 1,100
+(muestra chica: es una pista, no una regla). Después: 1) la pregunta que deja abierta, 2) contexto corto, 3) una segunda pregunta a media historia
+("¿Y quién lo descubrió?"), 4) la respuesta, 5) remate que regrese al inicio y una pregunta para comentar.
+
 ## Lugares
 
 `"tipo": "lugar"` con `lugar`: **fotos reales** palermo, plaza, roma, liguria, venecia, colonia, california, estacionamiento, estadio, patio,

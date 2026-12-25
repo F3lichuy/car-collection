@@ -112,7 +112,7 @@ if (opt.voz) {
     const seg = (x, antes) => { if (typeof x !== "string") return null; const k = palabrasDe(t.texto).findIndex((w) => pelar(w) === pelar(x)); if (k < 0) { console.error(`No encontré la palabra "${x}" en: ${t.texto}`); process.exit(2); } return Math.max(0, 0.15 + t._voz[3][k] - antes); };
     for (const f of t.fotos || []) if (f.en) f.en = f.en.map((x) => { const q = seg(x, 0.1); return q == null ? x : q / t.duracion; });
     if (typeof t.luego?.en === "string") t.luego.en = seg(t.luego.en, 0.1) / t.duracion;
-    for (const a of t.anios || []) { const q = seg(a.en, 0.05); if (q != null) a.en = q; }
+    for (const a of [...(t.anios || []), ...(t.chequeo?.filas || []), ...(t.chequeo?.fin ? [t.chequeo.fin] : []), ...(t.comparativa?.filas || [])]) { const q = seg(a.en, 0.05); if (q != null) a.en = q; }
   }
   segmentosVoz = voz;
 }
@@ -130,6 +130,13 @@ ep.tomas.forEach((t, i) => {
   ws.forEach((w, k) => { const d = ((b - a) * pesos[k]) / suma; ep.palabras.push({ w, t0: c, t1: c + d, toma: i }); c += d; });
 });
 const DURACION = reloj;
+
+for (const t of ep.tomas) { // sin voz grabada, las anclas de palabra se calculan con el tiempo estimado
+  const ps = ep.palabras.filter((p) => ep.tomas[p.toma] === t), pel = (w) => String(w).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, ""), en = (x) => (ps.find((p) => pel(p.w) === pel(x))?.t0 ?? t.inicio + 0.3) - t.inicio;
+  for (const f of t.fotos || []) if (f.en) f.en = f.en.map((x) => (typeof x === "string" ? en(x) / t.duracion : x));
+  if (typeof t.luego?.en === "string") t.luego.en = en(t.luego.en) / t.duracion;
+  for (const a of [...(t.anios || []), ...(t.chequeo?.filas || []), ...(t.chequeo?.fin ? [t.chequeo.fin] : []), ...(t.comparativa?.filas || [])]) if (typeof a.en === "string") a.en = en(a.en);
+}
 
 // ---------- guion, subtítulos y descripción ----------
 const tc = (s) => { const m = Math.floor(s / 60), x = s - m * 60; return `${m}:${x.toFixed(1).padStart(4, "0")}`; };

@@ -135,6 +135,16 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     .cifra { position:absolute; left:6.5%; right:6.5%; top:${vertical ? 9 : 8}%; color:#f3f1ec; text-shadow:0 2px 26px rgba(0,0,0,.55); }
     .cifra-n { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*26); line-height:.86; letter-spacing:-.03em; }
     .cifra-n small { font-size:.3em; margin-left:.14em; color:var(--acento); letter-spacing:0; text-shadow:none; }
+    .chq { position:absolute; left:6.5%; right:6.5%; top:${vertical ? 8.5 : 8}%; color:#f3f1ec; font-family:"JetBrains Mono", monospace; }
+    .chq h4 { margin:0 0 calc(var(--u)*2.2); font-weight:500; font-size:calc(var(--u)*2.5); letter-spacing:.18em; text-transform:uppercase; color:var(--acento); }
+    .chq-f { display:flex; align-items:center; gap:calc(var(--u)*2.4); padding:calc(var(--u)*1.7) 0; border-top:1px solid rgba(255,255,255,.16); font-family:Inter, sans-serif; font-size:calc(var(--u)*4.3); text-shadow:0 2px 18px rgba(0,0,0,.6); }
+    .chq-f i { width:calc(var(--u)*4.4); height:calc(var(--u)*4.4); border-radius:50%; background:var(--acento); flex:none; position:relative; }
+    .chq-f i::after { content:""; position:absolute; left:33%; top:18%; width:22%; height:44%; border:solid #0b0c0e; border-width:0 calc(var(--u)*.55) calc(var(--u)*.55) 0; transform:rotate(42deg); }
+    .chq-fin { display:inline-block; margin-top:calc(var(--u)*2.2); padding:calc(var(--u)*1.3) calc(var(--u)*2.6); border-radius:99px; background:var(--acento); color:#0b0c0e; font-weight:500; font-size:calc(var(--u)*3); letter-spacing:.1em; text-transform:uppercase; }
+    .cmpb { position:absolute; left:6.5%; right:6.5%; top:${vertical ? 8.5 : 8}%; color:#f3f1ec; }
+    .cmpb h4 { margin:0 0 calc(var(--u)*2.4); font:500 calc(var(--u)*2.5) "JetBrains Mono", monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--acento); }
+    .cmpb-f { margin-bottom:calc(var(--u)*3); } .cmpb-t { display:flex; justify-content:space-between; align-items:baseline; font:400 calc(var(--u)*3.7) Inter, sans-serif; margin-bottom:calc(var(--u)*1.1); text-shadow:0 2px 18px rgba(0,0,0,.6); }
+    .cmpb-t b { font:400 calc(var(--u)*8) "Instrument Serif", serif; line-height:.9; } .cmpb-r { height:calc(var(--u)*2.2); border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; } .cmpb-r div { height:100%; width:0; border-radius:99px; background:#d9d7d0; } .cmpb-f.dest b { color:var(--acento); } .cmpb-f.dest .cmpb-r div { background:var(--acento); }
     .cifra-t { margin-top:calc(var(--u)*1.6); font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.5); letter-spacing:.14em; text-transform:uppercase; }
     .anios { position:absolute; left:6.5%; right:6.5%; top:${vertical ? 9 : 8}%; display:flex; justify-content:space-between; color:#f3f1ec; text-shadow:0 2px 22px rgba(0,0,0,.6); }
     .anio { font-family:"Instrument Serif", serif; font-size:calc(var(--u)*14.5); line-height:.95; } .anio div { font-family:"JetBrains Mono", monospace; font-size:calc(var(--u)*2.2); letter-spacing:.16em; text-transform:uppercase; color:var(--acento); margin-top:calc(var(--u)*1); }
@@ -160,9 +170,12 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     if (toma.tipo === "cita") {
       html += `<div class="cita"><div class="cita-txt" data-a=".1">${esc(toma.cita)}</div><div class="cita-autor" data-a=".6">${esc(toma.autor || "")}</div>${toma.rol ? `<div class="cita-rol" data-a=".8">${esc(toma.rol)}</div>` : ""}</div>`;
     }
-    if (["pista", "lugar"].includes(toma.tipo) && (toma.titulo || toma.cifra || toma.anios)) html = `<div class="velo"></div>` + html;
+    if (["pista", "lugar"].includes(toma.tipo) && (toma.titulo || toma.cifra || toma.anios || toma.chequeo || toma.comparativa)) html = `<div class="velo"></div>` + html;
     if (toma.fotos) html += toma.fotos.map((f, k) => `<div class="real" data-real="${k}"><div class="real-fondo"></div><div class="real-vent"><img src="${esc(ep.base + f.src)}"><div class="real-luz"></div></div>${f.pie ? `<div class="real-pie">${esc(f.pie)}</div>` : ""}<div class="real-cred">${esc(f.credito || "")}</div></div>`).join("");
     if (toma.cifra) html += `<div class="cifra"><div class="cifra-n" data-golpe=".1"><span data-cifra="${esc(toma.cifra.valor)}">${esc(toma.cifra.valor)}</span><small>${esc(toma.cifra.unidad || "")}</small></div>${toma.cifra.etiqueta ? `<div class="cifra-t" data-a=".45">${esc(toma.cifra.etiqueta)}</div>` : ""}</div>`;
+    // lista que se va palomeando con la voz, y barras que comparan dos valores
+    if (toma.chequeo) html += `<div class="chq"><h4 data-a=".1">${esc(toma.chequeo.titulo)}</h4>${toma.chequeo.filas.map((f) => `<div class="chq-f" data-a="${f.en ?? 0.4}"><i></i>${esc(f.t)}</div>`).join("")}${toma.chequeo.fin ? `<div class="chq-fin" data-golpe="${toma.chequeo.fin.en}">${esc(toma.chequeo.fin.t)}</div>` : ""}</div>`;
+    if (toma.comparativa) { const mx = Math.max(...toma.comparativa.filas.map((f) => f.v)); html += `<div class="cmpb"><h4 data-a=".1">${esc(toma.comparativa.titulo)}</h4>${toma.comparativa.filas.map((f) => `<div class="cmpb-f ${f.destacar ? "dest" : ""}" data-a="${f.en ?? 0.3}"><div class="cmpb-t"><span>${esc(f.t)}</span><b>${esc(f.valor)}</b></div><div class="cmpb-r"><div data-barra="${f.v / mx}" data-d="${f.en ?? 0.3}"></div></div></div>`).join("")}</div>`; }
     if (toma.anios) html += `<div class="anios">${toma.anios.map((a, k) => `<div class="anio" data-golpe="${a.en ?? 0.3 + k * 0.6}"><span class="sello"></span>${esc(a.n)}<div>${esc(a.t || "")}</div></div>`).join("")}</div>`;
     if (toma.tipo === "cronologia") {
       const ev = toma.eventos || [], paso = Math.max(0.35, (toma.duracion - 1) / Math.max(1, ev.length));

@@ -430,8 +430,8 @@
         1.0,
         0.5
       ],
-      "texto": "¿Tú le volverías a comprar un diésel a Volkswagen?",
-      "decir": "¿Tú le volverías a comprar un diésel a Volksvaguen?"
+      "texto": "¿Tú volverías a comprar un Volkswagen diésel?",
+      "decir": "¿Tú, volverías a comprar un Volksvaguen diésel?"
     },
     {
       "tipo": "cierre",

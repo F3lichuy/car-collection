@@ -68,7 +68,7 @@ Buscado el 24 dic 2026: no hay un GTAm clásico gratis y descargable en Sketchfa
 
 ## Volkswagen Jetta Mk5 (episodio Dieselgate)
 
-`models/jetta-mk5-tdi.glb` y `-lejos.glb` salen de `modelos/detallar_jetta.py`: carrocería "2006 volkswagen Jetta MK5" de Plate Models (CC BY 4.0,
+`models/jetta-tdi.glb` y `-cerca.glb` salen de `modelos/pulir_jetta.py`: "Volkswagen jetta 2.0 TDI" de giuffridamassimino (Sketchfab, CC BY 4.0), sin las líneas de malla ni piezas dobles y con materiales reales. `models/jetta-mk5-lejos.glb` (solo los coches del fondo) sale de `modelos/detallar_jetta.py`: carrocería "2006 volkswagen Jetta MK5" de Plate Models (CC BY 4.0,
 https://sketchfab.com/3d-models/2006-volkswagen-jetta-mk5-8258b891284346b78b626750f33a0fe1) y rin "Volkswagen wheel rim" de Yannick Deharo (CC BY-SA 4.0,
 https://sketchfab.com/3d-models/volkswagen-wheel-rim-high-poly-b467071317064309a84d1cf763ece788; pide que le avisen si se usa). El archivo combinado se comparte como CC BY-SA 4.0.
 Líneas de puertas, manijas, llantas, interior y medidas entre ejes son nuestras.

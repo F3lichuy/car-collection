@@ -16,7 +16,7 @@
   "palabrasPorSegundo": 3.05,
   "coches": {
     "jetta": {
-      "modelo": "../../models/jetta-mk5-tdi.glb",
+      "modelo": "../../models/jetta-tdi.glb",
       "largo": 4.55,
       "color": "#1c2f4a",
       "metalico": 0.6,
@@ -25,8 +25,8 @@
     }
   },
   "creditosFotos": [
-    "Modelo 3D: \"2006 Volkswagen Jetta MK5\" por Plate Models (CC BY 4.0) https://sketchfab.com/3d-models/2006-volkswagen-jetta-mk5-8258b891284346b78b626750f33a0fe1 · detallado para este video",
-    "Rines: \"Volkswagen wheel rim\" por Yannick Deharo (CC BY-SA 4.0) https://sketchfab.com/3d-models/volkswagen-wheel-rim-high-poly-b467071317064309a84d1cf763ece788",
+    "Jetta: \"Volkswagen jetta 2.0 TDI\" de giuffridamassimino (Sketchfab, CC BY 4.0), con materiales nuevos",
+    "Coches del fondo: \"2006 volkswagen Jetta MK5\" de Plate Models (Sketchfab, CC BY 4.0), modificado",
     "Escenarios: panorámicas de Poly Haven (CC0)"
   ],
   "fuentes": [

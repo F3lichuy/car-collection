@@ -65,3 +65,10 @@ Las de Wikimedia de la tabla de arriba no se han podido bajar desde aquí (lími
 
 `"ancho": {"frente": 0.085, "atras": 0.1}` en un coche del episodio abulta la carrocería alrededor de las ruedas y ensancha las llantas (metros por lado; `motor/ensanchar.js`).
 Buscado el 24 dic 2026: no hay un GTAm clásico gratis y descargable en Sketchfab. El de V3D-TECH (GTAm 1750, 1970) es el correcto, pero no permite descarga.
+
+## Volkswagen Jetta Mk5 (episodio Dieselgate)
+
+`models/jetta-mk5-tdi.glb` y `-lejos.glb` salen de `modelos/detallar_jetta.py`: carrocería "2006 volkswagen Jetta MK5" de Plate Models (CC BY 4.0,
+https://sketchfab.com/3d-models/2006-volkswagen-jetta-mk5-8258b891284346b78b626750f33a0fe1) y rin "Volkswagen wheel rim" de Yannick Deharo (CC BY-SA 4.0,
+https://sketchfab.com/3d-models/volkswagen-wheel-rim-high-poly-b467071317064309a84d1cf763ece788; pide que le avisen si se usa). El archivo combinado se comparte como CC BY-SA 4.0.
+Líneas de puertas, manijas, llantas, interior y medidas entre ejes son nuestras.

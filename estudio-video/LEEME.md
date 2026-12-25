@@ -5,6 +5,22 @@ el coche girando, tomas en pista, datos animados y subtítulos palabra por palab
 Cada episodio es **un archivo JSON con el guion**. El sistema lo convierte en video vertical
 (Reels / TikTok) u horizontal (YouTube) sin tocar código.
 
+## De un jalón (con la voz de la serie)
+
+`./episodio.sh episodios/mi-episodio.json` graba la voz (narrador A2), la revisa contra el guion, sincroniza palabra por palabra,
+hace la música, dibuja el video, lo comprime y lo revisa. Si se corta, vuelve a correrlo: sigue donde iba.
+
+- En cada toma, `texto` es lo que sale en pantalla y `decir` (opcional) cómo se pronuncia: `"2600"` → `"dos mil seiscientos"`.
+- Fotos y segundos planos se anclan a palabras de la voz: `"en": ["2600", "Esta"]`, `"luego": {"en": "cómo", ...}`.
+- `"banda": {"carreras": 14, "calma": 25}`: en qué toma sube y en cuál baja la música.
+- Escribe frases corridas: un punto a media idea se oye como pausa.
+
+## Lugares
+
+`"tipo": "lugar"` con `lugar`: **fotos reales** palermo, plaza, roma, liguria, venecia, colonia, california, estacionamiento, estadio, patio,
+laboratorio, taller, hangar, circuito-*; **sets en 3D** (`motor/sets.js`) rodillos, terreno, fabrica60, carreras60.
+`"tipo": "pista"` con `fondo`: circuito-* (carreras) o carretera-seca / carretera-campo (coche de calle, camino de dos carriles).
+
 ## Cómo se hace un episodio
 
 1. **Consigue el modelo 3D** (`.glb`) y ponlo en `models/` del repo.

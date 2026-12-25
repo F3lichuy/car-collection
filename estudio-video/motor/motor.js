@@ -7,6 +7,7 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, lerp, suave, suaveLargo } from "./mundos.js";
+import { SETS } from "./sets.js";
 import { crearLugar, crearCarretera, crearRevelado } from "./lugares.js";
 import { crearCapas } from "./capas.js";
 
@@ -60,6 +61,9 @@ async function cargarCoche(id, def) {
   });
   envoltura.updateMatrixWorld(true);
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
+  envoltura.traverse((o) => { // vidrio entintado (detallar_jetta.py): refleja menos el cielo
+    if (o.isMesh && o.material?.name === "glass_dark") o.material = new THREE.MeshPhysicalMaterial({ name: "glass_dark", color: "#06080a", roughness: 0.05, metalness: 0, specularIntensity: 0.3, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+  });
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
   if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta, def.rinCepillado);
   if (def.parrilla) taparParrilla(envoltura, def.parrilla);
@@ -353,7 +357,7 @@ window.__preparar = async (datos) => {
   for (const t of ep.tomas) if (t.luego) { const en = t.luego.en ?? 0.5; t.sub = { ...t.luego, inicio: t.inicio + en * t.duracion, duracion: (1 - en) * t.duracion }; }
   for (const t of ep.tomas.flatMap((x) => (x.sub ? [x, x.sub] : [x]))) {
     if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= await crearCarretera(renderer, t.fondo); }
-    if (t.tipo === "lugar") { t.sitio = t.lugar + (t.hacia ?? ""); lugares[t.sitio] ??= await crearLugar(renderer, t.lugar, t.hacia); }
+    if (t.tipo === "lugar") { t.sitio = t.lugar + (t.hacia ?? ""); lugares[t.sitio] ??= SETS[t.lugar] ? await SETS[t.lugar](renderer, ep) : await crearLugar(renderer, t.lugar, t.hacia); }
   }
 
   capas = crearCapas(document.getElementById("capas"), ep, { W, H, vertical });
@@ -389,7 +393,7 @@ function posar(toma, tl, i) {
     mundo = lugares[toma.sitio];
     const r = recorrido(toma, tl, p);
     cocheEnPista.position.set(r.x, 0, r.z); cocheEnPista.rotation.y = r.rumbo;
-    rodar(cocheEnPista, r.metros);
+    rodar(cocheEnPista, r.metros); mundo.alMover?.(tl, r.metros);
     postura(cocheEnPista, r);
     mundo.seguirSol(cocheEnPista.position);
     cam = camaraLugar(toma, p, tl, infoToma, r);
@@ -444,6 +448,7 @@ function recorrido(toma, tl, p) {
     const f = salidaSuave(Math.min(1, tl / (toma.duracion * 0.7))), d = (1 - f) * (toma.desde ?? 9);
     return { x: x0 - Math.sin(giro) * d, z: z0 - Math.cos(giro) * d, rumbo: giro, metros: -d, cabeceo: 0.012 * Math.sin(Math.min(1, tl / (toma.duracion * 0.7)) * Math.PI) };
   }
+  if (toma.mueve === "rodillos") return { x: x0, z: z0, rumbo: giro, metros: v * tl, cabeceo: onda(tl, 9, 15, 22) * 0.0012, ladeo: onda(tl, 8, 13, 21) * 0.001 }; // rueda sin avanzar
   return { x: x0, z: z0, rumbo: giro, metros: 0 };
 }
 

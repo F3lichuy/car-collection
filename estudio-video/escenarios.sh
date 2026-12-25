@@ -14,6 +14,17 @@ palermo quattro_canti
 venecia venetian_crossroads
 taller auto_service
 hangar small_hangar_01
+laboratorio autoshop_01
+estacionamiento mall_parking_lot
+estadio stadium_exterior
+colonia suburban_parking_area
+california lot_02
+patio derelict_airfield_01
+carretera-seca goegap_road
+carretera-campo rural_asphalt_road
+liguria cloudy_cliffside_road
+roma piazza_martin_lutero
+plaza palermo_square
 L
 rm -f escenarios/.tmp.jpg
 T=$B/Textures/jpg/2k

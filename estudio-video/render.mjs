@@ -79,14 +79,15 @@ for (const t of ep.tomas) {
   t.duracion = Math.max(t.duracion || 0, t._durTexto, t.texto ? 0 : 2.5);
 }
 
-let segmentosVoz = null;
+let segmentosVoz = null, vozCorrida = false;
 if (opt.voz) {
   const voz = path.resolve(opt.voz);
   const total = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voz]).toString());
   // si la voz la armó audio/montar_voz.py, ya trae el tramo exacto de cada toma; si no, se parte por silencios
   const tramos = voz + ".tramos.json";
   let segs = [];
-  if (fs.existsSync(tramos)) segs = JSON.parse(fs.readFileSync(tramos, "utf8"));
+  let corrida = false;
+  if (fs.existsSync(tramos)) { const j = JSON.parse(fs.readFileSync(tramos, "utf8")); corrida = !!j.corrida; segs = j.tramos || j; }
   else {
     const err = spawnSync("ffmpeg", ["-hide_banner", "-i", voz, "-af", `silencedetect=noise=${opt.ruido || "-35dB"}:d=${opt.silencio}`, "-f", "null", "-"]).stderr.toString();
     const sil = [...err.matchAll(/silence_(start|end): ([\d.]+)/g)].map((m) => [m[1], Number(m[2])]);
@@ -102,6 +103,17 @@ if (opt.voz) {
     process.exit(2);
   }
   conTexto.forEach((t, i) => { t._voz = segs[i]; t.duracion = Math.max(t.duracionMinima || 0, segs[i][1] - segs[i][0] + 0.45 + (t.pausa || 0)); });
+  // narración corrida (audio/narrador.py): las tomas cambian donde empieza cada frase y la voz suena sin cortes
+  if (corrida) conTexto.forEach((t, i) => { if (segs[i + 1]) t.duracion = segs[i + 1][0] - segs[i][0] + (t.pausa || 0); });
+  vozCorrida = corrida && conTexto.every((t, i) => t === ep.tomas[i] && !t.pausa);
+  // "en" con palabras: fotos, anios y luego pueden empezar en una palabra de la voz (p. ej. "en": ["2600", "Esta"])
+  const pelar = (w) => String(w).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  for (const t of conTexto) {
+    const seg = (x, antes) => { if (typeof x !== "string") return null; const k = palabrasDe(t.texto).findIndex((w) => pelar(w) === pelar(x)); if (k < 0) { console.error(`No encontré la palabra "${x}" en: ${t.texto}`); process.exit(2); } return Math.max(0, 0.15 + t._voz[3][k] - antes); };
+    for (const f of t.fotos || []) if (f.en) f.en = f.en.map((x) => { const q = seg(x, 0.1); return q == null ? x : q / t.duracion; });
+    if (typeof t.luego?.en === "string") t.luego.en = seg(t.luego.en, 0.1) / t.duracion;
+    for (const a of t.anios || []) { const q = seg(a.en, 0.05); if (q != null) a.en = q; }
+  }
   segmentosVoz = voz;
 }
 
@@ -246,7 +258,8 @@ const final = path.join(SALIDA, `${nombre}-${sufijo}${opt.toma ? "-toma" + opt.t
 const entradas = ["-i", mudo], filtros = []; let mezcla = [];
 if (segmentosVoz && !opt.toma) {
   entradas.push("-i", segmentosVoz);
-  ep.tomas.filter((t) => t._voz).forEach((t, k) => {
+  if (vozCorrida) { const d = 0.15 - ep.tomas[0]._voz[0]; filtros.push(d >= 0 ? `[1:a]adelay=${Math.round(d * 1000)}:all=1[v0]` : `[1:a]atrim=start=${-d},asetpts=PTS-STARTPTS[v0]`); mezcla.push("[v0]"); }
+  else ep.tomas.filter((t) => t._voz).forEach((t, k) => {
     const ms = Math.round((t.inicio + 0.15) * 1000);
     filtros.push(`[1:a]atrim=start=${t._voz[0]}:end=${t._voz[1]},asetpts=PTS-STARTPTS,adelay=${ms}|${ms}[v${k}]`);
     mezcla.push(`[v${k}]`);

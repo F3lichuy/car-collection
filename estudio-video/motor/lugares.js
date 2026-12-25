@@ -14,6 +14,17 @@ export const LUGARES = {
   "palermo":            { fondo: 0.25, sol: null, luz: 1.6, color: "#ffffff", amb: 0.85, gan: 1.05, alto: 1.7, radio: 34 },
   "venecia":            { fondo: 0.8, sol: null, luz: 2.6, color: "#ffe9cc", amb: 1.7, gan: 1.15, alto: 1.7, radio: 34 },
   "taller":             { fondo: 0.35, sol: null, luz: 1.2, color: "#fff0dd", amb: 1.7, gan: 1.05, alto: 1.7, radio: 16 },
+  "laboratorio":        { fondo: 0.53, sol: null, luz: 1.8, color: "#f4f8ff", amb: 1.1, gan: 0.95, alto: 1.7, radio: 24 },
+  "estacionamiento":    { fondo: 0.1, sol: [0.6, 0.37], luz: 3.4, color: "#fff0dc", amb: 1.0, gan: 1.0, alto: 1.7, radio: 70 },
+  "estadio":            { fondo: 0.383, sol: null, luz: 1.8, color: "#ffffff", amb: 1.0, gan: 0.95, alto: 1.7, radio: 60 },
+  "colonia":            { fondo: 0.6, sol: null, luz: 1.6, color: "#fff2e6", amb: 0.95, gan: 1.0, alto: 1.7, radio: 34 },
+  "california":         { fondo: 0.76, sol: null, luz: 1.6, color: "#ffe9e0", amb: 1.0, gan: 1.05, alto: 1.7, radio: 50 },
+  "patio":              { fondo: 0.5, sol: [0.6, 0.38], luz: 3.6, color: "#fff4e2", amb: 1.0, gan: 1.0, alto: 1.7, radio: 70 },
+  "carretera-seca":     { fondo: 0.13, sol: [0.6, 0.41], luz: 3.4, color: "#ffe2b8", amb: 1.0, gan: 1.15, alto: 1.7, radio: 70, via: "calle" }, // camino abierto, tipo California
+  "carretera-campo":    { fondo: 0.47, sol: [0.6, 0.244], luz: 3.8, color: "#fff6e6", amb: 0.95, gan: 1.0, alto: 1.7, radio: 70, via: "calle", verde: true },
+  "liguria":            { fondo: 0.62, sol: null, luz: 1.8, color: "#ffffff", amb: 0.95, gan: 1.0, alto: 1.7, radio: 40 },
+  "roma":               { fondo: 0.33, sol: [0.6, 0.37], luz: 2.6, color: "#ffe8c4", amb: 0.95, gan: 1.05, alto: 1.7, radio: 45 },
+  "plaza":              { fondo: 0.6, sol: null, luz: 2.2, color: "#fff6ea", amb: 0.9, gan: 1.0, alto: 1.7, radio: 60 },
   "hangar":             { fondo: 0.7, sol: null, luz: 1.8, color: "#fff4e6", amb: 0.85, gan: 0.72, alto: 1.7, radio: 24 },
 };
 
@@ -86,15 +97,15 @@ export async function crearCarretera(renderer, id) {
   escena.environment = luz; escena.environmentIntensity = def.amb;
   const sol = luzSol(def); escena.add(sol, sol.target);
 
-  const u = { s: { value: 0 }, k: { value: 0 }, tPasto: { value: pasto }, tRuido: { value: texRuido() } };
+  const u = { s: { value: 0 }, k: { value: 0 }, uVia: { value: def.via === "calle" ? 1 : 0 }, uSeco: { value: def.verde ? 0 : 1 }, tPasto: { value: pasto }, tRuido: { value: texRuido() } };
   const mat = new THREE.MeshStandardMaterial({ map: asf, normalMap: asfN, roughness: 0.82, metalness: 0, transparent: true });
   mat.normalScale.set(0.7, 0.7);
   mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { uS: u.s, uK: u.k, tPasto: u.tPasto, tRuido: u.tRuido });
+    Object.assign(sh.uniforms, { uS: u.s, uK: u.k, uVia: u.uVia, uSeco: u.uSeco, tPasto: u.tPasto, tRuido: u.tRuido });
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uK; varying vec2 vC;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvC = vec2(position.x, -position.y); transformed.x += uK * position.y * position.y * 0.5;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-      uniform float uS; uniform sampler2D tPasto; varying vec2 vC;
+      uniform float uS, uVia, uSeco; uniform sampler2D tPasto; varying vec2 vC;
       uniform sampler2D tRuido; float ruido(vec2 p){ return texture2D(tRuido, (p + 0.5) / 256.0).r; }`)
       .replace("#include <map_fragment>", `
       vec2 w = vec2(vC.x, vC.y + uS); float ax = abs(w.x);
@@ -110,6 +121,15 @@ export async function crearCarretera(renderer, id) {
       a = mix(a, piano, smoothstep(6.0 - g, 6.0 + g, ax));
       vec3 p = texture2D(tPasto, w / 5.0).rgb * vec3(0.55, 0.72, 0.32) * (0.65 + 0.7 * ruido(w * vec2(0.12, 0.09)));
       a = mix(a, p, smoothstep(6.95, 7.1, ax + 0.12 * ruido(w * 3.0)));
+      if (uVia > 0.5) { // camino de dos carriles: el coche va por el derecho (−x a su derecha)
+        a = texture2D(map, w / 4.0).rgb * 0.42 * (0.84 + 0.32 * ruido(w * vec2(0.5, 0.06)));
+        float hu = exp(-pow((ax - 0.78) / 0.3, 2.0)) + exp(-pow((abs(w.x - 3.75) - 0.78) / 0.3, 2.0)); a *= 1.0 - 0.2 * clamp(hu, 0.0, 1.0);
+        float ama = 1.0 - smoothstep(0.055 - g * 0.5, 0.055 + g, abs(abs(w.x - 1.88) - 0.13)); a = mix(a, vec3(0.72, 0.43, 0.05) * gasto, ama * 0.9);
+        float bla = 1.0 - smoothstep(0.06 - g * 0.5, 0.06 + g, min(abs(w.x + 1.9), abs(w.x - 5.65))); a = mix(a, vec3(0.72) * gasto, bla * 0.85);
+        float orilla = smoothstep(4.55, 4.85, abs(w.x - 1.88) + 0.35 * ruido(w * 1.6));
+        vec3 tie = mix(p, vec3(0.30, 0.21, 0.115) * (0.6 + 0.8 * ruido(w * 2.3)) * (0.75 + 0.5 * ruido(w * vec2(0.2, 0.13))), uSeco * (0.72 + 0.28 * ruido(w * 0.31)));
+        a = mix(a, tie, orilla);
+      }
       diffuseColor.rgb = a;
       diffuseColor.a = 1.0 - smoothstep(90.0, 165.0, length(vC));`)
       .replace("#include <normal_fragment_maps>", `
@@ -125,10 +145,10 @@ export async function crearCarretera(renderer, id) {
   const perfil = new THREE.Shape(); [[0, 0], [0.05, 0.06], [0, 0.12], [0, 0.18], [0.05, 0.24], [0, 0.3], [-0.03, 0.3], [-0.03, 0]].forEach(([x, y], i) => i ? perfil.lineTo(x, y) : perfil.moveTo(x, y));
   const riel = new THREE.ExtrudeGeometry(perfil, { depth: PASO + 0.05, bevelEnabled: false }).translate(0, 0, -PASO / 2);
   const rieles = new THREE.InstancedMesh(riel, metal, N * 4), postes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.95, 0.14).translate(0, 0.47, 0), metal, N * 2);
-  rieles.frustumCulled = postes.frustumCulled = false; escena.add(rieles, postes);
+  rieles.frustumCulled = postes.frustumCulled = false; escena.add(rieles, postes); if (def.via === "calle") rieles.visible = postes.visible = false;
   const tab = document.createElement("canvas"); tab.width = 256; tab.height = 128;
   const pint = (txt) => { const c = tab.cloneNode(), g = c.getContext("2d"); g.fillStyle = "#f3f1ea"; g.fillRect(0, 0, 256, 128); g.fillStyle = "#b3161c"; g.fillRect(0, 0, 256, 14); g.fillRect(0, 114, 256, 14); g.fillStyle = "#16171a"; g.font = "600 84px Inter"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 128, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const tableros = ["150", "100", "50"].map((x) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.7, 0.05), new THREE.MeshStandardMaterial({ map: pint(x), roughness: 0.6 })); m.castShadow = false; escena.add(m); return m; });
+  const tableros = ["150", "100", "50"].map((x) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.7, 0.05), new THREE.MeshStandardMaterial({ map: pint(x), roughness: 0.6 })); m.castShadow = false; m.visible = def.via !== "calle"; escena.add(m); return m; });
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), uno = new THREE.Vector3(1, 1, 1), esp = new THREE.Vector3(-1, 1, 1), p = new THREE.Vector3();
   const coches = new THREE.Group(); escena.add(coches);
   const giro0 = giroPara(def.fondo);

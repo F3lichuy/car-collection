@@ -1,0 +1,489 @@
+{
+  "titulo": "Alfa Romeo Giulia Sprint GT · El escalón",
+  "tema": "taller",
+  "acento": "#e8b04a",
+  "marca": "Bespoke Icons",
+  "descripcion": "Parece un error de fábrica, pero lo dibujó Giugiaro a los 25 años. El diseño del Giulia Sprint GT, y por qué hoy todos buscan el que tiene escalón. 🍀",
+  "hashtags": [
+    "#alfaromeo",
+    "#giulia",
+    "#scalino",
+    "#giugiaro",
+    "#bertone",
+    "#cardesign",
+    "#bespokeicons"
+  ],
+  "palabrasPorSegundo": 2.5,
+  "coches": {
+    "sprint": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 1,
+      "largo": 4.08,
+      "color": "#8a0d10",
+      "metalico": 0.15,
+      "aspereza": 0.3,
+      "parrilla": [
+        [
+          0,
+          0.314,
+          0.545,
+          0.99,
+          0.185
+        ],
+        [
+          -0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ],
+        [
+          0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ]
+      ]
+    },
+    "abierto": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 2,
+      "girar": 180,
+      "largo": 4.08,
+      "color": "#8a0d10",
+      "metalico": 0.15,
+      "aspereza": 0.3,
+      "parrilla": [
+        [
+          -0.032,
+          0.323,
+          0.445,
+          0.96,
+          0.18
+        ]
+      ]
+    },
+    "gta": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 1,
+      "largo": 4.08,
+      "parrilla": [
+        [
+          0,
+          0.314,
+          0.545,
+          0.99,
+          0.185
+        ],
+        [
+          -0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ],
+        [
+          0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ]
+      ]
+    },
+    "gtam": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 1,
+      "largo": 4.08,
+      "color": "#a30d12",
+      "metalico": 0.15,
+      "aspereza": 0.3,
+      "ancho": {
+        "frente": 0.085,
+        "atras": 0.1
+      },
+      "siempreAncho": true,
+      "faros4": {
+        "x": 0.566,
+        "y": 0.636,
+        "z": 1.86,
+        "r": 0.118,
+        "adentro": 0.222
+      },
+      "parrilla": [
+        [
+          0,
+          0.314,
+          0.545,
+          0.99,
+          0.185
+        ],
+        [
+          -0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ],
+        [
+          0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ]
+      ],
+      "rines": "#ffe09a",
+      "rinCepillado": true
+    }
+  },
+  "fotosReales": {
+    "museo-coupes": {
+      "titulo": "Alfa GT junior and Giulia GTA",
+      "autor": "35mmMan",
+      "licencia": "CC BY 2.0",
+      "pagina": "https://www.flickr.com/photo.gne?id=47047986681"
+    },
+    "sprint-rojo": {
+      "titulo": "BYT273B Alfa Romeo Giulia Sprint GT",
+      "autor": "Steve Knight",
+      "licencia": "CC BY 2.0",
+      "pagina": "https://www.flickr.com/photo.gne?id=53971926198"
+    }
+  },
+  "creditosFotos": [
+    "Escenarios: panorámicas de Poly Haven (CC0)"
+  ],
+  "tomas": [
+    {
+      "tipo": "estudio",
+      "camara": "detalle",
+      "punto": "frente",
+      "entrada": "negro",
+      "subtitulo": "Alfa Romeo · 1963",
+      "titulo": "Giulia | *Sprint GT*",
+      "texto": "Este coche parece tener un error de fábrica."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "detalle",
+      "punto": "escalon",
+      "fotos": [
+        {
+          "src": "fotos/sprint-rojo.jpg",
+          "en": [
+            "deja",
+            1
+          ],
+          "de": [
+            0.12,
+            0.42
+          ],
+          "a": [
+            0.2,
+            0.46
+          ],
+          "z": [
+            1.5,
+            1.75
+          ]
+        }
+      ],
+      "texto": "Fíjate en el cofre: no llega hasta la nariz, deja un escalón."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "alejamiento",
+      "texto": "Pero no es un error. Lo hicieron a propósito."
+    },
+    {
+      "tipo": "boceto",
+      "distancia": 1.12,
+      "giro": 34,
+      "angulo": 60,
+      "plano": "Giorgetto Giugiaro · Bertone",
+      "texto": "Lo dibujó Giorgetto Giugiaro, en Bertone. Cuando el coche salió, él tenía apenas 25 años.",
+      "decir": "Lo dibujó Giorgetto Giugiaro, en Bertone. Cuando el coche salió, él tenía apenas veinticinco años.",
+      "tema": true
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "plaza",
+      "x": 0.2,
+      "z": 5.6,
+      "giroCoche": 148,
+      "de": [
+        -1.0,
+        1.2,
+        0.2
+      ],
+      "a": [
+        0.5,
+        1.0,
+        0.7
+      ],
+      "texto": "Años después haría el Golf y el DeLorean.",
+      "decir": "Años después haría el Golf y el Delorian."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "orbita",
+      "texto": "Lo bonito de este diseño es lo que no tiene. Casi no hay adornos.",
+      "tema": true
+    },
+    {
+      "tipo": "estudio",
+      "camara": "detalle",
+      "punto": "perfil",
+      "texto": "Una sola línea recorre todo el costado, desde los faros hasta la cola."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "liguria",
+      "x": 0.1,
+      "z": 5.4,
+      "giroCoche": 28,
+      "de": [
+        -1.0,
+        1.1,
+        0.1
+      ],
+      "a": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "texto": "El techo es delgado, con mucho vidrio, para que la cabina se vea ligera."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "faros",
+      "luego": {
+        "tipo": "estudio",
+        "camara": "frente",
+        "en": "escudo"
+      },
+      "texto": "Y al frente, dos faros redondos y el escudo de Alfa Romeo en el centro. Nada más."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "liguria",
+      "coche": "abierto",
+      "x": 0,
+      "z": 5.8,
+      "giroCoche": 150,
+      "de": [
+        -1.4,
+        1.5,
+        0
+      ],
+      "a": [
+        1.2,
+        1.2,
+        0.5
+      ],
+      "hacia": 0.75,
+      "texto": "Parece un deportivo, pero adentro caben cuatro personas."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "detalle",
+      "punto": "escalon",
+      "subtitulo": "El escalón",
+      "titulo": "*Scalino*",
+      "luego": {
+        "tipo": "lugar",
+        "lugar": "roma",
+        "x": 0.1,
+        "z": 5.4,
+        "giroCoche": 152,
+        "mueve": "llega",
+        "desde": 6,
+        "de": [
+          -0.5,
+          0.8,
+          0
+        ],
+        "a": [
+          0.3,
+          0.75,
+          0.5
+        ],
+        "hacia": 0.12,
+        "en": "Al"
+      },
+      "texto": "En Italia, a ese escalón le pusieron nombre: scalino. Al principio, a muchos no les gustó.",
+      "decir": "En Italia, a ese escalón le pusieron nombre: escalino. Al principio, a muchos no les gustó.",
+      "tema": true
+    },
+    {
+      "tipo": "estudio",
+      "camara": "descenso",
+      "fotos": [
+        {
+          "src": "fotos/museo-coupes.jpg",
+          "en": [
+            "dejó",
+            1
+          ],
+          "de": [
+            0.22,
+            0.7
+          ],
+          "a": [
+            0.3,
+            0.7
+          ],
+          "z": [
+            1.35,
+            1.2
+          ],
+          "pie": "Sin escalón y con escalón"
+        }
+      ],
+      "texto": "Años después, Alfa Romeo lo quitó y dejó el cofre liso."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "plaza",
+      "x": 0,
+      "z": 5.4,
+      "giroCoche": 150,
+      "de": [
+        -0.8,
+        0.9,
+        0
+      ],
+      "a": [
+        0.6,
+        1.0,
+        0.5
+      ],
+      "hacia": 0.42,
+      "texto": "Y hoy, los que todavía lo tienen son de los más buscados."
+    },
+    {
+      "tipo": "pista",
+      "camara": "persecucion",
+      "cielo": "dia",
+      "velocidad": 150,
+      "radio": 160,
+      "coche": "gta",
+      "luego": {
+        "tipo": "estudio",
+        "camara": "giro360",
+        "coche": "gta",
+        "subtitulo": "1965",
+        "titulo": "Giulia | *GTA*",
+        "en": "una"
+      },
+      "texto": "Ese mismo diseño también ganó carreras. En 1965, Alfa Romeo hizo una versión más ligera: el GTA.",
+      "decir": "Ese mismo diseño también ganó carreras. En mil novecientos sesenta y cinco, Alfa Romeo hizo una versión más ligera: el ge te á.",
+      "tema": true
+    },
+    {
+      "tipo": "comparar",
+      "angulo": 30,
+      "giro": 16,
+      "miraY": 0.8,
+      "niebla": [
+        14,
+        28
+      ],
+      "coches": [
+        "sprint",
+        "gta"
+      ],
+      "etiquetas": [
+        {
+          "arriba": "Acero",
+          "valor": "Sprint GT"
+        },
+        {
+          "arriba": "Aluminio",
+          "valor": "GTA",
+          "destacar": true
+        }
+      ],
+      "texto": "Por fuera casi no cambió. El truco estaba en la lámina: en lugar de acero, era de aluminio."
+    },
+    {
+      "tipo": "pista",
+      "camara": "curva",
+      "velocidad": 95,
+      "radio": 42,
+      "tresRuedas": 0.13,
+      "muestras": 6,
+      "rumbo": 95,
+      "coche": "gta",
+      "texto": "Pesaba unos 200 kilos menos, y en las curvas levantaba una rueda.",
+      "decir": "Pesaba unos doscientos kilos menos, y en las curvas levantaba una rueda."
+    },
+    {
+      "tipo": "pista",
+      "camara": "lateral",
+      "velocidad": 150,
+      "coche": "gta",
+      "anios": [
+        {
+          "n": "1966",
+          "en": "campeón"
+        },
+        {
+          "n": "1967",
+          "en": "Europa"
+        },
+        {
+          "n": "1968",
+          "en": "tres"
+        }
+      ],
+      "texto": "Así fue campeón de Europa tres años seguidos."
+    },
+    {
+      "tipo": "boceto",
+      "distancia": 1.12,
+      "giro": 20,
+      "angulo": 40,
+      "luego": {
+        "tipo": "estudio",
+        "camara": "barrido",
+        "en": "todavía"
+      },
+      "texto": "Pasaron más de sesenta años, y a este diseño todavía no le sobra nada.",
+      "tema": true
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "circuito-salida",
+      "exposicion": 1.3,
+      "x": 0.1,
+      "z": 5.4,
+      "giroCoche": 152,
+      "de": [
+        -0.9,
+        0.8,
+        0
+      ],
+      "a": [
+        0.5,
+        0.9,
+        0.6
+      ],
+      "texto": "¿Tú le dejarías el escalón, o se lo quitarías?"
+    },
+    {
+      "tipo": "cierre",
+      "coche": "sprint",
+      "marca": "Bespoke Icons",
+      "lema": "Coches hechos a medida",
+      "salida": "negro",
+      "duracion": 3.2
+    }
+  ],
+  "banda": {
+    "carreras": 14,
+    "calma": 25
+  }
+}

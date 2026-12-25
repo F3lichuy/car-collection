@@ -130,3 +130,10 @@ Necesita Node 18+ y `ffmpeg` en el PATH.
 - Verifica cifras y fechas antes de publicar: el guion de ejemplo está escrito de memoria.
 - Fotos: solo propias, de prensa del fabricante o con licencia libre, con su crédito en `creditosFotos`.
 - Los modelos `.glb` comprimidos (meshopt o draco) funcionan tal cual.
+
+## Cómo escribir el guion (lo que funciona en Bespoke Icons)
+
+- Una sola idea por video, y que sea del diseño o del coche. Si un dato no la empuja, se quita.
+- 200–250 palabras, 90 s más o menos. Cinco o seis temas cortos.
+- Abre señalando algo que se ve en pantalla y vuelve a eso al final, con una pregunta fácil de contestar.
+- Marca cada cambio de tema con `"tema": true`: el narrador deja ahí una pausa larga.

@@ -232,6 +232,7 @@ function camaraEstudio(toma, p, info) {
       const punto = toma.punto || "frente";
       if (punto === "rueda") { mira.set(cx + info.ancho * 0.5, A * 0.25, info.largo * 0.32); pos = new THREE.Vector3(cx + info.ancho * 0.5 + 1.4 * d, A * 0.32, lerp(info.largo * 0.32 + 1.3, info.largo * 0.32 + 0.4, e)); }
       else if (punto === "trasera") { mira.set(cx, A * 0.55, -info.largo * 0.45); pos = orbital(c, 180 + lerp(-35, -10, e), info.largo * 0.85 * d, A * 0.62); }
+      else if (punto === "escalon") { const x = cx + info.ancho * lerp(0.34, 0.12, e); mira.set(x - info.ancho * 0.06, A * 0.54, info.largo * 0.44); pos = new THREE.Vector3(x + 0.62 * d, A * lerp(0.6, 0.68, e), info.largo * 0.5 + 0.95 * d); } // el borde del cofre, casi a su altura
       else if (punto === "perfil") { mira.set(cx, A * 0.5, lerp(0.3, -0.3, e) * info.largo); pos = new THREE.Vector3(cx + info.ancho * 0.5 + 1.6 * d, A * 0.55, lerp(0.42, -0.42, e) * info.largo); }
       else { mira.set(cx, A * 0.45, info.largo * 0.45); pos = orbital(c, lerp(-28, -6, e) + (toma.angulo || 0), info.largo * 0.82 * d, A * 0.6); }
       break;

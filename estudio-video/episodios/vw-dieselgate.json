@@ -88,16 +88,8 @@
       "fondo": "carretera-seca",
       "titulo": "*Dieselgate*",
       "subtitulo": "2015",
-      "texto": "En la calle podía soltar hasta 40 veces más, y esa mentira le costó a Volkswagen más de 30 mil millones de dólares.",
-      "decir": "En la calle podía soltar hasta cuarenta veces más, y esa mentira le costó a Volksvaguen más de treinta mil millones de dólares.",
-      "luego": {
-        "tipo": "pista",
-        "camara": "persecucion",
-        "velocidad": 110,
-        "radio": 160,
-        "fondo": "carretera-seca",
-        "en": "y"
-      }
+      "texto": "En la calle, podía soltar hasta 40 veces más.",
+      "decir": "En la calle, podía soltar hasta cuarenta veces más."
     },
     {
       "tipo": "lugar",
@@ -118,12 +110,8 @@
         0.5
       ],
       "texto": "A finales de los 2000, Volkswagen quería convencer a Estados Unidos de comprar diésel.",
-      "decir": "A finales de los dos mil, Volksvaguen quería convencer a Estados Unidos de comprar diésel."
-    },
-    {
-      "tipo": "estudio",
-      "camara": "giro360",
-      "texto": "Prometía uno potente, que gastara poco y que además fuera limpio."
+      "decir": "A finales de los dos mil, Volksvaguen quería convencer a Estados Unidos de comprar diésel.",
+      "tema": true
     },
     {
       "tipo": "lugar",
@@ -141,8 +129,8 @@
         0.9,
         0.8
       ],
-      "texto": "El Jetta TDI parecía justo eso: un sedán familiar para usarse todos los días.",
-      "decir": "El Yeta te de i parecía justo eso: un sedán familiar para usarse todos los días."
+      "texto": "El Jetta TDI parecía perfecto: potente, gastaba poco y, según ellos, era limpio.",
+      "decir": "El Yeta te de i parecía perfecto: potente, gastaba poco y, según ellos, era limpio."
     },
     {
       "tipo": "estudio",
@@ -157,7 +145,8 @@
       "giro": 34,
       "angulo": 60,
       "plano": "Software de control del motor",
-      "texto": "El truco estaba escondido en la computadora del motor."
+      "texto": "El truco estaba escondido en la computadora del motor.",
+      "tema": true
     },
     {
       "tipo": "lugar",
@@ -263,13 +252,14 @@
       ],
       "subtitulo": "West Virginia University",
       "titulo": "*2013*",
-      "texto": "¿Y quién lo descubrió? Un equipo de la Universidad de West Virginia, con un presupuesto de 70 mil dólares.",
-      "decir": "¿Y quién lo descubrió? Un equipo de la Universidad de Güest Viryinia, con un presupuesto de setenta mil dólares."
+      "texto": "Lo descubrió un equipo de la Universidad de West Virginia, con 70 mil dólares de presupuesto.",
+      "decir": "Lo descubrió un equipo de la Universidad de Güest Viryinia, con setenta mil dólares de presupuesto.",
+      "tema": true
     },
     {
       "tipo": "estudio",
       "camara": "lateral",
-      "texto": "Lo curioso es que no buscaban una trampa: esperaban que los coches pasaran la prueba."
+      "texto": "Y ni siquiera buscaban una trampa: esperaban que los coches pasaran."
     },
     {
       "tipo": "lugar",
@@ -317,45 +307,15 @@
       }
     },
     {
-      "tipo": "lugar",
-      "lugar": "laboratorio",
-      "x": -0.6,
-      "z": 5.4,
-      "giroCoche": 180,
-      "fila": 7,
-      "sepX": 2.35,
-      "sepZ": 1.5,
-      "de": [
-        -1.6,
-        2.1,
-        -1.2
-      ],
-      "a": [
-        1.3,
-        1.35,
-        0.1
-      ],
-      "texto": "Volkswagen dijo que era un problema técnico, y llamó a revisión a casi medio millón de coches.",
-      "decir": "Volksvaguen dijo que era un problema técnico, y llamó a revisión a casi medio millón de coches."
-    },
-    {
-      "tipo": "pista",
-      "camara": "baja",
-      "velocidad": 100,
-      "zoom": 1.12,
-      "fondo": "carretera-seca",
-      "rumbo": 95,
-      "texto": "Pero los números seguían sin cuadrar."
-    },
-    {
       "tipo": "pista",
       "camara": "frontal",
       "velocidad": 100,
       "fondo": "carretera-seca",
-      "subtitulo": "18 de septiembre",
+      "subtitulo": "Septiembre",
       "titulo": "*2015*",
-      "texto": "El 18 de septiembre de 2015, la agencia ambiental de Estados Unidos lo hizo público.",
-      "decir": "El dieciocho de septiembre de dos mil quince, la agencia ambiental de Estados Unidos lo hizo público."
+      "texto": "En septiembre de 2015 se hizo público.",
+      "decir": "En septiembre de dos mil quince se hizo público.",
+      "tema": true
     },
     {
       "tipo": "lugar",
@@ -378,32 +338,8 @@
         "unidad": "millones",
         "etiqueta": "en todo el mundo"
       },
-      "texto": "Eran 482 mil coches en ese país, y unos 11 millones en todo el mundo.",
-      "decir": "Eran cuatrocientos ochenta y dos mil coches en ese país, y unos once millones en todo el mundo."
-    },
-    {
-      "tipo": "estudio",
-      "camara": "cenital",
-      "exposicion": 0.42,
-      "distancia": 0.86,
-      "cifra": {
-        "valor": "1",
-        "unidad": "/3",
-        "etiqueta": "de su valor en bolsa, en dos días"
-      },
-      "texto": "En dos días, la empresa perdió un tercio de su valor en la bolsa,"
-    },
-    {
-      "tipo": "estudio",
-      "camara": "alejamiento",
-      "texto": "y su director general renunció, aunque negó haber hecho algo indebido."
-    },
-    {
-      "tipo": "estudio",
-      "camara": "detalle",
-      "punto": "frente",
-      "texto": "Al Jetta, claro, le quitaron el premio.",
-      "decir": "Al Yeta, claro, le quitaron el premio."
+      "texto": "Eran unos 11 millones de coches en todo el mundo.",
+      "decir": "Eran unos once millones de coches en todo el mundo."
     },
     {
       "tipo": "lugar",
@@ -425,8 +361,8 @@
         "valor": "37",
         "etiqueta": "terrenos llenos de coches"
       },
-      "texto": "Volkswagen recompró cientos de miles de coches, y los guardó en 37 terrenos.",
-      "decir": "Volksvaguen recompró cientos de miles de coches, y los guardó en treinta y siete terrenos."
+      "texto": "Volkswagen recompró cientos de miles, y los dejó parados en 37 terrenos.",
+      "decir": "Volksvaguen recompró cientos de miles, y los dejó parados en treinta y siete terrenos."
     },
     {
       "tipo": "lugar",
@@ -447,43 +383,20 @@
         1.7,
         -0.2
       ],
-      "texto": "Llegó a tener casi 300 mil parados, algunos afuera de un estadio abandonado.",
-      "decir": "Llegó a tener casi trescientos mil parados, algunos afuera de un estadio abandonado."
+      "texto": "Algunos, afuera de un estadio abandonado."
     },
     {
       "tipo": "estudio",
-      "camara": "descenso",
-      "subtitulo": "Braunschweig, Alemania",
-      "titulo": "*2025*",
-      "texto": "En 2025, un tribunal alemán condenó en primera instancia a cuatro exdirectivos por fraude.",
-      "decir": "En dos mil veinticinco, un tribunal alemán condenó en primera instancia a cuatro exdirectivos por fraude."
-    },
-    {
-      "tipo": "pista",
-      "camara": "curva",
-      "velocidad": 60,
-      "radio": 60,
-      "fondo": "carretera-seca",
-      "texto": "Pero también cambió las reglas: hoy en Europa las emisiones se miden también en la calle,"
-    },
-    {
-      "tipo": "lugar",
-      "lugar": "estacionamiento",
-      "x": 0.1,
-      "z": 5.4,
-      "giroCoche": 28,
-      "de": [
-        -1.0,
-        1.1,
-        0.1
-      ],
-      "a": [
-        0.6,
-        0.9,
-        0.6
-      ],
-      "texto": "y Volkswagen terminó apostando por los coches eléctricos.",
-      "decir": "y Volksvaguen terminó apostando por los coches eléctricos."
+      "camara": "cenital",
+      "exposicion": 0.42,
+      "distancia": 0.86,
+      "cifra": {
+        "valor": "30",
+        "unidad": "mil millones",
+        "etiqueta": "de dólares"
+      },
+      "texto": "En total, la trampa le costó más de 30 mil millones de dólares.",
+      "decir": "En total, la trampa le costó más de treinta mil millones de dólares."
     },
     {
       "tipo": "boceto",
@@ -498,7 +411,8 @@
         "fondo": "carretera-seca",
         "en": "cayó"
       },
-      "texto": "Una trampa perfecta en el laboratorio, que se cayó en cuanto alguien sacó el coche a la calle."
+      "texto": "Una trampa perfecta en el laboratorio, que se cayó en cuanto alguien sacó el coche a la calle.",
+      "tema": true
     },
     {
       "tipo": "lugar",

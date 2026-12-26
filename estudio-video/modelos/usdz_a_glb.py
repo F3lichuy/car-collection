@@ -1,7 +1,8 @@
 """Convierte un .usdz (el formato que comparte el iPhone) al .glb que usa el estudio, con sus materiales y texturas.
   python modelos/usdz_a_glb.py carpeta_descomprimida/scene.usdc salida.glb [ajustes.json]     (pide usd-core, trimesh, pillow)
 ajustes.json: {"material": {"nombre": "body_paint", "color": [r,g,b], "metal": 0.5, "rugoso": 0.3, "opaco": 1, "sinTextura": true}, "material2": null}   (null lo quita)
-Además: "_quitar": ["pedazo del nombre"], "_ruedas": {"fuente": "_wheel_lf_", "centro": 1.40, "batalla": 2.709} copia una rueda a las cuatro esquinas ("mete" la acerca al centro y "sube" baja el coche, en metros), y "_micas": {"material": "passat_glass", "alto": 1.0, "desde": 1.87} separa el cristal de los faros."""
+Además: "_quitar": ["pedazo del nombre"], "_ruedas": {"fuente": "_wheel_lf_", "centro": 1.40, "batalla": 2.709} copia una rueda a las cuatro esquinas ("mete" la acerca al centro y "sube" baja el coche, en metros), y "_micas": {"material": "passat_glass", "alto": 1.0, "desde": 1.87} separa el cristal de los faros.
+"mapas": true en un material conserva relieve y metal/rugosidad; "_copiar": [{"fuente": "B_wheel_", "z": 2.4}] repite una pieza (p. ej. ruedas delanteras derechas a partir de las traseras)."""
 import sys, os, json, struct, numpy as np, trimesh
 from pxr import Usd, UsdGeom, UsdShade
 from PIL import Image
@@ -13,19 +14,24 @@ def material(m):
     n = m.GetPrim().GetName(); a = AJ.get(n, {})
     if n in C: return C[n]
     if a is None: C[n] = None; return None
-    v = dict(diffuseColor=(.5, .5, .5), metallic=0., roughness=.5, opacity=1.); im = None
+    v = dict(diffuseColor=(.5, .5, .5), metallic=0., roughness=.5, opacity=1.); im = None; tx = {}
     for q in Usd.PrimRange(m.GetPrim()):
         sh = UsdShade.Shader(q)
         if not sh or sh.GetIdAttr().Get() != "UsdPreviewSurface": continue
         for i in sh.GetInputs():
             k = i.GetBaseName()
-            if k not in v: continue
+            if k not in v and k != "normal": continue
             if i.HasConnectedSource():
                 f = UsdShade.Shader(i.GetConnectedSource()[0].GetPrim()).GetInput("file")
+                if f and f.Get(): tx[k] = os.path.normpath(os.path.join(base, f.Get().path)); assert tx[k].startswith(base)
                 if k == "diffuseColor" and f and f.Get(): im = os.path.normpath(os.path.join(base, f.Get().path)); assert im.startswith(base)
-            elif i.Get() is not None: v[k] = i.Get()
+            elif k in v and i.Get() is not None: v[k] = i.Get()
     c = a.get("color", (1, 1, 1) if im else v["diffuseColor"]); o = a.get("opaco", float(v["opacity"])); im = None if a.get("sinTextura") else im
-    C[n] = PBRMaterial(name=a.get("nombre", n), baseColorFactor=[*(float(x) for x in c), o], baseColorTexture=Image.open(im).convert("RGB") if im else None, metallicFactor=float(a.get("metal", v["metallic"])), roughnessFactor=float(a.get("rugoso", v["roughness"])), alphaMode="BLEND" if o < 1 else "OPAQUE", doubleSided=True); return C[n]
+    ex = {}
+    if a.get("mapas"):                                               # relieve y metal/rugosidad en textura, si el ajuste los pide
+        if "normal" in tx: ex["normalTexture"] = Image.open(tx["normal"]).convert("RGB")
+        if "roughness" in tx and "metallic" in tx: r, mt = (Image.open(tx[k]).convert("L") for k in ("roughness", "metallic")); ex["metallicRoughnessTexture"] = Image.merge("RGB", (Image.new("L", r.size, 255), r, mt.resize(r.size))); v.update(metallic=1., roughness=1.)
+    C[n] = PBRMaterial(**ex, name=a.get("nombre", n), baseColorFactor=[*(float(x) for x in c), o], baseColorTexture=Image.open(im).convert("RGB") if im else None, metallicFactor=float(a.get("metal", v["metallic"])), roughnessFactor=float(a.get("rugoso", v["roughness"])), alphaMode="BLEND" if o < 1 else "OPAQUE", doubleSided=True); return C[n]
 for p in s.Traverse():
     if not p.IsA(UsdGeom.Mesh): continue
     g = UsdGeom.Mesh(p); M = np.array(xc.GetLocalToWorldTransform(p)); pt = np.array(g.GetPointsAttr().Get()); ix = np.array(g.GetFaceVertexIndicesAttr().Get()); ct = np.array(g.GetFaceVertexCountsAttr().Get()); b = UsdShade.MaterialBindingAPI(p).ComputeBoundMaterial()[0]
@@ -41,6 +47,8 @@ for p in s.Traverse():
     mi = AJ.get("_micas")
     if mi and b.GetPrim().GetName() == mi["material"] and pos[:, 1].max() * esc < mi["alto"] and abs(pos[:, 2]).max() * esc > mi["desde"]: m = MICA
     L = P.setdefault(m.name, (m, []))[1]; L.append((pos, T, nn, uv)); ru = AJ.get("_ruedas")
+    for co in AJ.get("_copiar", []):                                  # copia una pieza recorrida a lo largo (m)
+        if co["fuente"] in ruta: L.append((pos + np.array([0, 0, co["z"] / esc]), T, nn, uv))
     if ru and ru["fuente"] in ruta:                                   # atrás: igual, recorrida; del otro lado: media vuelta sobre su eje
         L.pop(); pos = pos + np.array([-ru.get("mete", 0) / esc, ru.get("sube", 0) / esc, 0]); L.append((pos, T, nn, uv)); d = np.array([0, 0, ru["batalla"] / esc]); L.append((pos - d, T, nn, uv)); g2 = np.array([-1, 1, -1]); zc = ru["centro"] / esc
         q = pos.copy(); q[:, 2] -= zc; q = q * g2; q[:, 2] += zc; L.append((q, T, nn * g2, uv)); L.append((q - d, T, nn * g2, uv))

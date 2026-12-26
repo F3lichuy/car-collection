@@ -138,18 +138,17 @@
       "rinCepillado": true
     },
     "golf": {
-      "modelo": "../../models/golf-1974.glb",
+      "modelo": "../../models/golf-mk1.glb",
       "largo": 3.705,
-      "girar": 180,
-      "color": "#c98a12",
-      "metalico": 0.1,
-      "aspereza": 0.3,
-      "llantas": "tire"
+      "color": "#d2690c",
+      "metalico": 0.05,
+      "aspereza": 0.26,
+      "llantas": "^tire$"
     },
     "delorean": {
       "modelo": "../../models/delorean.glb",
       "largo": 4.267,
-      "llantas": "tire",
+      "llantas": "^llanta_",
       "pintura": "^ninguna$"
     }
   },
@@ -168,8 +167,8 @@
     }
   },
   "creditosFotos": [
-    "Golf: \"volkswagen golf 1974\" de YunaOthmer (Sketchfab, CC BY 4.0), modificado",
-    "DeLorean: \"De Lorean DMC-12\" de DedRam (Sketchfab, CC BY-NC 4.0), modificado",
+    "Golf: \"1974 Volkswagen Golf Mk1 (LP)\" de KrStolorz (Sketchfab), modificado",
+    "DeLorean: \"1981 DMC DeLorean\" de Ddiaz Design (Sketchfab, CC BY-NC-SA 4.0), modificado",
     "Escenarios: panorámicas de Poly Haven (CC0)"
   ],
   "tomas": [
@@ -271,7 +270,8 @@
       "subtitulo": "1981",
       "titulo": "DMC | *DeLorean*",
       "texto": "Y también el DeLorean, el de Volver al Futuro.",
-      "decir": "Y también el Delorian, el de Volver al Futuro."
+      "decir": "Y también el Delorian, el de Volver al Futuro.",
+      "exposicion": 1.45
     },
     {
       "tipo": "comparar",

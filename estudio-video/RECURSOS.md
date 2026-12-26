@@ -102,3 +102,5 @@ Coches que acompañan (de Sketchfab vía Objaverse, preparados con `modelos/ajus
 - `lancia-stratos-rally.glb`: "Lancia Stratos HF - Rally - Alitalia Livery" de JamesSlater (CC BY 4.0, 76dfbe905346419d817fa03d1e46e547).
 - `lamborghini-miura.glb`: "Lamborghini Miura" de jpo1703 (CC BY 4.0, b66505649b6944bba4e5b4f04d748eb7), con materiales nuestros.
 - `lamborghini-countach-lp400.glb`: "Lamborghini Countach LP400" de chrisaelus (CC BY 4.0, cef185a8cd654827b5831f8cbff04ae2).
+
+Música: "80s" de David Szesztay (disco Cinematic Indie, CC BY-NC 3.0: no permite uso comercial, http://freemusicarchive.org/music/David_Szesztay/Cinematic_Indie/), desde el segundo 30. Opción B: "Warmer" de Andy G. Cohen (disco MUL / DIV, CC BY 4.0, http://freemusicarchive.org/music/Andy_G_Cohen/MUL__DIV_1198/). Los mp3 no se suben.

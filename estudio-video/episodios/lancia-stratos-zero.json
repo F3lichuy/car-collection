@@ -494,5 +494,9 @@
   "banda": {
     "carreras": 17,
     "calma": 20
+  },
+  "cancion": {
+    "archivo": "salida/musica/szesztay-80s.mp3",
+    "desde": 30
   }
 }

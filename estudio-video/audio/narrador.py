@@ -79,9 +79,16 @@ def armar(ep, carpeta, salida, tempo, tema=1.0, frase=.45, ritmo=0):
         ini = np.maximum.accumulate(ini); dichas = [p for i in q for p in T[i]["texto"].split()]
         for k in range(1, len(dichas)):  # respiro mínimo donde termina una oración
             if not re.search(r"[.?!:]$", dichas[k - 1]): continue
-            e = np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x) - h, h)]); a = max(0, int((ini[k] - .3) * 100)); z = min(len(e), int((ini[k] + .15) * 100)); c = a + int(np.argmin(np.convolve(e, np.ones(3) / 3, "same")[a:z])); u = max(e.max() * .035, .003); i = j = c
-            while i > 0 and e[i - 1] < u: i -= 1
-            while j < len(e) and e[j] < u: j += 1
+            e = np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x) - h, h)]); u = max(e.max() * .035, .003); lim = int((ini[k - 1] + .12) * 100), min(len(e), int((ini[k] + .25) * 100))
+            huecos, i = [], lim[0]  # el silencio va en el hueco más largo entre las dos palabras, nunca dentro de una (los hay de 3-8 centésimas antes de p, t, k)
+            while i < lim[1]:
+                j = i
+                while j < len(e) and e[j] < u: j += 1
+                if j > i: huecos.append((j - i, i, j))
+                i = j + 1
+            if not huecos: continue
+            largo, i, j = max(huecos); c = (i + j) // 2
+            if largo < 9: print(f"  ojo: sin pausa clara después de «{dichas[k - 1]}» (bloque {b}); no se agrega silencio", flush=True); continue
             falta = (frase if dichas[k - 1][-1] != ":" else frase * .7) - (j - i) / 100
             if falta > .02: n = int(falta * sr); x = np.concatenate([x[:c * h], np.zeros(n), x[c * h:]]); ini[k:] += n / sr
         dur = len(x) / sr; print(f"bloque {b}: {dur:.1f} s, {len(pal) - (len(fij) - 2)} palabras estimadas de {len(pal)}", flush=True)

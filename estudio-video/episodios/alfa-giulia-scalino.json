@@ -375,7 +375,7 @@
       "titulo": "*Scalino*",
       "luego": {
         "tipo": "lugar",
-        "lugar": "roma",
+        "lugar": "fabrica60",
         "x": 0.1,
         "z": 5.4,
         "giroCoche": 152,
@@ -391,9 +391,8 @@
           0.75,
           0.5
         ],
-        "hacia": 0.12,
         "en": "Al",
-        "exposicion": 0.5
+        "exposicion": 0.42
       },
       "texto": "En Italia, a ese escalón le pusieron nombre: scalino. Al principio, a muchos no les gustó.",
       "decir": "En Italia, a ese escalón le pusieron nombre: escalino. Al principio, a muchos no les gustó.",

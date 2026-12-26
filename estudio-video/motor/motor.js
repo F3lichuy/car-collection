@@ -6,12 +6,13 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, lerp, suave, suaveLargo } from "./mundos.js";
+import { sombraContacto, crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, lerp, suave, suaveLargo } from "./mundos.js";
 import { SETS } from "./sets.js";
 import { medidor, computadora, mesaDibujo } from "./objetos.js";
+import { dibujada, estudioDibujado, pistaDibujada, telefono, calle } from "./caricatura.js";
 import { SETS_ZERO } from "./sets_zero.js";
-Object.assign(SETS, { computadora, mesaDibujo, ...SETS_ZERO });
-import { crearLugar, crearCarretera, crearRevelado } from "./lugares.js";
+Object.assign(SETS, { computadora, mesaDibujo, ...SETS_ZERO, telefono, calle });
+import { conPintura, crearLugar, crearCarretera, crearRevelado } from "./lugares.js";
 import { crearCapas } from "./capas.js";
 
 const TIPOS_3D = new Set(["estudio", "pista", "comparar", "cierre", "boceto", "lugar"]);
@@ -64,6 +65,7 @@ async function cargarCoche(id, def) {
       nuevo.clearcoat = 1; nuevo.clearcoatRoughness = 0.06;
       nuevo.metalness = def.metalico != null ? def.metalico : Math.min(m.metalness, 0.5);
       nuevo.roughness = def.aspereza != null ? def.aspereza : Math.min(m.roughness, 0.35);
+      if (def.colorDibujo) nuevo.userData.dibujo = def.colorDibujo;
       o.material = nuevo;
     }
   });
@@ -397,19 +399,21 @@ window.__preparar = async (datos) => {
   if (!vertical) camara.fov = 26;
   camara.updateProjectionMatrix();
 
+  await Promise.all(["900 20px Montserrat", "italic 900 20px Montserrat"].map((f) => document.fonts.load(f)));
   for (const [id, def] of Object.entries(ep.coches)) await cargarCoche(id, def);
-  estudio = ep.tema === "taller" ? crearTaller(renderer, ep.estudio || {}) : crearEstudio(renderer, ep.estudio || {});
+  if (ep.estilo === "caricatura") conPintura(true);
+  estudio = ep.estilo === "caricatura" ? estudioDibujado(sombraContacto(), W, H) : ep.tema === "taller" ? crearTaller(renderer, ep.estudio || {}) : crearEstudio(renderer, ep.estudio || {});
   boceto = crearBoceto(ep.boceto || {});
   // "luego": segundo plano dentro de la misma toma (corte a otro ángulo mientras sigue la misma frase)
   for (const t of ep.tomas) if (t.luego) { const en = t.luego.en ?? 0.5; t.sub = { ...t.luego, inicio: t.inicio + en * t.duracion, duracion: (1 - en) * t.duracion }; }
   for (const t of ep.tomas.flatMap((x) => (x.sub ? [x, x.sub] : [x]))) {
-    if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= await crearCarretera(renderer, t.fondo); }
+    if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= ep.estilo === "caricatura" ? pistaDibujada(t.fondo === "campo") : await crearCarretera(renderer, t.fondo); }
     if (t.tipo === "lugar") { t.sitio = t.lugar + (t.hacia ?? ""); lugares[t.sitio] ??= SETS[t.lugar] ? await SETS[t.lugar](renderer, ep, null, autos) : await crearLugar(renderer, t.lugar, t.hacia); }
   }
 
   capas = crearCapas(document.getElementById("capas"), ep, { W, H, vertical });
   await capas.listo;
-  await Promise.all(["200 20px Inter", "300 20px Inter", "400 20px Inter", "600 20px Inter", "20px \"Instrument Serif\"", "italic 20px \"Instrument Serif\"", "400 20px \"JetBrains Mono\"", "500 20px \"JetBrains Mono\""].map((f) => document.fonts.load(f)));
+  await Promise.all(["800 20px Montserrat", "900 20px Montserrat", "200 20px Inter", "300 20px Inter", "400 20px Inter", "600 20px Inter", "20px \"Instrument Serif\"", "italic 20px \"Instrument Serif\"", "400 20px \"JetBrains Mono\"", "500 20px \"JetBrains Mono\""].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   return true;
 };
@@ -521,17 +525,17 @@ window.__cuadro = (t) => {
   const entera = ep.tomas[i < 0 ? ep.tomas.length - 1 : i], toma = entera.sub && t >= entera.sub.inicio ? entera.sub : entera;
   // si una foto tapa toda la pantalla no hace falta dibujar el 3D
   const tapa = entera.fotos?.some((f, k) => { const n = entera.fotos.length, a = (f.en?.[0] ?? k / n) * entera.duracion, b = (f.en?.[1] ?? (k + 1) / n) * entera.duracion, x = t - entera.inicio; return x > a + 0.42 && (x < b || b >= entera.duracion - 0.01); });
-  if (toma !== tomaActual) { tomaActual = toma; infoToma = TIPOS_3D.has(toma.tipo) ? prepararToma(toma) : null; }
+  if (toma !== tomaActual) { tomaActual = toma; infoToma = TIPOS_3D.has(toma.tipo) ? prepararToma(toma) : null; if (infoToma) estudio.poner?.(toma); if (infoToma && ep.estilo === "caricatura" && toma.tipo !== "boceto") dibujada(posar(toma, 0, null).mundo, { noche: toma.lugar === "callejon" }); }
   const tl = t - toma.inicio;
 
   let proyectar = null;
   if (infoToma && !tapa) {
     const corre = toma.tipo === "pista" || (toma.tipo === "lugar" && (toma.mueve === "pasa" || toma.mueve === "curva"));
     const n = Math.max(1, ep.rapido ? 1 : corre ? (toma.muestras ?? 5) : toma.desenfoque ? MUESTRAS_FOCO : 1);
-    const { exp } = posar(toma, tl, null);
+    const { exp, mundo: mun } = posar(toma, tl, null), dibujo = ep.estilo === "caricatura" && toma.tipo !== "boceto" ? { sinLinea: mun.sinLinea, ex: toma.luzDibujo ?? 1 } : null;
     const obturador = corre ? 0.55 / (ep.fps || 30) : 0;
-    revelar(n, (k) => { const r = posar(toma, tl + (n > 1 ? (k / n - 0.5) * obturador : 0), n > 1 ? k : null); return { escena: r.mundo.escena, camara }; },
-      { exposicion: exp * (toma.exposicion ?? 1), brillo: toma.brillo ?? (toma.tipo === "boceto" ? 0.5 : toma.tipo === "lugar" ? 0.16 : 0.28), vineta: ep.vineta ?? 0.45 });
+    revelar(n, (k) => { const m = dibujo ? Math.max(n, 4) : n, r = posar(toma, tl + (m > 1 ? (k / m - 0.5) * obturador : 0), n > 1 ? k : null); r.mundo.mirarA?.(camara.position); return { escena: r.mundo.escena, camara }; },
+      { exposicion: exp * (toma.exposicion ?? 1), brillo: toma.brillo ?? (toma.tipo === "boceto" ? 0.5 : toma.tipo === "lugar" ? 0.16 : 0.28), vineta: ep.vineta ?? 0.45, dibujo });
     posar(toma, tl, null);
     renderer.domElement.style.visibility = "visible";
     proyectar = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camara); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; };

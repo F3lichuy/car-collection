@@ -198,6 +198,13 @@ if (opt.ver) {
   await nav.close(); servidor.close(); process.exit(0);
 }
 
+// ---------- cuadros sueltos a tamaño real: --fijo 3.2,41 (segundos) ----------
+if (opt.fijo) {
+  const { nav, pag } = await abrir();
+  for (const x of String(opt.fijo).split(",").map(Number)) { await pag.evaluate((q) => window.__cuadro(q), x); const a = Date.now(); const cr = await pag.evaluate((q) => { window.__cron = {}; window.__cuadro(q); const c = document.querySelector("#lienzo canvas"); c.getContext("webgl2").readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4)); return JSON.stringify(window.__cron) + " " + document.querySelectorAll("canvas").length; }, x + 0.033); const ms = Date.now() - a; const f = path.join(SALIDA, `${nombre}-fijo-${x}.jpg`); await pag.screenshot({ path: f, type: "jpeg", quality: 90 }); console.log("Listo:", path.basename(f), ms, "ms", cr); }
+  await nav.close(); servidor.close(); process.exit(0);
+}
+
 // ---------- miniaturas ----------
 if (opt.miniaturas) {
   const { nav, pag } = await abrir();

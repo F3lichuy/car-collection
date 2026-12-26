@@ -1,6 +1,7 @@
 // Escenarios reales: panorámicas CC0 de Poly Haven (circuito, calles italianas, taller) donde se para o corre el coche.
 // La foto se proyecta sobre el piso, ilumina la pintura y da la dirección del sol para la sombra.
 import * as THREE from "three";
+import { matLinea, fragLinea } from "./caricatura.js";
 import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 // fondo: hacia qué punto de la panorámica (0–1) mira +z · sol: [u, v] en la foto · alto: metros a los que se tomó
@@ -66,8 +67,9 @@ export const dirDe = (u, v) => { // punto de la panorámica -> dirección en el 
 export const giroPara = (u) => (u - 0.5) * 2 * Math.PI - Math.PI / 2; // giro que deja ese punto sobre +z
 
 const fotos = {}, luces = {};
+let pintados = false; export const conPintura = (v) => { pintados = v; }; // fondos pintados: escenarios/caricatura (modelos/pintar_fondos.py)
 async function cargar(renderer, id) {
-  fotos[id] ??= new THREE.TextureLoader().loadAsync(base + id + ".jpg").then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 2; t.wrapS = THREE.RepeatWrapping; return t; });
+  fotos[id] ??= new THREE.TextureLoader().loadAsync(base + (pintados ? "caricatura/" : "") + id + ".jpg").then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 2; t.wrapS = THREE.RepeatWrapping; return t; });
   luces[id] ??= new RGBELoader().loadAsync(base + id + ".hdr").then((h) => {
     h.mapping = THREE.EquirectangularReflectionMapping;
     const d = h.image.data, tope = THREE.DataUtils.toHalfFloat(7); // el sol directo lo pone la luz, no el mapa
@@ -220,22 +222,31 @@ export function crearRevelado(renderer, W, H) {
       vec2 q=(v-.5)*asp; c*=1.-vin*smoothstep(.35,1.15,length(q)*1.35);
       c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); gl_FragColor=vec4(c,1.); }`,
     { t: { value: suma.texture }, b: { value: b1.texture }, ex: { value: 1 }, br: { value: 0.35 }, vin: { value: 0.45 }, sat: { value: 1.06 }, asp: { value: new THREE.Vector2(0.8, 1) } });
+  const rtG = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), blanco = new THREE.Color(0, 0, 0);
+  const mLin = mat(fragLinea, { t: { value: null }, g: { value: rtG.texture }, p: { value: 1 }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, grosor: { value: 1.25 * Math.min(W, H) / 1080 } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor });
+  const mFinDib = mat(`uniform sampler2D t; uniform float ex, vin; uniform vec2 asp; varying vec2 v; void main(){ vec3 c=clamp(texture2D(t,v).rgb*ex,0.,1.); float l=dot(c,vec3(.2126,.7152,.0722)); c=clamp(mix(vec3(l),c,1.1),0.,1.); vec2 q=(v-.5)*asp; c*=1.-vin*smoothstep(.5,1.2,length(q)*1.35);
+    c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); gl_FragColor=vec4(c,1.); }`, { t: { value: suma.texture }, ex: { value: 1 }, vin: { value: 0.2 }, asp: { value: new THREE.Vector2(0.8, 1) } });
   const pase = (m, destino) => { cuad.material = m; renderer.setRenderTarget(destino); renderer.render(esc, cam); };
-  const negro = new THREE.Color(0);
+  const negro = new THREE.Color(0), cron = (k) => { if (!window.__cron) return; const g = renderer.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.FLOAT, new Float32Array(4)); const a = performance.now(); window.__cron[k] = Math.round((window.__cron[k] || 0) + a - (cron.t || a)); cron.t = a; };
   // dibujar(i, n) deja lista la escena y la cámara para la pasada i y las devuelve
-  return function revelar(n, dibujar, { exposicion = 1, brillo = 0.35, vineta = 0.45, saturacion = 1.06 } = {}) {
+  return function revelar(n, dibujar, { exposicion = 1, brillo = 0.35, vineta = 0.45, saturacion = 1.06, dibujo = null } = {}) {
+    if (dibujo) n = Math.max(n, 4); // el contorno se suaviza con las pasadas
     renderer.toneMapping = THREE.NoToneMapping; renderer.autoClear = true;
     renderer.setRenderTarget(suma); renderer.setClearColor(negro, 1); renderer.clear();
-    mSuma.uniforms.p.value = 1 / n;
+    mSuma.uniforms.p.value = mLin.uniforms.p.value = 1 / n;
     for (let i = 0; i < n; i++) {
       const { escena, camara } = dibujar(i, n), d = n >= 4 ? rtSin : rt;
       if (n >= 4) camara.setViewOffset(W, H, ((i * 0.7549) % 1) - 0.5, ((i * 0.5698) % 1) - 0.5, W, H);
       renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = i === 0;
-      renderer.autoClear = true; renderer.setRenderTarget(d); renderer.render(escena, camara); if (n >= 4) camara.clearViewOffset();
-      mSuma.uniforms.t.value = d.texture;
-      renderer.autoClear = false; pase(mSuma, suma);
+      renderer.autoClear = true; renderer.setRenderTarget(d); renderer.render(escena, camara);
+      cron("color"); if (dibujo) { const ver = dibujo.sinLinea.filter((o) => o.visible), f = escena.background; ver.forEach((o) => { o.visible = false; }); escena.background = null; escena.overrideMaterial = matLinea;
+        renderer.shadowMap.needsUpdate = false; renderer.setClearColor(blanco, 0); renderer.setRenderTarget(rtG); renderer.render(escena, camara); escena.overrideMaterial = null; escena.background = f; ver.forEach((o) => { o.visible = true; }); renderer.setClearColor(negro, 1); cron("linea"); }
+      if (n >= 4) camara.clearViewOffset();
+      const ms = dibujo ? mLin : mSuma; ms.uniforms.t.value = d.texture;
+      renderer.autoClear = false; pase(ms, suma); cron("suma");
     }
     renderer.autoClear = true;
+    if (dibujo) { mFinDib.uniforms.ex.value = dibujo.ex ?? 1; pase(mFinDib, null); return; }
     pase(mBri, b1); 
     for (const k of [1, 2.2]) { mBlur.uniforms.t.value = b1.texture; mBlur.uniforms.d.value.set(k / w4, 0); pase(mBlur, b2); mBlur.uniforms.t.value = b2.texture; mBlur.uniforms.d.value.set(0, k / h4); pase(mBlur, b1); }
     Object.assign(mFin.uniforms.ex, { value: exposicion }); mFin.uniforms.br.value = brillo; mFin.uniforms.vin.value = vineta; mFin.uniforms.sat.value = saturacion;

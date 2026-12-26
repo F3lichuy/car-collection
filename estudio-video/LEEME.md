@@ -148,6 +148,16 @@ Necesita Node 18+ y `ffmpeg` en el PATH.
 Regla: un objeto entra solo si la frase lo menciona. Y si la cámara gira en interiores, se usa un escenario 3D, no una foto de 360°.
 Los fondos de foto necesitan su borde de piso marcado en `PISO` (`motor/lugares.js`).
 
+## Estilo caricatura (`motor/caricatura.js`)
+
+`"estilo": "caricatura"` en el episodio: colores planos en tres tonos, contorno negro, cristales con franjas de luz, sin reflejos y subtítulos gruesos. Sirve con todos los coches y escenarios que ya hay.
+
+- Color de la carrocería en dibujo: `"colorDibujo": "#e4631b"` en el coche.
+- Tomas de estudio: `"cartel": "azul|verde|rojo|noche|crema|naranja|morado|turquesa"` y `"letrero": "MIURA"` (nombre gigante detrás del coche).
+- Lugares dibujados: `"calle"` (Turín), `"telefono"`; en `pista`, circuito con árboles o `"fondo": "campo"` (carretera con cipreses). `"anios"` sale con trofeos.
+- Los lugares de foto se pintan antes con `modelos/pintar_fondos.py plaza liguria` (quedan en `escenarios/caricatura/`).
+- `node render.mjs episodios/X.json --fijo 3.2,41` saca cuadros sueltos a tamaño real.
+
 ## Escenarios del Stratos Zero (`motor/sets_zero.js`)
 
 `"lugar": "porton"` (entrada de fábrica con barrera a 1.02 m, en z = 5.6), `"callejon"` (noche, piso mojado) y `"comedor"` (mesa de 75 cm y línea a 84.6 cm).

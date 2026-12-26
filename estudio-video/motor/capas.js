@@ -9,10 +9,12 @@ const OSCUROS = new Set(["pista"]);
 // silueta de coupé para la cuadrícula de producción
 const ICONO = `<svg viewBox="0 0 48 20" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M3 14.5c-1.2 0-2-.8-2-1.9V11c0-1 .6-1.7 1.6-2l7.4-1.6 6.2-4.1c1-.6 2-.9 3.1-.9h9.6c1.2 0 2.3.4 3.2 1.2l4.2 3.6 6.2 1.1c1.6.3 2.5 1.5 2.5 3v2.1c0 1.2-.9 2.1-2 2.1h-2.3a4.4 4.4 0 0 0-8.6 0H15.8a4.4 4.4 0 0 0-8.6 0zm8.4-3.4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm24.4 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>`;
 
+const COPA = `<svg class="copa" viewBox="0 0 100 110"><g stroke="#0d1016" stroke-width="5" stroke-linejoin="round"><path d="M22 16H8c0 26 10 36 26 38M78 16h14c0 26-10 36-26 38" fill="none" stroke-width="15"/><path d="M22 16H8c0 26 10 36 26 38M78 16h14c0 26-10 36-26 38" fill="none" stroke="#e08a1c" stroke-width="7"/><path d="M20 6h60c0 36-8 56-30 60C28 62 20 42 20 6z" fill="#ffc21a"/><path d="M44 64h12v16H44z" fill="#e08a1c"/><path d="M28 80h44v12H28z" fill="#ffc21a"/><path d="M22 92h56v13H22z" fill="#27303f"/></g><path d="M29 13h10c0 20 2 32 7 42-11-6-17-20-17-42z" fill="#fff0b8"/></svg>`;
 export function crearCapas(raiz, ep, { W, H, vertical }) {
   const u = Math.min(W, H) / 100;
   const taller = ep.tema === "taller";
-  if (taller) raiz.classList.add("tema-taller");
+  const dib = ep.estilo === "caricatura", trazo = (n) => `-webkit-text-stroke:calc(var(--u)*${n}) #0d1016; paint-order:stroke fill; text-shadow:0 calc(var(--u)*.45) 0 #0d1016;`;
+  if (taller) raiz.classList.add("tema-taller"); if (dib) raiz.classList.add("dibujo");
   raiz.style.setProperty("--acento", ep.acento || (taller ? "#e8b04a" : "#c8202a"));
   const css = document.createElement("style");
   css.textContent = `
@@ -123,6 +125,13 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     .tema-taller .viñeta { background:radial-gradient(130% 95% at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%); }
     .tema-taller .grano { opacity:.1; }
     .tema-taller .t-titulo i, .tema-taller .t-kicker { text-shadow:none; }
+    .dibujo .t-titulo, .dibujo .cierre-marca, .dibujo .d-valor { font-family:"Montserrat", sans-serif; font-weight:900; font-style:normal; font-size:calc(var(--u)*${vertical ? 10.6 : 8}); letter-spacing:-.02em; line-height:1; text-transform:uppercase; color:#fffdf6; ${trazo(1.5)} }
+    .dibujo .t-titulo i { font-style:normal; ${trazo(1.5)} } .dibujo .t-kicker, .dibujo .d-etq, .dibujo .cierre-txt { font-family:"Montserrat", sans-serif; font-weight:800; font-size:calc(var(--u)*3.7); letter-spacing:.02em; color:#fffdf6; opacity:1; ${trazo(0.9)} }
+    .dibujo .cifra-n, .dibujo .anio, .dibujo .valor-num { font-family:"Montserrat", sans-serif; font-style:italic; font-weight:900; letter-spacing:-.03em; color:#fffdf6; ${trazo(1.6)} } .dibujo .cifra-n { font-size:calc(var(--u)*24); }
+    .dibujo .anio { font-size:calc(var(--u)*8.4); text-align:center; } .dibujo .copa { display:block; width:calc(var(--u)*21); margin:0 auto calc(var(--u)*1.2); } .dibujo .velo { display:none; }
+    .dibujo .cifra-t, .dibujo .plano-etq { font-family:"Montserrat", sans-serif; font-weight:800; font-size:calc(var(--u)*3.7); letter-spacing:.02em; color:#fffdf6; ${trazo(0.9)} } .dibujo .plano-etq { bottom:auto; top:9%; }
+    .dibujo .sub-frase { left:4%; right:4%; font-family:"Montserrat", sans-serif; font-weight:900; font-size:calc(var(--u)*${vertical ? 7 : 5}); letter-spacing:-.015em; line-height:1.12; text-transform:uppercase; color:#fffdf6; top:${vertical ? 65 : 80}%; ${trazo(1.35)} }
+    .dibujo .sub-frase b { font-weight:900; color:var(--acento); } .dibujo .sub-frase span { opacity:1; } .dibujo .viñeta, .dibujo .grano { display:none; }
     .velo { position:absolute; left:0; right:0; top:0; height:46%; background:linear-gradient(rgba(6,8,12,.72), rgba(6,8,12,.45) 45%, transparent); }
     .real { position:absolute; inset:0; overflow:hidden; background:#08090b; }
 /* fondo de la serie para las fotos: el mismo estudio oscuro con piso iluminado en todos los episodios ("fondoFotos" en el episodio lo cambia) */
@@ -176,7 +185,7 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     // lista que se va palomeando con la voz, y barras que comparan dos valores
     if (toma.chequeo) html += `<div class="chq"><h4 data-a=".1">${esc(toma.chequeo.titulo)}</h4>${toma.chequeo.filas.map((f) => `<div class="chq-f" data-a="${f.en ?? 0.4}"><i></i>${esc(f.t)}</div>`).join("")}${toma.chequeo.fin ? `<div class="chq-fin" data-golpe="${toma.chequeo.fin.en}">${esc(toma.chequeo.fin.t)}</div>` : ""}</div>`;
     if (toma.comparativa) { const mx = Math.max(...toma.comparativa.filas.map((f) => f.v)); html += `<div class="cmpb"><h4 data-a=".1">${esc(toma.comparativa.titulo)}</h4>${toma.comparativa.filas.map((f) => `<div class="cmpb-f ${f.destacar ? "dest" : ""}" data-a="${f.en ?? 0.3}"><div class="cmpb-t"><span>${esc(f.t)}</span><b>${esc(f.valor)}</b></div><div class="cmpb-r"><div data-barra="${f.v / mx}" data-d="${f.en ?? 0.3}"></div></div></div>`).join("")}</div>`; }
-    if (toma.anios) html += `<div class="anios">${toma.anios.map((a, k) => `<div class="anio" data-golpe="${a.en ?? 0.3 + k * 0.6}"><span class="sello"></span>${esc(a.n)}<div>${esc(a.t || "")}</div></div>`).join("")}</div>`;
+    if (toma.anios) html += `<div class="anios">${toma.anios.map((a, k) => `<div class="anio" data-golpe="${a.en ?? 0.3 + k * 0.6}">${dib ? COPA : `<span class="sello"></span>`}${esc(a.n)}<div>${esc(a.t || "")}</div></div>`).join("")}</div>`;
     if (toma.tipo === "cronologia") {
       const ev = toma.eventos || [], paso = Math.max(0.35, (toma.duracion - 1) / Math.max(1, ev.length));
       html += `<div class="crono"><div class="crono-eje" data-eje="1"></div>${ev.map((e, k) => `<div class="crono-ev ${e.destacar ? "dest" : ""}" data-a="${0.2 + k * paso}"><div class="crono-año">${esc(e.año)}</div><div class="crono-txt">${esc(e.texto || "")}</div></div>`).join("")}</div>`;
@@ -276,7 +285,7 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
   // frases de hasta 6 palabras sin cruzar de una toma a otra
   const frases = []; let actual = null;
   palabras.forEach((p, k) => {
-    if (!actual || actual.toma !== p.toma || actual.idx.length >= (vertical ? 4 : 7) || /[.!?]$/.test(palabras[k - 1]?.w || "")) { actual = { toma: p.toma, idx: [] }; frases.push(actual); }
+    if (!actual || actual.toma !== p.toma || actual.idx.length >= (vertical ? (dib ? 3 : 4) : 7) || /[.!?]$/.test(palabras[k - 1]?.w || "")) { actual = { toma: p.toma, idx: [] }; frases.push(actual); }
     actual.idx.push(k); p.frase = frases.length - 1;
   });
 

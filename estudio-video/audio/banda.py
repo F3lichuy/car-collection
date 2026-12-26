@@ -13,6 +13,10 @@ def seg(txt):
 
 
 args = sys.argv[1:]
+# --sin-musica: solo motor y efectos, para poner la canción en la app · --cancion pista.mp3 [--desde 12]: usa esa canción
+SIN = "--sin-musica" in args; args = [a for a in args if a != "--sin-musica"]; CANCION, DESDE = None, 0.0
+if "--cancion" in args: k = args.index("--cancion"); CANCION = args[k + 1]; del args[k:k + 2]
+if "--desde" in args: k = args.index("--desde"); DESDE = float(args[k + 1]); del args[k:k + 2]
 guion, salida = args[0], args[1]
 opt = {args[i][2:]: args[i + 1] for i in range(2, len(args) - 1, 2)}
 texto = open(guion, encoding="utf-8").read()
@@ -146,12 +150,18 @@ poner(sfx, golpe, 0.05, 0.7)
 if tomas: poner(sfx, golpe, tomas[-1][0], 0.7)
 
 # ---------- mezcla ----------
+tope = max(np.max(np.abs(musica_i + motor + sfx)), np.max(np.abs(musica_d + motor + sfx)))  # el nivel de los efectos no cambia con la música
+if SIN: musica_i = musica_d = np.zeros(N)
+if CANCION:  # una canción en lugar de la música propia: se repite si es corta y se empareja de volumen
+    import subprocess
+    c = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", str(DESDE), "-i", CANCION, "-af", "loudnorm=I=-16:TP=-2", "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
+    c = np.tile(c, (N // len(c) + 1, 1))[:N]; musica_i, musica_d = (c[:, k] * tope * 0.75 for k in (0, 1))
 izq = musica_i + motor + sfx
 der = musica_d + motor + np.roll(sfx, int(0.006 * SR))
 st = np.stack([izq, der], 1)
 fade_in = int(0.8 * SR); st[:fade_in] *= np.linspace(0, 1, fade_in)[:, None]
 fade_out = int(3.0 * SR); st[-fade_out:] *= np.linspace(1, 0, fade_out)[:, None]
-st = np.tanh(st / np.max(np.abs(st)) * 1.4) / np.tanh(1.4) * 0.8  # limitador suave
+st = np.tanh(st / max(tope, np.max(np.abs(st))) * 1.4) / np.tanh(1.4) * 0.8  # limitador suave
 with wave.open(salida, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((st * 32767).astype("<i2").tobytes())

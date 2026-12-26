@@ -6,7 +6,9 @@
  "_ruedas": {
   "fuente": "_wheel_lf_",
   "centro": 1.4,
-  "batalla": 2.709
+  "batalla": 2.694,
+  "mete": 0.053,
+  "sube": 0.014
  },
  "_micas": {
   "material": "passat_glass",

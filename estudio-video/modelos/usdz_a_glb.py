@@ -1,7 +1,7 @@
 """Convierte un .usdz (el formato que comparte el iPhone) al .glb que usa el estudio, con sus materiales y texturas.
   python modelos/usdz_a_glb.py carpeta_descomprimida/scene.usdc salida.glb [ajustes.json]     (pide usd-core, trimesh, pillow)
 ajustes.json: {"material": {"nombre": "body_paint", "color": [r,g,b], "metal": 0.5, "rugoso": 0.3, "opaco": 1, "sinTextura": true}, "material2": null}   (null lo quita)
-Además: "_quitar": ["pedazo del nombre"], "_ruedas": {"fuente": "_wheel_lf_", "centro": 1.40, "batalla": 2.709} copia una rueda a las cuatro esquinas, y "_micas": {"material": "passat_glass", "alto": 1.0, "desde": 1.87} separa el cristal de los faros."""
+Además: "_quitar": ["pedazo del nombre"], "_ruedas": {"fuente": "_wheel_lf_", "centro": 1.40, "batalla": 2.709} copia una rueda a las cuatro esquinas ("mete" la acerca al centro y "sube" baja el coche, en metros), y "_micas": {"material": "passat_glass", "alto": 1.0, "desde": 1.87} separa el cristal de los faros."""
 import sys, os, json, struct, numpy as np, trimesh
 from pxr import Usd, UsdGeom, UsdShade
 from PIL import Image
@@ -42,7 +42,7 @@ for p in s.Traverse():
     if mi and b.GetPrim().GetName() == mi["material"] and pos[:, 1].max() * esc < mi["alto"] and abs(pos[:, 2]).max() * esc > mi["desde"]: m = MICA
     L = P.setdefault(m.name, (m, []))[1]; L.append((pos, T, nn, uv)); ru = AJ.get("_ruedas")
     if ru and ru["fuente"] in ruta:                                   # atrás: igual, recorrida; del otro lado: media vuelta sobre su eje
-        d = np.array([0, 0, ru["batalla"] / esc]); L.append((pos - d, T, nn, uv)); g2 = np.array([-1, 1, -1]); zc = ru["centro"] / esc
+        L.pop(); pos = pos + np.array([-ru.get("mete", 0) / esc, ru.get("sube", 0) / esc, 0]); L.append((pos, T, nn, uv)); d = np.array([0, 0, ru["batalla"] / esc]); L.append((pos - d, T, nn, uv)); g2 = np.array([-1, 1, -1]); zc = ru["centro"] / esc
         q = pos.copy(); q[:, 2] -= zc; q = q * g2; q[:, 2] += zc; L.append((q, T, nn * g2, uv)); L.append((q - d, T, nn * g2, uv))
 S = trimesh.Scene(); tot = 0
 for n, (m, L) in P.items():

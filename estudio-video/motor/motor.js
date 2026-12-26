@@ -90,6 +90,7 @@ async function cargarCoche(id, def) {
   envoltura.traverse((o) => { // vidrio entintado (detallar_jetta.py): refleja menos el cielo
     if (o.isMesh && o.material?.name === "glass_dark") o.material = new THREE.MeshPhysicalMaterial({ name: "glass_dark", color: "#06080a", roughness: 0.05, metalness: 0, specularIntensity: 0.3, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
   });
+  if (def.farosVidrio && ep.estilo === "caricatura") separarFaros(envoltura, t.z, def.farosVidrio);
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
   if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta, def.rinCepillado);
   if (def.parrilla) taparParrilla(envoltura, def.parrilla.map(([x, y, z, a, h]) => [x * rx, y * ry, z, a * rx, h * ry]));
@@ -118,6 +119,18 @@ function medirCarroceria(g) {
 // Algunos archivos traen dos coches juntos en las mismas mallas (p. ej. alfa-pair.glb: uno de carreras
 // y otro con cofre y puertas abiertas). Busca el hueco más grande entre ellos sobre el piso y se queda
 // con un lado: "parte": 1 es el de coordenada menor, 2 el de mayor.
+// en caricatura, el vidrio de los faros (lo que queda más adelante que "farosVidrio" × largo) se pinta claro y no como ventana
+function separarFaros(g, largo, desde) {
+  g.updateMatrixWorld(true); const l = []; g.traverse((o) => { if (o.isMesh && /glass|vidrio/i.test(o.material?.name || "")) l.push(o); }); const v = new THREE.Vector3();
+  for (const o of l) {
+    const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, a = geo.attributes.position, L = [[], []];
+    for (let i = 0; i < a.count; i += 3) { let z = 0; for (let k = 0; k < 3; k++) z += v.fromBufferAttribute(a, i + k).applyMatrix4(o.matrixWorld).z / 3; L[z > largo * desde ? 1 : 0].push(i); }
+    if (!L[1].length) continue;
+    const parte = (idx) => { const n = new THREE.BufferGeometry(); for (const [k, q] of Object.entries(geo.attributes)) { const c = q.itemSize, arr = new Float32Array(idx.length * 3 * c); idx.forEach((i, j) => { for (let m = 0; m < 3; m++) for (let d = 0; d < c; d++) arr[(j * 3 + m) * c + d] = q.getComponent(i + m, d); }); n.setAttribute(k, new THREE.BufferAttribute(arr, c)); } return n; };
+    const f = new THREE.Mesh(parte(L[1]), new THREE.MeshStandardMaterial({ name: "luz_faro", color: "#fbf1cf", side: THREE.DoubleSide })); f.position.copy(o.position); f.quaternion.copy(o.quaternion); f.scale.copy(o.scale); o.parent.add(f); o.geometry = parte(L[0]);
+  }
+}
+
 function separarParte(escena, parte) {
   escena.updateMatrixWorld(true);
   const planas = [];

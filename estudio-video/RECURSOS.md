@@ -66,7 +66,15 @@ Las de Wikimedia de la tabla de arriba no se han podido bajar desde aquí (lími
 `"ancho": {"frente": 0.085, "atras": 0.1}` en un coche del episodio abulta la carrocería alrededor de las ruedas y ensancha las llantas (metros por lado; `motor/ensanchar.js`).
 Buscado el 24 dic 2026: no hay un GTAm clásico gratis y descargable en Sketchfab. El de V3D-TECH (GTAm 1750, 1970) es el correcto, pero no permite descarga.
 
-## Volkswagen Jetta Mk5 (episodio Dieselgate)
+## Volkswagen Passat 2005–2010 (coche principal del episodio Dieselgate)
+
+`models/passat-b6.glb` sale de `modelos/preparar_passat.py`: "Volkswagen Passat 3D Scan" de grafi / zdenkoroman (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/volkswagen-passat-3d-scan-c839fbd24faa4477b9fb7b3fc6f68fa4). Es un coche real escaneado; se repinta la textura a 4K por zonas, se borra la matrícula y se separan las ruedas.
+
+## Coches de Giugiaro (episodio del escalino)
+
+Salen de `modelos/preparar_giugiaro.py`: `models/golf-1974.glb`, "volkswagen golf 1974" de YunaOthmer (CC BY 4.0, https://sketchfab.com/3d-models/volkswagen-golf-1974-d03e403834e84095b30982b59ec3fde7), y `models/delorean.glb`, "De Lorean DMC-12" de DedRam (CC BY-NC 4.0: no permite uso comercial, https://sketchfab.com/3d-models/de-lorean-dmc-12-62da7f6d150847fba460cddc14f930b6).
+
+## Volkswagen Jetta Mk5 (coches del fondo en Dieselgate)
 
 `models/jetta-tdi.glb` y `-cerca.glb` salen de `modelos/pulir_jetta.py`: "Volkswagen jetta 2.0 TDI" de giuffridamassimino (Sketchfab, CC BY 4.0), sin las líneas de malla ni piezas dobles y con materiales reales. `models/jetta-mk5-lejos.glb` (solo los coches del fondo) sale de `modelos/detallar_jetta.py`: carrocería "2006 volkswagen Jetta MK5" de Plate Models (CC BY 4.0,
 https://sketchfab.com/3d-models/2006-volkswagen-jetta-mk5-8258b891284346b78b626750f33a0fe1) y rin "Volkswagen wheel rim" de Yannick Deharo (CC BY-SA 4.0,

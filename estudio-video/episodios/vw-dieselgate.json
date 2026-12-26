@@ -1,13 +1,13 @@
 {
-  "titulo": "Dieselgate · El Jetta que engañó al mundo",
+  "titulo": "Dieselgate · El coche que engañó al mundo",
   "tema": "taller",
   "acento": "#8fc26a",
   "marca": "Bespoke Icons",
-  "descripcion": "Este coche sabía cuándo lo estaban examinando. La historia del Dieselgate, contada con el Jetta que ganó (y perdió) el premio al auto verde del año.",
+  "descripcion": "Este coche sabía cuándo lo estaban examinando. La historia del Dieselgate: la trampa de Volkswagen, quién la descubrió y cuánto costó.",
   "hashtags": [
     "#dieselgate",
     "#volkswagen",
-    "#jetta",
+    "#passat",
     "#tdi",
     "#historiadelauto",
     "#bespokeicons",
@@ -15,17 +15,15 @@
   ],
   "palabrasPorSegundo": 3.05,
   "coches": {
-    "jetta": {
-      "modelo": "../../models/jetta-tdi.glb",
-      "largo": 4.55,
-      "color": "#1c2f4a",
-      "metalico": 0.6,
-      "aspereza": 0.28,
-      "llantas": "tire"
+    "passat": {
+      "modelo": "../../models/passat-b6.glb",
+      "largo": 4.774,
+      "llantas": "tire",
+      "pintura": "^ninguna$"
     }
   },
   "creditosFotos": [
-    "Jetta: \"Volkswagen jetta 2.0 TDI\" de giuffridamassimino (Sketchfab, CC BY 4.0), con materiales nuevos",
+    "Passat: \"Volkswagen Passat 3D Scan\" de grafi / zdenkoroman (Sketchfab, CC BY 4.0), modificado",
     "Coches del fondo: \"2006 volkswagen Jetta MK5\" de Plate Models (Sketchfab, CC BY 4.0), modificado",
     "Escenarios: panorámicas de Poly Haven (CC0)"
   ],
@@ -56,7 +54,7 @@
       ],
       "entrada": "negro",
       "subtitulo": "Volkswagen · 2009",
-      "titulo": "Jetta | *TDI*",
+      "titulo": "Passat | *TDI*",
       "texto": "Este coche sabía cuándo lo estaban examinando,"
     },
     {
@@ -110,7 +108,7 @@
         0.5
       ],
       "texto": "A finales de los 2000, Volkswagen quería convencer a Estados Unidos de comprar diésel.",
-      "decir": "A finales de los dos mil, Volksvaguen quería convencer a Estados Unidos de comprar diésel.",
+      "decir": "A finales de los dos mil, Volksvaguen quería convencer a Estados Unidos de comprar dísel.",
       "tema": true
     },
     {
@@ -129,15 +127,16 @@
         0.9,
         0.8
       ],
-      "texto": "El Jetta TDI parecía perfecto: potente, gastaba poco y, según ellos, era limpio.",
-      "decir": "El Yeta te de i parecía perfecto: potente, gastaba poco y, según ellos, era limpio."
+      "texto": "En el papel, sus coches eran perfectos: potentes, gastaban poco y, según ellos, eran limpios.",
+      "decir": "En el papel, sus coches eran perfectos: potentes, gastaban poco y, según ellos, eran limpios."
     },
     {
       "tipo": "estudio",
       "camara": "trasera",
       "subtitulo": "Green Car of the Year",
       "titulo": "*2009*",
-      "texto": "Hasta le dieron el premio al auto verde del año."
+      "texto": "Uno de ellos, el Jetta, hasta ganó el premio al auto verde del año.",
+      "decir": "Uno de ellos, el Yeta, hasta ganó el premio al auto verde del año."
     },
     {
       "tipo": "boceto",
@@ -250,10 +249,10 @@
         1.1,
         0.7
       ],
-      "subtitulo": "West Virginia University",
+      "subtitulo": "Universidad de Virginia Occidental",
       "titulo": "*2013*",
-      "texto": "Lo descubrió un equipo de la Universidad de West Virginia, con 70 mil dólares de presupuesto.",
-      "decir": "Lo descubrió un equipo de la Universidad de Güest Viryinia, con setenta mil dólares de presupuesto.",
+      "texto": "Lo descubrió un equipo de la Universidad de Virginia Occidental, con 70 mil dólares de presupuesto.",
+      "decir": "Lo descubrió un equipo de la Universidad de Virginia Occidental, con setenta mil dólares de presupuesto.",
       "tema": true
     },
     {
@@ -285,8 +284,8 @@
       "tipo": "estudio",
       "camara": "detalle",
       "punto": "trasera",
-      "texto": "Un Jetta rebasó el límite entre 15 y 35 veces.",
-      "decir": "Un Yeta rebasó el límite entre quince y treinta y cinco veces.",
+      "texto": "Uno de los Volkswagen rebasó el límite entre 15 y 35 veces.",
+      "decir": "Uno de los Volksvaguen rebasó el límite entre quince y treinta y cinco veces.",
       "comparativa": {
         "titulo": "Óxidos de nitrógeno",
         "filas": [
@@ -297,7 +296,7 @@
             "en": "límite"
           },
           {
-            "t": "Jetta en la calle",
+            "t": "VW en la calle",
             "valor": "15–35×",
             "v": 35,
             "en": "15",
@@ -430,8 +429,8 @@
         1.0,
         0.5
       ],
-      "texto": "¿Tú volverías a comprar un Volkswagen diésel?",
-      "decir": "¿Tú, volverías a comprar un Volksvaguen diésel?"
+      "texto": "¿Y tú? ¿Volverías a comprar un Volkswagen diésel?",
+      "decir": "¿Y tú? ¿Volverías a comprar un Volksvaguen dísel?"
     },
     {
       "tipo": "cierre",

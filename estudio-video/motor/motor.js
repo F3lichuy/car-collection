@@ -293,6 +293,12 @@ function prepararToma(toma) {
     colocarEnEstudio(estudio, [c]);
     Object.assign(info, { escala: c.largo, alto: c.alto, largo: c.largo, ancho: c.ancho });
     if (toma.tipo === "cierre") Object.assign(toma, { camara: toma.camara || "orbita", distancia: toma.distancia || 1.45, altura: toma.altura ?? 0.32 });
+  } else if (toma.tipo === "comparar" && toma.enFila) { // tres o más, uno al lado del otro
+    const l = toma.coches.map((c) => instancia(c)), n = l.length, sep = toma.sep ?? 2.35;
+    l.forEach((a, i) => { a.x = (i - (n - 1) / 2) * sep; });
+    colocarEnEstudio(estudio, l);
+    Object.assign(info, { escala: toma.escala ?? sep * n, alto: Math.max(...l.map((a) => a.alto)), largo: l[0].largo, ancho: sep * n, columnas: l.map((a) => [a.x, a.alto, 0]) });
+    toma.camara = toma.camara || "frente"; toma.angulo = toma.angulo ?? 14; toma.altura = toma.altura ?? 0.22; toma.distancia = toma.distancia || 1.3;
   } else if (toma.tipo === "comparar" && toma.coches?.length > 2) { // vitrina: uno sobre otro, el primero hasta arriba
     const l = toma.coches.map((c) => instancia(c)), n = l.length, piso = toma.piso ?? 1.8;
     l.forEach((a, i) => { a.x = 0; a.y = (n - 1 - i) * piso; });
@@ -323,7 +329,7 @@ function prepararToma(toma) {
     mundo.coches.add(g); cocheEnPista = g;
     // "fila": más coches formados detrás, como recién salidos de la fábrica
     for (let i = 1; i < (toma.fila || 1); i++) {
-      const o = g.clone(true), lado = i % 2 ? 1 : -1, n = Math.ceil(i / 2);
+      const o = (toma.cocheFila ? instancia(toma.cocheFila).objeto : g).clone(true), lado = i % 2 ? 1 : -1, n = Math.ceil(i / 2);
       const gr = rad(toma.giroCoche ?? 0), x = lado * n * (toma.sepX ?? 2.5), z = n * (toma.sepZ ?? 0);
       if (toma.parrilla) o.position.set((toma.x ?? 0) + (i % 2 ? toma.sepX ?? 3 : 0), 0, (toma.z ?? 5.4) + i * (toma.sepZ ?? 3.4)); // formación de salida, dos filas
       else o.position.set((toma.x ?? 0) + x, 0, (toma.z ?? 5.4) + z); o.rotation.y = gr; mundo.coches.add(o);

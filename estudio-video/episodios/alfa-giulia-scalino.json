@@ -136,6 +136,21 @@
       ],
       "rines": "#ffe09a",
       "rinCepillado": true
+    },
+    "golf": {
+      "modelo": "../../models/golf-1974.glb",
+      "largo": 3.705,
+      "girar": 180,
+      "color": "#c98a12",
+      "metalico": 0.1,
+      "aspereza": 0.3,
+      "llantas": "tire"
+    },
+    "delorean": {
+      "modelo": "../../models/delorean.glb",
+      "largo": 4.267,
+      "llantas": "tire",
+      "pintura": "^ninguna$"
     }
   },
   "fotosReales": {
@@ -153,6 +168,8 @@
     }
   },
   "creditosFotos": [
+    "Golf: \"volkswagen golf 1974\" de YunaOthmer (Sketchfab, CC BY 4.0), modificado",
+    "DeLorean: \"De Lorean DMC-12\" de DedRam (Sketchfab, CC BY-NC 4.0), modificado",
     "Escenarios: panorámicas de Poly Haven (CC0)"
   ],
   "tomas": [
@@ -210,21 +227,66 @@
     {
       "tipo": "lugar",
       "lugar": "plaza",
-      "x": 0.2,
-      "z": 5.6,
-      "giroCoche": 148,
+      "coche": "golf",
+      "x": 0.1,
+      "z": 5.4,
+      "giroCoche": 150,
       "de": [
-        -1.0,
-        1.2,
+        -0.9,
+        1.1,
         0.2
       ],
       "a": [
         0.5,
-        1.0,
+        0.95,
         0.7
       ],
-      "texto": "Años después haría el Golf y el DeLorean.",
-      "decir": "Años después haría el Golf y el Delorian."
+      "subtitulo": "1974",
+      "titulo": "Volkswagen | *Golf*",
+      "texto": "Años después, esa misma mano dibujó el primer Golf."
+    },
+    {
+      "tipo": "estudio",
+      "coche": "delorean",
+      "camara": "orbita",
+      "subtitulo": "1981",
+      "titulo": "DMC | *DeLorean*",
+      "texto": "Y también el DeLorean, el de Volver al Futuro.",
+      "decir": "Y también el Delorian, el de Volver al Futuro."
+    },
+    {
+      "tipo": "comparar",
+      "enFila": true,
+      "coches": [
+        "golf",
+        "sprint",
+        "delorean"
+      ],
+      "etiquetas": [
+        {
+          "arriba": "1974",
+          "valor": "Golf"
+        },
+        {
+          "arriba": "1963",
+          "valor": "Giulia",
+          "destacar": true
+        },
+        {
+          "arriba": "1981",
+          "valor": "DeLorean"
+        }
+      ],
+      "texto": "Parecen de mundos distintos, pero los tres comparten la misma idea: líneas simples, y nada de sobra.",
+      "sep": 2.1,
+      "escala": 5.0,
+      "angulo": 24,
+      "giro": -14,
+      "altura": 0.26,
+      "niebla": [
+        16,
+        34
+      ]
     },
     {
       "tipo": "estudio",
@@ -483,7 +545,7 @@
     }
   ],
   "banda": {
-    "carreras": 14,
-    "calma": 18
+    "carreras": 16,
+    "calma": 20
   }
 }

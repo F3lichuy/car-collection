@@ -75,6 +75,7 @@ Buscado el 24 dic 2026: no hay un GTAm clásico gratis y descargable en Sketchfa
 ## Coches de Giugiaro (episodio del escalino)
 
 - `golf-mk1.glb`: "1974 Volkswagen Golf Mk1 (LP)" de KrStolorz (Sketchfab, licencia Sketchfab Standard). No se sube al repositorio, que es público: se genera del USDZ con `modelos/usdz_a_glb.py` y `modelos/golf-usdz.json`.
+- `delorean.glb`: "1981 DMC DeLorean" de Ddiaz Design (Sketchfab, CC BY-NC-SA 4.0: no permite uso comercial, https://sketchfab.com/3d-models/1981-dmc-delorean-e5fdfab39dd648d78a9f5614d6833a4f). Sale de `modelos/preparar_delorean.py`.
 
 ## Volkswagen Jetta Mk5 (coches del fondo en Dieselgate)
 

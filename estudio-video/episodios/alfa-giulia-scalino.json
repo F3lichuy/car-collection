@@ -392,7 +392,8 @@
           0.5
         ],
         "hacia": 0.12,
-        "en": "Al"
+        "en": "Al",
+        "exposicion": 0.5
       },
       "texto": "En Italia, a ese escalón le pusieron nombre: scalino. Al principio, a muchos no les gustó.",
       "decir": "En Italia, a ese escalón le pusieron nombre: escalino. Al principio, a muchos no les gustó.",

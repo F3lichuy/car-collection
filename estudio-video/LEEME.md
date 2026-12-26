@@ -148,6 +148,13 @@ Necesita Node 18+ y `ffmpeg` en el PATH.
 Regla: un objeto entra solo si la frase lo menciona. Y si la cámara gira en interiores, se usa un escenario 3D, no una foto de 360°.
 Los fondos de foto necesitan su borde de piso marcado en `PISO` (`motor/lugares.js`).
 
+## Escenarios del Stratos Zero (`motor/sets_zero.js`)
+
+`"lugar": "porton"` (entrada de fábrica con barrera a 1.02 m, en z = 5.6), `"callejon"` (noche, piso mojado) y `"comedor"` (mesa de 75 cm y línea a 84.6 cm).
+`"mueve": "avanza"` con `"tramo": [desde, hasta]` cruza el cuadro a velocidad pareja; `"mira"` / `"miraA"` fijan hacia dónde ve la cámara.
+Piezas que abren: en el coche `"abre": {"material": "parabrisas"}` y en la toma `"abre": [0, 58]` (grados), `"abreEn"` y `"abreDura"` (segundos).
+`modelos/ajustar_glb.py` limpia un .glb descargado (quita piezas, renombra y cambia materiales) sin abrir Blender.
+
 ## Medidas reales de los coches
 
 Cada coche se ajusta a sus medidas de fábrica: en `coches` pon `"largo"`, `"ancho_real"` (carrocería, sin espejos) y `"alto_real"` (techo al centro, sin barras ni antena), en metros. El render escribe cuánto medía el modelo y cuánto lo corrigió, y avisa si pasa de 15 %. Las ruedas se mantienen redondas. Con puertas o cofre abiertos se usa `"ajuste": [ancho, alto]`. Para comparar tamaños en una misma toma, aleja la cámara y cierra el lente (`"distancia": 2.3, "zoom": 2.05`): de cerca, el coche de enfrente se ve más grande de lo que es.

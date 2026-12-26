@@ -1,0 +1,23 @@
+{
+ "mat": {
+  "bodywork": {
+   "nombre": "carroceria",
+   "rugoso": 0.28
+  },
+  "tyre": {
+   "nombre": "tire",
+   "rugoso": 0.8
+  },
+  "glass": {
+   "nombre": "vidrio",
+   "color": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "opaco": 0.6,
+   "rugoso": 0.03,
+   "sinTextura": true
+  }
+ }
+}

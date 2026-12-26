@@ -1,0 +1,23 @@
+{
+ "_quitar_mat": [
+  "^material$",
+  "SOL",
+  "logo_FB",
+  "logo_lancia"
+ ],
+ "mat": {
+  "00_vitres": {
+   "nombre": "vidrio",
+   "color": [
+    0.02,
+    0.025,
+    0.028
+   ],
+   "opaco": 0.55,
+   "rugoso": 0.03
+  },
+  "00_roues": {
+   "nombre": "tire"
+  }
+ }
+}

@@ -9,7 +9,8 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, lerp, suave, suaveLargo } from "./mundos.js";
 import { SETS } from "./sets.js";
 import { medidor, computadora, mesaDibujo } from "./objetos.js";
-Object.assign(SETS, { computadora, mesaDibujo });
+import { SETS_ZERO } from "./sets_zero.js";
+Object.assign(SETS, { computadora, mesaDibujo, ...SETS_ZERO });
 import { crearLugar, crearCarretera, crearRevelado } from "./lugares.js";
 import { crearCapas } from "./capas.js";
 
@@ -74,6 +75,15 @@ async function cargarCoche(id, def) {
     w.traverse((o) => { if (o.isMesh) { o.geometry.scale(1, 1 / ry, 1); o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); } });
     w.position.y = r; w.userData.radio = r; w.userData.y0 = r;
   });
+  if (def.abre) { // pieza con bisagra: "abre": {"material": "parabrisas"}; en la toma "abre": [0, 55] (grados, de → a)
+    const ms = []; envoltura.updateMatrixWorld(true); envoltura.traverse((o) => { if (o.isMesh && o.material?.name === def.abre.material) ms.push(o); });
+    if (ms.length) {
+      const b = new THREE.Box3(); ms.forEach((m) => b.expandByObject(m)); const q = new THREE.Group(); q.name = "bisagra"; q.position.set((b.min.x + b.max.x) / 2, b.max.y, b.min.z); (envoltura.getObjectByName("chasis") || envoltura).add(q); q.updateMatrixWorld(true);
+      ms.forEach((m) => q.attach(m)); // la orilla de atrás se queda; la del frente sube
+      const mar = new THREE.MeshStandardMaterial({ name: "marco", color: "#0b0b0c", roughness: 0.4 }), y1 = b.min.y - b.max.y, z1 = b.max.z - b.min.z;
+      for (const sx of [-1, 1]) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, Math.hypot(y1, z1)), mar); t.position.set(sx * (b.max.x - b.min.x) * 0.47, y1 / 2, z1 / 2); t.rotation.x = -Math.atan2(y1, z1); q.add(t); }
+    }
+  }
   envoltura.traverse((o) => { // vidrio entintado (detallar_jetta.py): refleja menos el cielo
     if (o.isMesh && o.material?.name === "glass_dark") o.material = new THREE.MeshPhysicalMaterial({ name: "glass_dark", color: "#06080a", roughness: 0.05, metalness: 0, specularIntensity: 0.3, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
   });
@@ -450,6 +460,7 @@ function posar(toma, tl, i) {
     cam = camaraEstudio(toma, p, infoToma);
     exp = (ep.tema === "taller" ? 1.5 : 1.0) * (toma.camara === "revelar" ? lerp(0.03, 1, suave(tl / 1.6)) : 1);
   }
+  if (toma.abre) mundo.coches?.traverse((o) => { if (o.name === "bisagra") o.rotation.x = -rad(lerp(toma.abre[0], toma.abre[1], suave(Math.min(1, Math.max(0, (tl - (toma.abreEn ?? 0.3)) / (toma.abreDura ?? 1.6)))))); });
   camara.position.copy(cam.pos);
   camara.position.x += onda(t, 1.7, 2.9, 4.3) * mano; camara.position.y += onda(t + 9, 1.9, 3.1, 4.7) * mano;
   camara.lookAt(cam.mira);
@@ -484,12 +495,16 @@ function recorrido(toma, tl, p) {
     const f = salidaSuave(Math.min(1, tl / (toma.duracion * 0.7))), d = (1 - f) * (toma.desde ?? 9);
     return { x: x0 - Math.sin(giro) * d, z: z0 - Math.cos(giro) * d, rumbo: giro, metros: -d, cabeceo: 0.012 * Math.sin(Math.min(1, tl / (toma.duracion * 0.7)) * Math.PI) };
   }
+  if (toma.mueve === "avanza") { // velocidad pareja en línea recta: "tramo": [desde, hasta] en metros respecto a x, z
+    const [d0, d1] = toma.tramo || [-4, 2], d = lerp(d0, d1, Math.min(1, tl / toma.duracion)); return { x: x0 + Math.sin(giro) * d, z: z0 + Math.cos(giro) * d, rumbo: giro, metros: d, cabeceo: onda(tl, 8, 14, 23) * 0.002, ladeo: onda(tl, 9, 13, 21) * 0.002 };
+  }
   if (toma.mueve === "rodillos") return { x: x0, z: z0, rumbo: giro, metros: v * tl, cabeceo: onda(tl, 9, 15, 22) * 0.0012, ladeo: onda(tl, 8, 13, 21) * 0.001 }; // rueda sin avanzar
   return { x: x0, z: z0, rumbo: giro, metros: 0 };
 }
 
 function camaraLugar(toma, p, tl, info, r) {
   const e = suave(p), c = new THREE.Vector3(r.x, info.alto * (toma.miraAlto ?? 0.45), r.z);
+  if (toma.mira) { const m = toma.mira, q = toma.miraA || m; c.set(lerp(m[0], q[0], e), lerp(m[1], q[1], e), lerp(m[2], q[2], e)); } // mirada fija: el coche cruza el cuadro
   c.x += Math.sin(r.rumbo) * info.largo * (toma.miraLargo || 0); c.z += Math.cos(r.rumbo) * info.largo * (toma.miraLargo || 0);
   const de = toma.de || [-0.8, 1.15, 0], a = toma.a || [0.8, 0.95, 0.4];
   const pos = new THREE.Vector3(lerp(de[0], a[0], e), lerp(de[1], a[1], e), lerp(de[2], a[2], e));

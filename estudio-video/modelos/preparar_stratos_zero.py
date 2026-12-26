@@ -12,6 +12,9 @@ for i, k in enumerate(j["materials"]):                               # las cuatr
     if i in (9, 29, 30, 49): m(i, "tire", None, 0, .75)
     elif i > 10:
         c = k["pbrMetallicRoughness"].get("baseColorFactor", [1])[0]; m(i, "rueda_osc" if c < .05 else "rueda_rin", (.02, .02, .021) if c < .05 else (.58, .58, .6), .2 if c < .05 else .9, .4 if c < .05 else .26)
+j["materials"].append({**json.loads(json.dumps(j["materials"][10])), "name": "parabrisas"})   # el parabrisas va aparte: es la puerta y se abre
+for nd in j["nodes"]:
+    if nd.get("name") == "Object_106": j["meshes"][nd["mesh"]]["primitives"][0]["material"] = len(j["materials"]) - 1
 for im in j["images"]:
     u = im.pop("uri"); d = open(os.path.join(base, u), "rb").read(); b += b"\0" * (-len(b) % 4); j["bufferViews"].append(dict(buffer=0, byteOffset=len(b), byteLength=len(d))); b += d; im.update(bufferView=len(j["bufferViews"]) - 1, mimeType="image/jpeg")
 b += b"\0" * (-len(b) % 4); j["buffers"] = [dict(byteLength=len(b))]; j["extensionsUsed"] = []; t = json.dumps(j).encode(); t += b" " * (-len(t) % 4)

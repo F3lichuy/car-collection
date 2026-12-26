@@ -69,7 +69,7 @@ export async function mesaDibujo(R, ep, _, autos) {
     g.strokeStyle = "rgba(40,40,48,.75)"; g.lineWidth = 6; g.strokeRect(70, 70, w - 140, h - 140); for (const [x, y] of [[0, 0], [2, 1], [-2, 1], [0, -2], [1, 2]]) { g.drawImage(lado, 380 + x, 170 + y, 2240, 784); g.drawImage(frente, 330 + x, 1080 + y, 900, 700); g.drawImage(atras, 1230 + x, 1080 + y, 900, 700); }
     g.strokeStyle = "rgba(165,45,35,.65)"; g.lineWidth = 4; for (const y of [938, 1764]) { g.beginPath(); g.moveTo(200, y); g.lineTo(y > 1000 ? 2200 : w - 200, y); g.stroke(); }
     g.setLineDash([26, 14]); g.beginPath(); g.moveTo(300, 480); g.quadraticCurveTo(1500, 440, 2720, 505); g.stroke(); g.setLineDash([]); // la línea que recorre el costado
-    g.strokeStyle = "rgba(40,40,48,.75)"; g.lineWidth = 4; g.strokeRect(2250, 1400, 680, 530); g.fillStyle = "#2b2c34"; g.font = "italic 104px 'Instrument Serif'"; g.fillText("Giulia Sprint GT", 2285, 1530); g.font = "400 44px 'JetBrains Mono'"; ["Bertone · Torino", "G. Giugiaro", "Scala 1:10"].forEach((q, i) => g.fillText(q, 2290, 1640 + i * 90));
+    g.strokeStyle = "rgba(40,40,48,.75)"; g.lineWidth = 4; g.strokeRect(2250, 1400, 680, 530); g.fillStyle = "#2b2c34"; g.font = "italic 104px 'Instrument Serif'"; g.fillText(ep.dibujo?.titulo ?? "Giulia Sprint GT", 2285, 1530); g.font = "400 44px 'JetBrains Mono'"; (ep.dibujo?.lineas ?? ["Bertone · Torino", "G. Giugiaro", "Scala 1:10"]).forEach((q, i) => g.fillText(q, 2290, 1640 + i * 90));
     manchasPapel(g, w, h, r); });
   papel.anisotropy = 8;
   const mad = M("#5d3a20", 0.55), madC = M("#8a6336", 0.6), acero = M("#a9aeb0", 0.3, 0.9);

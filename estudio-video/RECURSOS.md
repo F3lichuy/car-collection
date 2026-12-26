@@ -95,3 +95,10 @@ Líneas de puertas, manijas, llantas, interior y medidas entre ejes son nuestras
 ## Lancia Stratos Zero
 
 `models/stratos-zero.glb`: "Lancia Stratos Zero 1970 | www.vecarz.com" de vecarz (Sketchfab heynic, CC BY 4.0, https://sketchfab.com/3d-models/lancia-stratos-zero-1970-wwwvecarzcom-ad38fbb8da8943ec92d9cf7861e4e47e). Sale de `modelos/preparar_stratos_zero.py`.
+
+Coches que acompañan (de Sketchfab vía Objaverse, preparados con `modelos/ajustar_glb.py` y `modelos/ajustes/*.json`; identificador de Sketchfab entre paréntesis):
+
+- `lancia-fulvia-rally.glb`: "Lancia Fulvia rallye" de fastolfe (CC BY-NC 4.0: no permite uso comercial, 5f02ef9e0daf481aba8c8b51216c0a6b), sin piso ni logos.
+- `lancia-stratos-rally.glb`: "Lancia Stratos HF - Rally - Alitalia Livery" de JamesSlater (CC BY 4.0, 76dfbe905346419d817fa03d1e46e547).
+- `lamborghini-miura.glb`: "Lamborghini Miura" de jpo1703 (CC BY 4.0, b66505649b6944bba4e5b4f04d748eb7), con materiales nuestros.
+- `lamborghini-countach-lp400.glb`: "Lamborghini Countach LP400" de chrisaelus (CC BY 4.0, cef185a8cd654827b5831f8cbff04ae2).

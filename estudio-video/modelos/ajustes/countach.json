@@ -1,0 +1,44 @@
+{
+ "mat": {
+  "Tire_Rubber": {
+   "nombre": "tire",
+   "rugoso": 0.8
+  },
+  "Material.003": {
+   "nombre": "tire",
+   "rugoso": 0.8
+  },
+  "Tire_Rims": {
+   "color": [
+    0.55,
+    0.56,
+    0.58
+   ],
+   "metal": 0.85,
+   "rugoso": 0.3
+  },
+  "Car_paint": {
+   "nombre": "body_paint"
+  },
+  "Dark_Tint_Glass": {
+   "nombre": "vidrio",
+   "color": [
+    0.012,
+    0.014,
+    0.016
+   ],
+   "opaco": 0.8,
+   "metal": 0,
+   "rugoso": 0.03
+  },
+  "Metal": {
+   "color": [
+    0.6,
+    0.6,
+    0.62
+   ],
+   "metal": 0.9,
+   "rugoso": 0.25
+  }
+ }
+}

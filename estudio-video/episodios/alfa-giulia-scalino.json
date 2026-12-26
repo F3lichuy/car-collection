@@ -169,7 +169,8 @@
   "creditosFotos": [
     "Golf: \"1974 Volkswagen Golf Mk1 (LP)\" de KrStolorz (Sketchfab), modificado",
     "DeLorean: \"1981 DMC DeLorean\" de Ddiaz Design (Sketchfab, CC BY-NC-SA 4.0), modificado",
-    "Escenarios: panorámicas de Poly Haven (CC0)"
+    "Escenarios: panorámicas de Poly Haven (CC0)",
+    "Música: \"Octopussy\" de Juanitos (CC BY 2.0) http://freemusicarchive.org/music/Juanitos/Exotica/"
   ],
   "tomas": [
     {
@@ -580,5 +581,9 @@
   "banda": {
     "carreras": 16,
     "calma": 20
+  },
+  "cancion": {
+    "archivo": "salida/musica/juanitos-octopussy.mp3",
+    "desde": 75
   }
 }

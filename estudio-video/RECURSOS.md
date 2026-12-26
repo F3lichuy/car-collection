@@ -83,3 +83,7 @@ Buscado el 24 dic 2026: no hay un GTAm clásico gratis y descargable en Sketchfa
 https://sketchfab.com/3d-models/2006-volkswagen-jetta-mk5-8258b891284346b78b626750f33a0fe1) y rin "Volkswagen wheel rim" de Yannick Deharo (CC BY-SA 4.0,
 https://sketchfab.com/3d-models/volkswagen-wheel-rim-high-poly-b467071317064309a84d1cf763ece788; pide que le avisen si se usa). El archivo combinado se comparte como CC BY-SA 4.0.
 Líneas de puertas, manijas, llantas, interior y medidas entre ejes son nuestras.
+
+## Música del Scalino
+
+"Octopussy" de Juanitos (disco Exotica, CC BY 2.0, http://freemusicarchive.org/music/Juanitos/Exotica/), desde el segundo 75, tramo sin voz. El mp3 no se sube; va en `salida/musica/`.

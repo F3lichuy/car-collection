@@ -1,0 +1,8 @@
+{
+  "titulo": "Lancia Stratos Zero",
+  "coches": {"zero": {"modelo": "../../models/stratos-zero.glb", "largo": 3.581, "ancho_real": 1.727, "alto_real": 0.846, "color": "#a8501c", "metalico": 0.55, "aspereza": 0.3, "llantas": "^tire$"}},
+  "tomas": [
+    {"tipo": "estudio", "coche": "zero", "camara": "orbita", "angulo": 20, "giro": 60, "duracion": 3, "texto": "Este coche pasó por debajo de la barrera."},
+    {"tipo": "estudio", "coche": "zero", "camara": "orbita", "angulo": 120, "giro": 60, "duracion": 3, "texto": "Este coche pasó por debajo de la barrera."}
+  ]
+}

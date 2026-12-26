@@ -91,3 +91,7 @@ Líneas de puertas, manijas, llantas, interior y medidas entre ejes son nuestras
 ## Música de Dieselgate
 
 "Hallon" de Christian Bjoerklund (disco Skapmat, CC BY-NC-SA 3.0: no permite uso comercial, http://freemusicarchive.org/music/Christian_Bjoerklund/Skapmat/), desde el segundo 50. El mp3 no se sube.
+
+## Lancia Stratos Zero
+
+`models/stratos-zero.glb`: "Lancia Stratos Zero 1970 | www.vecarz.com" de vecarz (Sketchfab heynic, CC BY 4.0, https://sketchfab.com/3d-models/lancia-stratos-zero-1970-wwwvecarzcom-ad38fbb8da8943ec92d9cf7861e4e47e). Sale de `modelos/preparar_stratos_zero.py`.

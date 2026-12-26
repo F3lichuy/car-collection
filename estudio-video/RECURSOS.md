@@ -87,3 +87,7 @@ Líneas de puertas, manijas, llantas, interior y medidas entre ejes son nuestras
 ## Música del Scalino
 
 "Octopussy" de Juanitos (disco Exotica, CC BY 2.0, http://freemusicarchive.org/music/Juanitos/Exotica/), desde el segundo 75, tramo sin voz. El mp3 no se sube; va en `salida/musica/`.
+
+## Música de Dieselgate
+
+"Hallon" de Christian Bjoerklund (disco Skapmat, CC BY-NC-SA 3.0: no permite uso comercial, http://freemusicarchive.org/music/Christian_Bjoerklund/Skapmat/), desde el segundo 50. El mp3 no se sube.

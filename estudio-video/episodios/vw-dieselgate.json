@@ -27,7 +27,8 @@
   "creditosFotos": [
     "Passat: \"Volkswagen Passat B6\" de シRuletăシ (romanian_guy_0069, Sketchfab, CC BY 4.0), modificado",
     "Coches del fondo: \"2006 volkswagen Jetta MK5\" de Plate Models (Sketchfab, CC BY 4.0), modificado",
-    "Escenarios: panorámicas de Poly Haven (CC0)"
+    "Escenarios: panorámicas de Poly Haven (CC0)",
+    "Música: \"Hallon\" de Christian Bjoerklund (CC BY-NC-SA 3.0) http://freemusicarchive.org/music/Christian_Bjoerklund/Skapmat/"
   ],
   "fuentes": [
     "EPA, aviso de violación del 18 sep 2015: https://www.epa.gov/archive/epa/newsreleases/epa-california-notify-volkswagen-clean-air-act-violations-carmaker-allegedly-used.html",
@@ -473,5 +474,9 @@
   "banda": {
     "carreras": 11,
     "calma": 21
+  },
+  "cancion": {
+    "archivo": "salida/musica/bjoerklund-hallon.mp3",
+    "desde": 50
   }
 }

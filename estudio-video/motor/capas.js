@@ -131,6 +131,9 @@ export function crearCapas(raiz, ep, { W, H, vertical }) {
     .dibujo .anio { font-size:calc(var(--u)*8.4); text-align:center; } .dibujo .copa { display:block; width:calc(var(--u)*21); margin:0 auto calc(var(--u)*1.2); } .dibujo .velo { display:none; }
     .dibujo .cifra-t, .dibujo .plano-etq { font-family:"Montserrat", sans-serif; font-weight:800; font-size:calc(var(--u)*3.7); letter-spacing:.02em; color:#fffdf6; ${trazo(0.9)} } .dibujo .plano-etq { bottom:auto; top:9%; }
     .dibujo .etq-coche .v { font-family:"Montserrat", sans-serif; font-weight:900; font-size:calc(var(--u)*5); letter-spacing:-.02em; color:#fffdf6; ${trazo(1.1)} } .dibujo .etq-coche .a { font-family:"Montserrat", sans-serif; font-weight:800; font-size:calc(var(--u)*3); letter-spacing:.02em; color:#fffdf6; ${trazo(0.8)} }
+    .dibujo .real-fondo { background:repeating-linear-gradient(112deg, #0b7f8c 0 18%, #0a6c79 18% 36%); }
+    .dibujo .real-vent { left:4%; right:4%; border:calc(var(--u)*1.1) solid #fffdf6; outline:calc(var(--u)*.7) solid #0e1118; box-sizing:border-box; box-shadow:none; }
+    .dibujo .real-pie { top:11.5%; font-family:"Montserrat", sans-serif; font-weight:900; font-size:calc(var(--u)*7); color:#fffdf6; ${trazo(1.2)} }
     .dibujo .sub-frase { left:4%; right:4%; font-family:"Montserrat", sans-serif; font-weight:900; font-size:calc(var(--u)*${vertical ? 7 : 5}); letter-spacing:-.015em; line-height:1.12; text-transform:uppercase; color:#fffdf6; top:${vertical ? 65 : 80}%; ${trazo(1.35)} }
     .dibujo .sub-frase b { font-weight:900; color:var(--acento); } .dibujo .sub-frase span { opacity:1; } .dibujo .viñeta, .dibujo .grano { display:none; }
     .velo { position:absolute; left:0; right:0; top:0; height:46%; background:linear-gradient(rgba(6,8,12,.72), rgba(6,8,12,.45) 45%, transparent); }

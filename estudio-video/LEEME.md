@@ -147,3 +147,15 @@ Necesita Node 18+ y `ffmpeg` en el PATH.
 
 Regla: un objeto entra solo si la frase lo menciona. Y si la cámara gira en interiores, se usa un escenario 3D, no una foto de 360°.
 Los fondos de foto necesitan su borde de piso marcado en `PISO` (`motor/lugares.js`).
+
+## Medidas reales de los coches
+
+Cada coche se ajusta a sus medidas de fábrica: en `coches` pon `"largo"`, `"ancho_real"` (carrocería, sin espejos) y `"alto_real"` (techo al centro, sin barras ni antena), en metros. El render escribe cuánto medía el modelo y cuánto lo corrigió, y avisa si pasa de 15 %. Las ruedas se mantienen redondas. Con puertas o cofre abiertos se usa `"ajuste": [ancho, alto]`. Para comparar tamaños en una misma toma, aleja la cámara y cierra el lente (`"distancia": 2.3, "zoom": 2.05`): de cerca, el coche de enfrente se ve más grande de lo que es.
+
+| Coche | Largo | Ancho | Alto |
+|---|---|---|---|
+| Alfa Romeo Giulia Sprint GT (1963) | 4.080 | 1.580 | 1.315 |
+| Volkswagen Golf (1974) | 3.705 | 1.610 | 1.410 |
+| DMC DeLorean (1981) | 4.267 | 1.881 (modelo) | 1.140 |
+| Volkswagen Passat B6 Variant | 4.774 | 1.820 | 1.517 con barras (1.48 techo) |
+| Lancia Stratos Zero (1970) | 3.58 | 1.84 | 0.84 |

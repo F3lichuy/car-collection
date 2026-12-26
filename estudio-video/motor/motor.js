@@ -37,6 +37,11 @@ async function cargarCoche(id, def) {
   const escala = (def.largo || 4.3) / t.z;
   g.scale.setScalar(escala);
   g.updateMatrixWorld(true);
+  // medidas de fábrica: "ancho_real" (carrocería, sin espejos) y "alto_real" (techo, sin antena), en metros
+  const med = medirCarroceria(g), rx = def.ajuste?.[0] ?? (def.ancho_real ? def.ancho_real / med.ancho : 1), ry = def.ajuste?.[1] ?? (def.alto_real ? def.alto_real / med.alto : 1); // "ajuste": [ancho, alto] directo, si va con las puertas abiertas
+  console.info(`Medidas "${id}": modelo ${(def.largo || 4.3).toFixed(3)} × ${med.ancho.toFixed(3)} × ${med.alto.toFixed(3)} m · ajuste ancho ×${rx.toFixed(3)}, alto ×${ry.toFixed(3)}`);
+  if (Math.abs(rx - 1) > 0.15 || Math.abs(ry - 1) > 0.15) console.warn(`Medidas "${id}": el ajuste pasa de 15 %, revisa el modelo`);
+  g.scale.set(escala * rx, escala * ry, escala); g.updateMatrixWorld(true);
   caja = new THREE.Box3().setFromObject(g);
   const centro = caja.getCenter(new THREE.Vector3());
   g.position.set(-centro.x, -caja.min.y, -centro.z);
@@ -63,17 +68,38 @@ async function cargarCoche(id, def) {
   });
   envoltura.updateMatrixWorld(true);
   const ruedas = def.ruedasGiran === false ? 0 : separarRuedas(envoltura, def);
+  if (ruedas && ry !== 1) envoltura.children.forEach((w) => { // las ruedas siguen redondas y apoyadas en el piso
+    if (!w.name.startsWith("rueda-")) return;
+    const caja0 = new THREE.Box3().setFromObject(w), r = (caja0.max.z - caja0.min.z) / 2;
+    w.traverse((o) => { if (o.isMesh) { o.geometry.scale(1, 1 / ry, 1); o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); } });
+    w.position.y = r; w.userData.radio = r; w.userData.y0 = r;
+  });
   envoltura.traverse((o) => { // vidrio entintado (detallar_jetta.py): refleja menos el cielo
     if (o.isMesh && o.material?.name === "glass_dark") o.material = new THREE.MeshPhysicalMaterial({ name: "glass_dark", color: "#06080a", roughness: 0.05, metalness: 0, specularIntensity: 0.3, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
   });
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
   if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta, def.rinCepillado);
-  if (def.parrilla) taparParrilla(envoltura, def.parrilla);
-  if (def.faros4 && ruedas) cuatroFaros(envoltura, def.faros4);
+  if (def.parrilla) taparParrilla(envoltura, def.parrilla.map(([x, y, z, a, h]) => [x * rx, y * ry, z, a * rx, h * ry]));
+  if (def.faros4 && ruedas) cuatroFaros(envoltura, { ...def.faros4, x: def.faros4.x * rx, y: def.faros4.y * ry });
   if (def.ancho && ruedas) t.x += 2 * def.ancho.frente;
   if (def.ancho && ruedas) console.info(`Coche "${id}" fitment: ` + medirFitment(envoltura));
   autos[id] = { plantilla: envoltura, largo: t.z, ancho: t.x, alto: t.y, ruedas };
   console.info(`Coche "${id}": ${t.z.toFixed(2)} m de largo · ruedas que giran: ${ruedas ? "sí" : "no (no encontré las llantas; usa \"llantas\": \"nombre-del-material\")"}`);
+}
+
+// Ancho de la carrocería (por debajo de los espejos) y alto del techo (al centro, sin antena trasera).
+function medirCarroceria(g) {
+  const c = new THREE.Box3().setFromObject(g), L = c.max.z - c.min.z, H = c.max.y - c.min.y, cx = (c.min.x + c.max.x) / 2, cz = (c.min.z + c.max.z) / 2, v = new THREE.Vector3();
+  let x0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  g.traverse((o) => {
+    if (!o.isMesh) return; const a = o.geometry.attributes.position;
+    for (let i = 0; i < a.count; i++) {
+      v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld);
+      if (v.y < c.min.y + H * 0.55) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); }
+      if (Math.abs(v.x - cx) < 0.25 * L * 0.4 && v.z > cz - 0.12 * L && v.z < cz + 0.15 * L) y1 = Math.max(y1, v.y);
+    }
+  });
+  return { ancho: x1 - x0, alto: y1 - c.min.y };
 }
 
 // Algunos archivos traen dos coches juntos en las mismas mallas (p. ej. alfa-pair.glb: uno de carreras

@@ -44,6 +44,10 @@
           0.25,
           0.08
         ]
+      ],
+      "ajuste": [
+        0.919,
+        0.992
       ]
     },
     "abierto": {
@@ -62,6 +66,10 @@
           0.96,
           0.18
         ]
+      ],
+      "ajuste": [
+        0.919,
+        0.992
       ]
     },
     "gta": {
@@ -90,6 +98,10 @@
           0.25,
           0.08
         ]
+      ],
+      "ajuste": [
+        0.919,
+        0.992
       ]
     },
     "gtam": {
@@ -135,7 +147,11 @@
         ]
       ],
       "rines": "#ffe09a",
-      "rinCepillado": true
+      "rinCepillado": true,
+      "ajuste": [
+        0.919,
+        0.992
+      ]
     },
     "golf": {
       "modelo": "../../models/golf-mk1.glb",
@@ -143,13 +159,16 @@
       "color": "#d2690c",
       "metalico": 0.05,
       "aspereza": 0.26,
-      "llantas": "^tire$"
+      "llantas": "^tire$",
+      "ancho_real": 1.61,
+      "alto_real": 1.41
     },
     "delorean": {
       "modelo": "../../models/delorean.glb",
       "largo": 4.267,
       "llantas": "^llanta_",
-      "pintura": "^ninguna$"
+      "pintura": "^ninguna$",
+      "alto_real": 1.14
     }
   },
   "fotosReales": {
@@ -300,13 +319,15 @@
       "texto": "Parecen de mundos distintos, pero los tres comparten la misma idea: líneas simples, y nada de sobra.",
       "sep": 2.1,
       "escala": 5.9,
-      "angulo": 24,
+      "angulo": 14,
       "giro": -14,
-      "altura": 0.26,
+      "altura": 0.42,
       "niebla": [
-        16,
-        34
-      ]
+        60,
+        110
+      ],
+      "distancia": 2.3,
+      "zoom": 2.05
     },
     {
       "tipo": "estudio",

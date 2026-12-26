@@ -10,12 +10,12 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
-const azar = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-const lienzo = (w, h, f, rep) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"), w, h, azar(w * 7 + h)); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
-const M = (color, roughness = 0.8, metalness = 0, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
-const caja = (e, m, w, h, d, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = h < 3; o.receiveShadow = true; e.add(o); return o; };
-const cil = (e, m, r, h, x, y, z, eje = "y", n = 24) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, n), m); if (eje === "x") o.rotation.z = Math.PI / 2; if (eje === "z") o.rotation.x = Math.PI / 2; o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; e.add(o); return o; };
-const luzPlana = (color, f) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(f), toneMapped: false });
+export const azar = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+export const lienzo = (w, h, f, rep) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"), w, h, azar(w * 7 + h)); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
+export const M = (color, roughness = 0.8, metalness = 0, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
+export const caja = (e, m, w, h, d, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = h < 3; o.receiveShadow = true; e.add(o); return o; };
+export const cil = (e, m, r, h, x, y, z, eje = "y", n = 24) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, n), m); if (eje === "x") o.rotation.z = Math.PI / 2; if (eje === "z") o.rotation.x = Math.PI / 2; o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; e.add(o); return o; };
+export const luzPlana = (color, f) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(f), toneMapped: false });
 const manchas = (g, w, h, r, n, color, a, tam) => { for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, s = tam * (0.3 + r()); const d = g.createRadialGradient(x, y, 0, x, y, s); d.addColorStop(0, `rgba(${color},${a * r()})`); d.addColorStop(1, `rgba(${color},0)`); g.fillStyle = d; g.fillRect(x - s, y - s, s * 2, s * 2); } };
 const concreto = (base, rep, juntas = true) => lienzo(1024, 1024, (g, w, h, r) => {
   g.fillStyle = base; g.fillRect(0, 0, w, h); manchas(g, w, h, r, 300, "0,0,0", 0.07, 90); manchas(g, w, h, r, 160, "255,255,255", 0.09, 110); manchas(g, w, h, r, 40, "15,10,5", 0.2, 16);
@@ -24,7 +24,7 @@ const concreto = (base, rep, juntas = true) => lienzo(1024, 1024, (g, w, h, r) =
 }, rep);
 
 // el reflejo sale del mismo set: se fotografía desde donde está el coche
-function terminar(renderer, escena, { amb = 1, sol, dir = [0.25, 1, -0.2], ancho = 6, exposicion = 1, lejos = 60, centro = [0, 1, 5.4] }) {
+export function terminar(renderer, escena, { amb = 1, sol, dir = [0.25, 1, -0.2], ancho = 6, exposicion = 1, lejos = 60, centro = [0, 1, 5.4] }) {
   const cub = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), ojo = new THREE.CubeCamera(0.1, 400, cub); ojo.position.set(...centro);
   const tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; ojo.update(renderer, escena); renderer.toneMapping = tm;
   const p = new THREE.PMREMGenerator(renderer); escena.environment = p.fromCubemap(cub.texture).texture; escena.environmentIntensity = amb; p.dispose();

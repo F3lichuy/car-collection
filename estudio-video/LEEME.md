@@ -137,3 +137,13 @@ Necesita Node 18+ y `ffmpeg` en el PATH.
 - 200–250 palabras, 90 s más o menos. Cinco o seis temas cortos.
 - Abre señalando algo que se ve en pantalla y vuelve a eso al final, con una pregunta fácil de contestar.
 - Marca cada cambio de tema con `"tema": true`: el narrador deja ahí una pausa larga.
+
+## Objetos 3D que cuentan la historia (`motor/objetos.js`)
+
+- `"equipo": "medidor"` en una toma de `lugar` o `pista`: equipo portátil de emisiones conectado al escape.
+- `"lugar": "computadora"` + `"sinCoche": true`: computadora del motor abierta.
+- `"lugar": "mesaDibujo"` + `"sinCoche": true`: plano a lápiz del coche del episodio (sale de su propio modelo).
+- `"lugar": "taller3d"`, `"rodillos"`, `"carreras60"`, `"fabrica60"`, `"suburbio"`, `"terreno"`: escenarios completos en 3D (`motor/sets.js`).
+
+Regla: un objeto entra solo si la frase lo menciona. Y si la cámara gira en interiores, se usa un escenario 3D, no una foto de 360°.
+Los fondos de foto necesitan su borde de piso marcado en `PISO` (`motor/lugares.js`).

@@ -222,7 +222,26 @@
       "plano": "Giorgetto Giugiaro · Bertone",
       "texto": "Lo dibujó Giorgetto Giugiaro, en Bertone. Cuando el coche salió, él tenía apenas 25 años.",
       "decir": "Lo dibujó Giorgetto Giugiaro, en Bertone. Cuando el coche salió, él tenía apenas veinticinco años.",
-      "tema": true
+      "tema": true,
+      "luego": {
+        "tipo": "lugar",
+        "lugar": "mesaDibujo",
+        "sinCoche": true,
+        "x": 0,
+        "z": 5.4,
+        "miraAlto": -0.5,
+        "de": [
+          -1.6,
+          5.2,
+          -0.4
+        ],
+        "a": [
+          0.9,
+          4.4,
+          0.4
+        ],
+        "en": "Bertone"
+      }
     },
     {
       "tipo": "lugar",
@@ -279,7 +298,7 @@
       ],
       "texto": "Parecen de mundos distintos, pero los tres comparten la misma idea: líneas simples, y nada de sobra.",
       "sep": 2.1,
-      "escala": 5.0,
+      "escala": 5.9,
       "angulo": 24,
       "giro": -14,
       "altura": 0.26,
@@ -433,12 +452,26 @@
       "radio": 160,
       "coche": "gta",
       "luego": {
-        "tipo": "estudio",
-        "camara": "giro360",
+        "tipo": "lugar",
+        "lugar": "carreras60",
         "coche": "gta",
+        "x": 0,
+        "z": 5.4,
+        "giroCoche": 152,
+        "de": [
+          -0.9,
+          1.0,
+          0.1
+        ],
+        "a": [
+          0.7,
+          0.95,
+          0.6
+        ],
         "subtitulo": "1965",
         "titulo": "Giulia | *GTA*",
-        "en": "una"
+        "en": "una",
+        "exposicion": 0.78
       },
       "texto": "Ese mismo diseño también ganó carreras. En 1965, Alfa Romeo hizo una versión más ligera: el GTA.",
       "decir": "Ese mismo diseño también ganó carreras. En mil novecientos sesenta y cinco, Alfa Romeo hizo una versión más ligera: el ge te á.",

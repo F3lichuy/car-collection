@@ -147,7 +147,26 @@
       "angulo": 60,
       "plano": "Software de control del motor",
       "texto": "El truco estaba escondido en la computadora del motor.",
-      "tema": true
+      "tema": true,
+      "luego": {
+        "tipo": "lugar",
+        "lugar": "computadora",
+        "sinCoche": true,
+        "x": 0,
+        "z": 5.4,
+        "miraAlto": -0.35,
+        "de": [
+          -1.5,
+          3.9,
+          0.9
+        ],
+        "a": [
+          0.8,
+          3.1,
+          1.7
+        ],
+        "en": "escondido"
+      }
     },
     {
       "tipo": "lugar",
@@ -265,22 +284,31 @@
     {
       "tipo": "lugar",
       "lugar": "california",
-      "mueve": "llega",
       "x": 0,
-      "z": 5.6,
-      "giroCoche": 205,
-      "desde": 6,
+      "z": 6.4,
+      "giroCoche": 24,
       "de": [
-        0.6,
-        1.0,
-        0
+        0.9,
+        1.15,
+        -0.2
       ],
       "a": [
-        -0.4,
-        0.9,
-        0.4
+        -1.3,
+        0.95,
+        0.7
       ],
-      "texto": "Les conectaron un medidor al escape y salieron a manejar por California."
+      "texto": "Les conectaron un medidor al escape y salieron a manejar por California.",
+      "equipo": "medidor",
+      "luego": {
+        "tipo": "pista",
+        "camara": "persecucion",
+        "fondo": "carretera-seca",
+        "velocidad": 90,
+        "equipo": "medidor",
+        "en": "salieron"
+      },
+      "miraLargo": -0.5,
+      "miraAlto": 0.4
     },
     {
       "tipo": "estudio",

@@ -8,6 +8,8 @@ import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, lerp, suave, suaveLargo } from "./mundos.js";
 import { SETS } from "./sets.js";
+import { medidor, computadora, mesaDibujo } from "./objetos.js";
+Object.assign(SETS, { computadora, mesaDibujo });
 import { crearLugar, crearCarretera, crearRevelado } from "./lugares.js";
 import { crearCapas } from "./capas.js";
 
@@ -326,7 +328,8 @@ function prepararToma(toma) {
     const g = new THREE.Group(); g.add(c.objeto);
     const sombra = new THREE.Mesh(new THREE.PlaneGeometry(c.ancho * 1.75, c.largo * 1.38), estudio.sombra.material.clone());
     sombra.material.opacity = 0.85; sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.012; sombra.renderOrder = 2; g.add(sombra);
-    mundo.coches.add(g); cocheEnPista = g;
+    if (toma.equipo === "medidor") c.objeto.add(medidor(c));
+    mundo.coches.add(g); cocheEnPista = g; g.visible = !toma.sinCoche;
     // "fila": más coches formados detrás, como recién salidos de la fábrica
     for (let i = 1; i < (toma.fila || 1); i++) {
       const o = (toma.cocheFila ? instancia(toma.cocheFila).objeto : g).clone(true), lado = i % 2 ? 1 : -1, n = Math.ceil(i / 2);
@@ -364,7 +367,7 @@ window.__preparar = async (datos) => {
   for (const t of ep.tomas) if (t.luego) { const en = t.luego.en ?? 0.5; t.sub = { ...t.luego, inicio: t.inicio + en * t.duracion, duracion: (1 - en) * t.duracion }; }
   for (const t of ep.tomas.flatMap((x) => (x.sub ? [x, x.sub] : [x]))) {
     if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= await crearCarretera(renderer, t.fondo); }
-    if (t.tipo === "lugar") { t.sitio = t.lugar + (t.hacia ?? ""); lugares[t.sitio] ??= SETS[t.lugar] ? await SETS[t.lugar](renderer, ep) : await crearLugar(renderer, t.lugar, t.hacia); }
+    if (t.tipo === "lugar") { t.sitio = t.lugar + (t.hacia ?? ""); lugares[t.sitio] ??= SETS[t.lugar] ? await SETS[t.lugar](renderer, ep, null, autos) : await crearLugar(renderer, t.lugar, t.hacia); }
   }
 
   capas = crearCapas(document.getElementById("capas"), ep, { W, H, vertical });

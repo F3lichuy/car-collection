@@ -17,13 +17,15 @@
   "coches": {
     "passat": {
       "modelo": "../../models/passat-b6.glb",
-      "largo": 4.774,
-      "llantas": "tire",
-      "pintura": "^ninguna$"
+      "largo": 4.75,
+      "color": "#1c3252",
+      "metalico": 0.6,
+      "aspereza": 0.27,
+      "llantas": "^tire$|tire_banda"
     }
   },
   "creditosFotos": [
-    "Passat: \"Volkswagen Passat 3D Scan\" de grafi / zdenkoroman (Sketchfab, CC BY 4.0), modificado",
+    "Passat: \"Volkswagen Passat B6\" de シRuletăシ (romanian_guy_0069, Sketchfab, CC BY 4.0), modificado",
     "Coches del fondo: \"2006 volkswagen Jetta MK5\" de Plate Models (Sketchfab, CC BY 4.0), modificado",
     "Escenarios: panorámicas de Poly Haven (CC0)"
   ],

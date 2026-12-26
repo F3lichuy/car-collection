@@ -1,0 +1,104 @@
+{
+ "_quitar": [
+  "snova_bars",
+  "snova_support"
+ ],
+ "_ruedas": {
+  "fuente": "_wheel_lf_",
+  "centro": 1.4,
+  "batalla": 2.709
+ },
+ "_micas": {
+  "material": "passat_glass",
+  "alto": 1.0,
+  "desde": 1.87
+ },
+ "passat_col": {
+  "nombre": "body_paint",
+  "color": [
+   0.33,
+   0.35,
+   0.37
+  ],
+  "metal": 0.6,
+  "rugoso": 0.28
+ },
+ "chromelag7": {
+  "nombre": "chrome",
+  "color": [
+   0.62,
+   0.63,
+   0.65
+  ],
+  "metal": 1,
+  "rugoso": 0.14
+ },
+ "passat_glass": {
+  "nombre": "vidrio",
+  "color": [
+   0.004,
+   0.006,
+   0.007
+  ],
+  "rugoso": 0.03,
+  "opaco": 0.6
+ },
+ "sidewall_001": {
+  "nombre": "tire",
+  "rugoso": 0.85
+ },
+ "vehicle_generic_tyrewallblack": {
+  "nombre": "tire_banda",
+  "color": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "metal": 0,
+  "rugoso": 0.9
+ },
+ "etk_engine_i6": {
+  "color": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "nombre": "interior-etk_engine_i6"
+ },
+ "specialgrey": {
+  "nombre": "interior-specialgrey"
+ },
+ "wood": {
+  "nombre": "interior-wood"
+ },
+ "digits": {
+  "nombre": "interior-digits"
+ },
+ "material_46": {
+  "nombre": "interior-material_46"
+ },
+ "ceasuri_passat": {
+  "nombre": "interior-ceasuri_passat"
+ },
+ "interior_lod0": {
+  "nombre": "interior-interior_lod0"
+ },
+ "passat": {
+  "nombre": "interior-passat"
+ },
+ "passat_gauges": {
+  "nombre": "interior-passat_gauges"
+ },
+ "carpet": {
+  "nombre": "interior-carpet"
+ },
+ "badging": {
+  "nombre": "interior-badging"
+ },
+ "plastic": {
+  "nombre": "interior-plastic"
+ },
+ "mirror": {
+  "nombre": "interior-mirror"
+ }
+}

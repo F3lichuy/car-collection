@@ -68,7 +68,9 @@ Buscado el 24 dic 2026: no hay un GTAm clásico gratis y descargable en Sketchfa
 
 ## Volkswagen Passat 2005–2010 (coche principal del episodio Dieselgate)
 
-`models/passat-b6.glb` sale de `modelos/preparar_passat.py`: "Volkswagen Passat 3D Scan" de grafi / zdenkoroman (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/volkswagen-passat-3d-scan-c839fbd24faa4477b9fb7b3fc6f68fa4). Es un coche real escaneado; se repinta la textura a 4K por zonas, se borra la matrícula y se separan las ruedas.
+`models/passat-b6.glb` sale del `.usdz` que mandó el dueño del canal, con `modelos/usdz_a_glb.py` y los ajustes de `modelos/passat-usdz.json`: "Volkswagen Passat B6" de シRuletăシ (romanian_guy_0069, Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/volkswagen-passat-b6-cb580bb6cc0f4622b6c481078546b957).
+
+**Atajo para modelos nuevos:** desde el celular, en Sketchfab, bajar el formato USDZ (~5 MB) y mandarlo al chat; `usdz_a_glb.py` lo deja listo.
 
 ## Coches de Giugiaro (episodio del escalino)
 

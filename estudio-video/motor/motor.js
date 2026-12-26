@@ -80,8 +80,9 @@ async function cargarCoche(id, def) {
     if (ms.length) {
       const b = new THREE.Box3(); ms.forEach((m) => b.expandByObject(m)); const q = new THREE.Group(); q.name = "bisagra"; q.position.set((b.min.x + b.max.x) / 2, b.max.y, b.min.z); (envoltura.getObjectByName("chasis") || envoltura).add(q); q.updateMatrixWorld(true);
       ms.forEach((m) => q.attach(m)); // la orilla de atrás se queda; la del frente sube
-      const mar = new THREE.MeshStandardMaterial({ name: "marco", color: "#0b0b0c", roughness: 0.4 }), y1 = b.min.y - b.max.y, z1 = b.max.z - b.min.z;
+      const mar = new THREE.MeshStandardMaterial({ name: "marco", color: "#b9bcc0", metalness: 0.85, roughness: 0.28 }), y1 = b.min.y - b.max.y, z1 = b.max.z - b.min.z;
       for (const sx of [-1, 1]) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, Math.hypot(y1, z1)), mar); t.position.set(sx * (b.max.x - b.min.x) * 0.47, y1 / 2, z1 / 2); t.rotation.x = -Math.atan2(y1, z1); q.add(t); }
+      const orilla = new THREE.Mesh(new THREE.BoxGeometry((b.max.x - b.min.x) * 0.94, 0.018, 0.018), mar); orilla.position.set(0, y1, z1); q.add(orilla); // orilla del frente
     }
   }
   envoltura.traverse((o) => { // vidrio entintado (detallar_jetta.py): refleja menos el cielo

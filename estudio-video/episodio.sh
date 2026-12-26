@@ -1,7 +1,7 @@
 #!/bin/bash
 # De guion a video listo para publicar, con la voz de la serie:   ./episodio.sh episodios/X.json
 # Pide: vox/ (VoxCPM2, ver audio/narrador.py), faster-whisper en python3, ffmpeg. Si algo ya está hecho, no lo repite.
-set -e; cd "$(dirname "$0")"; EP=$1; N=$(basename "$EP" .json); V=voces/$N-a2; F=salida/bloques-$N; VOX=${VOX:-vox/bin/python}
+set -e; cd "$(dirname "$0")"; EP=$1; N=$(basename "$EP" .json); V=voces/$N-v1; F=salida/bloques-$N; VOX=${VOX:-vox/bin/python}
 [ -f escenarios/plaza.jpg ] || ./escenarios.sh
 $VOX audio/narrador.py grabar "$EP" "$V"
 [ -f "$V.wav" ] || { python3 audio/narrador.py revisar "$EP" "$V"; python3 audio/narrador.py armar "$EP" "$V" "$V.wav" --tempo 1.0 --ritmo 172 --tema 1.1 --frase 0.5; }

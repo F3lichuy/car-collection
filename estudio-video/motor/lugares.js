@@ -1,7 +1,6 @@
 // Escenarios reales: panorámicas CC0 de Poly Haven (circuito, calles italianas, taller) donde se para o corre el coche.
 // La foto se proyecta sobre el piso, ilumina la pintura y da la dirección del sol para la sombra.
 import * as THREE from "three";
-import { GroundedSkybox } from "three/addons/objects/GroundedSkybox.js";
 import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 // fondo: hacia qué punto de la panorámica (0–1) mira +z · sol: [u, v] en la foto · alto: metros a los que se tomó
@@ -22,11 +21,42 @@ export const LUGARES = {
   "patio":              { fondo: 0.5, sol: [0.6, 0.38], luz: 3.6, color: "#fff4e2", amb: 1.0, gan: 1.0, alto: 1.7, radio: 70 },
   "carretera-seca":     { fondo: 0.13, sol: [0.6, 0.41], luz: 3.4, color: "#ffe2b8", amb: 1.0, gan: 1.15, alto: 1.7, radio: 70, via: "calle" }, // camino abierto, tipo California
   "carretera-campo":    { fondo: 0.47, sol: [0.6, 0.244], luz: 3.8, color: "#fff6e6", amb: 0.95, gan: 1.0, alto: 1.7, radio: 70, via: "calle", verde: true },
-  "liguria":            { fondo: 0.62, sol: null, luz: 1.8, color: "#ffffff", amb: 0.95, gan: 1.0, alto: 1.7, radio: 40 },
+  "liguria":            { fondo: 0.62, sol: null, luz: 1.8, color: "#ffffff", amb: 0.95, gan: 1.0, alto: 2.3, radio: 40 },
   "roma":               { fondo: 0.33, sol: [0.6, 0.37], luz: 2.6, color: "#ffe8c4", amb: 0.95, gan: 1.05, alto: 1.7, radio: 45 },
   "plaza":              { fondo: 0.6, sol: null, luz: 2.2, color: "#fff6ea", amb: 0.9, gan: 1.0, alto: 1.7, radio: 60 },
   "hangar":             { fondo: 0.7, sol: null, luz: 1.8, color: "#fff4e6", amb: 0.85, gan: 0.72, alto: 1.7, radio: 24 },
 };
+
+// PISO: dónde termina el piso en cada foto, [u, v]. De ahí para arriba (paredes, rejas, columnas, coches) todo se levanta vertical a su distancia
+// real; así no se deforma al mover la cámara. Para un lugar nuevo se marca el borde con modelos/borde_piso.py, al menos en la zona que se ve.
+const PISO = {
+  "laboratorio": [[0.33,0.535],[0.36,0.546],[0.375,0.544],[0.389,0.553],[0.4,0.563],[0.42,0.56],[0.44,0.555],[0.46,0.55],[0.48,0.543],[0.5,0.541],[0.514,0.541],[0.515,0.546],[0.54,0.55],[0.553,0.546],[0.555,0.551],[0.585,0.552],[0.5875,0.54],[0.59,0.535],[0.63,0.535],[0.645,0.539],[0.668,0.541],[0.669,0.552],[0.68,0.552],[0.6815,0.537],[0.7,0.535],[0.73,0.538],[0.745,0.53]],
+  "california": [[0.55,0.525],[0.605,0.527],[0.612,0.517],[0.66,0.517],[0.7,0.518],[0.72,0.508],[0.74,0.505],[0.76,0.508],[0.8,0.512],[0.815,0.52],[0.84,0.53],[0.88,0.538],[0.92,0.541],[0.97,0.545]],
+  "estadio": [[0.18,0.507],[0.22,0.51],[0.26,0.515],[0.31,0.518],[0.38,0.52],[0.44,0.518],[0.5,0.513],[0.53,0.508],[0.6,0.507]],
+  "plaza": [[0.22,0.51],[0.3,0.525],[0.333,0.53],[0.334,0.553],[0.35,0.553],[0.352,0.53],[0.38,0.53],[0.381,0.543],[0.45,0.548],[0.55,0.549],[0.65,0.547],[0.715,0.543],[0.72,0.53],[0.76,0.532],[0.787,0.535],[0.79,0.558],[0.81,0.558]],
+  "liguria": [[0.44,0.637],[0.5,0.625],[0.54,0.617],[0.56,0.608],[0.575,0.597],[0.59,0.578],[0.6,0.565],[0.63,0.55],[0.637,0.548],[0.64,0.53],[0.66,0.527],[0.68,0.545],[0.7,0.555],[0.72,0.565],[0.75,0.577],[0.78,0.587],[0.8,0.589],[0.86,0.589],[0.9,0.582],[0.94,0.57]],
+  "roma": [[0,0.551],[0.02,0.54],[0.04,0.53],[0.06,0.52],[0.08,0.512],[0.1,0.504],[0.12,0.503],[0.14,0.505],[0.15,0.52],[0.16,0.537],[0.18,0.542],[0.25,0.543],[0.32,0.54],[0.335,0.538],[0.9,0.565],[0.94,0.567],[0.96,0.56],[0.9999,0.551]],
+  "circuito-salida": [[0.5,0.552],[0.56,0.55],[0.6,0.543],[0.64,0.534],[0.68,0.522],[0.7,0.51],[0.75,0.512],[0.8,0.513],[0.86,0.521],[0.9,0.527]],
+};
+const bordePiso = (pts, u) => { // altura (v) del borde en la dirección u, cerrando la vuelta
+  if (!pts) return 0.5; const n = pts.length; for (let i = 0; i < n - 1; i++) if (u >= pts[i][0] && u <= pts[i + 1][0]) return lerp(pts[i][1], pts[i + 1][1], (u - pts[i][0]) / (pts[i + 1][0] - pts[i][0]));
+  const a = pts[n - 1], b = pts[0], hueco = b[0] + 1 - a[0]; return lerp(a[1], b[1], (u < b[0] ? u + 1 - a[0] : u - a[0]) / hueco);
+};
+const lerp = (a, b, t) => a + (b - a) * t;
+function fondoPlantado(foto, def, id) {
+  const NU = 1024, R1 = 24, R2 = 14, R3 = 14, h = def.alto, pos = [], ind = [], filas = R1 + R2 + R3 + 1;
+  for (let i = 0; i <= NU; i++) {
+    const u = (i % NU) / NU, f = (u - 0.5) * 2 * Math.PI, cx = Math.cos(f), cz = Math.sin(f), dep = Math.max((bordePiso(PISO[id], u) - 0.5) * Math.PI, 0.001), d = Math.min(h / Math.tan(dep), def.radio), T = 1.05;
+    for (let j = 0; j < R1; j++) { const r = d * (j / R1); pos.push(cx * r, -h, cz * r); }                                       // piso
+    for (let j = 0; j < R2; j++) { const y = lerp(-h, d * Math.tan(T), (j / R2) ** 2); pos.push(cx * d, y, cz * d); }            // lo que está parado sobre el piso
+    for (let j = 0; j <= R3; j++) { const e = lerp(T, Math.PI / 2, j / R3), q = d / Math.cos(T); pos.push(cx * q * Math.cos(e), q * Math.sin(e), cz * q * Math.cos(e)); } // techo o cielo
+  }
+  for (let i = 0; i < NU; i++) for (let j = 0; j < filas - 1; j++) { const a = i * filas + j, b = a + filas; ind.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ind);
+  const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, toneMapped: false, uniforms: { t: { value: foto }, gan: { value: def.gan } }, vertexShader: "varying vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: "uniform sampler2D t; uniform float gan; varying vec3 p; void main(){ vec3 d=normalize(p); vec2 q=vec2(atan(d.z,d.x)/6.2831853+.5, .5+asin(clamp(d.y,-1.,1.))/3.14159265); vec2 a=dFdx(q), b=dFdy(q); a.x-=floor(a.x+.5); b.x-=floor(b.x+.5); gl_FragColor=vec4(textureGrad(t,q,a*.8,b*.8).rgb*gan,1.); }" });
+  const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.onAfterRender = (r) => r.clearDepth(); return o; // el coche siempre queda delante del fondo
+}
 
 const base = "../escenarios/";
 export const dirDe = (u, v) => { // punto de la panorámica -> dirección en el mundo
@@ -72,8 +102,7 @@ export async function crearLugar(renderer, id, hacia) {
   const { foto, luz } = await cargar(renderer, id);
   const escena = new THREE.Scene();
   const giro = giroPara(def.fondo);
-  const cielo = new GroundedSkybox(foto, def.alto, def.radio, 160);
-  cielo.material.color.setScalar(def.gan); cielo.material.toneMapped = false; cielo.material.depthWrite = false;
+  const cielo = fondoPlantado(foto, def, id);
   cielo.position.y = def.alto; cielo.rotation.y = giro; cielo.renderOrder = -10; escena.add(cielo);
   escena.environment = luz; escena.environmentIntensity = def.amb; escena.environmentRotation.y = giro;
   const sol = luzSol(def); escena.add(sol, sol.target);

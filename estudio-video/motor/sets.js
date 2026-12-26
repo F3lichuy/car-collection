@@ -1,5 +1,6 @@
 // Escenarios construidos en 3D cuando no hay una foto del lugar correcto. Se usan igual que un lugar real:
 //   {"tipo": "lugar", "lugar": "rodillos"}   laboratorio de emisiones con banco de rodillos
+//   {"tipo": "lugar", "lugar": "taller3d"}  taller actual con elevador, herramienta y equipo de medición
 //   {"tipo": "lugar", "lugar": "terreno"}    terreno del desierto lleno de coches estacionados
 //   {"tipo": "lugar", "lugar": "suburbio"}   calle residencial de Estados Unidos; el coche queda en la entrada de la cochera
 //   {"tipo": "lugar", "lugar": "fabrica60"}  línea de producción italiana de los 60
@@ -35,7 +36,7 @@ function terminar(renderer, escena, { amb = 1, sol, dir = [0.25, 1, -0.2], ancho
 const cuarto = (e, w, h, l, z0, pared, piso, techo) => {
   const p = new THREE.Mesh(new THREE.PlaneGeometry(w, l), piso); p.rotation.x = -Math.PI / 2; p.position.set(0, 0, z0 + l / 2); p.receiveShadow = true; e.add(p);
   if (techo) { const t = new THREE.Mesh(new THREE.PlaneGeometry(w, l), techo); t.rotation.x = Math.PI / 2; t.position.set(0, h, z0 + l / 2); e.add(t); }
-  for (const [x, z, ry, a] of [[-w / 2, z0 + l / 2, Math.PI / 2, l], [w / 2, z0 + l / 2, -Math.PI / 2, l], [0, z0 + l, Math.PI, w], [0, z0, 0, w]]) { const m = pared.clone(); if (m.map) { m.map = m.map.clone(); m.map.repeat.set(a / (pared.userData.paso || 4), h / (pared.userData.alto || h)); m.map.needsUpdate = true; } const o = new THREE.Mesh(new THREE.PlaneGeometry(a, h), m); o.position.set(x, h / 2, z); o.rotation.y = ry; o.receiveShadow = true; e.add(o); }
+  for (const [x, z, ry, a] of [[-w / 2, z0 + l / 2, Math.PI / 2, l], [w / 2, z0 + l / 2, -Math.PI / 2, l], [0, z0 + l, Math.PI, w], [0, z0, 0, w]]) { const m = pared.clone(); if (m.map) { m.map = m.map.clone(); m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; m.map.repeat.set(a / (pared.userData.paso || 4), h / (pared.userData.alto || h)); m.map.needsUpdate = true; } const o = new THREE.Mesh(new THREE.PlaneGeometry(a, h), m); o.position.set(x, h / 2, z); o.rotation.y = ry; o.receiveShadow = true; e.add(o); }
 };
 
 async function rodillos(R) {
@@ -161,4 +162,28 @@ async function suburbio(R) {
   e.add(new THREE.HemisphereLight("#cfe0f2", "#7d8262", 1.15)); const s = new THREE.DirectionalLight("#ffdba6", 3.4); s.shadow.radius = 3;
   return terminar(R, e, { sol: s, dir: [-0.62, 0.62, -0.55], ancho: 17, lejos: 90, amb: 0.95, exposicion: 0.88, centro: [0, 1.4, 3] });
 }
-export const SETS = { rodillos, terreno, suburbio, fabrica60, carreras60 };
+// taller universitario: todo es geometría (nada de foto), así la cámara puede girar lo que quiera
+async function taller3d(R) {
+  const e = new THREE.Scene(); e.background = new THREE.Color("#0b0d0f");
+  const lamina = M("#ffffff", 0.6, 0.15, { map: lienzo(512, 512, (g, w, h, r) => { for (let i = 0; i < 32; i++) { const d = g.createLinearGradient(i * 16, 0, i * 16 + 16, 0); d.addColorStop(0, "#77828a"); d.addColorStop(0.45, "#a3adb3"); d.addColorStop(0.75, "#8d979e"); d.addColorStop(1, "#5d676e"); g.fillStyle = d; g.fillRect(i * 16, 0, 16, h); } g.fillStyle = "#26333c"; g.fillRect(0, h * 0.76, w, h * 0.24); g.fillStyle = "#c9a227"; g.fillRect(0, h * 0.75, w, 5); manchas(g, w, h, r, 26, "0,0,0", 0.12, 110); }) }); lamina.userData.paso = 4.8;
+  cuarto(e, 16, 5.2, 26, -9, lamina, M("#ffffff", 0.3, 0, { map: concreto("#4d4f4e", [5, 8]) }), M("#3a4045", 0.95));
+  const acero = M("#8f979c", 0.4, 0.8), osc = M("#17191b", 0.55, 0.4), viga = M("#2c3338", 0.6, 0.5), rojo = M("#a3201c", 0.42, 0.25), azul = M("#27567c", 0.45, 0.25), blanco = M("#dfe2e2", 0.6), hule = M("#101112", 0.9);
+  for (let i = 0; i < 6; i++) { const z = -7 + i * 4.6; caja(e, viga, 16, 0.34, 0.2, 0, 4.95, z).castShadow = false; for (const x of [-7.85, 7.85]) caja(e, viga, 0.28, 5.2, 0.28, x, 2.6, z); for (const x of [-4.4, 0, 4.4]) { caja(e, osc, 0.42, 0.07, 2.6, x, 4.62, z + 2.3).castShadow = false; caja(e, luzPlana("#f3f7ff", 5.5), 0.32, 0.04, 2.5, x, 4.57, z + 2.3).castShadow = false; } }
+  // fondo: cortina metálica, banco de trabajo con tablero, gabinetes, llantas
+  const cortina = M("#ffffff", 0.5, 0.35, { map: lienzo(64, 512, (g, w, h) => { for (let i = 0; i < 26; i++) { const d = g.createLinearGradient(0, i * 20, 0, i * 20 + 20); d.addColorStop(0, "#c3c8ca"); d.addColorStop(0.8, "#8b9296"); d.addColorStop(1, "#4c5256"); g.fillStyle = d; g.fillRect(0, i * 20, w, 20); } }) });
+  caja(e, viga, 4.6, 4.0, 0.12, 4.0, 2.0, 16.9); caja(e, cortina, 4.2, 3.7, 0.1, 4.0, 1.85, 16.8);
+  const banco = (x, z, ry, w) => { const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = ry; e.add(b); caja(b, M("#6b4c30", 0.65), w, 0.07, 0.75, 0, 0.93, 0); caja(b, azul, w - 0.1, 0.86, 0.62, 0, 0.46, -0.03); for (let i = 0; i < w / 0.6 - 1; i++) for (let j = 0; j < 3; j++) { caja(b, M("#306791", 0.45, 0.25), 0.54, 0.24, 0.02, -w / 2 + 0.4 + i * 0.6, 0.2 + j * 0.27, 0.29); caja(b, acero, 0.3, 0.02, 0.03, -w / 2 + 0.4 + i * 0.6, 0.27 + j * 0.27, 0.31); }
+    const tab = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.25), new THREE.MeshStandardMaterial({ roughness: 0.8, map: lienzo(1024, 400, (g, W, H, r) => { g.fillStyle = "#3a4247"; g.fillRect(0, 0, W, H); g.fillStyle = "#23292c"; for (let i = 0; i < 64; i++) for (let j = 0; j < 25; j++) g.fillRect(i * 16 + 6, j * 16 + 6, 3, 3); for (let i = 0; i < 22; i++) { const x0 = 30 + i * 45, y0 = 50 + (i % 3) * 14, l = 110 + r() * 150; g.fillStyle = ["#c5cacc", "#b32a22", "#c5cacc", "#d9a520"][i % 4]; g.fillRect(x0, y0 + 40, 9, l); g.fillStyle = "#c5cacc"; g.beginPath(); g.arc(x0 + 4, y0 + 34, 15, 0, 7); g.fill(); g.fillStyle = "#3a4247"; g.beginPath(); g.arc(x0 + 4, y0 + 28, 8, 0, 7); g.fill(); } }) })); tab.position.set(0, 1.75, -0.36); b.add(tab);
+    caja(b, osc, 0.5, 0.36, 0.05, w * 0.22, 1.24, -0.1); const q = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.31), new THREE.MeshBasicMaterial({ toneMapped: false, map: lienzo(256, 176, (g, W, H) => { g.fillStyle = "#07131b"; g.fillRect(0, 0, W, H); g.strokeStyle = "#8fe07a"; g.lineWidth = 4; g.beginPath(); for (let i = 0; i <= 64; i++) g.lineTo(i * 4, 120 - 50 * Math.abs(Math.sin(i * 0.21) * Math.sin(i * 0.05))); g.stroke(); }) })); q.position.set(w * 0.22, 1.24, -0.07); b.add(q); };
+  banco(-2.6, 16.45, Math.PI, 5.4); banco(-7.35, 8.6, Math.PI / 2, 4.8);
+  for (let i = 0; i < 3; i++) { const c = new THREE.Group(); c.position.set(7.3, 0, 4.6 + i * 1.15); c.rotation.y = -Math.PI / 2; e.add(c); caja(c, i === 1 ? blanco : rojo, 1.05, 1.95, 0.6, 0, 1.0, 0); for (let j = 0; j < 6; j++) { caja(c, osc, 1.0, 0.012, 0.01, 0, 0.35 + j * 0.28, 0.303); caja(c, acero, 0.6, 0.025, 0.03, 0, 0.52 + j * 0.28, 0.315); } }
+  for (const [x, z, n] of [[0.95, 16.3, 4], [7.1, 10.4, 5], [7.1, 11.2, 3]]) for (let i = 0; i < n; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.1, 14, 36), hule); t.rotation.x = Math.PI / 2; t.position.set(x, 0.11 + i * 0.205, z); t.castShadow = true; e.add(t); }
+  // elevador de dos postes detrás del coche y equipo portátil de medición
+  for (const x of [-3.3, 3.3]) { caja(e, rojo, 0.34, 3.6, 0.3, x, 1.8, 12.4); caja(e, osc, 0.6, 0.05, 0.8, x, 0.025, 12.4); caja(e, acero, 0.2, 0.5, 0.36, x, 0.6, 12.4); for (const d of [-1, 1]) { const b = caja(e, rojo, 1.5, 0.1, 0.12, x - Math.sign(x) * 0.72, 0.2, 12.4 + d * 0.5, d * Math.sign(x) * 0.6); b.castShadow = true; } } caja(e, rojo, 6.9, 0.2, 0.24, 0, 3.6, 12.4);
+  const carro = (x, z, ry) => { const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; e.add(c); for (const y of [0.18, 0.55, 0.92]) caja(c, acero, 0.95, 0.03, 0.55, 0, y, 0); for (const a of [-0.45, 0.45]) for (const b of [-0.25, 0.25]) { caja(c, acero, 0.03, 0.85, 0.03, a, 0.5, b); cil(c, hule, 0.05, 0.04, a, 0.05, b, "x"); } caja(c, blanco, 0.5, 0.3, 0.42, -0.18, 1.09, 0); caja(c, osc, 0.4, 0.2, 0.01, -0.18, 1.1, 0.215); caja(c, azul, 0.6, 0.26, 0.4, 0, 0.7, 0); cil(c, M("#4f7d5a", 0.4, 0.4), 0.08, 0.5, 0.32, 1.18, 0); };
+  carro(2.75, 8.6, -2.5); carro(-3.2, 9.8, 2.6);
+  e.add(new THREE.HemisphereLight("#e9f1fb", "#6d6a66", 0.9)); const s = new THREE.DirectionalLight("#ffffff", 1.7); s.shadow.radius = 9;
+  return terminar(R, e, { sol: s, amb: 1.7, exposicion: 1.05 });
+}
+
+export const SETS = { taller3d, rodillos, terreno, suburbio, fabrica60, carreras60 };

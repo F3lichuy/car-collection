@@ -1,4 +1,4 @@
-"""Narrador de la serie (voz A2: diseñada con palabras en VoxCPM2, Apache 2.0; no copia a ninguna persona).
+"""Narrador de la serie (voz V1, "joven", elegida por el dueño del canal; antes A2: diseñada con palabras en VoxCPM2, Apache 2.0; no copia a ninguna persona).
 
   1) vox/bin/python audio/narrador.py grabar episodios/X.json voces/X-a2 [--semilla 3] [bloque…]
   2) python3 audio/narrador.py revisar episodios/X.json voces/X-a2      (compara lo dicho con el guion)
@@ -9,7 +9,7 @@ Graba por párrafos. `"tema": true` en una toma abre un tema nuevo: ahí empieza
 pronunciación (números y siglas con letra). Entorno: python3 -m venv vox && vox/bin/pip install voxcpm "torch==2.9.1" "torchaudio==2.9.1"
 """
 import sys, os, json, glob, time, re, subprocess, unicodedata, difflib, numpy as np
-AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REF = AQUI + "/voces/narrador-a2.wav"
+AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REF = AQUI + "/voces/" + os.environ.get("NARRADOR", "narrador-v1") + ".wav"
 limpia = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", s.lower()).encode("ascii", "ignore").decode())
 
 

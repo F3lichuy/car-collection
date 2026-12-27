@@ -2109,8 +2109,20 @@ window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredP
 let started = false;
 const conn = navigator.connection || {};
 const worth = !(conn.saveData || /(^|-)[23]g$/.test(conn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory < 4));
+const enInicio = () => document.getElementById("tab-home").style.display !== "none";
+// sin tarjeta gráfica (o con la aceleración apagada) el 3D lo dibuja el procesador y traba toda la página: ahí se queda la foto
+function hasGpu(){
+  try{
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if(!gl) return false;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info"), name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  }catch(e){ return false; }
+}
 async function start3d(){
   const stage = document.getElementById("heroStage"); if(!stage) return;
+  if(!enInicio()){ started = false; return; }   // ya te fuiste a otra pestaña: se intenta al volver
+  if(!hasGpu()) return;
   try{
     const { mountShowroom, CLASSICS } = await import("./vendor/showroom.js");
     const car = CLASSICS.find(c => c.ready); if(!car) return;
@@ -2122,7 +2134,7 @@ async function start3d(){
   }catch(e){ stage.querySelectorAll("canvas").forEach(c => c.remove()); }   // sin 3D: se queda la foto fija
 }
 window.initHeroShowroom = () => {
-  if(started || !worth || document.getElementById("tab-home").style.display === "none") return;
+  if(started || !worth || !enInicio()) return;
   started = true;
   const go = () => ("requestIdleCallback" in window ? requestIdleCallback(start3d, { timeout: 4000 }) : setTimeout(start3d, 800));
   if(document.readyState === "complete") setTimeout(go, 1200); else addEventListener("load", () => setTimeout(go, 1200), { once: true });

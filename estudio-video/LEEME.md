@@ -188,7 +188,7 @@ Las mismas tomas del episodio, dibujadas con luz real. El episodio lleva `"cine"
 1. `node render.mjs episodios/EP.json --voz VOZ.wav --fps 48 --exportar C/EP` — poses de cámara y piezas 3D (el doble de cuadros, para el barrido).
 2. `node render.mjs episodios/EP.json --voz VOZ.wav --fps 24 --capas C/EP/capas` — letreros y subtítulos transparentes.
 3. `python cine/cine.py C/EP C/EP/cuadros --plan --ancho 640 --muestras 10` — render (Python con `bpy`). Se puede cortar y repetir: salta los cuadros ya hechos. Son horas en CPU.
-4. `python cine/acabado.py C/EP salida/EP-banda.wav salida/EP.mp4` — cuadros intermedios, color, halo, grano y letreros (necesita `opencv-python-headless`).
+4. `python cine/acabado.py C/EP AUDIO salida/EP.mp4` (AUDIO: la mezcla completa de voz y música, por ejemplo el `-vertical.mp4` de la versión normal; `-banda.wav` no trae la voz) — cuadros intermedios, color, halo, grano y letreros (necesita `opencv-python-headless`).
 
 - La pintura satinada está en `pintura()` de `cine/cine.py` (rugosidad y laca). El foro oscuro está en `foro()`.
 - `cine/plan.py` decide qué cuadros se renderizan: todos con velocidad, uno de cada dos en movimientos lentos.

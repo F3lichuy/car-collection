@@ -157,6 +157,8 @@ Los fondos de foto necesitan su borde de piso marcado en `PISO` (`motor/lugares.
 - `"emblema": {"uv": [u0, v0, u1, v1]}` en el coche recorta el logo de la textura del modelo y lo pone delante de la parrilla (cuando el original queda tapado).
 - Tomas de estudio: `"cartel": "azul|verde|rojo|noche|crema|naranja|morado|turquesa"` y `"letrero": "MIURA"` (nombre gigante detrás del coche).
 - Lugares dibujados: `"calle"` (Turín), `"telefono"`; en `pista`, circuito con árboles o `"fondo": "campo"` (carretera con cipreses). `"anios"` sale con trofeos.
+- Pista `"fondo": "desierto"` (carretera de Estados Unidos con mesas y saguaros) y lugar `"silverdome"` (estadio abandonado). `"cocheFila"` acepta una lista de coches.
+- `"humo": true` en la toma: nubes de humo saliendo del escape. `"calaveras": "material"` pinta rojas las luces traseras y `"placas": {"texto": "TDI 09", "frente": 0.465, "atras": 0.745}` pone placas.
 - Los lugares de foto se pintan antes con `modelos/pintar_fondos.py plaza liguria` (quedan en `escenarios/caricatura/`).
 - `node render.mjs episodios/X.json --fijo 3.2,41` saca cuadros sueltos a tamaño real.
 

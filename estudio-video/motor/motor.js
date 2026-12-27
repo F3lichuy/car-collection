@@ -9,9 +9,9 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { sombraContacto, crearEstudio, crearTaller, crearBoceto, cocheEnLineas, colocarEnEstudio, lerp, suave, suaveLargo } from "./mundos.js";
 import { SETS } from "./sets.js";
 import { medidor, computadora, mesaDibujo } from "./objetos.js";
-import { dibujada, estudioDibujado, pistaDibujada, telefono, calle } from "./caricatura.js";
+import { dibujada, estudioDibujado, pistaDibujada, telefono, calle, silverdome, humoDibujado } from "./caricatura.js";
 import { SETS_ZERO } from "./sets_zero.js";
-Object.assign(SETS, { computadora, mesaDibujo, ...SETS_ZERO, telefono, calle });
+Object.assign(SETS, { computadora, mesaDibujo, ...SETS_ZERO, telefono, calle, silverdome });
 import { conPintura, crearLugar, crearCarretera, crearRevelado } from "./lugares.js";
 import { crearCapas } from "./capas.js";
 
@@ -91,6 +91,8 @@ async function cargarCoche(id, def) {
     if (o.isMesh && o.material?.name === "glass_dark") o.material = new THREE.MeshPhysicalMaterial({ name: "glass_dark", color: "#06080a", roughness: 0.05, metalness: 0, specularIntensity: 0.3, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
   });
   if (def.farosVidrio && ep.estilo === "caricatura") separarFaros(envoltura, t.z, def.farosVidrio);
+  if (def.calaveras && ep.estilo === "caricatura") separarFaros(envoltura, t.z, 0, { cual: new RegExp(def.calaveras), atras: true, nombre: "luz_roja", color: "#d3141b" });
+  if (def.placas) ponerPlacas(envoltura, def.placas);
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
   if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta, def.rinCepillado);
   if (def.parrilla) taparParrilla(envoltura, def.parrilla.map(([x, y, z, a, h]) => [x * rx, y * ry, z, a * rx, h * ry]));
@@ -143,16 +145,27 @@ function ponerEmblema(g, { material = "misc", uv, adelanta = 0.006, escala = 1, 
 }
 
 // en caricatura, el vidrio de los faros (lo que queda más adelante que "farosVidrio" × largo) se pinta claro y no como ventana
-function separarFaros(g, largo, desde) {
-  g.updateMatrixWorld(true); const l = []; g.traverse((o) => { if (o.isMesh && /glass|vidrio/i.test(o.material?.name || "")) l.push(o); }); const v = new THREE.Vector3();
+function separarFaros(g, largo, desde, { cual = /glass|vidrio/i, atras = false, nombre = "luz_faro", color = "#fbf1cf" } = {}) {
+  g.updateMatrixWorld(true); const l = []; g.traverse((o) => { if (o.isMesh && cual.test(o.material?.name || "")) l.push(o); }); const v = new THREE.Vector3();
   for (const o of l) {
     const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, a = geo.attributes.position, L = [[], []];
-    for (let i = 0; i < a.count; i += 3) { let z = 0; for (let k = 0; k < 3; k++) z += v.fromBufferAttribute(a, i + k).applyMatrix4(o.matrixWorld).z / 3; L[z > largo * desde ? 1 : 0].push(i); }
+    for (let i = 0; i < a.count; i += 3) { let z = 0; for (let k = 0; k < 3; k++) z += v.fromBufferAttribute(a, i + k).applyMatrix4(o.matrixWorld).z / 3; L[(atras ? z < -largo * desde : z > largo * desde) ? 1 : 0].push(i); }
     if (!L[1].length) continue;
     const parte = (idx) => { const n = new THREE.BufferGeometry(); for (const [k, q] of Object.entries(geo.attributes)) { const c = q.itemSize, arr = new Float32Array(idx.length * 3 * c); idx.forEach((i, j) => { for (let m = 0; m < 3; m++) for (let d = 0; d < c; d++) arr[(j * 3 + m) * c + d] = q.getComponent(i + m, d); }); n.setAttribute(k, new THREE.BufferAttribute(arr, c)); } return n; };
-    const f = new THREE.Mesh(parte(L[1]), new THREE.MeshStandardMaterial({ name: "luz_faro", color: "#fbf1cf", side: THREE.DoubleSide })); f.position.copy(o.position); f.quaternion.copy(o.quaternion); f.scale.copy(o.scale); o.parent.add(f); o.geometry = parte(L[0]);
+    const f = new THREE.Mesh(parte(L[1]), new THREE.MeshStandardMaterial({ name: nombre, color, transparent: atras, opacity: atras ? 0.72 : 1, side: THREE.DoubleSide })); f.position.copy(o.position); f.quaternion.copy(o.quaternion); f.scale.copy(o.scale); o.parent.add(f); o.geometry = parte(L[0]);
   }
 }
+
+// placas: "placas": {"texto": "TDI 09", "frente": 0.5, "atras": 0.85} (alturas en metros); busca la lámina y las pega encima
+function ponerPlacas(g, { texto = "", frente, atras, arriba = "CALIFORNIA" }) {
+  g.updateMatrixWorld(true); const ray = new THREE.Raycaster(), t = lienzoPlaca(texto, arriba);
+  for (const [y, s] of [[frente, 1], [atras, -1]]) {
+    if (y == null) continue; const z = [-0.12, 0, 0.12].flatMap((x) => [-0.06, 0.06].map((dy) => { ray.set(new THREE.Vector3(x, y + dy, s * 6), new THREE.Vector3(0, 0, -s)); return { dy, z: ray.intersectObject(g, true)[0]?.point.z ?? 0 }; }));
+    const f = (d) => { const l = z.filter((q) => q.dy === d).map((q) => q.z * s); return Math.max(...l); }, a = f(-0.06), b = f(0.06), m = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.17, 0.012), [0, 0, 0, 0, 1, 0].map((k) => new THREE.MeshStandardMaterial({ name: "placa", color: k ? "#ffffff" : "#d9d5c8", map: k ? t : null })));
+    m.position.set(0, y, s * (Math.max(a, b) + 0.012)); m.rotation.set(Math.atan2(a - b, 0.12) * -s, s > 0 ? 0 : Math.PI, 0, "YXZ"); g.attach(m); console.info(`Placa en y ${y}, z ${m.position.z.toFixed(3)}, dif ${(a - b).toFixed(3)}`);
+  }
+}
+const lienzoPlaca = (texto, arriba) => { const c = document.createElement("canvas"); c.width = 680; c.height = 340; const k = c.getContext("2d"); k.fillStyle = "#fffdf4"; k.fillRect(0, 0, 680, 340); k.strokeStyle = "#1c3f8f"; k.lineWidth = 14; k.strokeRect(12, 12, 656, 316); k.textAlign = "center"; k.fillStyle = "#c3202a"; k.font = "italic 900 62px Montserrat"; k.fillText(arriba, 340, 88); k.fillStyle = "#1c3f8f"; k.font = "900 190px Montserrat"; k.fillText(texto, 340, 268); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
 function separarParte(escena, parte) {
   escena.updateMatrixWorld(true);
@@ -404,10 +417,11 @@ function prepararToma(toma) {
     const sombra = new THREE.Mesh(new THREE.PlaneGeometry(c.ancho * 1.75, c.largo * 1.38), estudio.sombra.material.clone());
     sombra.material.opacity = 0.85; sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.012; sombra.renderOrder = 2; g.add(sombra);
     if (toma.equipo === "medidor") c.objeto.add(medidor(c));
+    if (toma.humo && ep.estilo === "caricatura") { const h = humoDibujado(c.largo, toma.humo === true ? {} : toma.humo); h.name = "humo"; g.add(h); }
     mundo.coches.add(g); cocheEnPista = g; g.visible = !toma.sinCoche;
     // "fila": más coches formados detrás, como recién salidos de la fábrica
     for (let i = 1; i < (toma.fila || 1); i++) {
-      const o = (toma.cocheFila ? instancia(toma.cocheFila).objeto : g).clone(true), lado = i % 2 ? 1 : -1, n = Math.ceil(i / 2);
+      const cf = Array.isArray(toma.cocheFila) ? toma.cocheFila[(i - 1) % toma.cocheFila.length] : toma.cocheFila, o = (cf ? instancia(cf).objeto : g).clone(true), lado = i % 2 ? 1 : -1, n = Math.ceil(i / 2);
       const gr = rad(toma.giroCoche ?? 0), x = lado * n * (toma.sepX ?? 2.5), z = n * (toma.sepZ ?? 0);
       if (toma.parrilla) o.position.set((toma.x ?? 0) + (i % 2 ? toma.sepX ?? 3 : 0), 0, (toma.z ?? 5.4) + i * (toma.sepZ ?? 3.4)); // formación de salida, dos filas
       else o.position.set((toma.x ?? 0) + x, 0, (toma.z ?? 5.4) + z); o.rotation.y = gr; mundo.coches.add(o);
@@ -443,7 +457,7 @@ window.__preparar = async (datos) => {
   // "luego": segundo plano dentro de la misma toma (corte a otro ángulo mientras sigue la misma frase)
   for (const t of ep.tomas) if (t.luego) { const en = t.luego.en ?? 0.5; t.sub = { ...t.luego, inicio: t.inicio + en * t.duracion, duracion: (1 - en) * t.duracion }; }
   for (const t of ep.tomas.flatMap((x) => (x.sub ? [x, x.sub] : [x]))) {
-    if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= ep.estilo === "caricatura" ? pistaDibujada(t.fondo === "campo") : await crearCarretera(renderer, t.fondo); }
+    if (t.tipo === "pista") { t.fondo ??= t.cielo === "dia" ? "circuito-recta-dia" : "circuito-recta"; pistas[t.fondo] ??= ep.estilo === "caricatura" ? pistaDibujada(t.fondo === "desierto" ? "desierto" : t.fondo === "campo") : await crearCarretera(renderer, t.fondo); }
     if (t.tipo === "lugar") { t.sitio = t.lugar + (t.hacia ?? ""); lugares[t.sitio] ??= SETS[t.lugar] ? await SETS[t.lugar](renderer, ep, null, autos) : await crearLugar(renderer, t.lugar, t.hacia); }
   }
 
@@ -474,6 +488,7 @@ function posar(toma, tl, i) {
     cocheEnPista.rotation.y = fuerza * -0.05 + onda(t, 1.3, 2.1, 0.6) * 0.004;
     rodar(cocheEnPista, s);
     postura(cocheEnPista, { ladeo: fuerza * 0.05 + (alza ? 0.022 * Math.sign(fuerza || 1) : 0) + onda(t, 9, 13, 21) * 0.0035, cabeceo: -alza * 0.16 + onda(t, 8, 14.5, 23) * 0.0035, volante: k * 2.35 * 1.6 - fuerza * 0.03, alza });
+    cocheEnPista.getObjectByName("humo")?.userData.mover(t);
     cam = camaraPista(toma, p, infoToma, 0, tl, toma.duracion);
     mano = 0.012;
   } else if (toma.tipo === "lugar") {
@@ -482,7 +497,7 @@ function posar(toma, tl, i) {
     cocheEnPista.position.set(r.x, 0, r.z); cocheEnPista.rotation.y = r.rumbo;
     rodar(cocheEnPista, r.metros); mundo.alMover?.(tl, r.metros);
     postura(cocheEnPista, r);
-    mundo.seguirSol(cocheEnPista.position);
+    mundo.seguirSol(cocheEnPista.position); cocheEnPista.getObjectByName("humo")?.userData.mover(t);
     cam = camaraLugar(toma, p, tl, infoToma, r);
     mano = r.metros ? 0.012 : 0.005;
   } else if (toma.tipo === "boceto") {

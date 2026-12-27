@@ -7,6 +7,13 @@
 -- No borra ni cambia coches que ya existen.
 -- ════════════════════════════════════════════════════════════════════════
 
+-- ¿Quien está usando la página administra? (profiles.is_admin)
+create or replace function public.cc_es_admin() returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce((select p.is_admin from public.profiles p where p.user_id = auth.uid()), false)
+$$;
+revoke all on function public.cc_es_admin() from public;
+grant execute on function public.cc_es_admin() to anon, authenticated;
+
 -- ---------- 1. Cifras de la comunidad ----------
 create or replace function public.cc_tiene_foto(c jsonb) returns boolean language sql immutable as $$
   select coalesce(c->>'image','') <> '' or exists (
@@ -47,7 +54,7 @@ grant execute on function public.cc_comunidad(int) to anon, authenticated;
 -- Historias viejas traen la foto dentro de la base (medio MB cada una). Este permiso deja que la página las pase al almacenamiento.
 drop policy if exists stories_update on public.stories;
 create policy stories_update on public.stories for update to authenticated
-  using (user_id = auth.uid() or public.is_admin()) with check (user_id = auth.uid() or public.is_admin());
+  using (user_id = auth.uid() or public.cc_es_admin()) with check (user_id = auth.uid() or public.cc_es_admin());
 revoke update on public.stories from anon, authenticated;
 grant update (title, body, images) on public.stories to authenticated;   -- autor y fecha no se pueden cambiar
 
@@ -60,7 +67,7 @@ alter table public.marcas enable row level security;
 drop policy if exists marcas_select on public.marcas;
 create policy marcas_select on public.marcas for select using (true);
 drop policy if exists marcas_admin on public.marcas;
-create policy marcas_admin on public.marcas for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy marcas_admin on public.marcas for all to authenticated using (public.cc_es_admin()) with check (public.cc_es_admin());
 insert into public.marcas(nombre) values ('Abarth'),('AC'),('Acura'),('Alfa Romeo'),('Alfaholics'),('Allard'),('Alpina'),('Alpine'),('Amphicar'),('Apollo'),('Ariel'),('Aston Martin'),('Auburn'),('Audi'),('Austin'),('Austin-Healey'),('Autobianchi'),('Autozam'),('BAC'),('Bentley'),('Bitter'),('Bizzarrini'),('BMW'),('Borgward'),('Brabham'),('Brabus'),('Bristol'),('Bugatti'),('Buick'),('BYD'),('Cadillac'),('Caterham'),('Chevrolet'),('Chrysler'),('Cisitalia'),('Citroën'),('Cizeta'),('Cord'),('Cupra'),('Czinger'),('Daewoo'),('Daihatsu'),('Datsun'),('De Tomaso'),('Delage'),('Delahaye'),('Delorean'),('Denza'),('Dino'),('Dodge'),('Donkervoort'),('DS'),('Duesenberg'),('Eagle'),('Edsel'),('Facel Vega'),('Ferrari'),('Fiat'),('Fisker'),('Ford'),('Genesis'),('Ginetta'),('Glickenhaus'),('GMC'),('Gordon Murray'),('Gumpert'),('Hennessey'),('Hillman'),('Hispano-Suiza'),('Holden'),('Honda'),('Horch'),('HSV'),('Hudson'),('Hummer'),('Hyundai'),('Infiniti'),('International'),('Isdera'),('Iso'),('Isuzu'),('Jaguar'),('Jeep'),('Jensen'),('Kia'),('Koenigsegg'),('KTM'),('Lada'),('Lagonda'),('Lamborghini'),('Lancia'),('Land Rover'),('Lexus'),('Lincoln'),('Lister'),('Lotus'),('Lucid'),('Lynk & Co'),('Marcos'),('Maserati'),('Mastretta'),('Matra'),('Maybach'),('Mazda'),('McLaren'),('Mercedes-Benz'),('Mercury'),('MG'),('Microcar'),('Mini'),('Mitsubishi'),('Mitsuoka'),('Morgan'),('Morris'),('Nio'),('Nissan'),('Noble'),('NSU'),('Oldsmobile'),('Opel'),('Packard'),('Pagani'),('Panhard'),('Panoz'),('Peugeot'),('Pininfarina'),('Plymouth'),('Polestar'),('Pontiac'),('Porsche'),('Puch'),('Radical'),('RAM'),('Range Rover'),('Renault'),('Rezvani'),('Rimac'),('Rivian'),('Rolls-Royce'),('Rover'),('RUF'),('Saab'),('Saleen'),('Saturn'),('Scion'),('SEAT'),('Shelby'),('Simca'),('Singer'),('Skoda'),('Smart'),('Spyker'),('SSC'),('Studebaker'),('Stutz'),('Subaru'),('Sunbeam'),('Suzuki'),('Talbot'),('Tatra'),('Tesla'),('Toyota'),('Triumph'),('Tucker'),('TVR'),('Ultima'),('VAM'),('Vauxhall'),('Vector'),('Venturi'),('Volkswagen'),('Volvo'),('W Motors'),('Westfield'),('Wiesmann'),('Willys'),('Xiaomi'),('Zagato'),('Zeekr'),('Zenvo') on conflict do nothing;
 
 create or replace function public.cc_revisar_catalogo() returns trigger
@@ -68,7 +75,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare txt text := public.cc_norm(coalesce(new.brand,'')||' '||coalesce(new.name,'')); crudo text := coalesce(new.brand,'')||' '||coalesce(new.name,''); hoy int;
 begin
   -- quien administra puede publicar lo que sea; si la marca es nueva, queda dada de alta
-  if public.is_admin() then
+  if public.cc_es_admin() then
     if coalesce(trim(new.brand),'') <> '' then insert into public.marcas(nombre) values (trim(new.brand)) on conflict do nothing; end if;
     return new;
   end if;
@@ -102,7 +109,7 @@ alter table public.fichas_autos enable row level security;
 drop policy if exists fichas_select on public.fichas_autos;
 create policy fichas_select on public.fichas_autos for select using (true);
 drop policy if exists fichas_admin on public.fichas_autos;
-create policy fichas_admin on public.fichas_autos for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy fichas_admin on public.fichas_autos for all to authenticated using (public.cc_es_admin()) with check (public.cc_es_admin());
 
 create or replace function public.ficha_guardar(p_clave text, p_marca text, p_modelo text, p_generacion text, p_desde int, p_hasta int, p_ficha jsonb, p_color text, p_detalles jsonb)
 returns void language sql security definer set search_path = public, pg_temp as $$

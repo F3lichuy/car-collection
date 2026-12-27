@@ -45,7 +45,9 @@ describe('reglas y rendimiento en la base (rendimiento-y-reglas.sql)', () => {
       create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$
         select coalesce((select p.is_admin from public.profiles p where p.user_id = auth.uid()), false) $$;
       create table if not exists public.garages (user_id uuid primary key, data jsonb);
-      create table if not exists public.stories (id serial primary key, title text);
+      create table if not exists public.stories (id serial primary key, user_id uuid, username text, title text, body text, images jsonb);
+      alter table public.stories enable row level security;
+      create policy stories_select on public.stories for select using (true);
       create table if not exists public.catalog (key text primary key, brand text, name text, year text, image text, variants jsonb, added_by uuid, created_at timestamptz default now());
       grant select, insert, update on public.catalog, public.garages, public.stories to authenticated, anon;`);
     const sql = lee('supabase/rendimiento-y-reglas.sql');
@@ -77,6 +79,14 @@ describe('reglas y rendimiento en la base (rendimiento-y-reglas.sql)', () => {
     assert.equal(r.n, 2); assert.equal(r.coches, 11); assert.equal(r.valor, 900);
     assert.equal(r.destacada.username, 'ana'); assert.equal(r.destacada.cars.length, 9);
     assert.ok(!JSON.stringify(r).includes('privado') && !JSON.stringify(r).includes('oculto'));
+  });
+  test('historias: cada quien edita la suya, sin poder cambiar el autor', async () => {
+    await db.query(`insert into public.stories(user_id,username,title) values ($1,'yo','mía'),($2,'otro','ajena')`, [USER, ADMIN]);
+    const edita = who => as(db, who, async tx => (await tx.query(`update public.stories set images='["x"]' returning title`)).rows.map(r => r.title).sort());
+    assert.deepEqual(await edita('user'), ['mía']);
+    assert.deepEqual(await edita('admin'), ['ajena', 'mía']);
+    await assert.rejects(edita('anon'), /permission denied/);
+    await assert.rejects(as(db, 'user', tx => tx.query(`update public.stories set username='famoso'`)), /permission denied/);
   });
   test('tope de la IA: por persona y total; nadie lo mueve desde la página', async () => {
     const pide = (n, t) => db.query('select public.ia_consumir($1,$2,$3) ok', [USER, n, t]).then(r => r.rows[0].ok);

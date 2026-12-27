@@ -32,6 +32,10 @@
 <link rel="preload" href="models/alfa-poster-wide.jpg" as="image" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preconnect" href="https://tayybbmbhsqxocugwzji.supabase.co" crossorigin>
 <link rel="preconnect" href="https://wsrv.nl">
+<script>
+/* Los coches de la portada se piden aquí, antes de que baje el código (js/app.js usa esta misma respuesta: ver initSupabase) */
+if(!location.hash||location.hash==="#") try{ (function(u){ window.ccPre={url:u,res:fetch(u,{headers:{apikey:"sb_publishable_WQcCQMw9q514W_NYWWJEsw_us7a3uNu"}}).catch(function(){return null})}; })("https://tayybbmbhsqxocugwzji.supabase.co/rest/v1/catalog?select=key,brand,name,year,image,variants&order=created_at.desc&limit=12"); }catch(e){}
+</script>
 <style>
   /* letras (fonts/, ver tools/construir-vendor.sh): cada una se descarga solo si el tema la usa */
   @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:100%;font-style:normal;font-display:swap}

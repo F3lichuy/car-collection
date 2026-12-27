@@ -36,7 +36,7 @@ async function swr(key,fetcher,paint,maxAge){
    Las fotos se guardan grandes (hasta 1400 px). Para tarjetas y listas se piden ya reducidas y en WebP a wsrv.nl,
    un servicio gratuito de imágenes con caché mundial. Si ese servicio falla, se usa la foto original. */
 const WSRV="https://wsrv.nl/?url=";
-let thumbOff=false, thumbFails=0; try{ thumbOff=sessionStorage.getItem("cc-nothumb")==="1"; }catch(e){}
+let thumbOff=false, thumbFails=0, thumbOk=false; try{ thumbOff=sessionStorage.getItem("cc-nothumb")==="1"; }catch(e){}
 function th(u,w){
   u=String(u||""); if(!u||thumbOff||!/^https:/.test(u)) return u;
   const px=Math.ceil(w*Math.min(window.devicePixelRatio||1,2)/160)*160;
@@ -48,11 +48,13 @@ function th(u,w){
   return WSRV+encodeURIComponent(u)+"&w="+px+"&output=webp&q=78&we&maxage=1y";
 }
 function thOrig(src){ if(!String(src||"").startsWith(WSRV)) return null; try{ return new URL(src).searchParams.get("url"); }catch(e){ return null; } }
+document.addEventListener("load",e=>{ if(!thumbOk&&e.target.tagName==="IMG"&&String(e.target.currentSrc).startsWith(WSRV)) thumbOk=true; },true);
 document.addEventListener("error",e=>{
   const t=e.target; if(!t||t.tagName!=="IMG") return;
   const o=thOrig(t.currentSrc||t.src); if(!o) return;
   e.stopImmediatePropagation();            // el onerror de la foto solo cuenta si falla la original
-  if(++thumbFails>=4&&!thumbOff){ thumbOff=true; try{ sessionStorage.setItem("cc-nothumb","1"); }catch(x){} window.dispatchEvent(new Event("thumbs-off")); }
+  // unas cuantas fotos caducas no significan que el servicio esté caído: solo se apaga si no ha cargado ninguna
+  if(++thumbFails>=6&&!thumbOk&&!thumbOff){ thumbOff=true; try{ sessionStorage.setItem("cc-nothumb","1"); }catch(x){} window.dispatchEvent(new Event("thumbs-off")); }
   t.src=o;
 },true);
 

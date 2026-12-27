@@ -2991,7 +2991,13 @@ function guardSupabase(client){
     p.__guarded=true;
   }catch(e){}
 }
-function initSupabase(){ try{ supa=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); guardSupabase(supa); }catch(e){ supa=null; } }
+// usa una sola vez la petición que index.html adelantó; todo lo demás va directo a la red
+async function netFetch(input,init){
+  const p=window.ccPre;
+  if(p&&(!init||!init.method||init.method==="GET")&&decodeURIComponent(String(input&&input.url||input))===p.url){ window.ccPre=null; const r=await p.res; if(r&&r.ok) return r; }
+  return fetch(input,init);
+}
+function initSupabase(){ try{ supa=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:netFetch}}); guardSupabase(supa); }catch(e){ supa=null; } }
 function applyAfterLoad(){
   setTimeout(autoTagGarage,0);
   setTimeout(syncThemeMeta,0);
@@ -3523,6 +3529,7 @@ async function routeAndLoad(){
     const r=await loadMyGarage(painted,seq); if(seq!==loadSeq) return;
     if(r!=="igual") applyAfterLoad(); else setTimeout(autoTagGarage,0);
     if(!myProfile&&r!=="sin-red") promptUsername();
+    idle(()=>aligerarHistorias().catch(()=>{}),6000);
   } else if(stored){ cloudPending=false; myProfile=null; await loadAll(); applyAfterLoad(); }   // la sesión ya no era válida
   if(rm){ showTab("rare"); openRareFromLink(rm[1],rm[2],Number(rm[3])); }
   idle(()=>loadSharedCats().then(()=>{ if(garageVisible()) renderTagFilters(); }));   // categorías que crearon otros usuarios
@@ -4330,6 +4337,22 @@ async function saveStory(){
     storyImgs=[]; closeAll(); toast("✓ Historia publicada"); renderHistoria();
   }catch(e){ msg.textContent="Error de conexión."; }
 }
+/* Historias viejas guardaron la foto dentro de la base (medio MB cada una). Con la sesión de quien la escribió, o de quien
+   administra, se pasan al almacenamiento. Necesita la política stories_update de supabase/rendimiento-y-reglas.sql. */
+async function aligerarHistorias(){
+  if(!supa||!session||viewing||await kv.get("hist-ok:"+session.user.id)) return;
+  let q=supa.from("stories").select("id,title,images").order("created_at").limit(100); if(!isAdmin()) q=q.eq("user_id",session.user.id);
+  const {data,error}=await q; if(error) return; let falta=false;
+  for(const s of data||[]){
+    if(!Array.isArray(s.images)||!s.images.some(u=>String(u).startsWith("data:"))) continue;
+    const puede=await supa.from("stories").update({title:s.title}).eq("id",s.id).select("id");   // ¿ya hay permiso? si no, no se sube nada
+    if(puede.error||!(puede.data||[]).length) return;
+    const imgs=[]; for(const u of s.images){ imgs.push(String(u).startsWith("data:")?await uploadImage(await (await fetch(u)).blob())||u:u); }
+    if(imgs.some(u=>String(u).startsWith("data:"))){ falta=true; continue; }
+    const r=await supa.from("stories").update({images:imgs}).eq("id",s.id).select("id"); if(r.error||!(r.data||[]).length){ falta=true; break; }   // sin permiso todavía
+  }
+  if(!falta) kv.set("hist-ok:"+session.user.id,1);
+}
 async function delStory(id){ if(!confirm("¿Eliminar tu historia?"))return; try{ await supa.from("stories").delete().eq("id",id); renderHistoria(); }catch(e){} }
 /* ======================================================================
    HOME (portada estilo galería) — coches recientes + historias + accesos
@@ -4473,8 +4496,9 @@ function homeData(){
   const ok=r=>{ if(r.error) throw r.error; return r.data||[]; };
   swr("inicio-coches",async()=>ok(await supa.from("catalog").select("key,brand,name,year,image,variants").order("created_at",{ascending:false}).limit(12)),paintHomeCars)
     .catch(()=>{ const box=$("#home-cars"); if(box)box.innerHTML='<p style="color:var(--accent);font-size:13px">Error al cargar.</p>'; });
-  swr("inicio-historias",async()=>ok(await supa.from("stories").select("*").order("created_at",{ascending:false}).limit(6)),v=>{ homeStories=v; storyShowIdx=0; renderStoryShow(); restartStoryTimer(); })
+  const historias=()=>swr("inicio-historias",async()=>ok(await supa.from("stories").select("*").order("created_at",{ascending:false}).limit(6)),v=>{ homeStories=v; storyShowIdx=0; renderStoryShow(); restartStoryTimer(); })
     .catch(()=>{ const box=$("#home-stories"); if(box)box.innerHTML='<p style="color:var(--accent);font-size:13px">Error al cargar.</p>'; });
+  idle(historias,400);   // después de los coches: hay historias viejas con la foto dentro de la base y pesan
   renderDayCar();
   renderMarketVideos();
   idle(homeExtras,1500);

@@ -43,6 +43,13 @@ end $$;
 revoke all on function public.cc_comunidad(int) from public;
 grant execute on function public.cc_comunidad(int) to anon, authenticated;
 
+-- Historias viejas traen la foto dentro de la base (medio MB cada una). Este permiso deja que la página las pase al almacenamiento.
+drop policy if exists stories_update on public.stories;
+create policy stories_update on public.stories for update to authenticated
+  using (user_id = auth.uid() or public.is_admin()) with check (user_id = auth.uid() or public.is_admin());
+revoke update on public.stories from anon, authenticated;
+grant update (title, body, images) on public.stories to authenticated;   -- autor y fecha no se pueden cambiar
+
 -- ---------- 2. Reglas del catálogo ----------
 create or replace function public.cc_norm(t text) returns text language sql immutable as $$
   select trim(regexp_replace(translate(lower(coalesce(t,'')),'áàäâãéèëêíìïîóòöôõúùüûñç','aaaaaeeeeiiiiooooouuuunc'),'[^a-z0-9]+',' ','g'))

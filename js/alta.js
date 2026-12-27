@@ -13,6 +13,13 @@ function cargarFichas(){
 }
 // ficha de la base propia (lo ya identificado) o, si no hay, la que viene con la página
 function fichaDe(marca,modelo,anio){
+  // si sabemos la versión exacta, sus datos: un 996.1 GT3 no lleva los specs del 996 Carrera
+  const k=clasificar({brand:marca,name:modelo,year:anio});
+  if(k&&k.version){
+    const g=buscarFicha(marca,k.nombre,anio)||buscarFicha(marca,k.familia+" "+k.version,anio), f=g&&(k.hp?g.hp===k.hp:gcToks(k.version).every(t=>gcToks(g.modelo).includes(t)))?g:null;
+    if(k.motor) return {marca:k.marca,modelo:k.nombre,desde:k.desde,hasta:k.gen.hasta,motor:k.motor,hp:k.hp,caja:f&&f.caja,cero:f&&f.cero,produccion:f&&f.produccion};
+    if(f) return f; if(k.gen) return null;
+  }
   const f=buscarFicha(marca,modelo,anio); if(f) return f;
   const n=reglaNorm(marcaOficial(marca)||marca), m=reglaNorm(modelo), y=parseInt(anio,10)||0; if(!m) return null;
   const d=fichasDB.find(x=>reglaNorm(x.marca)===n&&reglaNorm(x.modelo)===m&&(!y||((x.desde||0)<=y+1&&(x.hasta||9999)>=y-1)));
@@ -122,7 +129,7 @@ function qkTexto(){
   qkLlenar(qkDeTexto(d)); toast("Listo: "+[d.marca,d.modelo,d.anio,d.color].filter(Boolean).join(" · "));
 }
 /* ---- ayudas del formulario: ficha del modelo, colores y si se publicará ---- */
-function qkCampos(){ qkSpec(); qkRegla(); const b=$("#f-brand")?.value||"", l=$("#colorList"); if(l) l.innerHTML=coloresPara(b,$("#f-name")?.value).map(c=>`<option value="${esc(c)}"></option>`).join(""); }
+function qkCampos(){ qkGen(); qkSpec(); qkRegla(); const b=$("#f-brand")?.value||"", l=$("#colorList"); if(l) l.innerHTML=coloresPara(b,$("#f-name")?.value).map(c=>`<option value="${esc(c)}"></option>`).join(""); }
 function qkSpec(){
   const box=$("#fichaBox"); if(!box) return;
   const f=fichaDe($("#f-brand").value,$("#f-name").value,$("#f-year").value), t=f&&fichaTexto(f);

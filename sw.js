@@ -2,7 +2,7 @@
    Abre al instante: todo lo propio se sirve de la copia guardada y se actualiza por detrás ("stale-while-revalidate").
    Si llegó un index.html distinto, avisa a la página para ofrecer "Actualizar". Supabase y las fotos van a la red normal. */
 const CACHE = "carcollection-v5";
-const SHELL = ["./", "./js/base.js", "./js/i18n.js", "./js/reglas.js", "./js/autos.js", "./js/alta.js", "./js/app.js", "./js/movimiento.js", "./js/gestos.js", "./precio-calle.js", "./vendor/supabase.js", "./vendor/motion.js",
+const SHELL = ["./", "./js/base.js", "./js/i18n.js", "./js/reglas.js", "./js/autos.js", "./js/generaciones.js", "./js/clasificador.js", "./js/alta.js", "./js/orden.js", "./js/app.js", "./js/movimiento.js", "./js/gestos.js", "./precio-calle.js", "./vendor/supabase.js", "./vendor/motion.js",
   "./fonts/archivo.woff2", "./fonts/bodoni.woff2", "./fonts/bodoni-i.woff2", "./fonts/plex-400.woff2", "./fonts/plex-500.woff2",
   "./models/alfa-poster-wide.jpg", "./models/alfa-poster-m.jpg", "./manifest.json", "./icon-192.png", "./favicon.svg"];
 // pesados y que casi nunca cambian: de la copia, sin volver a preguntar

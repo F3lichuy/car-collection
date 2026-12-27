@@ -4,15 +4,16 @@ import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { models, makes } from '../data/taxonomia.mjs';
 import { freshDb, as, ADMIN, USER } from './helpers/db.mjs';
 
 const lee = f => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 const app = lee('js/app.js');
 const trozo = (a, b) => { const i = app.indexOf(a); assert.ok(i >= 0, a); return app.slice(i, app.indexOf(b, i) + b.length); };
 const ctx = vm.createContext({ URL, console });
-vm.runInContext([lee('js/reglas.js'), lee('js/autos.js'), trozo('const MODELS={', '\n};'),
+vm.runInContext([lee('js/reglas.js'), lee('js/autos.js'), lee('js/generaciones.js'), lee('js/clasificador.js'), trozo('const MODELS={', '\n};'),
   'const normalizeCar=c=>c, normalizeIrl=c=>c;', trozo('function mergeGarage(', '\n}'),
-  'globalThis.P={MODELS,FICHAS,COLORES,leerTexto,buscarFicha,revisarCatalogo,marcaOficial,mergeGarage,MARCAS_CATALOGO};'].join('\n'), ctx);
+  'globalThis.P={MODELS,FICHAS,COLORES,leerTexto,buscarFicha,revisarCatalogo,marcaOficial,mergeGarage,MARCAS_CATALOGO,clasificar,ordenarNombre,claveCoche,colorOficial,GEN_DATOS,COLOR_GENERACION};'].join('\n'), ctx);
 const P = ctx.P, plain = x => JSON.parse(JSON.stringify(x));
 
 const FOTO = 'https://x.supabase.co/storage/v1/object/public/images/a.jpg';
@@ -136,5 +137,54 @@ describe('garage editado mientras llegaba la nube', () => {
     assert.deepEqual(names(P.mergeGarage(base, g(c(1, 'a'), c(2, 'b')), base)), ['a', 'b'], 'lo que borré aquí');
     assert.deepEqual(names(P.mergeGarage(base, base, g(c(1, 'a')))), ['a'], 'lo que borré en el otro equipo');
     assert.deepEqual(names(P.mergeGarage(base, g(c(1, 'a'), c(2, 'editado'), c(3, 'c')), g(c(1, 'a'), c(3, 'c')))), ['a', 'c', 'editado'], 'borrado allá, editado aquí: se conserva');
+  });
+});
+
+describe('clasificador: qué generación es', () => {
+  const k = (brand, name, year = '', color = '') => P.clasificar({ brand, name, year, color });
+  test('996, 911 y 996.1 del mismo año son el mismo coche', () => {
+    const de = (...c) => P.claveCoche({ brand: c[0], name: c[1], year: c[2] });
+    for (const [a, b] of [[['Porsche', '996', '1999'], ['Porsche', '911', '1999']], [['porsche', '996 GT3', '1999'], ['Porsche', '996.1 GT3', '2000']], [['Porsche', 'GT3RS', '2011'], ['Porsche', '911 GT3 RS', '2010']], [['Chevrolet', 'C6 ZR1', '2009'], ['Chevrolet', 'Corvette ZR1', '2012']], [['BMW', 'E46 M3', '2003'], ['BMW', 'M3', '2004']]])
+      assert.equal(de(...a), de(...b), a + ' = ' + b);
+    assert.notEqual(de('Porsche', '996', '1999'), de('Porsche', '996', '2003'), '996.1 no es 996.2');
+    assert.notEqual(de('Porsche', '996.1 GT3', '1999'), de('Porsche', '996.1', '1999'), 'la versión cuenta');
+  });
+  test('nombre oficial por año y versión', () => {
+    for (const [b, n, y, sale] of [['Porsche', '911', '1999', '996.1'], ['Porsche', '996', '2003', '996.2'], ['Porsche', '911 GT3', '2004', '996.2 GT3'], ['Porsche', 'GT3RS', '2011', '997.2 GT3 RS'], ['Porsche', '911 Turbo', '2003', '996 Turbo'], ['Porsche', '911 R', '2016', '911 R'], ['Chevrolet', 'corvette z06', '2008', 'C6 Z06'],
+      ['Nissan', 'Skyline R34', '2000', 'Skyline GT-R R34'], ['Mitsubishi', 'Evo 9', '2006', 'Lancer Evolution IX'], ['Mitsubishi', 'Lancer Evolution IX Wagon GT', '2006', 'Lancer Evolution IX Wagon GT'], ['Audi', 'RS4 Avant', '2001', 'RS4 Avant B5'], ['Lamborghini', 'aventador roadster lp 700-4', '2014', 'Aventador LP700-4 Roadster'], ['Ferrari', 'Laferrari Coupe', '2016', 'LaFerrari']])
+      assert.equal(P.ordenarNombre({ brand: b, name: n, year: y }).name, sale, `${b} ${n} ${y}`);
+  });
+  test('si falta el año pregunta, y si se contradice no cambia nada', () => {
+    const a = k('Porsche', '996'); assert.equal(a.certeza, 'elige'); assert.deepEqual(plain(a.opciones.map(o => o.nombre)), ['996.1', '996.2']);
+    assert.equal(k('BMW', 'M3', '2010').opciones.length, 3, 'E90, E92 y E93');
+    const c = k('Mazda', 'RX-7 FB', '1995'); assert.equal(c.certeza, 'choque'); assert.match(c.aviso, /1995.*FD/); assert.equal(P.ordenarNombre({ brand: 'Mazda', name: 'RX-7 FB', year: '1995' }).name, 'RX-7 FB');
+  });
+  test('no confunde otros coches', () => {
+    for (const [b, n, y] of [['BMW', '2002 Turbo', '1974'], ['Kia', 'Rio', '2015'], ['', 'NSX', '1992'], ['Nissan', 'Skyline GTT R34', '2000']]) assert.equal(k(b, n, y), null, n);
+    assert.equal(k('Porsche', '906 Carrera', '1966').familia, '906'); assert.equal(k('Porsche', 'Carrera GT', '2005').familia, 'Carrera GT'); assert.equal(k('Ford', 'Mustang GT', '2018').familia, 'Mustang'); assert.equal(k('Ford', 'GT', '2018').familia, 'GT');
+  });
+  test('el color desempata sin año, y los colores toman su nombre de fábrica', () => {
+    assert.equal(k('Porsche', '911', '', 'Riviera Blue').gen.codigo, '993'); assert.equal(k('Porsche', '911', '', 'Riviera Blue').certeza, 'media');
+    assert.equal(P.colorOficial('Ferrari', 'Rossa Corsa').nombre, 'Rosso Corsa'); assert.equal(P.colorOficial('Ferrari', 'rojo pasión').familia, 'Rojo'); assert.equal(P.colorOficial('Ferrari', 'rojo pasión').oficial, false);
+    for (const [f, t] of Object.entries(P.COLOR_GENERACION)) { const [m, n] = f.split('|'), F = P.GEN_DATOS.get(m.toLowerCase()).find(x => x.nombre === n); for (const [c, g] of Object.entries(t)) assert.ok(F.gens.some(x => x.codigo === g || x.base === g.toLowerCase()), f + c); }
+  });
+  test('la base es coherente: cada versión se reconoce a sí misma y ordenar dos veces da lo mismo', () => {
+    for (const [, L] of P.GEN_DATOS) for (const F of L) for (const g of F.gens) for (const v of [...g.versiones, null]) {
+      if (!v && g.solo) continue;
+      const r = v || g, y = Math.min(2026, Math.floor((r.desde + Math.min(r.hasta, 2026)) / 2)), n = !v ? F.nombre : F.formato === 'V/F' ? v.nombre : F.nombre + ' ' + v.nombre, x = k(F.marca, n, y);
+      assert.ok(P.marcaOficial(F.marca) && g.desde <= g.hasta && x && x.familia === F.nombre, F.marca + n + y);
+      if (x.certeza === 'elige') { assert.ok(x.opciones.some(o => o.codigo === g.codigo), n + y); continue; }
+      assert.equal(x.gen.codigo, g.codigo, n + ' ' + y); if (v) assert.equal(x.version, v.nombre);
+      const z = k(F.marca, x.nombre, y); assert.equal(z.nombre, x.nombre); assert.equal(z.clave, x.clave);
+    }
+  });
+  test('coincide con la base del bot de mercado', () => {
+    const marca = Object.fromEntries(makes.map(m => [m.id, m.name])), dif = [];
+    for (const m of models.filter(m => ['911', 'Corvette'].includes(m.name))) for (const g of m.gens) for (const v of g.v) {
+      const y = Math.floor(((v[1] ?? g.from) + Math.min(v[2] ?? g.to ?? 2026, 2026)) / 2), x = k(marca[m.make], (v[0].includes(m.name) || /^C\d/.test(v[0]) ? '' : m.name + ' ') + v[0].replace(/[()]/g, ''), y), c = x?.gen?.codigo;
+      if (![g.code, g.name].some(t => t && (t === c || t.startsWith(c)))) dif.push(`${v[0]} ${y}: ${c}`);
+    }
+    // el bot guarda 996 Turbo/GT2 dentro de 996.2 y el 930 dentro de la serie G: aquí van aparte a propósito
+    assert.deepEqual(dif.filter(d => !/: (996|930)$/.test(d)), []);
   });
 });

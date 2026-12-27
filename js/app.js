@@ -479,7 +479,7 @@ function toggleTagPanel(){ tagPanelOpen=!tagPanelOpen; renderTagFilters(); }
 function getFilteredSorted(){
   const q=($("#search").value||"").toLowerCase().trim();
   let list=cars.filter(c=>{
-    const hay=`${c.brand||""} ${c.name||""} ${c.year||""}`.toLowerCase();
+    const hay=`${c.brand||""} ${c.name||""} ${c.year||""} ${categoriaDe(c)}`.toLowerCase();
     if(q && !hay.includes(q)) return false;
     if(activeTagFilters.size){
       const tags=new Set(c.tags||[]);
@@ -491,6 +491,7 @@ function getFilteredSorted(){
   const num=v=>v==null||v===""?-Infinity:Number(v);
   list.sort((a,b)=>{
     switch(s){
+      case"gen":{ const f=x=>{ const k=gen(x); return (k?k.marca+" "+k.familia:(x.brand||"")+" "+(x.name||"")).toLowerCase(); }, d=x=>{ const k=gen(x); return k&&k.gen?k.gen.desde:+x.year||0; }; return f(a).localeCompare(f(b),"es",{numeric:true})||d(a)-d(b)||(+a.year||0)-(+b.year||0); }
       case"name":return (a.name||"").localeCompare(b.name||"");
       case"priceHi":return num(b.price)-num(a.price);
       case"priceLo":return (a.price==null?Infinity:num(a.price))-(b.price==null?Infinity:num(b.price));
@@ -514,6 +515,7 @@ async function garageSuggest(){
 const garageVisible=()=>{ const el=$("#tab-garage"); return !!el&&el.style.display!=="none"; };
 let garageStale=true, garageSeq=0;
 const GARAGE_FIRST=24;   // lo que cabe en las primeras pantallas; el resto entra enseguida sin trabar nada
+function verCategoria(t){ const s=$("#search"); s.value=s.value===t?"":t; renderGarage(); }
 function renderGarage(){
   if(!garageVisible()){ garageStale=true; return; }   // no se dibuja lo que nadie está viendo
   garageStale=false; const seq=++garageSeq;
@@ -538,7 +540,7 @@ function renderGarage(){
   }
   const mode=garageMode();
   setTimeout(revealScan,0);
-  view.innerHTML=garageStats()+(mode==="timeline"?garageTimeline(list):`<div class="grid">${list.slice(0,GARAGE_FIRST).map((c,i)=>carCard(c,i,list)).join("")}</div>`);
+  view.innerHTML=ordenAviso()+garageStats()+(mode==="timeline"?garageTimeline(list):`<div class="grid">${list.slice(0,GARAGE_FIRST).map((c,i)=>carCard(c,i,list)).join("")}</div>`);
   if(mode!=="timeline"&&list.length>GARAGE_FIRST){
     const grid=view.querySelector(".grid");
     const more=from=>{ if(seq!==garageSeq||!grid.isConnected) return;
@@ -723,6 +725,7 @@ function carCard(c,i,list){
     <div class="body">
       <div class="nm" onclick="openDetail('${c.id}')" style="cursor:pointer">${esc(c.name||"Sin nombre")}</div>
       <div class="meta"><b>${esc(c.brand||"—")}</b> <span>${esc(c.year||"")}</span> <span>${money(c)}</span>${c.color?` <span>· ${esc(c.color)}</span>`:''}</div>
+      ${categoriaDe(c)?`<button class="gencat" data-c="${esc(categoriaDe(c))}" onclick="event.stopPropagation();verCategoria(this.dataset.c)">${esc(categoriaDe(c))}</button>`:""}
       ${tags?`<div class="tags">${tags}</div>`:""}
       <div class="bars">${bars}</div>
       <div class="acts">
@@ -877,6 +880,7 @@ function openEdit(id){
           <select id="f-curr">${Object.keys(CURR).map(k=>`<option value="${k}" ${c?.currency===k?'selected':''}>${k} ${CURR[k]}</option>`).join("")}</select>
         </div>
       </div>
+      <div class="genbox" id="genBox" hidden aria-live="polite"></div>
       <div class="sug" id="carSug" hidden aria-live="polite"></div>
       <div class="ficha" id="fichaBox" hidden></div>
       <button class="btn sm ghost" type="button" onclick="openPriceMenuFromForm()" style="align-self:flex-start">Ver precios de mercado</button>
@@ -912,7 +916,7 @@ function openEdit(id){
   autoEditTags();
   initCarSuggest(!!c);
   qkPuse={}; if(!c) qkInit(); else cargarFichas();
-  ["f-brand","f-name","f-year"].forEach(id=>document.getElementById(id).addEventListener("input",qkCampos)); qkCampos();
+  ["f-brand","f-name","f-year"].forEach(id=>document.getElementById(id).addEventListener("input",qkCampos)); ordenInit(c); qkCampos();
 }
 function toggleEditTag(t){ editAutoSet.delete(t); if(editTags.has(t)){ editTags.delete(t); editTagsRemoved.add(t); } else { editTags.add(t); editTagsRemoved.delete(t); }$("#editTagPick").querySelectorAll(".tg").forEach(b=>b.classList.toggle("on",editTags.has(b.dataset.tag)));}
 function addNewTagFromEdit(){
@@ -958,6 +962,7 @@ function addSpecImgs(i,files){
   [...files].forEach(async f=>{ const url=await processImage(f,1400); if(!url)return; editSpecs[i].images=editSpecs[i].images||[]; editSpecs[i].images.push(url); if(!editCoverImg)editCoverImg=url; renderSpecs(); });
 }
 function saveCar(id){
+  ordenAlGuardar(!id);
   if(!id && !checkDuplicateBeforeSave()) return;
   const name=$("#f-name").value.trim();
   if(!name){toast("Falta el nombre del coche");return;}
@@ -3063,14 +3068,18 @@ function initCarSuggest(isEdit){
   const b=$("#f-brand"), n=$("#f-name"); if(!b||!n) return;
   loadCatalogIndex().then(()=>{ if(!isEdit) runCarSuggest(); });
   const on=()=>{ clearTimeout(sugTimer); sugTimer=setTimeout(runCarSuggest,140); };
-  b.addEventListener("input",on); n.addEventListener("input",on);
+  b.addEventListener("input",on); n.addEventListener("input",on); $("#f-year")?.addEventListener("input",on);
 }
 function runCarSuggest(){
   const box=$("#carSug"); if(!box) return;
   const q=(($("#f-brand")?.value||"")+" "+($("#f-name")?.value||"")).trim();
   if(q.length<3){ box.hidden=true; return; }
-  sugList=findSimilarCars(q,5);
-  const exact=sugList.find(r=>r.sc===1);
+  // si ya sabemos qué coche es, solo su familia (y su generación): a un 996 no se le propone un 906
+  const yo=qkCoche(), k=gen(yo), clave=k&&k.clave;
+  sugList=findSimilarCars(q,k?40:5);
+  const cods=new Set(k?(k.gen?[k.gen]:k.opciones).map(o=>o.codigo.split(".")[0]):[]);
+  if(k) sugList=sugList.filter(r=>{ const o=gen(r.e); return o&&o.familia===k.familia&&(!o.gen||!cods.size||cods.has(o.gen.codigo.split(".")[0])&&(!k.gen||o.gen.codigo===k.gen.codigo)); }).slice(0,5);
+  const exact=k?clave&&sugList.find(r=>claveCoche(r.e)===clave):sugList.find(r=>r.sc===1);
   if(!sugList.length){ box.hidden=true; return; }
   box.hidden=false;
   box.innerHTML=`<div class="sug-h">${exact?"Este coche ya existe":"¿Es alguno de estos?"}<small>Usa el nombre exacto para no crear duplicados</small></div>`+
@@ -3092,8 +3101,9 @@ function addSuggestion(i){ const r=sugList[i]; if(!r||r.src!=="cat") return; clo
 function checkDuplicateBeforeSave(){
   const brand=$("#f-brand").value.trim(), name=$("#f-name").value.trim(), year=$("#f-year").value.trim(); if(!name) return true;
   const q=brand+" "+name;
-  const mine=cars.find(c=>fzNorm(c.brand+" "+c.name)===fzNorm(q)&&String(c.year||"")===year);
+  const yo=claveCoche({brand,name,year}), mine=cars.find(c=>(fzNorm(c.brand+" "+c.name)===fzNorm(q)||claveCoche(c)===yo)&&String(c.year||"")===year);
   if(mine&&!confirm(`Ya tienes "${(mine.brand+" "+mine.name).trim()}${mine.year?" "+mine.year:""}" en tu garage. ¿Agregarlo de nuevo?`)) return false;
+  const k=clasificar({brand,name,year}); if(k&&k.clave) return true;   // ya sabemos exactamente cuál es: "996.1" y "996.2" se parecen pero no son lo mismo
   const best=findSimilarCars(q,1)[0];
   if(best&&best.src==="cat"&&best.sc<1&&best.sc>=0.84){
     const e=best.e, label=((e.brand||"")+" "+(e.name||"")).trim()+(e.year?" ("+e.year+")":"");
@@ -3440,9 +3450,9 @@ function qsRender(q){
   const out=[];
   QS_TABS.forEach(([id,label])=>{ if(!words.length||match(label)) out.push({kind:"Sección",title:label,sub:"",img:null,run:()=>{showTab(id);scrollTo(0,0);}}); });
   if(words.length){
-    cars.filter(c=>match(`${c.brand} ${c.name} ${c.year} ${(c.tags||[]).join(" ")}`)).slice(0,8)
+    cars.filter(c=>match(`${c.brand} ${c.name} ${c.year} ${categoriaDe(c)} ${(c.tags||[]).join(" ")}`)).slice(0,8)
       .forEach(c=>out.push({kind:"Tu garage",title:c.name||"Sin nombre",sub:`${c.brand||""} ${c.year||""}`,img:firstImg(c),run:()=>openDetail(c.id)}));
-    (qsCat||[]).filter(e=>match(`${e.brand} ${e.name} ${e.year}`)).slice(0,10)
+    (qsCat||[]).filter(e=>match(`${e.brand} ${e.name} ${e.year} ${categoriaDe(e)}`)).slice(0,10)
       .forEach(e=>out.push({kind:"Catálogo",title:e.name||"",sub:`${e.brand||""} ${e.year||""}`,img:e.image,run:()=>{mkData=[e];addFromCatalog(0);}}));
   }
   if(words.length) out.unshift({kind:"Investigar",title:"Investigar “"+q.trim()+"”",sub:"Fotos e historia sin salir de la página",img:null,run:()=>openResearch(q.trim())});
@@ -3814,7 +3824,9 @@ async function upsertCatalog(c){
   if(!(c.brand||c.name))return;
   if(!isAdmin()&&!revisarCatalogo(c,marcasExtra).ok) return;   // no cumple las reglas: se queda solo en el garage
   // mismo coche escrito distinto ("Huracan" / "Huracán"): se suma a la ficha que ya existe
-  const nk=x=>fzNorm(x.brand+" "+x.name)+"|"+String(x.year||"").trim(), ya=(qsCat||[]).find(e=>nk(e)===nk(c));
+  // y "996 GT3", "911 GT3" y "996.1 GT3" de 1999 también son el mismo
+  await loadCatalogIndex(); const o=ordenarNombre(c); c={...c,brand:o.brand,name:o.name};
+  const clave=claveCoche(c), nk=x=>fzNorm(x.brand+" "+x.name)+"|"+String(x.year||"").trim(), ya=(qsCat||[]).find(e=>nk(e)===nk(c))||(qsCat||[]).find(e=>claveCoche(e)===clave), anio=String(c.year||"");
   if(ya) c={...c,brand:ya.brand,name:ya.name,year:ya.year};
   const key=ya&&ya.key||catKey(c);
   const cover=firstImg(c)||"";
@@ -3827,6 +3839,7 @@ async function upsertCatalog(c){
     if(imgs.length){ local.push({color:(s.color||""),image:imgs[0],images:imgs.slice(0,12),title:(s.title||""),details:(s.details||"")}); }
   });
   if(!local.length && cover && !isData(cover)){ local.push({color:(c.color||""),image:cover,images:[cover],title:"",details:""}); }
+  if(ya&&anio&&anio!==String(ya.year||"")) local.forEach(v=>v.year=anio);   // cada versión recuerda su año
   try{
     let variants=[];
     try{ const {data}=await supa.from("catalog").select("variants").eq("key",key).maybeSingle(); if(data&&Array.isArray(data.variants)) variants=data.variants; }catch(e){}
@@ -3859,7 +3872,8 @@ async function seedCatalog(all){
       (data||[]).forEach(x=>have.add(x.key));
     }
   }catch(e){ return; }
-  for(const [key,c] of mine){ if(have.has(key)||!revisarCatalogo(c,marcasExtra).ok) continue; if(!session||session.user.id!==uid||viewing) return; await upsertCatalog(c); }
+  const claves=new Set((await loadCatalogIndex()).map(claveCoche));
+  for(const [key,c] of mine){ if(have.has(key)||claves.has(claveCoche(c))||!revisarCatalogo(c,marcasExtra).ok) continue; if(!session||session.user.id!==uid||viewing) return; await upsertCatalog(c); }
   kv.set(k,Date.now());
 }
 function openMarket(){
@@ -3886,7 +3900,10 @@ function loadMarket(q){
       if(q) query=query.ilike("key","%"+q+"%");
       if(era[1]) query=query.gte("year",era[1]).lt("year",era[2]).order("year",{ascending:true});
       else query=query.order("created_at",{ascending:false});
-      const {data}=await query.limit(mkLimit+1);
+      // con búsqueda: también por generación ("911" encuentra el 996.1 GT3 y el 997.2)
+      let data;
+      if(q){ const ws=qsNorm(q).trim().split(/\s+/), y=e=>+e.year||0; data=(await loadCatalogIndex()).filter(e=>{ const h=qsNorm(`${e.brand} ${e.name} ${e.year} ${categoriaDe(e)}`); return ws.every(w=>h.includes(w))&&(!era[1]||(y(e)>=+era[1]&&y(e)<+era[2])); }).sort((a,b)=>y(a)-y(b)); }
+      else ({data}=await query.limit(mkLimit+1));
       const more=(data||[]).length>mkLimit; mkData=(data||[]).slice(0,mkLimit);
       const mb=$("#mk-more"); if(mb) mb.hidden=!more;
       if(!mkData.length){ box.innerHTML=mkEra||q?'<div class="empty"><h2>Nada en esta época todavía</h2><p>Prueba con otra década o quita la búsqueda.</p></div>':'<p style="color:var(--ink-faint);font-size:13px">Sin coches todavía. ¡Agrega el primero!</p>'; return; }
@@ -3894,6 +3911,7 @@ function loadMarket(q){
         <div class="ph">${e.image?`<img src="${esc(th(e.image,360))}" loading="lazy" decoding="async" alt="">`:`<div class="noimg"></div>`}${catStrip(e)}</div>
         <div class="body"><div class="nm">${esc(e.name||"")}</div>
           <div class="meta"><b>${esc(e.brand||"")}</b> <span>${esc(e.year||"")}</span></div>
+          ${categoriaDe(e)?`<div class="gencat">${esc(categoriaDe(e))}</div>`:""}
           <div class="acts"><button class="btn primary sm" style="flex:1;justify-content:center" onclick="addFromCatalog(${i})">A mi garage</button>
             ${adminUnlocked?`<button class="btn ghost sm" style="color:var(--accent)" title="Borrar del marketplace" onclick="adminDeleteCatalog(${i})">Borrar</button>`:''}</div>
         </div></article>`).join("");
@@ -3985,7 +4003,7 @@ function renderMarketTab(){
   v.innerHTML=`
     <div class="toolbar"><input class="ctrl grow" id="mk-q" placeholder="Buscar marca o modelo…" oninput="loadMarket(this.value)">
       ${isAdmin()?`<button class="btn sm ${adminUnlocked?'primary':'ghost'}" onclick="adminToggle()">${adminUnlocked?'Admin activo':'Modo admin'}</button>`:''}
-      ${adminUnlocked?`<button class="btn sm" onclick="openEnrich()">Completar fotos</button>`:''}
+      ${adminUnlocked?`<button class="btn sm" onclick="openEnrich()">Completar fotos</button><button class="btn sm" onclick="ordenAbrir('catalogo')">Ordenar catálogo</button>`:''}
     </div>
     <p style="color:var(--ink-dim);font-size:13px;margin:0 0 12px">Coches que la comunidad ha agregado. Añádelos a tu garage y ponles tus calificaciones.${adminUnlocked?' <b style="color:var(--accent2)">· Admin: puedes borrar coches o versiones.</b>':''}</p>
     <div class="eras" role="group" aria-label="Época">${MK_ERAS.map((e,i)=>`<button class="era${i===mkEra?" on":""}" aria-pressed="${i===mkEra}" onclick="setMkEra(${i})">${e[0]}</button>`).join("")}</div>

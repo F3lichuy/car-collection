@@ -180,11 +180,9 @@
     }
   },
   "fotosReales": {
-    "pintada-museo-coupes": {
-      "titulo": "Alfa GT junior and Giulia GTA",
-      "autor": "35mmMan",
-      "licencia": "CC BY 2.0",
-      "pagina": "https://www.flickr.com/photo.gne?id=47047986681"
+    "sin-escalon": {
+      "titulo": "Alfa Romeo GT 2000 Veloce",
+      "autor": "Gallery Aaldering"
     }
   },
   "creditosFotos": [
@@ -408,22 +406,22 @@
       "camara": "descenso",
       "fotos": [
         {
-          "src": "fotos/pintada-museo-coupes.jpg",
+          "src": "fotos/sin-escalon.jpg",
           "en": [
             "dejó",
             1
           ],
           "de": [
-            0.22,
-            0.7
+            0.42,
+            0.5
           ],
           "a": [
-            0.3,
-            0.7
+            0.56,
+            0.5
           ],
           "z": [
-            1.35,
-            1.2
+            1.04,
+            1.0
           ],
           "pie": "Sin escalón"
         }

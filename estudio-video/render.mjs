@@ -66,7 +66,7 @@ for (const t of ep.tomas) if (t.foto && !fs.existsSync(path.resolve(dirEp, t.fot
 for (const t of ep.tomas) for (const f of t.fotos || []) {
   if (!fs.existsSync(path.resolve(dirEp, f.src))) throw new Error(`No encuentro la foto ${f.src} (toma "${t.texto?.slice(0, 40)}")`);
   const d = ep.fotosReales?.[path.basename(f.src, ".jpg")];
-  if (d) { f.credito ??= `Foto: ${d.autor} · ${d.licencia}`; const c = `Foto: "${d.titulo}" por ${d.autor} (${d.licencia}) ${d.pagina}`; if (!creditos.includes(c)) creditos.push(c); }
+  if (d) { f.credito ??= ["Foto: " + d.autor, d.licencia].filter(Boolean).join(" · "); const c = `Foto: "${d.titulo}" por ${d.autor}${d.licencia ? ` (${d.licencia})` : ""} ${d.pagina || ""}`.trim(); if (!creditos.includes(c)) creditos.push(c); }
 }
 for (const f of ep.creditosFotos || []) creditos.push("Foto: " + f);
 

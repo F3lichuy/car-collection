@@ -36,6 +36,7 @@ const REGLAS_TEXTO=[
   ["Entra","Cualquier coche de calle, clásico, de carreras o prototipo de una marca conocida, con modelo, año y al menos una foto."],
   ["No entra","Motos, relojes, casas, piezas, coches a escala y todo lo que no sea un coche."],
   ["Nombre limpio","Solo el modelo (“458 Speciale”). Sin teléfonos, ligas, precios, “vendo” ni groserías."],
+  ["Generación automática","Escribe “911”, “996” o “996.1”: con el año y la versión sabemos cuál es y se guarda con un solo nombre. Si hay duda, te preguntamos."],
   ["Sin repetidos","Si el coche ya está en el catálogo, tus colores y fotos se suman a esa ficha en lugar de crear otra."],
   ["Tu garage es tuyo","Lo que no cumple se guarda igual en tu garage; solo no se publica para los demás."],
 ];

@@ -1857,6 +1857,15 @@ if(!location.hash||location.hash==="#") try{ (function(u){ window.ccPre={url:u,r
   .ficha{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg2);border-radius:var(--radius);padding:12px 14px;font-size:13px;color:var(--ink-dim);line-height:1.45}
   .ficha[hidden]{display:none}.ficha b{display:block;color:var(--ink);font-weight:600}.ficha .btn{flex:none}
   details.more summary{cursor:pointer;font-size:13px;color:var(--ink-dim);padding:6px 0}details.more .ratings{margin-top:10px}
+  /* generación detectada (js/orden.js) */
+  .genbox{background:var(--bg2);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;color:var(--ink-dim);display:grid;gap:6px}
+  .genbox[hidden]{display:none}.genbox p{margin:0}.genbox b{color:var(--ink);font-weight:600}.genbox ul{margin:0;padding-left:18px}.genbox .nota{display:inline-block}.genbox .nota::first-letter{text-transform:uppercase}
+  .genbox .lk{all:unset;cursor:pointer;color:var(--accent2);text-decoration:underline;text-underline-offset:3px;margin-left:6px}.genbox .lk:focus-visible{outline:2px solid var(--accent)}
+  .gen-ops{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gen-ops small{opacity:.7;margin-left:6px;font-size:inherit}
+  .gencat{all:unset;display:inline-block;font-size:12.5px;color:var(--accent2);margin-top:4px}button.gencat{cursor:pointer}button.gencat:hover{text-decoration:underline;text-underline-offset:3px}button.gencat:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .orden-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg2);border-radius:var(--radius);padding:12px 16px;margin:12px 0 18px;font-size:13.5px;color:var(--ink-dim)}.orden-bar span{flex:1;min-width:220px}.orden-bar b{color:var(--ink);font-weight:600;margin-right:6px}
+  .orden-p{margin:0 0 6px;font-size:13.5px;color:var(--ink-dim)}
+  .orden-f{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);font-size:14px}label.orden-f{cursor:pointer}.orden-f small{display:block;font-size:12.5px;color:var(--ink-dim);line-height:1.45}.orden-f input{accent-color:var(--accent);margin-top:3px}
   .regla{margin:0;padding:10px 20px 0;font-size:12.5px;line-height:1.45;color:var(--ink-dim)}.regla:empty{display:none}
   .regla.si{color:var(--good)}
   .regla button{all:unset;cursor:pointer;color:var(--ink-dim);text-decoration:underline;text-underline-offset:3px}.regla button:focus-visible{outline:2px solid var(--accent)}
@@ -1928,6 +1937,7 @@ if(!location.hash||location.hash==="#") try{ (function(u){ window.ccPre={url:u,r
       <select class="ctrl" id="sort">
         <option value="avg">Mejor promedio</option>
         <option value="name">Nombre (A-Z)</option>
+        <option value="gen">Modelo y generación</option>
         <option value="estilo">Estilo</option>
         <option value="diseno">Coleccionable</option>
         <option value="historia">Importancia histórica</option>
@@ -2018,7 +2028,10 @@ if(!location.hash||location.hash==="#") try{ (function(u){ window.ccPre={url:u,r
 <script defer src="vendor/supabase.js"></script>
 <script defer src="js/reglas.js"></script>
 <script defer src="js/autos.js"></script>
+<script defer src="js/generaciones.js"></script>
+<script defer src="js/clasificador.js"></script>
 <script defer src="js/alta.js"></script>
+<script defer src="js/orden.js"></script>
 <script defer src="js/app.js"></script>
 <script>
 /* ---- PWA: service worker + sugerencia de instalación ---- */

@@ -72,11 +72,14 @@ async function ordenAplicar(){
   }
   dismissTop(); toast(n===1?"1 coche ordenado":n+" coches ordenados");
 }
-/* todas las versiones de varias fichas, sin repetir fotos; cada una recuerda su año si no es el de la ficha */
+/* todas las versiones de varias fichas; cada una recuerda su año si no es el de la ficha.
+   Si dos comparten foto son la misma: manda la más completa y se suman las fotos y datos de la otra. */
 function juntaVersiones(fichas,principal){
-  const out=[], ya=new Set();
+  const out=[], fotos=v=>[...new Set([v.image,...(v.images||[])].filter(Boolean))], peso=v=>fotos(v).length+(v.details?5:0)+(v.title?1:0);
   [principal,...fichas.filter(f=>f!==principal)].forEach(f=>{ const vs=(f.variants||[]).length?f.variants:f.image?[{color:"",image:f.image,images:[f.image],title:"",details:""}]:[];
-    vs.forEach(v=>{ const k=v.image; if(k&&ya.has(k)) return; ya.add(k); out.push(f===principal||v.year||String(f.year)===String(principal.year)?v:{...v,year:f.year}); }); });
+    vs.forEach(x=>{ const v=v0(x,f), i=out.findIndex(o=>fotos(o).some(u=>fotos(v).includes(u))); if(i<0){ out.push(v); return; }
+      const [a,b]=peso(v)>peso(out[i])?[v,out[i]]:[out[i],v]; out[i]={...b,...a,image:a.image||b.image,images:[...new Set([...fotos(a),...fotos(b)])],color:a.color||b.color||"",title:a.title||b.title||"",details:a.details||b.details||""}; if(!a.year) delete out[i].year; }); });
+  function v0(v,f){ return v.year||String(f.year||"")===String(principal.year||"")||!f.year?v:{...v,year:f.year}; }
   return out;
 }
 if(typeof module!=="undefined") module.exports={juntaVersiones};

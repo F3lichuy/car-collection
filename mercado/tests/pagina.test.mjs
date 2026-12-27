@@ -12,8 +12,8 @@ const app = lee('js/app.js');
 const trozo = (a, b) => { const i = app.indexOf(a); assert.ok(i >= 0, a); return app.slice(i, app.indexOf(b, i) + b.length); };
 const ctx = vm.createContext({ URL, console });
 vm.runInContext([lee('js/reglas.js'), lee('js/autos.js'), lee('js/generaciones.js'), lee('js/clasificador.js'), trozo('const MODELS={', '\n};'),
-  'const normalizeCar=c=>c, normalizeIrl=c=>c;', trozo('function mergeGarage(', '\n}'),
-  'globalThis.P={MODELS,FICHAS,COLORES,leerTexto,buscarFicha,revisarCatalogo,marcaOficial,mergeGarage,MARCAS_CATALOGO,clasificar,ordenarNombre,claveCoche,colorOficial,GEN_DATOS,COLOR_GENERACION};'].join('\n'), ctx);
+  'const normalizeCar=c=>c, normalizeIrl=c=>c;', trozo('function mergeGarage(', '\n}'), trozo('function juntaRicas(', '\n'), lee('js/orden.js').match(/function juntaVersiones[\s\S]*?\n}/)[0],
+  'globalThis.P={MODELS,FICHAS,COLORES,leerTexto,buscarFicha,revisarCatalogo,marcaOficial,mergeGarage,MARCAS_CATALOGO,clasificar,ordenarNombre,claveCoche,colorOficial,GEN_DATOS,COLOR_GENERACION,juntaVersiones,juntaRicas};'].join('\n'), ctx);
 const P = ctx.P, plain = x => JSON.parse(JSON.stringify(x));
 
 const FOTO = 'https://x.supabase.co/storage/v1/object/public/images/a.jpg';
@@ -186,5 +186,13 @@ describe('clasificador: qué generación es', () => {
     }
     // el bot guarda 996 Turbo/GT2 dentro de 996.2 y el 930 dentro de la serie G: aquí van aparte a propósito
     assert.deepEqual(dif.filter(d => !/: (996|930)$/.test(d)), []);
+  });
+  test('juntar fichas repetidas: no se pierde ninguna versión y cada una recuerda su año', () => {
+    const v = n => ({ color: n, image: n, images: [n, n + '2'] }), a = { year: '2009', variants: [v('azul'), v('rojo')] }, b = { year: '2012', variants: [v('verde'), v('gris')] }, j = plain(P.juntaVersiones([b, a], a));
+    assert.deepEqual(j.map(x => [x.color, x.year || '']), [['azul', ''], ['rojo', ''], ['verde', '2012'], ['gris', '2012']]);
+    assert.deepEqual(plain(P.juntaRicas([{ color: 'azul', images: ['azul', 'azul2', 'azul3'] }], j).map(x => x.color)), ['azul', 'rojo', 'verde', 'gris']);
+    // caso real (C6 ZR1): comparten portada, pero la de 2009 tiene más fotos y el número de serie
+    const poca = { year: '2012', variants: [{ color: 'LeMans Blu', image: 'x', images: ['x'], details: '' }] }, rica = { year: '2009', variants: [{ color: 'LeMans Blue', image: 'x', images: ['x', 'y', 'z'], details: 'VIN 001' }] };
+    for (const p of [poca, rica]) { const [u, ...m] = plain(P.juntaVersiones([poca, rica], p)); assert.equal(m.length, 0); assert.deepEqual(u.images, ['x', 'y', 'z']); assert.equal(u.details, 'VIN 001'); assert.equal(u.year || p.year, '2009'); }
   });
 });

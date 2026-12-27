@@ -189,7 +189,7 @@ if (opt.medir) { const { nav, pag } = await abrir(); console.log(await pag.evalu
 // ---------- solo letreros y subtítulos, con fondo transparente: --capas carpeta (se ponen sobre el render de Blender) ----------
 if (opt.capas) {
   const dir = path.resolve(opt.capas), fps = Number(opt.fps || 24), N = Math.round(DURACION * fps); fs.mkdirSync(dir, { recursive: true }); let sig = 0;
-  await Promise.all(Array.from({ length: opt.hilos }, async () => { const { nav, pag } = await abrir(); await pag.evaluate(() => { window.__soloCapas = true; for (const e of [document.documentElement, document.body]) e.style.background = "transparent"; });
+  await Promise.all(Array.from({ length: opt.hilos }, async () => { const { nav, pag } = await abrir(); await pag.evaluate(() => { window.__soloCapas = true; document.head.insertAdjacentHTML("beforeend", "<style>.grano, .viñeta { display:none !important; }</style>"); for (const e of [document.documentElement, document.body]) e.style.background = "transparent"; });
     while (sig < N) { const i = sig++, r = path.join(dir, String(i).padStart(5, "0") + ".png"); if (fs.existsSync(r)) continue; await pag.evaluate((t) => window.__cuadro(t), i / fps + 1e-4); fs.writeFileSync(r, await pag.screenshot({ omitBackground: true })); } await nav.close(); }));
   console.log(`Listo: ${N} capas`); servidor.close(); process.exit(0);
 }

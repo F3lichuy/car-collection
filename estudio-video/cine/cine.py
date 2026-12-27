@@ -11,7 +11,7 @@ CINE = json.load(open(os.path.join(AQUI, D["episodio"] + ".json"))) if os.path.e
 C = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))); Ci = C.inverted()  # three (y arriba) -> Blender (z arriba)
 mat4 = lambda e: C @ Matrix([[e[c * 4 + f] for c in range(4)] for f in range(4)]) @ Ci
 bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles
-R.engine = "CYCLES"; cy.device = "CPU"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+R.engine = "CYCLES"; cy.device = "CPU"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"; cy.denoising_prefilter = "ACCURATE"; cy.denoising_quality = "BALANCED"
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.transparent_max_bounces = 8; cy.adaptive_min_samples = 6; cy.blur_glossy = 1.0; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.sample_clamp_direct = 12
 R.resolution_x = a.ancho; R.resolution_y = a.ancho * 16 // 9; R.use_persistent_data = True; R.use_motion_blur = True; R.motion_blur_shutter = 1.0; R.motion_blur_position = "START"
 R.image_settings.file_format = "PNG"; R.image_settings.color_depth = "8"; R.image_settings.compression = 15
@@ -180,7 +180,7 @@ def foro(nombre="foro", tono="#20242a"):  # foro oscuro de cine: piso de concret
     NM, RM = 128, 24.0; malla("muro", [(RM * math.cos(q * 6.2832 / NM), RM * math.sin(q * 6.2832 / NM), z) for q in range(NM) for z in (0, 40)], [(2 * q, 2 * ((q + 1) % NM), 2 * ((q + 1) % NM) + 1, 2 * q + 1) for q in range(NM)], muro, col)
     for q in range(8): # bañadores de luz sobre el muro, para que el fondo tenga profundidad
         g = q * math.pi / 4 + 0.3; c, d = math.cos(g), math.sin(g); luz(col, "AREA", (20.5 * c, 20.5 * d, 0.4), (24 * c, 24 * d, 4.2), 130, (1, 0.7, 0.45) if q % 2 else (0.5, 0.7, 1), 4.5, 0.3)
-    luz(col, "AREA", (0, 0, 5.4), (0, 0, 0), 620, (1, 0.95, 0.88), 2.4, 6.4); luz(col, "AREA", (-6.5, 6.5, 2.6), (0, 0, 0.6), 300, (1, 0.66, 0.4), 1.4, 3.4); luz(col, "AREA", (7, 5, 2.6), (0, 0, 0.7), 240, (0.6, 0.78, 1), 2.4, 3.4); luz(col, "AREA", (2.5, -8.5, 3.4), (0, 0, 0.6), 230, (1, 0.93, 0.85), 3.6, 2.4)
+    luz(col, "AREA", (0, 0, 5.4), (0, 0, 0), 620, (1, 0.95, 0.88), 2.4, 6.4); luz(col, "AREA", (-6.5, 6.5, 2.6), (0, 0, 0.6), 300, (1, 0.66, 0.4), 1.4, 3.4); luz(col, "AREA", (7, 5, 2.6), (0, 0, 0.7), 240, (0.6, 0.78, 1), 2.4, 3.4); luz(col, "AREA", (2.5, -8.5, 3.4), (0, 0, 0.6), 330, (1, 0.93, 0.85), 3.6, 2.4)
     w = bpy.data.worlds.new(nombre); w.use_nodes = True; bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*hexa(tono), 1); bg.inputs[1].default_value = 0.35; return dict(col=col, mundo=w, giro=0)
 MUNDOS = {}
 def mundo(p):

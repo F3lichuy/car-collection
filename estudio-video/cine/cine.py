@@ -33,7 +33,7 @@ def cubrir_vidrio(m, tinte, rug=0.03):  # cristal delgado: deja ver el interior 
     f.inputs["IOR"].default_value = 1.38; t.inputs["Color"].default_value = (*tinte, 1); g.inputs["Roughness"].default_value = rug; g.inputs["Color"].default_value = (0.8, 0.85, 0.9, 1); l.new(f.outputs[0], mx.inputs[0]); l.new(t.outputs[0], mx.inputs[1]); l.new(g.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], o.inputs[0])
 
 def pintura(m, b):  # laca satinada: color profundo, reflejo suave y ancho
-    b.inputs["Metallic"].default_value = 0.0; b.inputs["Roughness"].default_value = 0.42; b.inputs["Coat Weight"].default_value = 0.45; b.inputs["Coat Roughness"].default_value = 0.1; b.inputs["Specular IOR Level"].default_value = 0.4
+    b.inputs["Metallic"].default_value = 0.0; b.inputs["Roughness"].default_value = 0.46; b.inputs["Coat Weight"].default_value = 0.2; b.inputs["Coat Roughness"].default_value = 0.22; b.inputs["Specular IOR Level"].default_value = 0.32
     for l in list(b.inputs["Roughness"].links) + list(b.inputs["Metallic"].links): m.node_tree.links.remove(l)
 def faro(m):  # vidrio estriado sobre el reflector plateado
     n, l = nodos(m); n.clear(); o = n.new("ShaderNodeOutputMaterial"); b = n.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = (0.62, 0.61, 0.57, 1); b.inputs["Metallic"].default_value = 0.75; b.inputs["Roughness"].default_value = 0.24; b.inputs["Coat Weight"].default_value = 0.6; b.inputs["Coat Roughness"].default_value = 0.05

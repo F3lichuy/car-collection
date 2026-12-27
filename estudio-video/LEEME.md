@@ -180,3 +180,17 @@ Cada coche se ajusta a sus medidas de fábrica: en `coches` pon `"largo"`, `"anc
 | DMC DeLorean (1981) | 4.267 | 1.881 (modelo) | 1.140 |
 | Volkswagen Passat B6 Variant | 4.774 | 1.820 | 1.517 con barras (1.48 techo) |
 | Lancia Stratos Zero (1970) | 3.58 | 1.84 | 0.84 |
+
+## Versión cine (Blender / Cycles)
+
+Las mismas tomas del episodio, dibujadas con luz real. El episodio lleva `"cine": true` (ver `episodios/*-cine.json`).
+
+1. `node render.mjs episodios/EP.json --voz VOZ.wav --fps 48 --exportar C/EP` — poses de cámara y piezas 3D (el doble de cuadros, para el barrido).
+2. `node render.mjs episodios/EP.json --voz VOZ.wav --fps 24 --capas C/EP/capas` — letreros y subtítulos transparentes.
+3. `python cine/cine.py C/EP C/EP/cuadros --plan --ancho 640 --muestras 10` — render (Python con `bpy`). Se puede cortar y repetir: salta los cuadros ya hechos. Son horas en CPU.
+4. `python cine/acabado.py C/EP salida/EP-banda.wav salida/EP.mp4` — cuadros intermedios, color, halo, grano y letreros (necesita `opencv-python-headless`).
+
+- La pintura satinada está en `pintura()` de `cine/cine.py` (rugosidad y laca). El foro oscuro está en `foro()`.
+- `cine/plan.py` decide qué cuadros se renderizan: todos con velocidad, uno de cada dos en movimientos lentos.
+- `cine/lugares.json` sale de `motor/lugares.js`: `node cine/lugares.mjs > cine/lugares.json`.
+- No usar el prefiltro rápido del reductor de ruido: deja granitos en los cristales.

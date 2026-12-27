@@ -30,7 +30,7 @@ def cuadro(i):
         x = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32) / 255; x = x + 0.45 * (x - cv2.GaussianBlur(x, (0, 0), 1.3))
         ch = cv2.resize(np.clip(x, 0, 1), (W // 4, H // 4), interpolation=cv2.INTER_AREA); l = np.clip((ch.max(-1, keepdims=True) - 0.72) / 0.28, 0, 1) * ch; h1, h2 = cv2.GaussianBlur(l, (0, 0), 5), cv2.GaussianBlur(l, (0, 0), 26); halo = cv2.resize(h1 * np.float32([0.03, 0.07, 0.2]) + h2 * np.float32([0.1, 0.1, 0.12]), (W, H)); x = 1 - (1 - np.clip(x, 0, 1)) * (1 - halo)
         x = curva(x); y = (x @ np.float32([0.0722, 0.7152, 0.2126]))[..., None]; x = y + (x - y) * 1.1; s = np.clip(y / 0.5, 0, 1); x = x + (1 - s) * np.float32([0.018, 0.008, -0.006]) + s * np.float32([-0.022, 0.0, 0.016]); x = x * VIN
-        dx, dy = (i * 37) % 64, (i * 23) % 64; gr = GR[(i * 5) % 9][dy:dy + H, dx:dx + W][..., None]; y = np.clip(y, 0, 1); x = x + gr * (0.012 + 0.03 * np.sqrt(y) * (1 - y))
+        dx, dy = (i * 37) % 64, (i * 23) % 64; gr = GR[(i * 5) % 9][dy:dy + H, dx:dx + W][..., None]; y = np.clip(y, 0, 1); x = x + gr * (0.009 + 0.021 * np.sqrt(y) * (1 - y))
     if capa is not None and capa.shape[2] == 3: x = capa.astype(np.float32) / 255  # fundido completo: la captura sale sin transparencia
     elif capa is not None: al = capa[..., 3:].astype(np.float32) / 255; x = x * (1 - al) + capa[..., :3].astype(np.float32) / 255 * al
     return (np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes()

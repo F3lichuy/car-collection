@@ -39,19 +39,29 @@
         prices:mx_price_snapshots(price,currency,negotiable,observed_from,observed_to${v >= 7 ? ",list_price" : ""}),
         photos:mx_photos(url,position${v >= 8 ? ",color_family" : ""})`;
 
+  // Lo último que se vio queda guardado en el navegador (js/base.js): la sección abre con eso de inmediato y
+  // se actualiza por detrás. Una copia por cuenta: la dueña ve además los borrados y los posibles repetidos.
+  const CACHE_KEY = () => "calle:" + (typeof session !== "undefined" && session ? session.user.id : "publico");
   async function load() {
+    const raw = await fetchAll();
+    ingest(raw);
+    S.rawSig = sig(raw);
+    if (typeof kv !== "undefined") kv.set(CACHE_KEY(), raw);
+  }
+  const sig = raw => { const l = raw.ls; let h = l.length; for (const x of l) { const s = `${x.id}${x.status}${x.last_seen}${(x.photos || []).length}${JSON.stringify(x.prices)}`; for (let i = 0; i < s.length; i += 3) h = (h * 31 + s.charCodeAt(i)) | 0; } return h + "|" + JSON.stringify([raw.manual.length, raw.rev.length, raw.own, raw.settings]); };
+  async function fetchAll() {
     const c = client();
     if (!c) throw new Error("Sin conexión con la base");
     const signedIn = typeof session !== "undefined" && !!session;
     // Supabase entrega máximo 1,000 filas por consulta: se piden por páginas hasta traer todas
+    // (la primera dice cuántas hay; las demás se piden al mismo tiempo)
     const listingsAll = async v => {
-      const out = [];
-      for (let from = 0; from < 20000; from += 1000) {
-        const r = await c.from("mx_listings").select(listingSelect(v)).order("id").range(from, from + 999);
-        if (r.error) return r;
-        out.push(...(r.data || []));
-        if ((r.data || []).length < 1000) break;
-      }
+      const page = (from, opt) => c.from("mx_listings").select(listingSelect(v), opt).order("id").range(from, from + 999);
+      const first = await page(0, { count: "exact" });
+      if (first.error) return first;
+      const out = [...(first.data || [])], total = Math.min(first.count ?? (out.length === 1000 ? 20000 : 0), 20000);
+      const rest = await Promise.all(Array.from({ length: Math.max(0, Math.ceil(total / 1000) - 1) }, (_, i) => page((i + 1) * 1000)));
+      for (const r of rest) { if (r.error) return r; out.push(...(r.data || [])); }
       return { data: out, error: null };
     };
     const [ls0, manual, src, st, fx, own, rev] = await Promise.all([
@@ -74,13 +84,17 @@
     if (ls.error && /deleted_at|list_price|delete_reason/.test(ls.error.message || "")) ls = await listingsAll(5);
     if (ls.error && /published_on/.test(ls.error.message || "")) ls = await listingsAll(0);
     if (ls.error) throw ls.error;
-    S.owner = !own.error && own.data === true;
+    return { ls: ls.data || [], manual: manual.data || [], src: src.data || [], settings: st.data || [], fx: fx.data && fx.data[0] ? fx.data[0] : null,
+      own: !own.error && own.data === true, rev: rev && !rev.error ? rev.data || [] : [] };
+  }
+  function ingest(raw) {
+    S.owner = raw.own;
     S.manual = {};
-    for (const m of manual.data || []) if (!S.manual[m.vehicle_id]) S.manual[m.vehicle_id] = m;   // la más reciente
-    S.sources = Object.fromEntries((src.data || []).map(s => [s.id, s]));
-    S.settings = Object.fromEntries((st.data || []).map(r => [r.key, r.value]));
-    S.fx = fx.data && fx.data[0] ? fx.data[0] : null;
-    const all = groupVehicles(ls.data || []);
+    for (const m of raw.manual) if (!S.manual[m.vehicle_id]) S.manual[m.vehicle_id] = m;   // la más reciente
+    S.sources = Object.fromEntries(raw.src.map(s => [s.id, s]));
+    S.settings = Object.fromEntries(raw.settings.map(r => [r.key, r.value]));
+    S.fx = raw.fx;
+    const all = groupVehicles(raw.ls);
     S.deleted = all.filter(x => x.deleted);    // solo los ve la dueña (RLS), para restaurarlos
     // Regla (2026-11-12): un auto sin precio ("pregunta por precio", "a tratar") no aparece en la página.
     S.vehicles = all.filter(x => !x.deleted && x.price && x.price.price != null);
@@ -88,7 +102,7 @@
     S.mk = null;   // los mercados se recalculan con los datos nuevos
     // solo pares cuyos dos autos se ven (un borrado o ya unido no se pregunta)
     const byId = new Map(S.vehicles.map(x => [x.id, x]));
-    S.reviews = (rev && !rev.error ? rev.data || [] : []).filter(r => byId.has(r.vehicle_a) && byId.has(r.vehicle_b));
+    S.reviews = raw.rev.filter(r => byId.has(r.vehicle_a) && byId.has(r.vehicle_b));
     S.revBy = new Map();
     for (const r of S.reviews) for (const id of [r.vehicle_a, r.vehicle_b]) { if (!S.revBy.has(id)) S.revBy.set(id, []); S.revBy.get(id).push(r); }
     S.loaded = true;
@@ -210,11 +224,11 @@
     return `$${nf.format(Math.round(v))} ${cur}`;
   }
   const km = v => (v == null ? "— km" : `${nf.format(v)} km`);
-  const thumb = u => { if (!u) return ""; try { const x = new URL(u); if (/cdn\.shopify\.com|\.myshopify\.com/.test(x.host) || /\/cdn\/shop\//.test(x.pathname)) { x.searchParams.set("width", "640"); return x.toString(); } } catch (e) {} return u; };
+  const thumb = (u, w = 360) => { if (!u) return ""; try { const x = new URL(u); if (/cdn\.shopify\.com|\.myshopify\.com/.test(x.host) || /\/cdn\/shop\//.test(x.pathname)) { x.searchParams.set("width", "640"); return x.toString(); } } catch (e) {} return typeof th === "function" ? th(u, w) : u; };
   // Portada con respaldo: si una foto ya no abre (liga caducada o borrada), se prueba la siguiente (hasta 8)
   const coverImg = (list, attrs = 'loading="lazy"') => {
     const l = (list || []).filter(Boolean);
-    return l.length ? `<img src="${h(thumb(l[0]))}" data-alts="${h(JSON.stringify(l.slice(1, 8).map(thumb)))}" alt="" ${attrs} referrerpolicy="no-referrer" onerror="PrecioCalle.nextPh(this)">` : "";
+    return l.length ? `<img src="${h(thumb(l[0]))}" data-alts="${h(JSON.stringify(l.slice(1, 8).map(u => thumb(u))))}" alt="" ${attrs} referrerpolicy="no-referrer" onerror="PrecioCalle.nextPh(this)">` : "";
   };
   PC.nextPh = img => { let alts = []; try { alts = JSON.parse(img.dataset.alts || "[]"); } catch (e) {} if (!alts.length) { img.remove(); return; } img.dataset.alts = JSON.stringify(alts.slice(1)); img.src = alts[0]; };
   const median = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
@@ -231,6 +245,12 @@
   PC.render = async function (root) {
     if (!root) return;
     injectCss();
+    if (!S.loaded && !S.loading && typeof kv !== "undefined") {
+      const raw = await kv.get(CACHE_KEY());
+      if (raw && raw.ls && !S.loaded && !S.loading) {
+        try { ingest(raw); S.rawSig = sig(raw); refreshLater(root); } catch (e) { S.loaded = false; }   // copia de una versión vieja: se pide completa
+      }
+    }
     if (!S.loaded) {
       root.innerHTML = `<div class="pc"><header class="pc-head"><div><h2 class="tab-title">Precio de Calle</h2>
         <p class="pc-lead">Lo que de verdad piden por autos de entusiasta en México.</p></div></header>
@@ -243,6 +263,16 @@
     draw(root);
     if (location.hash === "#capturar") PC.openCaptura();
   };
+
+  // Pide lo nuevo por detrás. Si algo cambió se redibuja, salvo que tengas una ventana abierta o estés escribiendo:
+  // entonces se aplica la próxima vez que cambies algo (los datos ya quedaron cargados).
+  function refreshLater(root) {
+    const before = S.rawSig;
+    S.loading = load().then(() => {
+      const busy = document.querySelector(".scrim.show") || (root.contains(document.activeElement) && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName));
+      if (S.rawSig !== before && root.style.display !== "none" && !busy) { const y = scrollY; draw(root); scrollTo(0, y); }
+    }).catch(() => { S.loading = null; });
+  }
 
   function filtered() {
     const f = S.f, q = f.q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
@@ -751,7 +781,7 @@
       <div class="mh"><h3 id="pcTitle">${h(x.name || x.listings[0].title)}${x.year ? ` · ${h(x.year)}` : ""}</h3>
         <button class="iconbtn" onclick="document.getElementById('pcScrim').classList.remove('show')" aria-label="Cerrar">×</button></div>
       <div class="mb">
-        ${photos.length ? `<div class="pc-photos">${photos.map((u, i) => `<img src="${h(thumb(u))}" alt="" ${i < 3 ? "" : 'loading="lazy"'} referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div>` : ""}
+        ${photos.length ? `<div class="pc-photos">${photos.map((u, i) => `<img src="${h(thumb(u, 640))}" alt="" ${i < 3 ? "" : 'loading="lazy"'} referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div>` : ""}
         ${canEdit() ? photoDrop(`PrecioCalle.addPhotos('${x.id}', %F)`, "pcAddPh") : ""}
         <p class="pc-path" id="pcVerLine">${path || "Versión por confirmar"}${x.version ? "" : ` <span class="pc-note">versión por confirmar</span>`}${x.versionManual ? ` <span class="pc-man" title="Versión elegida a mano">a mano</span>` : ""}
           ${canEdit() ? `<button class="btn ghost sm pc-verbtn" onclick="PrecioCalle.editVersion('${x.id}')">${x.version ? "Cambiar versión" : "Elegir versión"}</button>` : ""}</p>

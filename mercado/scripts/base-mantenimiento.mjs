@@ -18,6 +18,10 @@ export async function mantenimiento(q, { sql, sello, seco = true, marcas = [], l
     await q(`set local lock_timeout = '10s'`);
     const cuenta = async () => una(q, `select (select count(*)::int from public.catalog) as catalogo, (select count(*)::int from public.stories) as historias, (select count(*)::int from public.garages) as garages`);
     const antes = await cuenta(); log('antes', JSON.stringify(antes));
+    // cómo está la base (solo permisos y columnas; nada de datos)
+    for (const r of await q(`select 'función '||p.oid::regprocedure::text||' definer='||p.prosecdef as x from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname !~ '^(mx_|cc_|gtrgm|similarity|word_|strict_|show_|set_limit|gin_)' order by 1`)) log(r.x);
+    for (const r of await q(`select 'política '||tablename||'.'||policyname||' '||cmd||' '||roles::text||' using '||coalesce(qual,'-')||' check '||coalesce(with_check,'-') as x from pg_policies where schemaname='public' and tablename !~ '^mx_' order by 1`)) log(r.x);
+    for (const r of await q(`select 'columnas '||table_name||': '||string_agg(column_name||' '||data_type,', ' order by ordinal_position) as x from information_schema.columns where table_schema='public' and table_name in ('catalog','stories','profiles','garages') group by table_name`)) log(r.x);
     // 1. copia
     await q('create schema if not exists respaldo'); await q('revoke all on schema respaldo from public');
     for (const t of ['catalog', 'stories']) {

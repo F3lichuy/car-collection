@@ -3923,12 +3923,14 @@ function catVariants(e){
   if(Array.isArray(e.variants)&&e.variants.length) return e.variants.map(v=>({
     color:v.color||"", image:v.image||(Array.isArray(v.images)&&v.images[0])||"",
     images:(Array.isArray(v.images)&&v.images.length)?v.images:(v.image?[v.image]:[]),
-    title:v.title||"", details:v.details||""
+    title:v.title||"", details:v.details||"", year:v.year||""
   }));
   if(Array.isArray(e.images)&&e.images.length) return e.images.map(im=>({color:"",image:im,images:[im],title:"",details:""}));
   if(e.image) return [{color:"",image:e.image,images:[e.image],title:"",details:""}];
   return [];
 }
+/* las del dueño (completas) primero; las de otras personas se conservan */
+function juntaRicas(rich,variants){ const ya=new Set(rich.flatMap(r=>r.images)); return [...rich,...variants.filter(v=>v.image&&!ya.has(v.image))]; }
 async function addFromCatalog(i){
   const e=mkData[i]; if(!e)return;
   if(!session){ toast("Inicia sesión para guardar coches"); return openAuth('login'); }
@@ -3943,12 +3945,13 @@ async function addFromCatalog(i){
       const ownerCars=(g&&g.data&&Array.isArray(g.data.cars))?g.data.cars:null;
       if(ownerCars){
         const base={brand:e.brand||"",name:e.name||""};
-        const src=ownerCars.find(c=>sameCar(c,base)&&String(c.year||"")===String(e.year||""))
+        const src=ownerCars.find(c=>claveCoche(c)===claveCoche(e)&&String(c.year||"")===String(e.year||""))
+               || ownerCars.find(c=>sameCar(c,base)&&String(c.year||"")===String(e.year||""))
                || ownerCars.find(c=>sameCar(c,base));
         if(src && Array.isArray(src.specs) && src.specs.length){
           const rich=[];
           src.specs.forEach(s=>{ const imgs=(s.images||[]).filter(Boolean); if(imgs.length) rich.push({color:s.color||"",image:imgs[0],images:imgs.slice(),title:s.title||"",details:s.details||""}); });
-          if(rich.length) variants=rich;   // usa las fotos completas del dueño
+          if(rich.length) variants=juntaRicas(rich,variants);   // las fotos completas del dueño, y las versiones que aportaron los demás
         }
       }
     }
@@ -3966,7 +3969,7 @@ function renderCatPicker(){
         ${variants.map((v,k)=>`<div class="car">
           <div class="ph" style="cursor:pointer" onclick="pickCatalog(${k})"><img src="${esc(v.image)}"></div>
           <div class="body" style="padding:7px 9px">
-            <div class="meta">${v.color?`<b style="color:var(--accent2)">${esc(v.color)}</b>`:'Sin color'}${v.title?` · ${esc(v.title)}`:''}</div>
+            <div class="meta">${v.color?`<b style="color:var(--accent2)">${esc(v.color)}</b>`:'Sin color'}${v.title?` · ${esc(v.title)}`:''}${v.year?` · ${esc(v.year)}`:''}</div>
             <div class="acts"><button class="btn primary sm" style="flex:1;justify-content:center" onclick="pickCatalog(${k})">Elegir</button>
               ${adminUnlocked?`<button class="btn ghost sm" style="color:var(--accent)" title="Quitar versión del marketplace" onclick="adminRemoveVariant(${k})">Borrar</button>`:''}</div>
           </div>
@@ -3978,19 +3981,19 @@ function renderCatPicker(){
 async function pickCatalog(k){
   const ctx=catPickCtx; if(!ctx)return;
   const e=ctx.e, v=(k>=0?ctx.variants[k]:{color:"",image:"",images:[],title:"",details:""});
-  const base={brand:e.brand||"",name:e.name||"",year:e.year||""};
+  const base={brand:e.brand||"",name:e.name||"",year:v.year||e.year||""}, yo=claveCoche(base), igual=c=>sameCar(c,base)||claveCoche(c)===yo;
   const vImgs=(Array.isArray(v.images)&&v.images.length)?v.images.slice():(v.image?[v.image]:[]);  // TODAS las fotos de la versión
   const spec = vImgs.length? {id:uid(),title:v.title||"",details:v.details||"",color:v.color||"",images:vImgs} : null;
   const newCar = {id:uid(),created:Date.now(),...base,image:vImgs[0]||"",color:v.color||"",price:null,currency:"USD",notes:"",ratings:{},specs:spec?[spec]:[],tags:[]};
   const addVariant=(ex)=>{ ex.specs=ex.specs||[]; const key0=vImgs[0]; if(key0 && !ex.specs.some(s=>(s.images||[]).includes(key0))){ ex.specs.push({id:uid(),title:v.title||"",details:v.details||"",color:v.color||"",images:vImgs.slice()}); return true; } return false; };
   if(readOnly){
     const mine=await fetchMyGarageBlob(); if(!mine){toast("Error");return;}
-    const ex=mine.cars.find(c=>sameCar(c,base));
+    const ex=mine.cars.find(igual);
     if(ex){ toast(addVariant(ex)?("Versión añadida a tu "+(e.name||"coche")):"Ya tienes esa versión"); }
     else { mine.cars.push(newCar); toast("✓ Añadido a tu garage"); }
     await saveMyGarageBlob(mine);
   } else {
-    const ex=cars.find(c=>sameCar(c,base));
+    const ex=cars.find(igual);
     if(ex){ toast(addVariant(ex)?("Versión añadida a tu "+(e.name||"coche")):"Ya tienes esa versión"); }
     else { cars.push(newCar); toast("✓ Añadido — ponle tus calificaciones"); }
     saveAll(); renderGarage();

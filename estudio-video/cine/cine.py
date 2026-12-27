@@ -196,7 +196,7 @@ def mundo(p):
         if k not in MUNDOS: MUNDOS[k] = lugar_foto(CINE["estudio"], **CINE.get("estudioOpc", {})) if CINE.get("estudio") else foro()
         if CINE.get("estudio") and not MUNDOS[k].get("luces"): MUNDOS[k]["luces"] = 1; c = MUNDOS[k]["col"]; luz(c, "AREA", (0, 0, 5.0), (0, 0, 0), CINE.get("clave", 260), (1, 0.95, 0.88), 3.0, 6.5); luz(c, "AREA", (-7, 6, 2.6), (0, 0, 0.6), CINE.get("contra", 260), (1, 0.66, 0.4), 1.4, 3.0)
     return k, MUNDOS[k]
-PIES = []
+PIES = []; RELLENO = []
 def poner(i):
     p = POSES[2 * i]; q = POSES[min(2 * i + 1, len(POSES) - 1)]
     if not p: return None
@@ -217,6 +217,10 @@ def poner(i):
     if p["M"]:
         c0 = Vector(cam.matrix_world.translation) if False else mat4c(p["cam"]).translation; ej = -(mat4c(p["cam"]).to_3x3().col[2]); ds = [(mat4(x).translation - c0).dot(ej) for x in p["M"]]; ds = [x for x in ds if x > 0.2]; f = max(0.5, (sum(ds) / len(ds)) - 0.9) if ds else 4
     else: f = 3.0
+    # "sinBrillo": cajas de luz del foro que en esta toma no se reflejan (cuadro blanco en un vidrio); "relleno": luz suave desde la cámara para un coche a contraluz
+    for n_, o in enumerate(x for x in m["col"].objects if x.type == "LIGHT" and x.data.type == "AREA"): o.visible_glossy = n_ - 8 not in j.get("sinBrillo", [])
+    if RELLENO: bpy.data.objects.remove(RELLENO.pop())
+    if j.get("relleno"): cm = mat4c(p["cam"]); c0 = cm.translation; o = luz(esc.collection, "AREA", c0 + Vector((0, 0, 0.3)), c0 - cm.to_3x3().col[2] * 5, j["relleno"], (1, 0.95, 0.88), 3.5, 2.0); o.visible_glossy = False; RELLENO.append(o)
     cam.data.dof.focus_distance = j.get("foco", f); cam.data.dof.aperture_fstop = j.get("diafragma", CINE.get("diafragma", 0.35)) ; cam.data.lens_unit = "FOV"
     if m.get("camino"):
         g = m["giro"] - p["rumbo"]

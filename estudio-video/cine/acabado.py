@@ -32,7 +32,10 @@ def cuadro(i):
         x = curva(x); y = (x @ np.float32([0.0722, 0.7152, 0.2126]))[..., None]; x = y + (x - y) * 1.1; s = np.clip(y / 0.5, 0, 1); x = x + (1 - s) * np.float32([0.018, 0.008, -0.006]) + s * np.float32([-0.022, 0.0, 0.016]); x = x * VIN
         dx, dy = (i * 37) % 64, (i * 23) % 64; gr = GR[(i * 5) % 9][dy:dy + H, dx:dx + W][..., None]; y = np.clip(y, 0, 1); x = x + gr * (0.009 + 0.021 * np.sqrt(y) * (1 - y))
     if capa is not None and capa.shape[2] == 3: x = capa.astype(np.float32) / 255  # fundido completo: la captura sale sin transparencia
-    elif capa is not None: al = capa[..., 3:].astype(np.float32) / 255; x = x * (1 - al) + capa[..., :3].astype(np.float32) / 255 * al
+    elif capa is not None:
+        al = capa[..., 3:].astype(np.float32) / 255; z = slice(H * 58 // 100, H * 80 // 100)  # sombra suave detrás del subtítulo, para que se lea sobre pisos claros
+        so = cv2.GaussianBlur(cv2.resize(al[z, :, 0], (W // 4, (z.stop - z.start) // 4), interpolation=cv2.INTER_AREA), (0, 0), 11); x[z] *= 1 - 0.55 * np.clip(cv2.resize(so, (W, z.stop - z.start))[..., None] * 3.2, 0, 1)
+        x = x * (1 - al) + capa[..., :3].astype(np.float32) / 255 * al
     return (np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes()
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-ss", str(a.desde / fps), "-i", a.audio, "-map", "0:v", "-map", "1:a", "-t", str((hasta - a.desde) / fps), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-af", "volume=-1.5dB,alimiter=limit=0.8:level=false:attack=2:release=60", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.salida], stdin=subprocess.PIPE)
 with ThreadPoolExecutor(4) as ex:

@@ -98,7 +98,8 @@
       "titulo": "*Dieselgate*",
       "subtitulo": "2015",
       "texto": "En la calle, podía soltar hasta 40 veces más.",
-      "decir": "En la calle, podía soltar hasta cuarenta veces más."
+      "decir": "En la calle, podía soltar hasta cuarenta veces más.",
+      "relleno": 180
     },
     {
       "tipo": "lugar",
@@ -147,7 +148,11 @@
       "subtitulo": "Green Car of the Year",
       "titulo": "*2009*",
       "texto": "Uno de ellos, el Jetta, hasta ganó el premio al auto verde del año.",
-      "decir": "Uno de ellos, el Yeta, hasta ganó el premio al auto verde del año."
+      "decir": "Uno de ellos, el Yeta, hasta ganó el premio al auto verde del año.",
+      "sinBrillo": [
+        0
+      ],
+      "relleno": 80
     },
     {
       "tipo": "lugar",
@@ -335,7 +340,11 @@
             "destacar": true
           }
         ]
-      }
+      },
+      "sinBrillo": [
+        0
+      ],
+      "relleno": 80
     },
     {
       "tipo": "pista",

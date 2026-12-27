@@ -1,0 +1,41 @@
+# Base · mantenimiento: copia previa, reglas y rendimiento, y quitar del catálogo los coches sin foto.
+# Solo a mano. En seco (por omisión) prueba todo contra la base y lo deshace.
+name: Base · mantenimiento
+
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: 'Escribe "si" para aplicar de verdad (vacío = en seco)'
+        required: false
+        default: ''
+
+concurrency:
+  group: base-mantenimiento
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mercado
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mercado/package-lock.json
+      - run: npm ci
+      - name: Prueba en base temporal
+        run: node --test tests/mantenimiento.test.mjs
+      - name: Mantenimiento
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          APLICAR: ${{ inputs.aplicar }}
+        run: node scripts/base-mantenimiento.mjs

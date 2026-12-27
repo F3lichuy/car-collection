@@ -90,8 +90,8 @@ async function cargarCoche(id, def) {
   envoltura.traverse((o) => { // vidrio entintado (detallar_jetta.py): refleja menos el cielo
     if (o.isMesh && o.material?.name === "glass_dark") o.material = new THREE.MeshPhysicalMaterial({ name: "glass_dark", color: "#06080a", roughness: 0.05, metalness: 0, specularIntensity: 0.3, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
   });
-  if (def.farosVidrio && ep.estilo === "caricatura") separarFaros(envoltura, t.z, def.farosVidrio);
-  if (def.calaveras && ep.estilo === "caricatura") separarFaros(envoltura, t.z, 0, { cual: new RegExp(def.calaveras), atras: true, nombre: "luz_roja", color: "#d3141b" });
+  if (def.farosVidrio && (ep.cine || ep.estilo === "caricatura")) separarFaros(envoltura, t.z, def.farosVidrio);
+  if (def.calaveras && (ep.cine || ep.estilo === "caricatura")) separarFaros(envoltura, t.z, 0, { cual: new RegExp(def.calaveras), atras: true, nombre: "luz_roja", color: "#d3141b" });
   if (def.placas) ponerPlacas(envoltura, def.placas);
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
   if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta, def.rinCepillado);
@@ -585,10 +585,10 @@ window.__cuadro = (t) => {
     const n = Math.max(1, ep.rapido ? 1 : corre ? (toma.muestras ?? 5) : toma.desenfoque ? MUESTRAS_FOCO : 1);
     const { exp, mundo: mun } = posar(toma, tl, null), dibujo = ep.estilo === "caricatura" && toma.tipo !== "boceto" ? { sinLinea: mun.sinLinea, ex: toma.luzDibujo ?? 1 } : null;
     const obturador = corre ? 0.55 / (ep.fps || 30) : 0;
-    revelar(n, (k) => { const m = dibujo ? Math.max(n, 4) : n, r = posar(toma, tl + (m > 1 ? (k / m - 0.5) * obturador : 0), n > 1 ? k : null); r.mundo.mirarA?.(camara.position); return { escena: r.mundo.escena, camara }; },
+    if (!window.__soloCapas) revelar(n, (k) => { const m = dibujo ? Math.max(n, 4) : n, r = posar(toma, tl + (m > 1 ? (k / m - 0.5) * obturador : 0), n > 1 ? k : null); r.mundo.mirarA?.(camara.position); return { escena: r.mundo.escena, camara }; },
       { exposicion: exp * (toma.exposicion ?? 1), brillo: toma.brillo ?? (toma.tipo === "boceto" ? 0.5 : toma.tipo === "lugar" ? 0.16 : 0.28), vineta: ep.vineta ?? 0.45, dibujo });
     posar(toma, tl, null);
-    renderer.domElement.style.visibility = "visible";
+    renderer.domElement.style.visibility = window.__soloCapas ? "hidden" : "visible";
     proyectar = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camara); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; };
   } else {
     renderer.domElement.style.visibility = "hidden";
@@ -605,4 +605,24 @@ window.__medir = (t) => {
   renderer.shadowMap.autoUpdate = false; cron("todo");
   mundo.escena.children.forEach((o, i) => { if (!o.visible) return; o.visible = false; cron("sin " + (o.name || o.type) + i); o.visible = true; });
   return r;
+};
+
+// ---------- puente a Blender (render.mjs --exportar carpeta): poses por cuadro y piezas en GLB ----------
+const vistas = new Map();
+window.__pose = (t) => {
+  const i = ep.tomas.findIndex((x) => t >= x.inicio && t < x.inicio + x.duracion), entera = ep.tomas[i < 0 ? ep.tomas.length - 1 : i], esSub = !!(entera.sub && t >= entera.sub.inicio), toma = esSub ? entera.sub : entera;
+  if (!TIPOS_3D.has(toma.tipo)) return null;
+  if (toma !== tomaActual) { tomaActual = toma; infoToma = prepararToma(toma); estudio.poner?.(toma); }
+  const tl = t - toma.inicio, { mundo } = posar(toma, tl, null), M = [], P = [], ix = new Map(); mundo.escena.updateMatrixWorld(true);
+  mundo.coches?.traverseVisible((o) => { if (!o.isMesh || (o.material.type === "MeshBasicMaterial" && o.geometry.type === "PlaneGeometry")) return; const id = o.geometry.uuid.slice(0, 8) + [].concat(o.material)[0].uuid.slice(0, 8); if (!vistas.has(id)) vistas.set(id, o); const m = o.matrixWorld.elements.map((x) => +x.toFixed(5)), c = m.join(); if (!ix.has(c)) { ix.set(c, M.length); M.push(m); } P.push([id, ix.get(c)]); });
+  const v = infoToma.v ?? 0, radio = toma.tipo === "pista" && toma.radio ? 1 / toma.radio : 0;
+  return { toma: ep.tomas.indexOf(entera), sub: esSub, tipo: toma.tipo, fondo: toma.fondo ?? toma.lugar ?? null, tl, dur: toma.duracion, cam: camara.matrixWorld.elements.map((x) => +x.toFixed(5)), fov: camara.getEffectiveFOV(), M, P, s: v * t, k: radio * (radio ? suave(tl / 0.7) : 0), rumbo: v * radio * Math.max(0, tl - 0.35) + rad(toma.rumbo || 0) };
+};
+const aGLB = async (raiz) => { const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js"); const b = await new GLTFExporter().parseAsync(raiz, { binary: true, onlyVisible: false, maxTextureSize: 2048 }); const u = new Uint8Array(b); let q = ""; for (let i = 0; i < u.length; i += 32768) q += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(q); };
+const paraGLB = (m) => { const n = new THREE.MeshPhysicalMaterial(); n.name = m.name || m.type; if (m.color) n.color.copy(m.color); for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "alphaMap", "roughness", "metalness", "opacity", "transparent", "alphaTest", "side", "emissive", "emissiveMap", "emissiveIntensity", "clearcoat"]) if (m[k] != null) { if (m[k].isColor) n[k].copy(m[k]); else n[k] = m[k]; } if (m.isMeshBasicMaterial) { n.emissive.copy(m.color); n.emissiveMap = m.map; n.color.set(0); n.map = m.transparent ? m.map : null; n.name = "luz_" + n.name; } return n; };
+window.__piezas = async () => { const g = new THREE.Group(), mats = new Map(); const mt = (m) => { if (!mats.has(m)) mats.set(m, paraGLB(m)); return mats.get(m); }; for (const [id, o] of vistas) { const m = new THREE.Mesh(o.geometry, Array.isArray(o.material) ? o.material.map(mt) : mt(o.material)); m.name = id; g.add(m); } return aGLB(g); };
+window.__lugar = async (nombre) => {
+  const L = lugares[nombre]; if (!L) return null; const g = new THREE.Group(), mats = new Map(); L.escena.updateMatrixWorld(true);
+  const v = (o) => { if (o === L.coches || o.isLight || !o.visible) return; if (o.isMesh && o.material.type !== "ShaderMaterial" && o.material.type !== "ShadowMaterial" && !(o.geometry.type === "SphereGeometry" && o.geometry.parameters.radius > 100)) { if (!mats.has(o.material)) mats.set(o.material, paraGLB(o.material)); const n = o.clone(false); n.material = mats.get(o.material); n.matrixAutoUpdate = false; n.matrix.copy(o.matrixWorld); g.add(n); } o.children.forEach(v); };
+  L.escena.children.forEach(v); return aGLB(g);
 };

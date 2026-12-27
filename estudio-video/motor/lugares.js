@@ -30,7 +30,7 @@ export const LUGARES = {
 
 // PISO: dónde termina el piso en cada foto, [u, v]. De ahí para arriba (paredes, rejas, columnas, coches) todo se levanta vertical a su distancia
 // real; así no se deforma al mover la cámara. Para un lugar nuevo se marca el borde con modelos/borde_piso.py, al menos en la zona que se ve.
-const PISO = {
+export const PISO = {
   "laboratorio": [[0.33,0.535],[0.36,0.546],[0.375,0.544],[0.389,0.553],[0.4,0.563],[0.42,0.56],[0.44,0.555],[0.46,0.55],[0.48,0.543],[0.5,0.541],[0.514,0.541],[0.515,0.546],[0.54,0.55],[0.553,0.546],[0.555,0.551],[0.585,0.552],[0.5875,0.54],[0.59,0.535],[0.63,0.535],[0.645,0.539],[0.668,0.541],[0.669,0.552],[0.68,0.552],[0.6815,0.537],[0.7,0.535],[0.73,0.538],[0.745,0.53]],
   "california": [[0.55,0.525],[0.605,0.527],[0.612,0.517],[0.66,0.517],[0.7,0.518],[0.72,0.508],[0.74,0.505],[0.76,0.508],[0.8,0.512],[0.815,0.52],[0.84,0.53],[0.88,0.538],[0.92,0.541],[0.97,0.545]],
   "estadio": [[0.18,0.507],[0.22,0.51],[0.26,0.515],[0.31,0.518],[0.38,0.52],[0.44,0.518],[0.5,0.513],[0.53,0.508],[0.6,0.507]],
@@ -39,7 +39,7 @@ const PISO = {
   "roma": [[0,0.551],[0.02,0.54],[0.04,0.53],[0.06,0.52],[0.08,0.512],[0.1,0.504],[0.12,0.503],[0.14,0.505],[0.15,0.52],[0.16,0.537],[0.18,0.542],[0.25,0.543],[0.32,0.54],[0.335,0.538],[0.9,0.565],[0.94,0.567],[0.96,0.56],[0.9999,0.551]],
   "circuito-salida": [[0.5,0.552],[0.56,0.55],[0.6,0.543],[0.64,0.534],[0.68,0.522],[0.7,0.51],[0.75,0.512],[0.8,0.513],[0.86,0.521],[0.9,0.527]],
 };
-const bordePiso = (pts, u) => { // altura (v) del borde en la dirección u, cerrando la vuelta
+export const bordePiso = (pts, u) => { // altura (v) del borde en la dirección u, cerrando la vuelta
   if (!pts) return 0.5; const n = pts.length; for (let i = 0; i < n - 1; i++) if (u >= pts[i][0] && u <= pts[i + 1][0]) return lerp(pts[i][1], pts[i + 1][1], (u - pts[i][0]) / (pts[i + 1][0] - pts[i][0]));
   const a = pts[n - 1], b = pts[0], hueco = b[0] + 1 - a[0]; return lerp(a[1], b[1], (u < b[0] ? u + 1 - a[0] : u - a[0]) / hueco);
 };

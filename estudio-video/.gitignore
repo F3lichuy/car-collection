@@ -4,3 +4,4 @@ voces/
 __pycache__/
 escenarios/
 episodios/_*.json
+cine/__pycache__/

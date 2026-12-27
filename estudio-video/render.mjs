@@ -186,6 +186,24 @@ const sufijo = opt.formato === "horizontal" ? "horizontal" : "vertical";
 
 if (opt.medir) { const { nav, pag } = await abrir(); console.log(await pag.evaluate((x) => window.__medir(x), Number(opt.medir))); await nav.close(); process.exit(0); }
 
+// ---------- solo letreros y subtítulos, con fondo transparente: --capas carpeta (se ponen sobre el render de Blender) ----------
+if (opt.capas) {
+  const dir = path.resolve(opt.capas), fps = Number(opt.fps || 24), N = Math.round(DURACION * fps); fs.mkdirSync(dir, { recursive: true }); let sig = 0;
+  await Promise.all(Array.from({ length: opt.hilos }, async () => { const { nav, pag } = await abrir(); await pag.evaluate(() => { window.__soloCapas = true; for (const e of [document.documentElement, document.body]) e.style.background = "transparent"; });
+    while (sig < N) { const i = sig++, r = path.join(dir, String(i).padStart(5, "0") + ".png"); if (fs.existsSync(r)) continue; await pag.evaluate((t) => window.__cuadro(t), i / fps + 1e-4); fs.writeFileSync(r, await pag.screenshot({ omitBackground: true })); } await nav.close(); }));
+  console.log(`Listo: ${N} capas`); servidor.close(); process.exit(0);
+}
+
+// ---------- para Blender (cine/): --exportar carpeta ----------
+if (opt.exportar) {
+  const { nav, pag } = await abrir(), dir = path.resolve(opt.exportar), fps = Number(opt.fps || 24); fs.mkdirSync(path.join(dir, "capas"), { recursive: true });
+  const N = Math.round(DURACION * fps), poses = []; for (let i = 0; i < N; i++) poses.push(await pag.evaluate((t) => window.__pose(t), i / fps + 1e-4));
+  fs.writeFileSync(path.join(dir, "poses.json"), JSON.stringify({ fps, episodio: nombre, tomas: ep.tomas, poses }));
+  fs.writeFileSync(path.join(dir, "piezas.glb"), Buffer.from(await pag.evaluate(() => window.__piezas()), "base64"));
+  for (const l of new Set(poses.filter((p) => p?.tipo === "lugar").map((p) => p.fondo))) { const b = await pag.evaluate((x) => window.__lugar(x), l).catch((e) => console.error(l, e.message)); if (b) fs.writeFileSync(path.join(dir, `lugar-${l}.glb`), Buffer.from(b, "base64")); }
+  console.log(`Listo: ${N} cuadros, ${fs.readdirSync(dir).join(" ")}`); await nav.close(); servidor.close(); process.exit(0);
+}
+
 // ---------- cuadros sueltos a tamaño real: --ver 21:0.8,24:0.6 (toma:fracción) ----------
 if (opt.ver) {
   const { nav, pag } = await abrir();

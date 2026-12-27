@@ -71,14 +71,14 @@ describe('reglas y rendimiento en la base (rendimiento-y-reglas.sql)', () => {
     await assert.rejects(as(db, 'user', tx => tx.query(`update public.catalog set name='vendo rolex' where key='viejo'`)), /catalogo:/);
   });
   test('cifras de la comunidad: solo garages públicos, sin notas, precios raros no truenan', async () => {
-    const cars = n => JSON.stringify({ cars: Array.from({ length: n }, (_, i) => ({ id: 'c' + i, brand: 'Ferrari', name: 'F' + i, price: i === 0 ? 'mucho' : 100, notes: 'privado', specs: [{ images: [FOTO] }] })) });
+    const cars = n => JSON.stringify({ cars: Array.from({ length: n }, (_, i) => ({ id: 'c' + i, brand: 'Ferrari', name: 'F' + i, price: i === 0 ? 'mucho' : 100, notes: 'privado', specs: [{ images: [FOTO, 'data:image/png;base64,AAAA'] }] })) });
     const u = i => `00000000-0000-4000-8000-0000000001${String(i).padStart(2, '0')}`;
     await db.query(`insert into public.profiles(user_id,username,is_public) values ($1,'ana',true),($2,'beto',true),($3,'oculto',false)`, [u(1), u(2), u(3)]);
     await db.query('insert into public.garages values ($1,$4),($2,$5),($3,$6)', [u(1), u(2), u(3), cars(9), cars(2), cars(50)]);
     const { rows: [{ r }] } = await as(db, 'anon', tx => tx.query('select public.cc_comunidad(5) r'));
     assert.equal(r.n, 2); assert.equal(r.coches, 11); assert.equal(r.valor, 900);
     assert.equal(r.destacada.username, 'ana'); assert.equal(r.destacada.cars.length, 9);
-    assert.ok(!JSON.stringify(r).includes('privado') && !JSON.stringify(r).includes('oculto'));
+    assert.ok(!JSON.stringify(r).includes('base64'), 'sin fotos incrustadas'); assert.ok(!JSON.stringify(r).includes('privado') && !JSON.stringify(r).includes('oculto'));
   });
   test('historias: cada quien edita la suya, sin poder cambiar el autor', async () => {
     await db.query(`insert into public.stories(user_id,username,title) values ($1,'yo','mía'),($2,'otro','ajena')`, [USER, ADMIN]);

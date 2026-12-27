@@ -100,7 +100,13 @@ export class PoliteFetcher {
         const res = await this.fetchImpl(url, { headers: { 'user-agent': this.userAgent, accept, 'accept-language': 'es-MX,es;q=0.9' }, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
         this.log({ url, status: res.status, ms: Date.now() - t0, attempt });
         this.noteNet(u.host, true);
-        if (res.status === 429 || res.status >= 500) { lastErr = new HttpError(res.status, url); continue; }
+        if (res.status === 429 || res.status >= 500) {
+          lastErr = new HttpError(res.status, url);
+          // el sitio dice cuánto esperar (Retry-After): se respeta, hasta 2 minutos por intento
+          const ra = Number(res.headers?.get?.('retry-after'));
+          if (ra > 0 && attempt < this.retries) await sleep(Math.min(ra, 120) * 1000);
+          continue;
+        }
         if (!res.ok) throw new HttpError(res.status, url);
         const body = as === 'buffer' ? Buffer.from(await res.arrayBuffer()) : await res.text();
         return { status: res.status, url: res.url, headers: res.headers, [as]: body };

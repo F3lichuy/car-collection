@@ -2914,7 +2914,7 @@ document.addEventListener("keydown",e=>{ const el=$("#rareView"); if(!el||el.hid
   if(e.key==="Escape"){ e.stopPropagation(); closeRareView(); } else if(e.key==="ArrowRight") rvStep(1); else if(e.key==="ArrowLeft") rvStep(-1); },true);
 
 function showTab(t){
-  if(t!=="home"){ if(typeof stopStoryTimer==="function")stopStoryTimer(); if(typeof stopHeroRotator==="function")stopHeroRotator(); }
+  if(t!=="home"){ if(pesada){ pesada.abort(); pesada=null; } if(typeof stopStoryTimer==="function")stopStoryTimer(); if(typeof stopHeroRotator==="function")stopHeroRotator(); }
   ["home","garage","irl","activities","market","calle","battle","historia","discover","rare"].forEach(x=>{const el=$("#tab-"+x); if(el) el.style.display=x===t?"":"none";});
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   try{ window.scrollTo(0,0); }catch(e){}
@@ -3529,7 +3529,7 @@ async function routeAndLoad(){
     const r=await loadMyGarage(painted,seq); if(seq!==loadSeq) return;
     if(r!=="igual") applyAfterLoad(); else setTimeout(autoTagGarage,0);
     if(!myProfile&&r!=="sin-red") promptUsername();
-    idle(()=>aligerarHistorias().catch(()=>{}),6000);
+    idle(()=>aligerarGarage().catch(()=>0).then(aligerarHistorias).catch(()=>{}),6000);
   } else if(stored){ cloudPending=false; myProfile=null; await loadAll(); applyAfterLoad(); }   // la sesión ya no era válida
   if(rm){ showTab("rare"); openRareFromLink(rm[1],rm[2],Number(rm[3])); }
   idle(()=>loadSharedCats().then(()=>{ if(garageVisible()) renderTagFilters(); }));   // categorías que crearon otros usuarios
@@ -4337,6 +4337,28 @@ async function saveStory(){
     storyImgs=[]; closeAll(); toast("✓ Historia publicada"); renderHistoria();
   }catch(e){ msg.textContent="Error de conexión."; }
 }
+/* Fotos que se guardaron incrustadas en el garage (un garage llegó a pesar 9 MB: se bajaba en cada visita y se subía en cada
+   guardado). Cada quien pasa las suyas al almacenamiento al entrar. Una foto solo se reemplaza cuando la copia ya se comprobó. */
+async function aligerarGarage(){
+  if(!supa||!session||readOnly||viewing||cloudPending||cloudLocked) return 0;
+  const uid0=session.user.id, INC=/^data:image\/(jpeg|jpg|png|webp);base64,/, yo=()=>session&&session.user.id===uid0&&!readOnly&&!viewing&&!cloudPending&&!cloudLocked;
+  const recorre=(o,f)=>{ if(o&&typeof o==="object") for(const k of Object.keys(o)){ const v=o[k]; if(typeof v==="string"){ if(INC.test(v)) f(o,k,v); } else recorre(v,f); } };
+  const fotos=new Set(); recorre(garageBlob(),(o,k,v)=>fotos.add(v)); if(!fotos.size) return 0;
+  const listo=await kv.get("fotos-listas:"+uid0)||{}, mapa=new Map(), cola=[...fotos];   // si cierras a medias, la próxima vez no se suben otra vez
+  const trabaja=async()=>{ while(cola.length&&yo()){
+    const u=cola.pop();
+    try{
+      const b=await (await fetch(u)).blob(), h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("");
+      const url=listo[h]||await uploadImage(b); if(!url) continue;
+      const r=await fetch(url,{cache:"no-store"}); if(!r.ok||(await r.blob()).size!==b.size) continue;
+      listo[h]=url; await kv.set("fotos-listas:"+uid0,listo); mapa.set(u,url);
+    }catch(e){}
+  } };
+  await Promise.all([trabaja(),trabaja(),trabaja()]);
+  if(!mapa.size||!yo()) return 0;
+  recorre(garageBlob(),(o,k,v)=>{ if(mapa.has(v)) o[k]=mapa.get(v); });   // sobre lo que hay AHORA: respeta lo que hayas editado mientras tanto
+  await saveAll(); return mapa.size;
+}
 /* Historias viejas guardaron la foto dentro de la base (medio MB cada una). Con la sesión de quien la escribió, o de quien
    administra, se pasan al almacenamiento. Necesita la política stories_update de supabase/rendimiento-y-reglas.sql. */
 async function aligerarHistorias(){
@@ -4364,6 +4386,7 @@ let homeCars=[], homeStories=[];
 let communityP=null;
 const slimCar=c=>({id:c.id,brand:c.brand,name:c.name,year:c.year,price:c.price,currency:c.currency,image:firstImg(c)||"",color:c.color,ratings:c.ratings,tags:c.tags,created:c.created,
   specs:(c.specs||[]).slice(0,8).map(s=>({id:s.id,title:s.title,details:s.details,color:s.color,images:(s.images||[]).slice(0,6)}))});
+let pesada=null;   // descarga grande en curso para las cifras de Inicio (ver fetchCommunity)
 async function fetchCommunity(){
   const wk=Math.floor((Date.now()/864e5+3)/7);
   try{
@@ -4371,10 +4394,16 @@ async function fetchCommunity(){
     if(!error&&data&&data.n!=null) return {n:data.n,cars:data.coches,value:Number(data.valor)||0,stories:data.historias,
       featured:data.destacada?{username:data.destacada.username,profile:data.destacada.profile,cars:(data.destacada.cars||[]).filter(c=>firstImg(c)).map(slimCar)}:null};
   }catch(e){}
-  const {data:profs}=await supa.from("profiles").select("user_id,username").eq("is_public",true).limit(300);
+  // sin esa función hay que bajar los coches de todos: espera a que la portada termine y se cancela si cambias de pestaña
+  const enInicio=()=>$("#tab-home")?.style.display!=="none"&&!viewing, eraInicio=enInicio();
+  if(eraInicio){ await new Promise(ok=>setTimeout(ok,4000)); if(!enInicio()) throw new Error("cancelado"); }
+  const corte=new AbortController(); if(eraInicio) pesada=corte;
+  const {data:profs,error:pe}=await supa.from("profiles").select("user_id,username").eq("is_public",true).limit(300).abortSignal(corte.signal);
+  if(pe) throw pe;
   const names=new Map((profs||[]).map(p=>[p.user_id,p.username])), ids=[...names.keys()];
-  const {data:gs}=ids.length?await supa.from("garages").select("user_id,data").in("user_id",ids):{data:[]};
-  const cols=(gs||[]).map(g=>({username:names.get(g.user_id),cars:(g.data&&g.data.cars)||[],profile:g.data&&g.data.profile})).filter(x=>x.username&&x.cars.length);
+  const {data:gs}=ids.length?await supa.from("garages").select("user_id,cars:data->cars,profile:data->profile").in("user_id",ids).abortSignal(corte.signal):{data:[]};
+  pesada=null; if(!gs) throw new Error("sin garages");   // un error no se guarda como "0 coleccionistas"
+  const cols=(gs||[]).map(g=>({username:names.get(g.user_id),cars:Array.isArray(g.cars)?g.cars:[],profile:g.profile})).filter(x=>x.username&&x.cars.length);
   let stories=0; try{ const r=await supa.from("stories").select("id",{count:"exact",head:true}); stories=r.count||0; }catch(e){}
   // colecciones públicas con 8+ coches con foto; rota una por semana
   const ok=cols.map(x=>({...x,cars:x.cars.filter(c=>firstImg(c))})).filter(x=>x.cars.length>=8).sort((a,b)=>a.username.localeCompare(b.username)), f=ok.length?ok[wk%ok.length]:null;
@@ -4428,7 +4457,7 @@ async function renderHome(){
   // la portada (título, foto y botones) ya viene escrita en index.html: aquí solo cambia lo que depende de ti
   const key=[session?session.user.id:"",adminUnlocked,LANG_CODE()].join("|"), rest=$("#homeRest");
   if(window.initHeroShowroom) window.initHeroShowroom();
-  if(rest.dataset.key===key){ if(Date.now()-homeAt>3e5) homeData(); else restartStoryTimer(); return; }   // ya está dibujada: volver a Inicio es inmediato
+  if(rest.dataset.key===key){ if(Date.now()-homeAt>3e5) homeData(); else{ restartStoryTimer(); if(supa&&!homeCommunity&&!communityP) idle(homeExtras,1500); } return; }   // ya está dibujada: volver a Inicio es inmediato
   rest.dataset.key=key;
   $("#heroCta").innerHTML=`${session?`<button class="btn primary" onclick="showTab('garage')">Mi garage</button>`:`<button class="btn primary" onclick="openAuth('signup')">Crear mi garage</button>`}
           <button class="btn" onclick="currentAct='zoom';showTab('activities')">Jugar sin cuenta</button>`;

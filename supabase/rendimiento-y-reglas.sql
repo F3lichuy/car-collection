@@ -36,7 +36,8 @@ begin
       order by p.username offset (abs(semana) % n_ok) limit 1;
     -- sin notas personales: solo lo que se dibuja
     r := r || jsonb_build_object('destacada', jsonb_build_object('username',f.username,'profile',f.data->'profile','cars',(
-      select jsonb_agg(c - 'notes') from jsonb_array_elements(f.data->'cars') c where public.cc_tiene_foto(c))));
+      select regexp_replace(jsonb_agg(c - 'notes')::text, '"data:image[^"]*"', '""', 'g')::jsonb   -- sin fotos incrustadas (pesan MB)
+      from jsonb_array_elements(f.data->'cars') c where public.cc_tiene_foto(c))));
   end if;
   return r;
 end $$;

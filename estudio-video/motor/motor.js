@@ -94,6 +94,7 @@ async function cargarCoche(id, def) {
   envoltura.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !/glass|vidrio|cristal|window/i.test(o.material?.name || ""); } });
   if (def.rines && ruedas) pintarRines(envoltura, def.rines, def.rinHasta, def.rinCepillado);
   if (def.parrilla) taparParrilla(envoltura, def.parrilla.map(([x, y, z, a, h]) => [x * rx, y * ry, z, a * rx, h * ry]));
+  if (def.emblema) ponerEmblema(envoltura, def.emblema, id);
   if (def.faros4 && ruedas) cuatroFaros(envoltura, { ...def.faros4, x: def.faros4.x * rx, y: def.faros4.y * ry });
   if (def.ancho && ruedas) t.x += 2 * def.ancho.frente;
   if (def.ancho && ruedas) console.info(`Coche "${id}" fitment: ` + medirFitment(envoltura));
@@ -119,6 +120,28 @@ function medirCarroceria(g) {
 // Algunos archivos traen dos coches juntos en las mismas mallas (p. ej. alfa-pair.glb: uno de carreras
 // y otro con cofre y puertas abiertas). Busca el hueco más grande entre ellos sobre el piso y se queda
 // con un lado: "parte": 1 es el de coordenada menor, 2 el de mayor.
+// Emblema del frente: lo recorta de la textura del propio modelo ("uv": [u0, v0, u1, v1]) y lo pone en un disco delante del original,
+// que quedaba tapado visto de frente. "adelanta" en metros, "escala" sobre el tamaño original.
+function ponerEmblema(g, { material = "misc", uv, adelanta = 0.006, escala = 1, voltear = true }, id) {
+  g.updateMatrixWorld(true); const v = new THREE.Vector3(), ts = []; let mapa = null;
+  g.traverse((o) => {
+    if (!o.isMesh || o.material?.name !== material || !o.geometry.attributes.uv) return; const a = o.geometry.attributes.position, t = o.geometry.attributes.uv, ix = o.geometry.index, n = ix ? ix.count : a.count;
+    for (let i = 0; i < n; i += 3) {
+      const k = [0, 1, 2].map((q) => (ix ? ix.getX(i + q) : i + q)); if (!k.every((q) => t.getX(q) >= uv[0] && t.getX(q) <= uv[2] && t.getY(q) >= uv[1] && t.getY(q) <= uv[3])) continue;
+      ts.push(k.map((q) => v.fromBufferAttribute(a, q).applyMatrix4(o.matrixWorld).clone())); mapa = o.material.map;
+    }
+  });
+  if (!ts.length) { console.warn(`Coche "${id}": no encontré el emblema`); return; }
+  const zf = Math.max(...ts.flat().map((q) => q.z)), fr = ts.filter((t) => t[0].z > zf - 0.12), b = new THREE.Box3(), nor = new THREE.Vector3();
+  fr.forEach((t) => { t.forEach((q) => b.expandByPoint(q)); const c = t[1].clone().sub(t[0]).cross(t[2].clone().sub(t[0])); nor.add(c.z < 0 ? c.negate() : c); }); nor.normalize();
+  const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"), im = mapa.image, W = im.width, H = im.height;
+  x.translate(0, voltear ? 512 : 0); x.scale(1, voltear ? -1 : 1); x.imageSmoothingQuality = "high"; x.filter = "brightness(1.35) saturate(1.25)"; x.drawImage(im, uv[0] * W, uv[1] * H, (uv[2] - uv[0]) * W, (uv[3] - uv[1]) * H, 0, 0, 512, 512);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const r = Math.max(b.max.x - b.min.x, b.max.y - b.min.y) / 2 * escala, d = new THREE.Mesh(new THREE.CircleGeometry(r, 48), new THREE.MeshStandardMaterial({ name: "emblema", map: tx, roughness: 0.35 }));
+  b.getCenter(d.position).addScaledVector(nor, adelanta); d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nor); g.attach(d);
+  console.info(`Coche "${id}": emblema r ${r.toFixed(3)} en ${d.position.toArray().map((q) => q.toFixed(3))} · normal ${nor.toArray().map((q) => q.toFixed(2))} · ${fr.length} triángulos`);
+}
+
 // en caricatura, el vidrio de los faros (lo que queda más adelante que "farosVidrio" × largo) se pinta claro y no como ventana
 function separarFaros(g, largo, desde) {
   g.updateMatrixWorld(true); const l = []; g.traverse((o) => { if (o.isMesh && /glass|vidrio/i.test(o.material?.name || "")) l.push(o); }); const v = new THREE.Vector3();

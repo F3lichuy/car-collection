@@ -154,6 +154,7 @@ Los fondos de foto necesitan su borde de piso marcado en `PISO` (`motor/lugares.
 
 - Color de la carrocería en dibujo: `"colorDibujo": "#e4631b"` en el coche.
 - Si el modelo usa el mismo vidrio en faros y ventanas: `"farosVidrio": 0.4` en el coche pinta claros los faros.
+- `"emblema": {"uv": [u0, v0, u1, v1]}` en el coche recorta el logo de la textura del modelo y lo pone delante de la parrilla (cuando el original queda tapado).
 - Tomas de estudio: `"cartel": "azul|verde|rojo|noche|crema|naranja|morado|turquesa"` y `"letrero": "MIURA"` (nombre gigante detrás del coche).
 - Lugares dibujados: `"calle"` (Turín), `"telefono"`; en `pista`, circuito con árboles o `"fondo": "campo"` (carretera con cipreses). `"anios"` sale con trofeos.
 - Los lugares de foto se pintan antes con `modelos/pintar_fondos.py plaza liguria` (quedan en `escenarios/caricatura/`).

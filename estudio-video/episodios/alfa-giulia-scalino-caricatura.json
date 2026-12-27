@@ -50,7 +50,15 @@
         0.992
       ],
       "colorDibujo": "#cf1f22",
-      "farosVidrio": 0.4
+      "farosVidrio": 0.4,
+      "emblema": {
+        "uv": [
+          0.664,
+          0.904,
+          0.758,
+          0.998
+        ]
+      }
     },
     "abierto": {
       "modelo": "../../models/alfa-pair.glb",
@@ -74,7 +82,16 @@
         0.992
       ],
       "colorDibujo": "#cf1f22",
-      "farosVidrio": 0.4
+      "farosVidrio": 0.4,
+      "emblema": {
+        "uv": [
+          0.664,
+          0.904,
+          0.758,
+          0.998
+        ],
+        "adelanta": 0.011
+      }
     },
     "gta": {
       "modelo": "../../models/alfa-pair.glb",
@@ -107,7 +124,15 @@
         0.919,
         0.992
       ],
-      "farosVidrio": 0.4
+      "farosVidrio": 0.4,
+      "emblema": {
+        "uv": [
+          0.664,
+          0.904,
+          0.758,
+          0.998
+        ]
+      }
     },
     "gtam": {
       "modelo": "../../models/alfa-pair.glb",
@@ -158,7 +183,15 @@
         0.992
       ],
       "colorDibujo": "#cf1f22",
-      "farosVidrio": 0.4
+      "farosVidrio": 0.4,
+      "emblema": {
+        "uv": [
+          0.664,
+          0.904,
+          0.758,
+          0.998
+        ]
+      }
     },
     "golf": {
       "modelo": "../../models/golf-mk1.glb",

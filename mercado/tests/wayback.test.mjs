@@ -123,4 +123,21 @@ describe('corrida completa contra la base', () => {
     assert.equal(hits.filter(u => u.includes('/web/')).length, before);
     assert.equal((await db.query(`select count(*)::int n from mx_listings`)).rows[0].n, 2);
   });
+
+  test('si archive.org pide bajar el ritmo (429): se detiene, no truena y sigue otro día', async () => {
+    const estado = join(mkdtempSync(join(tmpdir(), 'wb-')), 'estado.json');
+    const src = source(); src.config.state_file = estado;
+    let abiertas = 0;
+    const lento = new PoliteFetcher({ minDelayMs: 0, retries: 0, fetchImpl: async url => {
+      if (new URL(url).pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /\n');
+      if (new URL(url).pathname === '/cdx/search/cdx') return new Response(cdx);
+      abiertas++; return new Response('lento', { status: 429 });
+    } });
+    const r = await runSource({ adapter: adapters.wayback(src), source: src, store, fetcher: lento, today: '2026-11-14', hashPhotos: false, log: () => {} });
+    assert.equal(r.ok, true, r.fatal);
+    assert.equal(abiertas, 1, 'no insiste después del primer 429');
+    const antes = hits.filter(u => u.includes('/web/')).length;
+    await runSource({ adapter: adapters.wayback(src), source: src, store, fetcher: fetcher(), today: '2026-11-15', hashPhotos: false, log: () => {} });
+    assert.ok(hits.filter(u => u.includes('/web/')).length > antes, 'lo pendiente se retoma');
+  });
 });

@@ -183,11 +183,11 @@ sources:
     cities: [nacional]
     base_url: https://web.archive.org
     capture_mode: scraper
-    min_delay_seconds: 4       # archive.org pide no apurarlo
+    min_delay_seconds: 8       # archive.org pide no apurarlo (a 4 s contestaba 429)
     data: "Índice CDX público (copias por dirección, filtradas por marca/modelo de la taxonomía) + la copia tal como se guardó (id_)"
     verify: "Correr una vez en seco: node scripts/ingest.mjs --seco --fuente wayback --limite 30"
     config:
-      max_snapshots_per_run: 250    # ~20-30 min por corrida a 4 s por copia
+      max_snapshots_per_run: 200    # ~30 min por corrida a 8 s por copia
       cdx_page: 3000
       rescan_days: 30               # al terminar un sitio, lo repasa cada mes (archive.org sigue guardando)
       targets:
@@ -209,7 +209,7 @@ sources:
           source: autocosmos
           parser: jsonld
           prefixes: [www.autocosmos.com.mx/auto/usado/]
-    enabled: false
+    enabled: true
 
   # ── Subastas (ventas reales, no solo precio pedido) ─────────────────────
   - id: morton-subastas

@@ -97,6 +97,7 @@ const cssColor = (el, name, fallback) => {
 };
 
 export function mountShowroom(container, opts = {}) {
+  let invalidate = () => {};
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // en teléfonos: menos resolución y sombras más ligeras para no agotar la memoria gráfica
   const small = matchMedia("(max-width: 860px)").matches;
@@ -184,6 +185,7 @@ export function mountShowroom(container, opts = {}) {
   function resize() {
     const { width, height } = container.getBoundingClientRect();
     if (!width || !height) return;
+    invalidate();
     renderer.setSize(width, height, false);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -199,7 +201,7 @@ export function mountShowroom(container, opts = {}) {
   ro.observe(container);
 
   let visible = true;
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; invalidate(); });
   io.observe(container);
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -215,6 +217,7 @@ export function mountShowroom(container, opts = {}) {
   async function show(car, onProgress) {
     const gltf = await loader.loadAsync(car.file, e => e.total && onProgress?.(e.loaded / e.total));
     if (current) scene.remove(current);
+    invalidate();
     current = gltf.scene;
     tuneMaterials(current, envMap);
     const box = placeOnGround(current, car.size ?? 4.4);
@@ -238,17 +241,18 @@ export function mountShowroom(container, opts = {}) {
   }
 
   const ease = t => 1 - Math.pow(1 - t, 3);
+  let dirty = 3;   // cuadros pendientes por dibujar: sin movimiento no se dibuja nada (no gasta GPU ni batería)
+  invalidate = () => { dirty = 3; };
   renderer.setAnimationLoop(() => {
-    if (!visible) return;
+    if (!visible || document.hidden) return;
     if (intro) {
+      dirty = 3;
       const t = Math.min(1, (performance.now() - intro.t0) / intro.dur);
       camera.position.lerpVectors(intro.start, intro.end, ease(t));
       camera.lookAt(controls.target);
       if (t >= 1) { intro = null; controls.autoRotate = spin; }
-    } else {
-      controls.update();
-    }
-    renderer.render(scene, camera);
+    } else if (controls.update()) dirty = 3;
+    if (dirty > 0) { dirty--; renderer.render(scene, camera); }
   });
   let spinTimer;
   controls.addEventListener("start", () => { intro = null; controls.autoRotate = false; clearTimeout(spinTimer); });

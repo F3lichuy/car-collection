@@ -292,7 +292,12 @@ export class WaybackAdapter {
               parsed = (PARSERS[target.parser] ?? parseJsonLd)(decodeHtml(res.buffer, res.headers?.get?.('content-type')), { original, day });
             } catch (e) {
               if (e.status === 404 || e.status === 403) { state.seen[k] = 1; continue; }   // copia que archive.org ya no sirve
-              st.queue.unshift([ts, original, k]);   // falla de red: se reintenta en otra corrida
+              st.queue.unshift([ts, original, k]);   // se reintenta en otra corrida
+              if (e.status === 429 || e.status === 503) {   // archive.org está saturado: no se insiste; mañana sigue donde se quedó
+                st.queue.splice(1, 0, ...take.slice(take.findIndex(t => t[2] === k) + 1));
+                ctx.log(`  · archive.org pidió bajar el ritmo (${e.status}): se guarda el avance y se sigue en la próxima corrida`);
+                return;
+              }
               throw e;
             }
             state.seen[k] = 1;

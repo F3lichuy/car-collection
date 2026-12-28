@@ -10,7 +10,7 @@ if "--letras" in sys.argv:
         for k, p in enumerate(w):
             g.append((p, x[0] + x[3][k], x[0] + x[3][k + 1]))
             if len(g) >= 4 or p[-1] in ",.:;?" or sum(len(y[0]) + 1 for y in g) > 22 or k == len(w) - 1: subs.append(g); g = []
-    json.dump(dict(fps=F, N=N, letras=[], subs=subs), open(LE + "/letras.json", "w"), ensure_ascii=False); sys.exit()
+    json.dump(dict(fps=F, N=N, letras=[], subs=subs, alto=M.get("alto_subtitulo", 1262)), open(LE + "/letras.json", "w"), ensure_ascii=False); sys.exit()
 def audio(s):
     SR = 48000; n = int(N / F * SR); r = np.random.default_rng(5)
     def leer(f, *ex): x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", *ex, "-i", f, "-ac", "2", "-ar", str(SR), "-t", str(N / F), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2); return np.pad(x, ((0, max(0, n - len(x))), (0, 0)))[:n].astype(float)

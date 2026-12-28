@@ -79,7 +79,10 @@ function rgTarjeta({marca,r},i){
 /* sin foto no hay ficha: si la foto ya no existe (404) la tarjeta se quita; si solo no cargó (sin internet, servicio saturado) se deja y se dice */
 async function rgSinFoto(img){
   const c=img.closest(".rg-c"), u=thOrig(img.src)||img.src; let st=0; try{ st=(await fetch(u,{method:"HEAD"})).status; }catch(e){}
-  if(st===404) c?.remove(); else if(img.isConnected) img.outerHTML='<div class="rg-nf">La foto no cargó por ahora</div>';
+  if(st===404) return c?.remove();
+  // saturado: dos intentos más, cada vez con más pausa
+  const n=+(img.dataset.n||0); if(n<2){ img.dataset.n=n+1; await new Promise(r=>setTimeout(r,(n?12000:4000)+Math.random()*3000)); if(img.isConnected) img.src=th(u,360); return; }
+  if(img.isConnected) img.outerHTML='<div class="rg-nf">La foto no cargó por ahora</div>';
 }
 function rgAgrega(i){ const x=rgVista[i]; if(!x) return; openEdit(); if($("#f-name")) rgLlena(x.marca,x.r); }
 function rgLlena(marca,r){

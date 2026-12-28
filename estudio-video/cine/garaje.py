@@ -67,7 +67,7 @@ def coche(d, x, z):
             n.clear(); o_ = n.new("ShaderNodeOutputMaterial"); b = n.new("ShaderNodeBsdfPrincipled"); l.new(b.outputs[0], o_.inputs[0]); b.inputs["Base Color"].default_value = (*hexa(d["color"]), 1); b.inputs["Metallic"].default_value = d.get("metal", 0.0); b.inputs["Roughness"].default_value = 0.4; b.inputs["Coat Weight"].default_value = 0.35; b.inputs["Coat Roughness"].default_value = 0.16; b.inputs["Specular IOR Level"].default_value = 0.35
         elif q in d["vidrio"]: vidrio(m)
         elif q in d.get("oscuro", []) and b:  # llantas o molduras que vienen grises
-            for x in list(b.inputs["Base Color"].links): l.remove(x)
+            for enl in list(b.inputs["Base Color"].links): l.remove(enl)
             b.inputs["Base Color"].default_value = (0.014, 0.014, 0.015, 1); b.inputs["Metallic"].default_value = 0
         elif b:
             if not b.inputs["Roughness"].is_linked: b.inputs["Roughness"].default_value = max(0.16, b.inputs["Roughness"].default_value)

@@ -30,6 +30,7 @@ m = np.maximum(falta, mc)
 if E.get("refleja"):  # arriba y abajo se continúa en espejo (así también se puede hacer con cada cuadro de un video)
     a0, a1 = iz + 9, iz + W - 9; cc = mc.copy(); mc0 = np.maximum(mc, 0); rellena(fondo, mc0, [iz, ar, iz + W, ar + H], E["zonas"][0][1]); fondo[:ar + 2, a0:a1] = fondo[ar + 2:2 * ar + 4, a0:a1][::-1]; fondo[ar + H - 2:, a0:a1] = fondo[ar + H - 4 - ab:ar + H - 2, a0:a1][::-1]
     T[:ar + 2, a0:a1] = T[ar + 2:2 * ar + 4, a0:a1][::-1]; T[ar + H - 2:, a0:a1] = T[ar + H - 4 - ab:ar + H - 2, a0:a1][::-1]; m[:, a0:a1] = 0; mf[:, a0:a1] = 0; foto = T
+    if de > 100: fondo[:, a1 - 2:a1 - 2 + de] = fondo[:, a1 - 4 - de:a1 - 4][:, ::-1]; m[:, a1 - 2:a1 - 2 + de] = 0
 for z in E["zonas"]:  # [x0,y0,x1,y1 del lienzo], [muestra de grano en la foto]
     rellena(fondo, m, z[0], z[1])
 if E.get("cielo"):  # el cielo inventado conserva el tono del real

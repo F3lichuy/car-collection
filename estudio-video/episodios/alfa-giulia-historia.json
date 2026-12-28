@@ -1,0 +1,467 @@
+{
+ "titulo": "Alfa Romeo Giulia Sprint GT · El escalón",
+ "tema": "taller",
+ "acento": "#e8b04a",
+ "marca": "Bespoke Icons",
+ "descripcion": "Parece un error de fábrica, pero lo dibujó Giugiaro a los 25 años. El diseño del Giulia Sprint GT, y por qué hoy todos buscan el que tiene escalón. 🍀",
+ "hashtags": [
+  "#alfaromeo",
+  "#giulia",
+  "#scalino",
+  "#giugiaro",
+  "#bertone",
+  "#cardesign",
+  "#bespokeicons"
+ ],
+ "palabrasPorSegundo": 2.5,
+ "coches": {
+  "sprint": {
+   "modelo": "../../models/alfa-pair.glb",
+   "parte": 1,
+   "largo": 4.08,
+   "color": "#7a0b0e",
+   "metalico": 0.15,
+   "aspereza": 0.3,
+   "parrilla": [
+    [
+     0,
+     0.314,
+     0.545,
+     0.99,
+     0.185
+    ],
+    [
+     -0.195,
+     0.156,
+     0.547,
+     0.25,
+     0.08
+    ],
+    [
+     0.195,
+     0.156,
+     0.547,
+     0.25,
+     0.08
+    ]
+   ],
+   "ajuste": [
+    0.919,
+    0.992
+   ],
+   "farosVidrio": 0.4,
+   "emblema": {
+    "uv": [
+     0.664,
+     0.904,
+     0.758,
+     0.998
+    ]
+   }
+  },
+  "abierto": {
+   "modelo": "../../models/alfa-pair.glb",
+   "parte": 2,
+   "girar": 180,
+   "largo": 4.08,
+   "color": "#7a0b0e",
+   "metalico": 0.15,
+   "aspereza": 0.3,
+   "parrilla": [
+    [
+     -0.032,
+     0.323,
+     0.445,
+     0.96,
+     0.18
+    ]
+   ],
+   "ajuste": [
+    0.919,
+    0.992
+   ],
+   "farosVidrio": 0.4,
+   "emblema": {
+    "uv": [
+     0.664,
+     0.904,
+     0.758,
+     0.998
+    ],
+    "adelanta": 0.011
+   }
+  },
+  "gta": {
+   "modelo": "../../models/alfa-pair.glb",
+   "parte": 1,
+   "largo": 4.08,
+   "parrilla": [
+    [
+     0,
+     0.314,
+     0.545,
+     0.99,
+     0.185
+    ],
+    [
+     -0.195,
+     0.156,
+     0.547,
+     0.25,
+     0.08
+    ],
+    [
+     0.195,
+     0.156,
+     0.547,
+     0.25,
+     0.08
+    ]
+   ],
+   "ajuste": [
+    0.919,
+    0.992
+   ],
+   "farosVidrio": 0.4,
+   "emblema": {
+    "uv": [
+     0.664,
+     0.904,
+     0.758,
+     0.998
+    ]
+   }
+  },
+  "gtam": {
+   "modelo": "../../models/alfa-pair.glb",
+   "parte": 1,
+   "largo": 4.08,
+   "color": "#7a0b0e",
+   "metalico": 0.15,
+   "aspereza": 0.3,
+   "ancho": {
+    "frente": 0.085,
+    "atras": 0.1
+   },
+   "siempreAncho": true,
+   "faros4": {
+    "x": 0.566,
+    "y": 0.636,
+    "z": 1.86,
+    "r": 0.118,
+    "adentro": 0.222
+   },
+   "parrilla": [
+    [
+     0,
+     0.314,
+     0.545,
+     0.99,
+     0.185
+    ],
+    [
+     -0.195,
+     0.156,
+     0.547,
+     0.25,
+     0.08
+    ],
+    [
+     0.195,
+     0.156,
+     0.547,
+     0.25,
+     0.08
+    ]
+   ],
+   "rines": "#ffe09a",
+   "rinCepillado": true,
+   "ajuste": [
+    0.919,
+    0.992
+   ],
+   "farosVidrio": 0.4,
+   "emblema": {
+    "uv": [
+     0.664,
+     0.904,
+     0.758,
+     0.998
+    ]
+   }
+  },
+  "golf": {
+   "modelo": "../../models/golf-mk1.glb",
+   "largo": 3.705,
+   "color": "#d2690c",
+   "metalico": 0.05,
+   "aspereza": 0.26,
+   "llantas": "^tire$",
+   "ancho_real": 1.61,
+   "alto_real": 1.41
+  },
+  "delorean": {
+   "modelo": "../../models/delorean.glb",
+   "largo": 4.267,
+   "llantas": "^llanta_",
+   "pintura": "^ninguna$",
+   "alto_real": 1.14
+  }
+ },
+ "fotosReales": {
+  "sin-escalon-foto": {
+   "titulo": "Alfa Romeo GT 2000 Veloce",
+   "autor": "Gallery Aaldering"
+  }
+ },
+ "creditosFotos": [
+  "Golf: \"1974 Volkswagen Golf Mk1 (LP)\" de KrStolorz (Sketchfab), modificado",
+  "DeLorean: \"1981 DMC DeLorean\" de Ddiaz Design (Sketchfab, CC BY-NC-SA 4.0), modificado",
+  "Escenarios: panorámicas de Poly Haven (CC0)",
+  "Música: \"Octopussy\" de Juanitos (CC BY 2.0) http://freemusicarchive.org/music/Juanitos/Exotica/"
+ ],
+ "tomas": [
+  {
+   "tipo": "estudio",
+   "camara": "detalle",
+   "punto": "frente",
+   "entrada": "negro",
+   "subtitulo": "Alfa Romeo · 1963",
+   "titulo": "Giulia | *Sprint GT*",
+   "texto": "Milán, septiembre de 1963. Alfa Romeo presenta un coche nuevo, y parece tener un error de fábrica.",
+   "decir": "Milán, septiembre de mil novecientos sesenta y tres. Alfa Romeo presenta un coche nuevo, y parece tener un error de fábrica."
+  },
+  {
+   "tipo": "estudio",
+   "camara": "detalle",
+   "punto": "escalon",
+   "texto": "El cofre no llega hasta la nariz: deja un escalón."
+  },
+  {
+   "tipo": "lugar",
+   "lugar": "mesaDibujo",
+   "sinCoche": true,
+   "x": 0,
+   "z": 5.4,
+   "miraAlto": -0.5,
+   "de": [
+    -1.6,
+    5.2,
+    -0.4
+   ],
+   "a": [
+    0.9,
+    4.4,
+    0.4
+   ],
+   "plano": "Giorgetto Giugiaro · Bertone",
+   "texto": "Pero no es un error. Así lo dibujó Giorgetto Giugiaro, en Bertone, con apenas 25 años.",
+   "decir": "Pero no es un error. Así lo dibujó Giorgetto Giugiaro, en Bertone, con apenas veinticinco años."
+  },
+  {
+   "tipo": "estudio",
+   "camara": "detalle",
+   "punto": "escalon",
+   "subtitulo": "El escalón",
+   "titulo": "*Scalino*",
+   "luego": {
+    "tipo": "lugar",
+    "lugar": "fabrica60",
+    "x": 0.1,
+    "z": 5.4,
+    "giroCoche": 152,
+    "mueve": "llega",
+    "desde": 6,
+    "de": [
+     -0.5,
+     0.8,
+     0
+    ],
+    "a": [
+     0.3,
+     0.75,
+     0.5
+    ],
+    "en": "Al",
+    "exposicion": 0.42
+   },
+   "texto": "En Italia le pusieron nombre: scalino.",
+   "decir": "En Italia le pusieron nombre: escalino."
+  },
+  {
+   "tipo": "pista",
+   "camara": "persecucion",
+   "cielo": "dia",
+   "velocidad": 150,
+   "radio": 160,
+   "coche": "gta",
+   "luego": {
+    "tipo": "lugar",
+    "lugar": "carreras60",
+    "coche": "gta",
+    "x": 0,
+    "z": 5.4,
+    "giroCoche": 152,
+    "de": [
+     -0.9,
+     1.0,
+     0.1
+    ],
+    "a": [
+     0.7,
+     0.95,
+     0.6
+    ],
+    "subtitulo": "1965",
+    "titulo": "Giulia | *GTA*",
+    "en": "una",
+    "exposicion": 0.78
+   },
+   "texto": "En 1965, Alfa lo quiere para correr, y se lo encarga a Autodelta, su equipo de carreras.",
+   "decir": "En mil novecientos sesenta y cinco, Alfa lo quiere para correr, y se lo encarga a Autodelta, su equipo de carreras.",
+   "tema": true,
+   "calca": "autodelta"
+  },
+  {
+   "tipo": "comparar",
+   "angulo": 30,
+   "giro": 16,
+   "miraY": 0.8,
+   "niebla": [
+    14,
+    28
+   ],
+   "coches": [
+    "sprint",
+    "gta"
+   ],
+   "etiquetas": [
+    {
+     "arriba": "Acero",
+     "valor": "Sprint GT"
+    },
+    {
+     "arriba": "Aluminio",
+     "valor": "GTA",
+     "destacar": true
+    }
+   ],
+   "zoom": 1.12,
+   "texto": "Por fuera es casi el mismo. Pero la lámina ya no es de acero: es de aluminio. Unos doscientos kilos menos."
+  },
+  {
+   "tipo": "pista",
+   "camara": "persecucion",
+   "cielo": "dia",
+   "velocidad": 150,
+   "radio": 160,
+   "coche": "gta",
+   "luego": {
+    "tipo": "lugar",
+    "lugar": "carreras60",
+    "coche": "gta",
+    "x": 0,
+    "z": 5.4,
+    "giroCoche": 152,
+    "de": [
+     -0.9,
+     1.0,
+     0.1
+    ],
+    "a": [
+     0.7,
+     0.95,
+     0.6
+    ],
+    "subtitulo": "1965",
+    "titulo": "Giulia | *GTA*",
+    "en": "una",
+    "exposicion": 0.78
+   },
+   "texto": "En marzo de 1966 debuta en Monza, y se lleva los primeros siete lugares.",
+   "decir": "En marzo de mil novecientos sesenta y seis debuta en Monza, y se lleva los primeros siete lugares.",
+   "tema": true
+  },
+  {
+   "tipo": "pista",
+   "camara": "curva",
+   "velocidad": 95,
+   "radio": 42,
+   "tresRuedas": 0.13,
+   "muestras": 6,
+   "rumbo": 95,
+   "coche": "gta",
+   "texto": "Y en las curvas hace algo raro: levanta una rueda.",
+   "calca": "curva"
+  },
+  {
+   "tipo": "pista",
+   "camara": "lateral",
+   "velocidad": 150,
+   "coche": "gta",
+   "anios": [
+    {
+     "n": "1966",
+     "en": "campeón"
+    },
+    {
+     "n": "1967",
+     "en": "Europa"
+    },
+    {
+     "n": "1968",
+     "en": "tres"
+    }
+   ],
+   "texto": "Tres años seguidos, campeón de Europa."
+  },
+  {
+   "tipo": "estudio",
+   "camara": "detalle",
+   "punto": "perfil",
+   "luego": {
+    "tipo": "estudio",
+    "camara": "barrido",
+    "en": "todavía"
+   },
+   "texto": "Más de sesenta años después, sigue corriendo así.",
+   "tema": true,
+   "calca": "pasa"
+  },
+  {
+   "tipo": "lugar",
+   "lugar": "circuito-salida",
+   "x": 0.1,
+   "z": 5.4,
+   "giroCoche": 152,
+   "de": [
+    -0.9,
+    0.8,
+    0
+   ],
+   "a": [
+    0.5,
+    0.9,
+    0.6
+   ],
+   "texto": "¿Tú le dejarías el escalón, o se lo quitarías?"
+  },
+  {
+   "tipo": "cierre",
+   "coche": "sprint",
+   "marca": "Bespoke Icons",
+   "lema": "Coches hechos a medida",
+   "salida": "negro",
+   "duracion": 3.2
+  }
+ ],
+ "banda": {
+  "carreras": 16,
+  "calma": 20
+ },
+ "cancion": {
+  "archivo": "salida/musica/juanitos-octopussy.mp3",
+  "desde": 75
+ },
+ "cine": true
+}

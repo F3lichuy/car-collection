@@ -1,0 +1,86 @@
+"""El salón de 1963: el Giulia de calle en su plataforma, cortinas, letrero y otros coches de la época al fondo.
+   python cine/salon.py GUION.json SALIDA MODELOS --tomas a,b --cuadros 0,40 [--muestras 64] [--esc 1] [--gpu]"""
+import bpy, sys, json, math, os, argparse, random
+from mathutils import Vector, Matrix
+ap = argparse.ArgumentParser(); [ap.add_argument(x) for x in ("guion", "salida", "modelos")]; ap.add_argument("--tomas", default=""); ap.add_argument("--cuadros", default=""); ap.add_argument("--muestras", type=int, default=64); ap.add_argument("--esc", type=float, default=1); ap.add_argument("--gpu", action="store_true"); a = ap.parse_args()
+G = json.load(open(a.guion)); bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles; random.seed(3)
+def mat(n, col, met=0., rug=.5, emite=0., **k):
+    m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Metallic"].default_value = met; b.inputs["Roughness"].default_value = rug
+    if emite: b.inputs["Emission Color"].default_value = (*col, 1); b.inputs["Emission Strength"].default_value = emite
+    for q, v in k.items(): b.inputs[q.replace("_", " ")].default_value = v
+    return m
+def ruido(m, esc_, r0, r1, bulto=.02):
+    n, L = m.node_tree.nodes, m.node_tree.links; b = n["Principled BSDF"]; t = n.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value = esc_; t.inputs["Detail"].default_value = 8; r = n.new("ShaderNodeMapRange"); r.inputs["To Min"].default_value = r0; r.inputs["To Max"].default_value = r1; L.new(t.outputs[0], r.inputs["Value"]); L.new(r.outputs[0], b.inputs["Roughness"]); q = n.new("ShaderNodeBump"); q.inputs["Strength"].default_value = bulto; L.new(t.outputs[0], q.inputs["Height"]); L.new(q.outputs[0], b.inputs["Normal"]); return m
+def malla(n, vs, fs, m, suave=False):
+    me = bpy.data.meshes.new(n); me.from_pydata(vs, [], fs); me.materials.append(m); [setattr(p, "use_smooth", suave) for p in me.polygons]; o = bpy.data.objects.new(n, me); esc.collection.objects.link(o); return o
+def cilindro(p, r, h, m, n=96):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, vertices=n, location=(p[0], p[1], p[2] + h / 2)); o = bpy.context.object; o.data.materials.append(m); b = o.modifiers.new("b", "BEVEL"); b.width = .012; b.segments = 3; b.limit_method = "ANGLE"; [setattr(q, "use_smooth", True) for q in o.data.polygons]; return o
+def caja(x0, x1, y0, y1, z0, z1, m): return malla("caja", [(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], m)
+def coche(ruta, largo, pos, giro, limpia=True):
+    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=ruta); nu = [o for o in bpy.data.objects if o not in antes]; bpy.context.view_layer.update(); ms = [o for o in nu if o.type == "MESH"]; P = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]; lo = Vector([min(q[i] for q in P) for i in range(3)]); hi = Vector([max(q[i] for q in P) for i in range(3)]); k = largo / (hi.y - lo.y)
+    base = bpy.data.objects.new("base", None); esc.collection.objects.link(base); aj = Matrix.Scale(k, 4) @ Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)))
+    for o in ms: m = o.matrix_world.copy(); o.parent = base; o.matrix_parent_inverse = Matrix(); o.matrix_basis = aj @ m
+    base.location = pos; base.rotation_euler = (0, 0, math.radians(giro)); base['k'] = k; coche.aj = aj; return base, ms
+piso = ruido(mat("piso", (.05, .045, .04), 0, .3), 3, .16, .38, .015); caja(-30, 30, -25, 30, -.1, 0, piso)
+H = .16; cilindro((0, 0, 0), 3.35, H, ruido(mat("tarima", (.62, .58, .52), 0, .5), 14, .42, .6, .03)); cilindro((0, 0, H - .035), 3.375, .03, mat("filo", (.75, .6, .34), 1, .28))
+rojo = mat("tela", (.13, .012, .016), 0, .85, Sheen_Weight=.5); vs, fs = [], []; NX = 700
+for i in range(NX + 1): x = -16 + 32 * i / NX; y = 5.4 + .16 * math.sin(x * 9.5) + .06 * math.sin(x * 23 + 1.3) + .05 * math.sin(x * 3.1); vs += [(x, y, 0), (x + .02 * math.sin(x * 5), y * 1.0 - .03, 7.5)]
+fs = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(NX)]; malla("cortina", vs, fs, rojo, True)
+def letra(txt, p, alto, m, fuente, prof=.05, giro=0):
+    c = bpy.data.curves.new("t", "FONT"); c.body = txt; c.align_x = "CENTER"; c.extrude = prof / 2; c.bevel_depth = .004; c.size = alto; c.font = bpy.data.fonts.load(os.path.abspath(fuente)); c.space_character = 1.06; o = bpy.data.objects.new("t", c); esc.collection.objects.link(o); o.location = p; o.rotation_euler = (math.radians(90), 0, math.radians(giro)); c.materials.append(m); return o
+F = G["fuente"]; letra(G["letrero"][0], (0, 5.0, 3.25), .62, mat("letra", (.95, .88, .72), 0, .4, 1.6), F); letra(G["letrero"][1], (0, 5.0, 2.72), .3, mat("letra2", (.85, .72, .45), .9, .3, .25), F)
+base, ms = coche(a.modelos + "/giulia65.glb", 4.08, (0, 0, H), G.get("giro", 0))
+def cam_mat(o, nombre, **k):
+    for m in o.data.materials:
+        if m and m.name.startswith(nombre):
+            b = next((q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED"), None)
+            for q, v in k.items():
+                s = b.inputs[q.replace("_", " ")]; [m.node_tree.links.remove(l) for l in list(s.links)]; s.default_value = v
+for o in ms:
+    cam_mat(o, "Car_Paint", Base_Color=(*G["color"], 1), Metallic=0., Roughness=.36, Coat_Weight=.7, Coat_Roughness=.05); cam_mat(o, "Glass_ext", Base_Color=(.75, .8, .8, 1), Transmission_Weight=1., Roughness=.0, Alpha=1., IOR=1.05); cam_mat(o, "Metal_-_Chrome", Roughness=.09); cam_mat(o, "tire", Roughness=.75, Base_Color=(.012, .012, .012, 1))
+AJ = coche.aj; pega = lambda o: (setattr(o, 'parent', base), setattr(o, 'matrix_basis', AJ))  # piezas en las medidas del modelo original
+for o in ms:
+    if o.name.split('.')[0] in ('Object_51', 'Object_52', 'Object_53', 'Object_54'): o.hide_render = True  # malla del GTA: el de 1963 llevaba barras cromadas
+barra = mat('barra', (.8, .8, .82), 1, .16); fy = lambda x: -2.352 + .035 * (x / .48) ** 2
+def tubo(pts, r):
+    vs, fs = [], []
+    for q in pts: vs += [(q[0] + (0 if abs(pts[0][2] - pts[-1][2]) < .01 else dx), q[1] + dy, q[2] + (dz if abs(pts[0][2] - pts[-1][2]) < .01 else 0)) for dy, dz, dx in ((-r, -r * .6, -r * .5), (-r, r * .6, r * .5), (r, r * .6, r * .5), (r, -r * .6, -r * .5))]
+    for i in range(len(pts) - 1): fs += [(i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j) for j in range(4)]
+    pega(malla('barra', vs, fs, barra))
+for j in range(9): z = -.182 + j * .0235; X = .43 if z < -.02 else .47; tubo([(x_ * X / 12, fy(x_ * X / 12), z) for x_ in range(-12, 13)], .0038)
+for x_ in (-.37, -.27, -.17, .17, .27, .37): tubo([(x_, fy(x_) + .006, -.188), (x_, fy(x_) + .006, .012)], .003)
+vs = [(0, 0, 0)] + [(.0285 * math.cos(t * math.pi / 32), 0, .0285 * math.sin(t * math.pi / 32)) for t in range(64)]; me = malla('emblema', [(x_, -2.4125, z_ - .0155) for x_, _, z_ in vs], [(0, 1 + (t + 1) % 64, 1 + t) for t in range(64)], mat('emblema', (1, 1, 1), 0, .3, Coat_Weight=1.)); pega(me)
+ul = me.data.uv_layers.new(); [setattr(ul.data[l.index], 'uv', (.5 + vs[l.vertex_index][0] / .0285 * .485, .5 + vs[l.vertex_index][2] / .0285 * .485)) for l in me.data.loops]; nt = me.data.materials[0].node_tree; ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(a.modelos + '/emblema-r.png'); nt.links.new(ti.outputs[0], nt.nodes['Principled BSDF'].inputs['Base Color'])
+for ru, la, p, g in G.get("fondo", []): coche(a.modelos + "/" + ru, la, p, g)
+for x in (-3.4, 3.4): # postes con cordón
+    y = -3.9 if abs(x) < 2 else -3.1; lat = mat("laton", (.8, .62, .3), 1, .2); cilindro((x, y, 0), .13, .025, lat, 32); cilindro((x, y, 0), .022, .92, lat, 20)
+LU = []
+def luz(p, mira, w, col, tam, tipo="AREA", cono=40):
+    l = bpy.data.lights.new("l", tipo); l.energy = w; l.color = col
+    if tipo == "AREA": l.shape = "RECTANGLE"; l.size, l.size_y = tam
+    else: l.spot_size = math.radians(cono); l.spot_blend = .6; l.shadow_soft_size = tam[0]
+    o = bpy.data.objects.new("l", l); esc.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(mira) - Vector(p)).to_track_quat("-Z", "Y").to_euler(); LU.append((l, w)); return o
+CA = (1, .86, .68); luz((0, -1.2, 5.6), (0, 0, .6), 330, (1, .93, .84), (5.0, 1.5)); luz((-4.8, -4.6, 4.2), (0, -.4, .7), 520, CA, (.25,), "SPOT", 46); luz((4.8, -3.6, 4.2), (0, 0, .7), 420, CA, (.25,), "SPOT", 46); luz((0, 3.6, 5.2), (0, .4, 1), 240, (.85, .92, 1), (4.5, .5)); luz((0, 2.5, 6), (0, 5.2, 3), 160, CA, (7, .4)); luz((-9, 2, 5), (-7.5, 1.5, 0), 130, CA, (1.5, 1.5)); luz((9, 2, 5), (7.5, 1.5, 0), 130, CA, (1.5, 1.5))
+w = bpy.data.worlds.new("w"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.5, .42, .36, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .05; esc.world = w
+R.engine = "CYCLES"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .012; cy.use_denoising = True; cy.max_bounces = 12; cy.transparent_max_bounces = 24; cy.sample_clamp_indirect = 4; cy.caustics_reflective = False; cy.caustics_refractive = False; esc.view_settings.view_transform = "AgX"; esc.view_settings.look = "AgX - High Contrast"; R.fps = 30; R.use_motion_blur = True; R.motion_blur_shutter = .5; R.resolution_x = round(1080 * a.esc); R.resolution_y = round(1920 * a.esc); R.image_settings.file_format = "PNG"; R.image_settings.color_mode = "RGB"
+if a.gpu:
+    pr = bpy.context.preferences.addons["cycles"].preferences
+    for tp in ("OPTIX", "CUDA", "HIP", "METAL"):
+        try: pr.compute_device_type = tp; pr.get_devices(); [setattr(d, "use", d.type != "CPU") for d in pr.devices]; cy.device = "GPU"; break
+        except TypeError: pass
+c = bpy.data.objects.new("c", bpy.data.cameras.new("c")); esc.collection.objects.link(c); esc.camera = c; c.data.sensor_fit = "HORIZONTAL"; c.data.clip_start = .03; c.data.dof.use_dof = True
+os.makedirs(a.salida, exist_ok=True); quiere = a.tomas.split(",") if a.tomas else [t["id"] for t in G["tomas"]]
+for t in G["tomas"]:
+    if t["id"] not in quiere: continue
+    n = t["cuadros"]; c.animation_data_clear(); c.data.animation_data_clear(); [l.animation_data_clear() for l, _ in LU]
+    for i in range(-1, n + 1):
+        u = min(max(i / (n - 1), 0), 1); s = u * u * (3 - 2 * u) * .7 + u * .3; mz = lambda k: Vector(t[k][0]).lerp(Vector(t[k][1]), s); p, m = mz("c"), mz("m"); c.location = p; c.rotation_mode = "QUATERNION"; c.rotation_quaternion = (m - p).to_track_quat("-Z", "Y"); c.data.angle_x = math.radians(t["fov"][0] + (t["fov"][1] - t["fov"][0]) * s); c.data.dof.focus_distance = (Vector(t["foco"]) - p).length if "foco" in t else (m - p).length; c.data.dof.aperture_fstop = t.get("f", 2.8)
+        c.keyframe_insert("location", frame=i); c.keyframe_insert("rotation_quaternion", frame=i); c.data.keyframe_insert("lens", frame=i); c.data.dof.keyframe_insert("focus_distance", frame=i)
+        if t.get("enciende"):
+            for k, (l, w_) in enumerate(LU): e = min(max((i - 6 - [16, 0, 9, 22, 28, 34, 34][k]) / 10, 0), 1); l.energy = w_ * e * e * (3 - 2 * e); l.keyframe_insert("energy", frame=i)
+        else:
+            for l, w_ in LU: l.energy = w_
+    for i in ([int(x) for x in a.cuadros.split(",")] if a.cuadros else range(n)):
+        r = f"{os.path.abspath(a.salida)}/{t['id']}-{i:04d}.png"
+        if not a.cuadros and os.path.exists(r): continue
+        esc.frame_set(i); R.filepath = r; bpy.ops.render.render(write_still=True); print("cuadro", t["id"], i, flush=True)

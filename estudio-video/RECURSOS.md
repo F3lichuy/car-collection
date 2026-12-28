@@ -124,3 +124,11 @@ Música: "En Croisière" de Juanitos (disco Exotica, CC BY 2.0), desde el segund
 Garajes 1 y 2: modelos .usdz de Sketchfab que pasó el dueño del proyecto (Aventador Roadster de vecarz, Lotus Elise, Audi RS3 2023, Ferrari 296 Speciale, Jaguar XKR-S 2009, Audi RS4 2008); no se suben, y falta anotar autor y licencia de cada uno. Se limpian con `modelos/usdz_a_glb.py`.
 
 Garaje 3 (Objaverse, CC Attribution): "Mclaren 720s" de AndrewDeltoro (ac20678eb5fc451a98de7ae6b42e66c7), "Porche 718 Cayman GT4 (Unrigged)" de TorresVisuals (7fed4bf5dedb4cc9bdef5f487a455abe) y "BMW M2" de manuelcontento (394feedd0a0742c595917c7b0f6edcad).
+
+## Giulia, versión historia (salón de 1963 y transiciones a foto real)
+Modelos (Sketchfab vía Objaverse, CC BY 4.0; los .glb no se suben):
+- "Alfa Romeo Giulia - 1965" de Márcio Meireles, https://sketchfab.com/3d-models/alfa-romeo-giulia-1965-ee5f8e442fc443b284d35c917671d144
+- "Mini Cooper S" de kowalski_30, https://sketchfab.com/3d-models/mini-cooper-s-f4eaecb588254bfabf295fedfdf01775
+- "Fiat 500" de Francesco Coldesina (topfrank2013), https://sketchfab.com/3d-models/fiat-500-4606659ff31142e3b8080f995514452f
+Fotos y video reales (derechos de sus dueños): GTA frente a Autodelta c. 1967 y GTA n.º 26 de John French en Lakeside, 18 abr 1971 (ambas publicadas en primotipo.com); video "Mini Vs. Alfa GTA Track Battle At Goodwood" (archive.org).
+Relleno de fondos: LaMa (Carve/LaMa-ONNX, Apache 2.0). Letrero: Josefin Sans (OFL).

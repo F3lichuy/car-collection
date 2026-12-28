@@ -1857,6 +1857,17 @@ if(!location.hash||location.hash==="#") try{ (function(u){ window.ccPre={url:u,r
   .ficha{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg2);border-radius:var(--radius);padding:12px 14px;font-size:13px;color:var(--ink-dim);line-height:1.45}
   .ficha[hidden]{display:none}.ficha b{display:block;color:var(--ink);font-weight:600}.ficha .btn{flex:none}
   details.more summary{cursor:pointer;font-size:13px;color:var(--ink-dim);padding:6px 0}details.more .ratings{margin-top:10px}
+  /* registro (js/registro.js) */
+  .mk-vistas{margin:12px 0 16px}.mk-vistas .gs-toggle{display:inline-flex}#tab-market{scroll-margin-top:110px}.rg-p{margin:0 0 14px;font-size:13px;color:var(--ink-dim)}.rg-p b{color:var(--ink);font-weight:600}.rg-p a{color:inherit;text-underline-offset:3px}
+  .rg-p .lk{all:unset;cursor:pointer;color:var(--accent2);margin-right:10px}.rg-p .lk:hover{text-decoration:underline;text-underline-offset:3px}.rg-p .lk:focus-visible,.rg-m:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .eras.rg-f{margin:0 0 8px}#mk-reg:not(:empty){margin:0 0 18px}
+  .rg-marcas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 16px}
+  .rg-m{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline;min-width:0}.rg-m img{grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);background:var(--card2);display:block}
+  .rg-m b{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}.rg-m small{color:var(--ink-dim);font-size:12.5px}.rg-m:hover b{color:var(--accent2)}
+  .car.rg-c .acts{display:flex;opacity:1;transform:none}body.viewing .car.rg-c .acts .btn:not(.primary){display:inline-flex}
+  .rg-nf{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:12.5px;color:var(--ink-dim)}
+  .rg-d{display:grid;gap:3px;font-size:12.5px;line-height:1.4;color:var(--ink-dim);overflow-wrap:anywhere}
+  @media(max-width:600px){ .rg-marcas{grid-template-columns:1fr 1fr} }
   /* generación detectada (js/orden.js) */
   .genbox{background:var(--bg2);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;color:var(--ink-dim);display:grid;gap:6px}
   .genbox[hidden]{display:none}.genbox p{margin:0}.genbox b{color:var(--ink);font-weight:600}.genbox ul{margin:0;padding-left:18px}.genbox .nota{display:inline-block}.genbox .nota::first-letter{text-transform:uppercase}
@@ -2032,6 +2043,7 @@ if(!location.hash||location.hash==="#") try{ (function(u){ window.ccPre={url:u,r
 <script defer src="js/clasificador.js"></script>
 <script defer src="js/alta.js"></script>
 <script defer src="js/orden.js"></script>
+<script defer src="js/registro.js"></script>
 <script defer src="js/app.js"></script>
 <script>
 /* ---- PWA: service worker + sugerencia de instalación ---- */

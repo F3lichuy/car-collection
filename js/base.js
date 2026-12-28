@@ -43,18 +43,24 @@ function th(u,w){
   // Wikimedia ya sirve tamaños propios
   const wm=u.match(/^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/.+\/thumb\/.+\/)\d+px-([^/?]+)$/);
   if(wm) return wm[1]+([330,500,960,1280].find(s=>s>=Math.min(px,1280)))+"px-"+wm[2];
+  // original de Wikimedia (pesa varios MB): su propia miniatura. wsrv.nl no: Wikimedia le limita las descargas
+  const wo=u.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/)([0-9a-f]\/[0-9a-f]{2}\/)([^/?]+\.(?:jpe?g|png|webp))$/i);
+  if(wo) return wo[1]+"thumb/"+wo[2]+wo[3]+"/"+([330,500,960,1280].find(s=>s>=Math.min(px,1280)))+"px-"+(wo[3].replace(/%../g,"x").length>160?"thumbnail"+wo[3].slice(wo[3].lastIndexOf(".")):wo[3]);
   // Facebook (ligas firmadas que caducan), YouTube y lo ya reducido: tal cual
   if(/^https:\/\/([^/]*\.)?(wsrv\.nl|fbcdn\.net|facebook\.com|ytimg\.com|wikimedia\.org)\//.test(u)) return u;
   return WSRV+encodeURIComponent(u)+"&w="+px+"&output=webp&q=78&we&maxage=1y";
 }
-function thOrig(src){ if(!String(src||"").startsWith(WSRV)) return null; try{ return new URL(src).searchParams.get("url"); }catch(e){ return null; } }
+function thOrig(src){
+  // miniatura de Wikimedia que no existe (la foto es más chica que eso): la original
+  const w=String(src||"").match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/)thumb\/([0-9a-f]\/[0-9a-f]{2}\/[^/]+)\/\d+px-[^/]+$/); if(w) return w[1]+w[2];
+  if(!String(src||"").startsWith(WSRV)) return null; try{ return new URL(src).searchParams.get("url"); }catch(e){ return null; } }
 document.addEventListener("load",e=>{ if(!thumbOk&&e.target.tagName==="IMG"&&String(e.target.currentSrc).startsWith(WSRV)) thumbOk=true; },true);
 document.addEventListener("error",e=>{
   const t=e.target; if(!t||t.tagName!=="IMG") return;
   const o=thOrig(t.currentSrc||t.src); if(!o) return;
   e.stopImmediatePropagation();            // el onerror de la foto solo cuenta si falla la original
   // unas cuantas fotos caducas no significan que el servicio esté caído: solo se apaga si no ha cargado ninguna
-  if(++thumbFails>=6&&!thumbOk&&!thumbOff){ thumbOff=true; try{ sessionStorage.setItem("cc-nothumb","1"); }catch(x){} window.dispatchEvent(new Event("thumbs-off")); }
+  if(!/^https:\/\/upload\./.test(t.src)&&++thumbFails>=6&&!thumbOk&&!thumbOff){ thumbOff=true; try{ sessionStorage.setItem("cc-nothumb","1"); }catch(x){} window.dispatchEvent(new Event("thumbs-off")); }
   t.src=o;
 },true);
 

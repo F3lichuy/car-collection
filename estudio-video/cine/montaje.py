@@ -39,7 +39,7 @@ subprocess.run(["convert", "-size", f"{W}x{H}", "xc:none", "-font", "node_module
 def cuadro(c):
     x = lz(fuente(c)).astype(np.float32); cap = cv2.imread(f"{LE}/capas/{c:05d}.png", -1)
     if cap is not None and cap.shape[2] == 4:
-        al = cap[..., 3:].astype(np.float32) / 255; z = slice(H * 58 // 100, H * 80 // 100); so = cv2.GaussianBlur(cv2.resize(al[z, :, 0], (W // 4, (z.stop - z.start) // 4), interpolation=cv2.INTER_AREA), (0, 0), 11); x[z] *= 1 - .5 * np.clip(cv2.resize(so, (W, z.stop - z.start))[..., None] * 3.2, 0, 1); x = x * (1 - al) + cap[..., :3] * al
+        al = cap[..., 3:].astype(np.float32) / 255; z = slice(H * 58 // 100, H * 96 // 100); so = cv2.GaussianBlur(cv2.resize(al[z, :, 0], (W // 4, (z.stop - z.start) // 4), interpolation=cv2.INTER_AREA), (0, 0), 11); x[z] *= 1 - .5 * np.clip(cv2.resize(so, (W, z.stop - z.start))[..., None] * 3.2, 0, 1); x = x * (1 - al) + cap[..., :3] * al
     k = np.clip((c - M["marca"][0]) / 14, 0, 1); al = MA[..., 3:] / 255 * k; x = x * (1 - al) + MA[..., :3] * al; x *= np.clip(c / 8, 0, 1) * np.clip((N - c) / 16, 0, 1); return np.clip(x + np.random.default_rng(c % 7).uniform(-.5, .5, x.shape), 0, 255).astype(np.uint8).tobytes()
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(F), "-i", "-", "-i", C + "/mezcla.wav", "-map", "0:v", "-map", "1:a", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", M.get("crf", "15"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sal], stdin=subprocess.PIPE)
 with ThreadPoolExecutor(4) as ex:

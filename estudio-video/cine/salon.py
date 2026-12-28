@@ -28,7 +28,7 @@ for i in range(NX + 1): x = -16 + 32 * i / NX; y = 5.4 + .16 * math.sin(x * 9.5)
 fs = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(NX)]; malla("cortina", vs, fs, rojo, True)
 def letra(txt, p, alto, m, fuente, prof=.05, giro=0):
     c = bpy.data.curves.new("t", "FONT"); c.body = txt; c.align_x = "CENTER"; c.extrude = prof / 2; c.bevel_depth = .004; c.size = alto; c.font = bpy.data.fonts.load(os.path.abspath(fuente)); c.space_character = 1.06; o = bpy.data.objects.new("t", c); esc.collection.objects.link(o); o.location = p; o.rotation_euler = (math.radians(90), 0, math.radians(giro)); c.materials.append(m); return o
-F = G["fuente"]; letra(G["letrero"][0], (-1.0, 5.0, 3.25), .62, mat("letra", (.95, .88, .72), 0, .4, 1.6), F); letra(G["letrero"][1], (-1.0, 5.0, 2.72), .3, mat("letra2", (.85, .72, .45), .9, .3, .25), F)
+F = G["fuente"]; letra(G["letrero"][0], (G.get("letrero_x", -1.0), 5.0, 3.25), .62, mat("letra", (.95, .88, .72), 0, .4, 1.6), F); letra(G["letrero"][1], (G.get("letrero_x", -1.0), 5.0, 2.72), .3, mat("letra2", (.85, .72, .45), .9, .3, .25), F)
 # el Giulia: mismo coche corregido a medidas de fábrica (cine/proporcion.py) que llega a las fotos
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from piezas import defensa
 with bpy.data.libraries.load(os.path.abspath(a.modelos + "/" + G["coche"])) as (de, al): al.objects = list(de.objects)

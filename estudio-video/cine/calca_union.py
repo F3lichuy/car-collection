@@ -33,7 +33,9 @@ def tono(rgb):  # solo brillo: el color de la pintura lo pone el 3D, así el cro
     x = rgb * 255; l = lz(x)[..., None]; x = l * np.ones(3) if E.get('bn') else x; return np.clip(l + (x - l) * E.get("satura", 1.), 0, 255) * (np.interp(l, id_, cu) + 1) / (l + 1)
 VI = E.get("video")  # {previo: cuadros antes del empalme, ventanas: [[cuadro, ancho, cx, cy], …]}; cuadros en CARPETA/video/0001.png…
 def real(i, p):
-    q = cv2.imread(f"{D}/video/{i - (N - 1) + VI['previo'] + 1:04d}.png"); r_ = 300; return plano(dict(p, cx=p["cx"] - iz, cy=p["cy"] - ar + r_), cv2.copyMakeBorder(q, r_, r_, 0, 0, cv2.BORDER_REFLECT_101))
+    q = cv2.imread(f"{D}/video/{i - (N - 1) + VI['previo'] + 1:04d}.png"); h_, w_ = q.shape[:2]; r_, T_ = 460, 200; k_ = (r_ + T_) / T_; y_ = np.arange(-r_, h_ + r_, dtype=np.float32)  # arriba y abajo se estira la orilla (nada de espejo: se notaba la raya de la pista al revés)
+    y_ = np.where(y_ < T_, T_ * np.clip((y_ + r_) / (r_ + T_), 0, 1) ** k_, y_); b_ = h_ - 1 - y_; y_ = np.where(b_ < T_, h_ - 1 - T_ * np.clip((b_ + r_) / (r_ + T_), 0, 1) ** k_, y_).astype(np.float32)
+    q = cv2.remap(q, np.tile(np.arange(w_, dtype=np.float32), (len(y_), 1)), np.tile(y_[:, None], (1, w_)), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); return plano(dict(p, cx=p["cx"] - iz, cy=p["cy"] - ar + r_), q)
 def video_ventana(j): q = np.array(VI["ventanas"], float); return dict(fin, ancho=np.interp(j, q[:, 0], q[:, 1]), cx=np.interp(j, q[:, 0], q[:, 2]), cy=np.interp(j, q[:, 0], q[:, 3]))
 def textura(i): r = np.random.default_rng(i); n = cv2.GaussianBlur(r.normal(0, 1, (AL // 2, AN // 2)).astype(np.float32), (0, 0), .9); return cv2.resize(n, (AN, AL))[..., None] * E.get("grano_foto", 5)
 def cuadro(i):

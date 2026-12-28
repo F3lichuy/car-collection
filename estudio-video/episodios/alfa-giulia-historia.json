@@ -256,7 +256,8 @@
    ],
    "plano": "Giorgetto Giugiaro · Bertone",
    "texto": "Pero no es un error. Así lo dibujó Giorgetto Giugiaro, en Bertone, con apenas 25 años.",
-   "decir": "Pero no es un error. Así lo dibujó Giorgetto Giugiaro, en Bertone, con apenas veinticinco años."
+   "decir": "Pero no es un error. Así lo dibujó Giorgetto Giugiaro, en Bertone, con apenas veinticinco años.",
+   "tema": true
   },
   {
    "tipo": "estudio",

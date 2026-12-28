@@ -18,6 +18,8 @@ export async function mantenimiento(q, { sql, sello, seco = true, marcas = [], l
     await q(`set local lock_timeout = '10s'`);
     const cuenta = async () => una(q, `select (select count(*)::int from public.catalog) as catalogo, (select count(*)::int from public.stories) as historias, (select count(*)::int from public.garages) as garages`);
     const antes = await cuenta(); log('antes', JSON.stringify(antes));
+    // ¿alguien podría nombrarse administrador? (se prueba de verdad y se deshace)
+    log('administradores:', (await una(q, 'select count(*)::int n from public.profiles where is_admin')).n);
     // 1. copia
     await q('create schema if not exists respaldo'); await q('revoke all on schema respaldo from public');
     for (const t of ['catalog', 'stories']) {
@@ -47,6 +49,10 @@ export async function mantenimiento(q, { sql, sello, seco = true, marcas = [], l
     log('prueba válida:', bien, '| prueba de anuncio:', mal);
     if (bien !== 'entra') throw new Error('no se puede guardar un coche válido: ' + bien);
     if (!/^catalogo:/.test(mal)) throw new Error('la regla no frenó un anuncio: ' + mal);
+    await q('savepoint a'); let sube;
+    try { await q(`select set_config('request.jwt.claim.sub',$1,true), set_config('request.jwt.claims',$2,true)`, [quien.id, JSON.stringify({ sub: quien.id, role: 'authenticated' })]); await q('set local role authenticated');
+      sube = (await q('update public.profiles set is_admin = true where user_id = $1 returning is_admin', [quien.id]))[0]?.is_admin ? 'SÍ SE PUEDE' : 'no'; } catch (e) { sube = 'no (' + e.message + ')'; } finally { await q('rollback to savepoint a'); }
+    log('¿una cuenta normal puede hacerse administradora?', sube);
     const { r } = await una(q, 'select public.cc_comunidad(1) as r'); log('cifras de Inicio', JSON.stringify({ n: r.n, coches: r.coches, historias: r.historias }));
     // 4. coches sin ninguna foto
     const fuera = await q(`delete from public.catalog c where ${SIN_FOTO} returning c.brand, c.name, c.year`);

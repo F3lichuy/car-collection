@@ -248,3 +248,18 @@ npx supabase db query --remote "select public.mx_purge_demo()"
 - **Clásico** no es un segmento fijo: se calcula por año con `mx_settings.classic_age_years`.
 - **Wayback.** Se marca con `capture_method = 'wayback'`; `source_id` sigue siendo la agencia
   original, para no perder de dónde era el anuncio.
+
+## Registro de coches (`registro/`)
+
+Lo que se ve en Marketplace → Registro y en las sugerencias al agregar un coche. Son archivos, no filas de la base.
+Para rehacerlo con datos nuevos (unos minutos, sin llaves):
+
+```bash
+bash mercado/scripts/registro-bajar.sh /tmp/registro
+node mercado/scripts/registro-armar.mjs /tmp/registro
+node --test mercado/tests/registro.test.mjs
+```
+
+- **Fuentes:** Wikidata (CC0) y DBpedia/Wikipedia (CC BY-SA). Fotos de Wikimedia Commons, cada una con liga a su autor y licencia.
+- **Sin foto no entra.** Si una foto se borra de Commons después, la página quita la tarjeta sola.
+- Las miniaturas se piden directo a Wikimedia, no a wsrv.nl: Wikimedia le limita las descargas a ese servicio.

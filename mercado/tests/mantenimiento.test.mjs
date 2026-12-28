@@ -12,8 +12,6 @@ async function base() {
     alter table public.profiles add column if not exists username text;
     alter table public.profiles add column if not exists is_public boolean not null default true;
     alter table public.profiles add column if not exists is_admin boolean not null default false;
-    create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$
-      select coalesce((select p.is_admin from public.profiles p where p.user_id = auth.uid()), false) $$;
     create table if not exists public.garages (user_id uuid primary key, data jsonb);
     create table if not exists public.stories (id serial primary key, user_id uuid, username text, title text, body text, images jsonb);
     create table if not exists public.catalog (key text primary key, brand text, name text, year text, image text, variants jsonb, added_by uuid, created_at timestamptz default now());

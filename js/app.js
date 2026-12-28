@@ -3079,6 +3079,7 @@ function runCarSuggest(){
   sugList=findSimilarCars(q,k?40:5);
   const cods=new Set(k?(k.gen?[k.gen]:k.opciones).map(o=>o.codigo.split(".")[0]):[]);
   if(k) sugList=sugList.filter(r=>{ const o=gen(r.e); return o&&o.familia===k.familia&&(!o.gen||!cods.size||cods.has(o.gen.codigo.split(".")[0])&&(!k.gen||o.gen.codigo===k.gen.codigo)); }).slice(0,5);
+  sugList.push(...rgSugiere(q,5-sugList.length,sugList));
   const exact=k?clave&&sugList.find(r=>claveCoche(r.e)===clave):sugList.find(r=>r.sc===1);
   if(!sugList.length){ box.hidden=true; return; }
   box.hidden=false;
@@ -3086,13 +3087,14 @@ function runCarSuggest(){
     sugList.map((r,i)=>{ const e=r.e, img=r.src==="mine"?firstImg(e):e.image;
       return `<div class="sug-row">
         <span class="sug-ph">${img?`<img src="${esc(th(img,120))}" alt="" loading="lazy">`:""}</span>
-        <span class="sug-t">${esc(e.brand||"")} <b>${esc(e.name||"")}</b><small>${esc(String(e.year||""))}${r.src==="mine"?" · ya está en tu garage":" · en el catálogo"}</small></span>
-        <span class="sug-a"><button type="button" class="btn sm" onclick="useSuggestion(${i})">Usar nombre</button>
+        <span class="sug-t">${esc(e.brand||"")} <b>${esc(e.name||"")}</b><small>${esc(String(e.year||""))}${r.src==="mine"?" · ya está en tu garage":r.src==="reg"?" · en el registro":" · en el catálogo"}</small></span>
+        <span class="sug-a"><button type="button" class="btn sm" onclick="useSuggestion(${i})">${r.src==="reg"?"Usar foto y datos":"Usar nombre"}</button>
           ${r.src==="cat"?`<button type="button" class="btn sm primary" onclick="addSuggestion(${i})">Agregar con fotos</button>`:""}</span>
       </div>`; }).join("");
 }
 function useSuggestion(i){
   const r=sugList[i]; if(!r) return;
+  if(r.src==="reg"){ $("#f-brand").value=""; $("#f-name").value=""; rgLlena(r.e.brand,r.r); $("#carSug").hidden=true; return; }
   $("#f-brand").value=r.e.brand||""; $("#f-name").value=r.e.name||""; if(r.e.year) $("#f-year").value=r.e.year;
   $("#carSug").hidden=true; qkCampos(); toast("Nombre del catálogo aplicado");
 }
@@ -3892,7 +3894,7 @@ function loadMarket(q){
   mkTimer=setTimeout(async()=>{
     const box=$("#mk-res"); if(!box)return;
     if(!supa){ box.innerHTML='<p style="color:var(--ink-faint)">No disponible.</p>'; return; }
-    q=(q||"").trim().toLowerCase();
+    q=(q||"").trim().toLowerCase(); mkEnRegistro(q);
     try{
       const cols="key,brand,name,year,image,variants";   // incluye variants para el hover de versiones
       const era=MK_ERAS[mkEra]||MK_ERAS[0];
@@ -4003,13 +4005,15 @@ async function pickCatalog(k){
 /* ---- Marketplace como pestaña ---- */
 function renderMarketTab(){
   const v=$("#tab-market"); if(!v)return;
-  v.innerHTML=`
+  if(mkVista==="registro") return rgRender();
+  v.innerHTML=`${mkVistas()}
     <div class="toolbar"><input class="ctrl grow" id="mk-q" placeholder="Buscar marca o modelo…" oninput="loadMarket(this.value)">
       ${isAdmin()?`<button class="btn sm ${adminUnlocked?'primary':'ghost'}" onclick="adminToggle()">${adminUnlocked?'Admin activo':'Modo admin'}</button>`:''}
       ${adminUnlocked?`<button class="btn sm" onclick="openEnrich()">Completar fotos</button><button class="btn sm" onclick="ordenAbrir('catalogo')">Ordenar catálogo</button>`:''}
     </div>
     <p style="color:var(--ink-dim);font-size:13px;margin:0 0 12px">Coches que la comunidad ha agregado. Añádelos a tu garage y ponles tus calificaciones.${adminUnlocked?' <b style="color:var(--accent2)">· Admin: puedes borrar coches o versiones.</b>':''}</p>
     <div class="eras" role="group" aria-label="Época">${MK_ERAS.map((e,i)=>`<button class="era${i===mkEra?" on":""}" aria-pressed="${i===mkEra}" onclick="setMkEra(${i})">${e[0]}</button>`).join("")}</div>
+    <div id="mk-reg"></div>
     <div id="mk-res" class="grid"><p style="color:var(--ink-faint)">Cargando…</p></div>
     <div class="mk-more"><button class="btn" id="mk-more" hidden onclick="mkLimit+=48;loadMarket($('#mk-q').value)">Cargar más</button></div>`;
   mkLimit=48;

@@ -8,6 +8,11 @@
   try{ LANG = localStorage.getItem("mg-lang") || (/^es\b/i.test(navigator.language||"")?"es":"en"); }catch(e){}
 
   var DICT = {
+    // registro (js/registro.js)
+    "Registro":"Registry","Todo tipo":"Any type","De calle":"Road cars","Prototipos":"Concepts","Prototipo":"Concept","Buscar: 911, Miura, Stratos…":"Search: 911, Miura, Stratos…","Buscar en el registro":"Search the registry",
+    "Datos de":"Data from",". Fotos de Wikimedia Commons; toca “Foto” para ver autor y licencia.":". Photos from Wikimedia Commons; tap “Photo” for author and license.","Foto ↗":"Photo ↗","Autor y licencia de la foto":"Photo author and license",
+    "← Todas las marcas":"← All makes","Ver todas las marcas":"See all makes","No se pudo cargar el registro.":"The registry couldn't be loaded.","La foto no cargó por ahora":"The photo didn't load for now",
+    "No está en el registro":"Not in the registry","Prueba con otro nombre o agrégalo tú con una foto.":"Try another name, or add it yourself with a photo.","Usar foto y datos":"Use photo and details","Ver 1 en el registro":"See 1 in the registry","1 coche":"1 car",
     // generaciones (js/generaciones.js, js/orden.js)
     "defensas delgadas cromadas, sin fuelles":"thin chrome bumpers, no bellows",
     "defensas con fuelles negros":"bumpers with black bellows",
@@ -479,6 +484,13 @@
   PAT.push(
     P(/^(.+) · (\d\.ª (?:generación|fase)|Clásico|Faros escamoteables|Faros fijos|Serie [A-G\d].*)$/, function(m){ return m[1]+" · "+gn(m[2]); }),
     P(/^(\d\.ª (?:generación|fase))$/, function(m){ return gn(m[1]); }),
+    P(/^([\d,.]+) coches de ([\d,.]+) marcas, todos con foto\.$/, function(m){ return m[1]+" cars from "+m[2]+" makes, all with a photo."; }),
+    P(/^(.+ · )?([\d,.]+) coches$/, function(m){ return (m[1]||"")+m[2]+" cars"; }),
+    P(/^Ver ([\d,.]+) en el registro$/, function(m){ return "See "+m[1]+" in the registry"; }),
+    P(/^(.*) · en el registro$/, function(m){ return m[1].replace("–hoy","–today")+" · in the registry"; }),
+    P(/^Diseño: (.+)$/, function(m){ return "Design: "+m[1]; }),
+    P(/^Escribe el año(: .+)?$/, function(m){ return "Enter the year"+(m[1]||"").replace("–hoy","–today"); }),
+    P(/^(.+) (\d+)\.ª generación$/, function(m){ return m[1]+" "+(ORD[+m[2]]||m[2]+"th")+" generation"; }),
     P(/^(\d{4})–hoy$/, function(m){ return m[1]+"–today"; }),
     P(/^En (\d{4}) el (.+) era (.+); el (.+) es (.+)\.$/, function(m){ return "In "+m[1]+" the "+m[2]+" was the "+gn(m[3]).replace(/ o /g," or ")+"; the "+gn(m[4])+" is "+m[5]+"."; }),
     P(/^El (.+) es de (.+), no de (\d{4})\.$/, function(m){ return "The "+m[1]+" is from "+m[2]+", not "+m[3]+"."; }),

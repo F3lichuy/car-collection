@@ -56,7 +56,7 @@ async function rgPinta(){
   if(!rg.q&&!rg.marca&&!filtra){   // portada: marcas
     const l=rgIdx.marcas.slice().sort((a,b)=>rg.todas?a[0].localeCompare(b[0],"es"):b[5]-a[5]), ver=rg.todas?l:l.slice(0,RG_PASO);
     n.textContent=`${rgIdx.total.toLocaleString("es-MX")} coches de ${l.length.toLocaleString("es-MX")} marcas, todos con foto.`;
-    box.className="rg-marcas"; box.innerHTML=ver.map(m=>`<button class="rg-m" onclick="rgAbre('${m[1]}')">${rg.todas?"":`<img src="${esc(th(rgFoto(m[4]),240))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`}<b>${esc(m[0])}</b><small>${m[2]}</small></button>`).join("");
+    box.className="rg-marcas"; box.innerHTML=ver.map(m=>`<button class="rg-m" onclick="rgAbre('${m[1]}')">${rg.todas?"":`<img src="${esc(th(rgFoto(m[4]),240))}" alt="" loading="lazy" decoding="async" onerror="rgSinFoto(this)">`}<b>${esc(m[0])}</b><small>${m[2]}</small></button>`).join("");
     const b=$("#rg-more"); b.hidden=rg.todas; b.textContent="Ver todas las marcas"; b.onclick=()=>{ rg.todas=true; rgPinta(); }; return;
   }
   let hits;
@@ -76,13 +76,14 @@ function rgTarjeta({marca,r},i){
     ${r[5]||r[7]?`<div class="rg-d">${r[5]?`<span>${esc(r[5])}</span>`:""}${r[7]?`<span>Diseño: ${esc(r[7])}</span>`:""}</div>`:""}
     <div class="acts"><button class="btn primary sm" onclick="rgAgrega(${i})">A mi garage</button><a class="btn ghost sm" href="${esc(rgCredito(r[1]))}" target="_blank" rel="noopener noreferrer" title="Autor y licencia de la foto">Foto ↗</a></div></div></article>`;
 }
-/* sin foto no hay ficha: si la foto ya no existe (404) la tarjeta se quita; si solo no cargó (sin internet, servicio saturado) se deja y se dice */
+/* sin foto no hay ficha: si la foto ya no existe (404) la tarjeta se quita; si solo no cargó (sin internet, servicio saturado) se deja y se dice.
+   En la portada de marcas solo queda el hueco, para que la rejilla no se mueva */
 async function rgSinFoto(img){
   const c=img.closest(".rg-c"), u=thOrig(img.src)||img.src; let st=0; try{ st=(await fetch(u,{method:"HEAD"})).status; }catch(e){}
   if(st===404) return c?.remove();
   // saturado: dos intentos más, cada vez con más pausa
-  const n=+(img.dataset.n||0); if(n<2){ img.dataset.n=n+1; await new Promise(r=>setTimeout(r,(n?12000:4000)+Math.random()*3000)); if(img.isConnected) img.src=th(u,360); return; }
-  if(img.isConnected) img.outerHTML='<div class="rg-nf">La foto no cargó por ahora</div>';
+  const n=+(img.dataset.n||0); if(n<2){ img.dataset.n=n+1; await new Promise(r=>setTimeout(r,(n?12000:4000)+Math.random()*3000)); if(img.isConnected) img.src=th(u,c?360:240); return; }
+  if(c&&img.isConnected) img.outerHTML='<div class="rg-nf">La foto no cargó por ahora</div>';
 }
 function rgAgrega(i){ const x=rgVista[i]; if(!x) return; openEdit(); if($("#f-name")) rgLlena(x.marca,x.r); }
 function rgLlena(marca,r){

@@ -85,6 +85,13 @@ def coche(d, x, z):
     for o in list(obs):
         if o.type != "MESH": continue
         if o.matrix_world.is_negative and d["glb"] == "giulia.glb" or (o.material_slots and all(s.material and s.material["orig"] in quita for s in o.material_slots)): obs.remove(o); bpy.data.objects.remove(o)
+    if "cromo" in d:  # rin y llanta vienen en un mismo material: se separan por la distancia al eje
+        cr = nuevo("cromo_rin", (0.82, 0.83, 0.84), 0.1, 1.0); cr["orig"] = "cromo_rin"; mt, r0, r1 = d["cromo"]
+        for o in obs:
+            if o.type != "MESH" or not any(s.material and s.material["orig"] == mt for s in o.material_slots): continue
+            W_ = [o.matrix_world @ v.co for v in o.data.vertices]; yc = (min(v.y for v in W_) + max(v.y for v in W_)) / 2; zc = (min(v.z for v in W_) + max(v.z for v in W_)) / 2; ra = (max(v.z for v in W_) - min(v.z for v in W_)) / 2; o.data.materials.append(cr); ix = len(o.data.materials) - 1
+            for f in o.data.polygons:
+                if all(r0 * ra < math.hypot(W_[i].y - yc, W_[i].z - zc) < r1 * ra for i in f.vertices): f.material_index = ix
     P = [o.matrix_world @ v.co for o in obs if o.type == "MESH" and any(s.material and s.material["orig"] in d["pintura"] for s in o.material_slots) for v in o.data.vertices]; T = [o.matrix_world @ Vector(c) for o in obs if o.type == "MESH" for c in o.bound_box]
     H = [o.matrix_world @ o.data.vertices[i].co for o in obs if o.type == "MESH" for f in o.data.polygons if o.material_slots and o.material_slots[f.material_index].material and o.material_slots[f.material_index].material["orig"] in d["hule"] for i in f.vertices]; suelo_z = min(p.z for p in H)
     lo, hi = min(p.y for p in T), max(p.y for p in T); k = d["largo"] / (hi - lo); cx = (min(p.x for p in P) + max(p.x for p in P)) / 2; M = Matrix.Translation((x, -0.75, z)) @ Matrix.Rotation(-math.pi / 2, 4, "Z") @ Matrix.Scale(k, 4) @ Matrix.Translation((-cx, -(lo + hi) / 2, -suelo_z))

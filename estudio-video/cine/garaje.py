@@ -3,12 +3,13 @@
    camino.json: lista de cuadros [{"i":0,"c":[x,y,z],"m":[x,y,z],"fov":30,"luz":[[1,1,1],[1,1,1],[1,1,1]]}]"""
 import bpy, sys, os, json, math, argparse, time, random
 from mathutils import Matrix, Vector
-A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--garajes", default="garaje.json"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); a = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--garajes", default="garaje.json"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); A.add_argument("--jpg", action="store_true", help="cuadros en JPG 97: caben en resolución completa"); a = A.parse_args()
 G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), a.garajes))); PI, AN, FO, SEP = G["piso"], G["ancho"], G["fondo"], G["separacion"]; SOLO = [int(x) for x in a.solo.split(",")]; os.makedirs(a.salida, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles
 R.engine = "CYCLES"; cy.device = "CPU"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"; cy.denoising_prefilter = "ACCURATE"; cy.denoising_quality = "BALANCED"
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.transparent_max_bounces = 8; cy.blur_glossy = 1.0; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.sample_clamp_direct = 12
 R.resolution_x = a.ancho; R.resolution_y = a.alto or a.ancho * 16 // 9; R.use_persistent_data = True; R.image_settings.file_format = "PNG"; R.image_settings.compression = 15
+if a.jpg: R.image_settings.file_format = "JPEG"; R.image_settings.quality = 97
 esc.view_settings.view_transform = "AgX"; esc.view_settings.look = "AgX - Medium High Contrast"
 def hexa(s): return [((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in (int(s[i:i + 2], 16) / 255 for i in (1, 3, 5))]
 def nodos(m): m.use_nodes = True; return m.node_tree.nodes, m.node_tree.links
@@ -148,7 +149,7 @@ def poner(q, s=None):  # q: cuadro {"c","m","fov","luz","abre"}; s: el siguiente
     for g in LUCES:
         for k in range(3):  # k = 0 arriba en el camino (orden de la lista), abajo en la escena
             v = q["luz"][g][k] if q.get("luz") else 1; ab = q["abre"][g][k] if q.get("abre") else 1; n = 2 - k
-            for w_, o in enumerate(LUCES[g][n]): e = max(v, 0.6 if w_ == 3 else 0); o.data.energy = o["w"] * e; o.hide_render = a.caricatura or e <= 0  # la de enfrente alumbra también la cortina cerrada
+            for w_, o in enumerate(LUCES[g][n]): e = max(v, 0.6 if w_ == 3 else 0) * (abs(g * SEP - q["c"][0]) < 5.6 or q["c"][1] < -21.5); o.data.energy = o["w"] * e; o.hide_render = a.caricatura or e <= 0  # la de enfrente alumbra también la cortina cerrada
             TUBOS[g][n].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 14 * v
             co = CORTINAS[g][n]; co.hide_render = ab >= 0.995; co.scale = (1, 1, max(0.02, 1 - ab))
     esc.frame_set(0)
@@ -161,13 +162,13 @@ def foto(n):
 def render(ruta):
     t = time.time()
     if a.caricatura: x = f"/dev/shm/garaje-{os.getpid()}.exr"; R.filepath = x; bpy.ops.render.render(write_still=True); dibujo.dibujar(x, ruta, *IND); os.remove(x); print("cuadro", os.path.basename(ruta), "%.1f s" % (time.time() - t), flush=True); return
-    R.filepath = ruta + ".tmp.png"; bpy.ops.render.render(write_still=True); os.replace(ruta + ".tmp.png", ruta); print("cuadro", os.path.basename(ruta), "%.1f s" % (time.time() - t), flush=True)
+    q = ruta + ".tmp" + ruta[-4:]; R.filepath = q; bpy.ops.render.render(write_still=True); os.replace(q, ruta); print("cuadro", os.path.basename(ruta), "%.1f s" % (time.time() - t), flush=True)
 if a.foto:
     for n in a.foto.split(","): c, m, f = foto(n); poner({"c": c, "m": m, "fov": f}); render(os.path.join(os.path.abspath(a.salida), n + ".png"))
 if a.camino:
     J = json.load(open(a.camino)); Q = J["cuadros"]
     k, de = map(int, a.parte.split("/"))  # --parte 0/3, 1/3, 2/3: tres procesos a la vez
     for i in J["dibuja"][k::de]:
-        ruta = os.path.join(os.path.abspath(a.salida), f"{i:05d}." + ("jpg" if a.caricatura else "png"))
+        ruta = os.path.join(os.path.abspath(a.salida), f"{i:05d}." + ("jpg" if a.caricatura or a.jpg else "png"))
         if os.path.exists(ruta): continue
         sg = Q[i + 1] if i + 1 < len(Q) and Q[i + 1]["toma"] == Q[i]["toma"] else None; poner(Q[i], sg); cy.seed = i; render(ruta)

@@ -3,7 +3,7 @@
    camino.json: lista de cuadros [{"i":0,"c":[x,y,z],"m":[x,y,z],"fov":30,"luz":[[1,1,1],[1,1,1],[1,1,1]]}]"""
 import bpy, sys, os, json, math, argparse, time, random
 from mathutils import Matrix, Vector
-A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--garajes", default="garaje.json"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); A.add_argument("--gpu", action="store_true", help="usa la tarjeta gráfica si hay una compatible"); A.add_argument("--jpg", action="store_true", help="cuadros en JPG 97: caben en resolución completa"); a = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--garajes", default="garaje.json"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); A.add_argument("--gpu", action="store_true", help="usa la tarjeta gráfica si hay una compatible"); A.add_argument("--pro", action="store_true", help="máxima calidad (tarjeta gráfica): más rebotes, vidrios con interior, techo mate, foco de cámara"); A.add_argument("--jpg", action="store_true", help="cuadros en JPG 97: caben en resolución completa"); a = A.parse_args()
 G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), a.garajes))); PI, AN, FO, SEP = G["piso"], G["ancho"], G["fondo"], G["separacion"]; SOLO = [int(x) for x in a.solo.split(",")]; os.makedirs(a.salida, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles
 R.engine = "CYCLES"; cy.device = "CPU"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"; cy.denoising_prefilter = "ACCURATE"; cy.denoising_quality = "BALANCED"
@@ -17,6 +17,7 @@ if a.gpu:
             cy.device = "GPU"; cy.denoising_use_gpu = True; print("tarjeta:", t, [x.name for x in ds], flush=True); break
     else: print("tarjeta: ninguna compatible, sigue con el procesador", flush=True)
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.transparent_max_bounces = 8; cy.blur_glossy = 1.0; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.sample_clamp_direct = 12
+if a.pro: cy.adaptive_threshold = 0.012; cy.adaptive_min_samples = 24; cy.denoising_quality = "HIGH"; cy.max_bounces = 10; cy.diffuse_bounces = 4; cy.glossy_bounces = 6; cy.transmission_bounces = 6; cy.transparent_max_bounces = 16; cy.blur_glossy = 0.4; cy.sample_clamp_indirect = 10; cy.sample_clamp_direct = 0
 R.resolution_x = a.ancho; R.resolution_y = a.alto or a.ancho * 16 // 9; R.use_persistent_data = True; R.image_settings.file_format = "PNG"; R.image_settings.compression = 15
 if a.jpg: R.image_settings.file_format = "JPEG"; R.image_settings.quality = 97
 esc.view_settings.view_transform = "AgX"; esc.view_settings.look = "AgX - Medium High Contrast"
@@ -82,7 +83,7 @@ def coche(d, x, z):
         if q in d["pintura"]:
             if "acabado" in d: pintura(m, d); continue
             n.clear(); o_ = n.new("ShaderNodeOutputMaterial"); b = n.new("ShaderNodeBsdfPrincipled"); l.new(b.outputs[0], o_.inputs[0]); b.inputs["Base Color"].default_value = (*hexa(d["color"]), 1); b.inputs["Metallic"].default_value = d.get("metal", 0.0); b.inputs["Roughness"].default_value = 0.4; b.inputs["Coat Weight"].default_value = 0.35; b.inputs["Coat Roughness"].default_value = 0.16; b.inputs["Specular IOR Level"].default_value = 0.35
-        elif q in d["vidrio"]: vidrio(m)
+        elif q in d["vidrio"]: vidrio(m, [d.get("tinte", 0.64) * x for x in (0.97, 1.03, 1.03)]) if a.pro else vidrio(m)
         elif q in d.get("oscuro", []) and b:  # llantas o molduras que vienen grises
             for enl in list(b.inputs["Base Color"].links): l.remove(enl)
             b.inputs["Base Color"].default_value = (0.014, 0.014, 0.015, 1); b.inputs["Metallic"].default_value = 0; b.inputs["Emission Strength"].default_value = 0
@@ -108,12 +109,14 @@ def coche(d, x, z):
     for o in obs:
         if o.parent is None: o.matrix_world = M @ o.matrix_world
     print("coche", d["n"], "escala %.3f" % k, "alto %.2f" % (k * (max(p.z for p in P) - suelo_z)), "ancho %.2f" % (k * (max(p.x for p in P) - min(p.x for p in P))), "piezas", len(obs), flush=True)
-negro = ruido(nuevo("acero", (0.018, 0.018, 0.02), 0.45, 0.6), 5, 0.35, 0.55); conc = ruido(nuevo("concreto", (0.2, 0.2, 0.2), 0.5), 1.1, 0.28, 0.6, 0.06, (0.13, 0.13, 0.128), (0.26, 0.255, 0.245)); hule = nuevo("hule", (0.012, 0.012, 0.013), 0.8); techo = nuevo("techo", (0.09, 0.09, 0.092), 0.8); cromo = nuevo("herramienta", (0.5, 0.5, 0.52), 0.25, 0.9)
+negro = ruido(nuevo("acero", (0.018, 0.018, 0.02), 0.45, 0.6), 5, 0.35, 0.55); conc = ruido(nuevo("concreto", (0.2, 0.2, 0.2), 0.5), 1.1, *((0.42, 0.56) if a.pro else (0.28, 0.6)), 0.06, (0.13, 0.13, 0.128), (0.26, 0.255, 0.245)); hule = nuevo("hule", (0.012, 0.012, 0.013), 0.8); techo = nuevo("techo", (0.09, 0.09, 0.092), 0.8); cromo = nuevo("herramienta", (0.5, 0.5, 0.52), 0.25, 0.9)
 MUROS = dict(ladrillo=losetas("ladrillo", (0.36, 0.13, 0.07), (0.22, 0.075, 0.045), (0.3, 0.27, 0.23), 0.24, 0.075, 0.5, 0.8, 0.9, 0.007), azulejo=losetas("azulejo", (0.62, 0.64, 0.65), (0.56, 0.585, 0.6), (0.24, 0.25, 0.26), 0.3, 0.15, 0.5, 0.18, 0.4, 0.004), madera=ruido(nuevo("madera", (0.1, 0.05, 0.026), 0.5), 2.2, 0.4, 0.65, 0.05, (0.055, 0.027, 0.014), (0.16, 0.085, 0.045)))
 PINT = []; VID = []; LUCES = {}; CORTINAS = {}; TUBOS = {}
 def torre(g, X):
     d = G["garajes"][g]; ac = hexa(d["acento"]); mu = MUROS[d["muro"]]; h = AN / 2; az = 0.14; led = nuevo("led", ac, 0.5, 0, 9); mueble = nuevo("mueble", [hexa("#8a1410"), hexa("#1b3f63"), hexa("#25282b")][g], 0.35)
     for k in range(4): caja(X - h, X + h, -FO / 2, FO / 2, k * PI, k * PI + az, conc); caja(X - h - 0.1, X + h + 0.1, -FO / 2 - 0.06, -FO / 2, k * PI - 0.03, k * PI + az + 0.02, negro, 0.008); caja(X - h + 0.1, X + h - 0.1, -FO / 2 - 0.068, -FO / 2 - 0.058, k * PI + 0.045, k * PI + 0.065, led)
+    if a.pro:
+        for k in range(3): caja(X - h + 0.03, X + h - 0.03, -FO / 2 + 0.09, FO / 2 - 0.05, (k + 1) * PI - 0.028, (k + 1) * PI + 0.001, techo)  # plafón mate: el concreto de abajo reflejaba los tubos a manchas
     for s in (-1, 1): caja(X + s * h - 0.09, X + s * h + 0.09, -FO / 2 - 0.09, -FO / 2 + 0.09, 0, 3 * PI + 0.75, negro, 0.01); caja(X + s * h - 0.03, X + s * h + 0.03, -FO / 2, FO / 2, 0, 3 * PI, mu)
     caja(X - h, X + h, FO / 2 - 0.05, FO / 2, 0, 3 * PI, mu if d["muro"] != "madera" else techo)
     if d["muro"] == "madera":
@@ -142,7 +145,7 @@ def torre(g, X):
         for q in range(4 if k != 1 else 3): cilindro((xl + r.uniform(-0.02, 0.02), yb, z + 0.11 + q * 0.21), 0.32, 0, hule, "Z", 0.105)
         coche(d["coches"][2 - k], X, z)
 for g in SOLO: torre(g, g * SEP)
-suelo = ruido(nuevo("suelo", (0.03, 0.03, 0.032), 0.4), 0.8, 0.16, 0.5, 0.03, (0.02, 0.02, 0.022), (0.05, 0.05, 0.052)); caja(-40, 55, -40, 30, -0.3, 0, suelo); fondo = ruido(nuevo("fondo", (0.05, 0.05, 0.055), 0.8), 0.5, 0.7, 0.9, 0.05, (0.03, 0.031, 0.035), (0.07, 0.07, 0.075)); caja(-40, 55, 5, 5.3, 0, 30, fondo)
+suelo = ruido(nuevo("suelo", (0.03, 0.03, 0.032), 0.4), 0.8, *((0.27, 0.36) if a.pro else (0.16, 0.5)), 0.03, (0.02, 0.02, 0.022), (0.05, 0.05, 0.052)); caja(-40, 55, -40, 30, -0.3, 0, suelo); fondo = ruido(nuevo("fondo", (0.05, 0.05, 0.055), 0.8), 0.5, 0.7, 0.9, 0.05, (0.03, 0.031, 0.035), (0.07, 0.07, 0.075)); caja(-40, 55, 5, 5.3, 0, 30, fondo)
 for g in range(-1, 4): luz((g * SEP + SEP / 2 - SEP, 3.6, 0.3), (g * SEP + SEP / 2 - SEP, 5, 6), 160, (0.6, 0.75, 1), 3, 0.3, False)
 w = bpy.data.worlds.new("w"); w.use_nodes = True; esc.world = w; w.node_tree.nodes["Background"].inputs[0].default_value = (0.03, 0.036, 0.05, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.6
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); esc.collection.objects.link(cam); esc.camera = cam; cam.data.sensor_fit = "VERTICAL"; cam.data.clip_start = 0.05; cam.data.clip_end = 300
@@ -155,6 +158,7 @@ def recta(o):
 def poner(q, s=None):  # q: cuadro {"c","m","fov","luz","abre"}; s: el siguiente, para el barrido
     s = s or q; esc.frame_set(0); giro = lambda e: (Vector(e["m"]) - Vector(e["c"])).to_track_quat("-Z", "Y")
     cam.animation_data_clear(); g0, g1 = giro(q), giro(s); g1 = -g1 if g0.dot(g1) < 0 else g1; clave(cam, "location", q["c"], s["c"]); clave(cam, "rotation_quaternion", g0, g1); recta(cam); cam.data.angle_y = math.radians(q["fov"])
+    if a.pro: cam.data.dof.use_dof = True; cam.data.dof.focus_distance = max(1.0, abs(-1.6 - q["c"][1]) / max(0.3, (Vector(q["m"]) - Vector(q["c"])).normalized().y)); cam.data.dof.aperture_fstop = 2.8
     for g in LUCES:
         for k in range(3):  # k = 0 arriba en el camino (orden de la lista), abajo en la escena
             v = q["luz"][g][k] if q.get("luz") else 1; ab = q["abre"][g][k] if q.get("abre") else 1; n = 2 - k

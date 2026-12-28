@@ -10,8 +10,9 @@ W, H = 1080, 1920; hasta = a.hasta or N; cv2.setNumThreads(1)
 de = {}
 for i0, i1, q in tramos:
     for i in range(i0, i1): de[i] = q
-EXT = "png" if any(x.endswith("png") for x in os.listdir(f"{a.carpeta}/cuadros")) else "jpg"
-leer = lambda i: cv2.imread(f"{a.carpeta}/cuadros/{i:05d}.{EXT}")
+CU = f"{a.carpeta}/" + ("cuadros-pro" if os.path.isdir(f"{a.carpeta}/cuadros-pro") else "cuadros")
+EXT = "png" if any(x.endswith("png") for x in os.listdir(CU)) else "jpg"
+leer = lambda i: cv2.imread(f"{CU}/{i:05d}.{EXT}")
 CAM = json.load(open(f"{a.carpeta}/camino.json"))["cuadros"] if a.caricatura else []
 def barrido(i):  # cuánto se corre la imagen hacia el siguiente cuadro, en píxeles (medio obturador)
     if i + 1 >= len(CAM) or CAM[i]["toma"] != CAM[i + 1]["toma"]: return 0
@@ -20,6 +21,7 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIN = (1 - 0.34 * np.clip((np.hy
 r0 = np.random.default_rng(3); GR = []
 for k in range(9):
     g = cv2.GaussianBlur(r0.normal(0, 1, (H + 64, W + 64)).astype(np.float32), (0, 0), 0.85); GR.append(g / g.std())
+TRAMA = [(r0.random((H, W, 1)).astype(np.float32) - 0.5) / 255 for _ in range(9)]
 def intermedio(i, q):
     if i in q: return leer(i)
     p = [x for x in q if x < i]; s = [x for x in q if x > i]
@@ -37,7 +39,7 @@ def cuadro(i):
         x = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; b = barrido(i)
         if b > 14: x = cv2.blur(x, (b | 1, 1))
     else:
-        x = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32) / 255; x = x + 0.45 * (x - cv2.GaussianBlur(x, (0, 0), 1.3))
+        x = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32) / 255; x = x + (0.45 if a.grano else 0.18) * (x - cv2.GaussianBlur(x, (0, 0), 1.3))
         ch = cv2.resize(np.clip(x, 0, 1), (W // 4, H // 4), interpolation=cv2.INTER_AREA); l = np.clip((ch.max(-1, keepdims=True) - 0.72) / 0.28, 0, 1) * ch; h1, h2 = cv2.GaussianBlur(l, (0, 0), 5), cv2.GaussianBlur(l, (0, 0), 26); halo = cv2.resize(h1 * np.float32([0.03, 0.07, 0.2]) + h2 * np.float32([0.1, 0.1, 0.12]), (W, H)); x = 1 - (1 - np.clip(x, 0, 1)) * (1 - halo)
         x = curva(x); y = (x @ np.float32([0.0722, 0.7152, 0.2126]))[..., None]; x = y + (x - y) * 1.1; s = np.clip(y / 0.5, 0, 1); x = x + (1 - s) * np.float32([0.018, 0.008, -0.006]) + s * np.float32([-0.022, 0.0, 0.016]); x = x * VIN
         dx, dy = (i * 37) % 64, (i * 23) % 64; gr = GR[(i * 5) % 9][dy:dy + H, dx:dx + W][..., None]; y = np.clip(y, 0, 1); x = x + a.grano * gr * (0.009 + 0.021 * np.sqrt(y) * (1 - y))
@@ -46,8 +48,9 @@ def cuadro(i):
         al = capa[..., 3:].astype(np.float32) / 255; z = slice(H * 58 // 100, H * 80 // 100)  # sombra suave detrás del subtítulo, para que se lea sobre pisos claros
         so = cv2.GaussianBlur(cv2.resize(al[z, :, 0], (W // 4, (z.stop - z.start) // 4), interpolation=cv2.INTER_AREA), (0, 0), 11); x[z] *= 1 - 0.55 * np.clip(cv2.resize(so, (W, z.stop - z.start))[..., None] * 3.2, 0, 1)
         x = x * (1 - al) + capa[..., :3].astype(np.float32) / 255 * al
+    if not a.grano: x = x + TRAMA[(i * 5) % 9]  # medio nivel de trama: invisible, evita escalones en los degradados
     return (np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes()
-ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-ss", str(a.desde / fps), "-i", a.audio, "-map", "0:v", "-map", "1:a", "-t", str((hasta - a.desde) / fps), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-af", "volume=-1.5dB,alimiter=limit=0.8:level=false:attack=2:release=60", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.salida], stdin=subprocess.PIPE)
+ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-ss", str(a.desde / fps), "-i", a.audio, "-map", "0:v", "-map", "1:a", "-t", str((hasta - a.desde) / fps), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "20" if a.grano else "12", "-maxrate", "12M" if a.grano else "60M", "-bufsize", "24M" if a.grano else "120M", "-pix_fmt", "yuv420p", "-af", "volume=-1.5dB,alimiter=limit=0.8:level=false:attack=2:release=60", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.salida], stdin=subprocess.PIPE)
 with ThreadPoolExecutor(4) as ex:
     for k in range(a.desde, hasta, 24):
         for b in ex.map(cuadro, range(k, min(k + 24, hasta))): ff.stdin.write(b)

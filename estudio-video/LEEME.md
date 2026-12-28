@@ -204,6 +204,8 @@ Tres cocheras de tres pisos; los coches, colores y muros están en `cine/garaje.
 3. `python cine/garaje.py CARPETA/cuadros --modelos DIR --camino CARPETA/camino.json --ancho 640 --muestras 10` (reanudable) y `node cine/garaje_letras.mjs CARPETA`
 4. `python3 cine/garaje_sonido.py CARPETA voz.wav cancion.mp3 SEGUNDO mezcla.wav` y `python cine/acabado.py CARPETA mezcla.wav SALIDA.mp4`
 
+**Máxima calidad (con tarjeta gráfica):** `cine/en_tu_compu.py` dibuja todos los cuadros con `--pro --gpu` y 256 muestras.
+
 **Calidad:** `--ancho 640 --muestras 10` es solo para probar (al ampliarlo se ve grano). El final va con `--ancho 1080 --muestras 16 --jpg` y `acabado.py --grano 0`; en CPU son unos 75 s por cuadro.
 
 Imágenes para carrusel: `python cine/garaje.py SALIDA --modelos DIR --solo 0 --foto torre0 --ancho 1080 --muestras 40`.

@@ -3,8 +3,8 @@
    camino.json: lista de cuadros [{"i":0,"c":[x,y,z],"m":[x,y,z],"fov":30,"luz":[[1,1,1],[1,1,1],[1,1,1]]}]"""
 import bpy, sys, os, json, math, argparse, time, random
 from mathutils import Matrix, Vector
-A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); a = A.parse_args()
-G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "garaje.json"))); PI, AN, FO, SEP = G["piso"], G["ancho"], G["fondo"], G["separacion"]; SOLO = [int(x) for x in a.solo.split(",")]; os.makedirs(a.salida, exist_ok=True)
+A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--garajes", default="garaje.json"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); a = A.parse_args()
+G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), a.garajes))); PI, AN, FO, SEP = G["piso"], G["ancho"], G["fondo"], G["separacion"]; SOLO = [int(x) for x in a.solo.split(",")]; os.makedirs(a.salida, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles
 R.engine = "CYCLES"; cy.device = "CPU"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"; cy.denoising_prefilter = "ACCURATE"; cy.denoising_quality = "BALANCED"
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.transparent_max_bounces = 8; cy.blur_glossy = 1.0; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.sample_clamp_direct = 12
@@ -66,6 +66,9 @@ def coche(d, x, z):
         if q in d["pintura"]:
             n.clear(); o_ = n.new("ShaderNodeOutputMaterial"); b = n.new("ShaderNodeBsdfPrincipled"); l.new(b.outputs[0], o_.inputs[0]); b.inputs["Base Color"].default_value = (*hexa(d["color"]), 1); b.inputs["Metallic"].default_value = d.get("metal", 0.0); b.inputs["Roughness"].default_value = 0.4; b.inputs["Coat Weight"].default_value = 0.35; b.inputs["Coat Roughness"].default_value = 0.16; b.inputs["Specular IOR Level"].default_value = 0.35
         elif q in d["vidrio"]: vidrio(m)
+        elif q in d.get("oscuro", []) and b:  # llantas o molduras que vienen grises
+            for x in list(b.inputs["Base Color"].links): l.remove(x)
+            b.inputs["Base Color"].default_value = (0.014, 0.014, 0.015, 1); b.inputs["Metallic"].default_value = 0
         elif b:
             if not b.inputs["Roughness"].is_linked: b.inputs["Roughness"].default_value = max(0.16, b.inputs["Roughness"].default_value)
             if not b.inputs["Metallic"].is_linked: 

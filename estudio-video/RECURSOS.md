@@ -118,3 +118,9 @@ Se dibuja con `cine/garaje.py` + `cine/garaje.json`; los .glb no se suben (Objav
 - "Nissan Skyline R34 GT-R" de Lexyc16 (CC Attribution), https://sketchfab.com/3d-models/ff8fb2251dfa4bb9979e7022c5a6666c
 
 Música: "En Croisière" de Juanitos (disco Exotica, CC BY 2.0), desde el segundo 4.
+
+## Garajes "exótico, finde y diario" (`cine/garaje-tres-autos.json`)
+
+Garajes 1 y 2: modelos .usdz de Sketchfab que pasó el dueño del proyecto (Aventador Roadster de vecarz, Lotus Elise, Audi RS3 2023, Ferrari 296 Speciale, Jaguar XKR-S 2009, Audi RS4 2008); no se suben, y falta anotar autor y licencia de cada uno. Se limpian con `modelos/usdz_a_glb.py`.
+
+Garaje 3 (Objaverse, CC Attribution): "Mclaren 720s" de AndrewDeltoro (ac20678eb5fc451a98de7ae6b42e66c7), "Porche 718 Cayman GT4 (Unrigged)" de TorresVisuals (7fed4bf5dedb4cc9bdef5f487a455abe) y "BMW M2" de manuelcontento (394feedd0a0742c595917c7b0f6edcad).

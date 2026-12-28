@@ -205,3 +205,7 @@ Tres cocheras de tres pisos; los coches, colores y muros están en `cine/garaje.
 4. `python3 cine/garaje_sonido.py CARPETA voz.wav cancion.mp3 SEGUNDO mezcla.wav` y `python cine/acabado.py CARPETA mezcla.wav SALIDA.mp4`
 
 Imágenes para carrusel: `python cine/garaje.py SALIDA --modelos DIR --solo 0 --foto torre0 --ancho 1080 --muestras 40`.
+
+### Garajes en caricatura (`cine/dibujo.py`)
+
+Los mismos garajes y el mismo camino, dibujados: `cine/garaje.py ... --ancho 1080 --caricatura` (con `--parte 0/3`, `1/3` y `2/3` corren tres procesos a la vez; unos 7 s por cuadro en total). El armado es `cine/acabado.py CARPETA AUDIO SALIDA --caricatura`: sin grano ni color de película, y los barridos se difuminan ahí. Voz, música y letreros no cambian.

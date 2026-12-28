@@ -3,14 +3,18 @@
 import cv2, numpy as np, json, os, sys, subprocess, argparse
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plan import plan
-A = argparse.ArgumentParser(); A.add_argument("carpeta"); A.add_argument("audio"); A.add_argument("salida"); A.add_argument("--desde", type=int, default=0); A.add_argument("--hasta", type=int, default=0); a = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument("carpeta"); A.add_argument("audio"); A.add_argument("salida"); A.add_argument("--desde", type=int, default=0); A.add_argument("--hasta", type=int, default=0); A.add_argument("--caricatura", action="store_true", help="sin grano, halo ni color de película; los barridos se difuminan aquí"); a = A.parse_args()
 if os.path.exists(f"{a.carpeta}/plan.json"): D = json.load(open(f"{a.carpeta}/plan.json")); tramos, N, fps = D["tramos"], D["N"], D["fps"]
 else: D = json.load(open(f"{a.carpeta}/poses.json")); _, tramos, N = plan(D); fps = D["fps"] // 2
 W, H = 1080, 1920; hasta = a.hasta or N; cv2.setNumThreads(1)
 de = {}
 for i0, i1, q in tramos:
     for i in range(i0, i1): de[i] = q
-leer = lambda i: cv2.imread(f"{a.carpeta}/cuadros/{i:05d}.png")
+leer = lambda i: cv2.imread(f"{a.carpeta}/cuadros/{i:05d}.{'jpg' if a.caricatura else 'png'}")
+CAM = json.load(open(f"{a.carpeta}/camino.json"))["cuadros"] if a.caricatura else []
+def barrido(i):  # cuánto se corre la imagen hacia el siguiente cuadro, en píxeles (medio obturador)
+    if i + 1 >= len(CAM) or CAM[i]["toma"] != CAM[i + 1]["toma"]: return 0
+    p, q = CAM[i], CAM[i + 1]; return int(abs(q["m"][0] - p["m"][0]) / (2 * abs(p["m"][1] - p["c"][1]) * np.tan(np.radians(p["fov"]) / 2)) * H * 0.5)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIN = (1 - 0.34 * np.clip((np.hypot((xx - W / 2) / W * 1.15, (yy - H * 0.45) / H * 1.25) - 0.32) / 0.6, 0, 1) ** 1.4)[..., None]
 r0 = np.random.default_rng(3); GR = []
 for k in range(9):
@@ -28,6 +32,9 @@ def curva(x): return x + 0.16 * (x - 0.42) * x * (1 - x) * 4 * 0.9
 def cuadro(i):
     im = intermedio(i, de.get(i, [])); capa = cv2.imread(f"{a.carpeta}/capas/{i:05d}.png", cv2.IMREAD_UNCHANGED)
     if im is None: x = np.zeros((H, W, 3), np.float32)
+    elif a.caricatura:
+        x = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; b = barrido(i)
+        if b > 14: x = cv2.blur(x, (b | 1, 1))
     else:
         x = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32) / 255; x = x + 0.45 * (x - cv2.GaussianBlur(x, (0, 0), 1.3))
         ch = cv2.resize(np.clip(x, 0, 1), (W // 4, H // 4), interpolation=cv2.INTER_AREA); l = np.clip((ch.max(-1, keepdims=True) - 0.72) / 0.28, 0, 1) * ch; h1, h2 = cv2.GaussianBlur(l, (0, 0), 5), cv2.GaussianBlur(l, (0, 0), 26); halo = cv2.resize(h1 * np.float32([0.03, 0.07, 0.2]) + h2 * np.float32([0.1, 0.1, 0.12]), (W, H)); x = 1 - (1 - np.clip(x, 0, 1)) * (1 - halo)

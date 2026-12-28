@@ -104,3 +104,17 @@ Coches que acompañan (de Sketchfab vía Objaverse, preparados con `modelos/ajus
 - `lamborghini-countach-lp400.glb`: "Lamborghini Countach LP400" de chrisaelus (CC BY 4.0, cef185a8cd654827b5831f8cbff04ae2).
 
 Música: "80s" de David Szesztay (disco Cinematic Indie, CC BY-NC 3.0: no permite uso comercial, http://freemusicarchive.org/music/David_Szesztay/Cinematic_Indie/), desde el segundo 30. Opción B: "Warmer" de Andy G. Cohen (disco MUL / DIV, CC BY 4.0, http://freemusicarchive.org/music/Andy_G_Cohen/MUL__DIV_1198/). Los mp3 no se suben.
+
+## Garajes (que-garaje)
+
+Se dibuja con `cine/garaje.py` + `cine/garaje.json`; los .glb no se suben (Objaverse, `allenai/objaverse` en Hugging Face, por identificador de Sketchfab). Giulia y Countach: ver arriba.
+
+- "FREE Lancia Delta HF Integrale evo 2" de begemot.988888 (CC Attribution), https://sketchfab.com/3d-models/85614131e0dc4613a948472aaa935fc7
+- "Mercedes-Benz 300 SL Gullwing" de Lexyc16 (CC Attribution), https://sketchfab.com/3d-models/505241c829c540a4921533000736904e
+- "FREE 1975 Porsche 911 (930) Turbo" de lionsharp (CC Attribution), https://sketchfab.com/3d-models/8568d9d14a994b9cae59499f0dbed21e
+- "BMW M3 Coupe (E30) 1986" de Lexyc16 (CC Attribution-NonCommercial), https://sketchfab.com/3d-models/8fa21fe97a6042a2a09e0b09fd546b91
+- "Nissan Fairlady Z S30(240Z) 1978" de Lexyc16 (CC Attribution-NonCommercial), https://sketchfab.com/3d-models/0d9286ebb8cc426e993e1d398b874a34
+- "Honda NSX 1990" de Lexyc16 (CC Attribution), https://sketchfab.com/3d-models/1cc15628a00a4739a6b6c01128927c8d
+- "Nissan Skyline R34 GT-R" de Lexyc16 (CC Attribution), https://sketchfab.com/3d-models/ff8fb2251dfa4bb9979e7022c5a6666c
+
+Música: "En Croisière" de Juanitos (disco Exotica, CC BY 2.0), desde el segundo 4.

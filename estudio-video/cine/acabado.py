@@ -4,7 +4,9 @@ import cv2, numpy as np, json, os, sys, subprocess, argparse
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plan import plan
 A = argparse.ArgumentParser(); A.add_argument("carpeta"); A.add_argument("audio"); A.add_argument("salida"); A.add_argument("--desde", type=int, default=0); A.add_argument("--hasta", type=int, default=0); a = A.parse_args()
-D = json.load(open(f"{a.carpeta}/poses.json")); _, tramos, N = plan(D); fps = D["fps"] // 2; W, H = 1080, 1920; hasta = a.hasta or N; cv2.setNumThreads(1)
+if os.path.exists(f"{a.carpeta}/plan.json"): D = json.load(open(f"{a.carpeta}/plan.json")); tramos, N, fps = D["tramos"], D["N"], D["fps"]
+else: D = json.load(open(f"{a.carpeta}/poses.json")); _, tramos, N = plan(D); fps = D["fps"] // 2
+W, H = 1080, 1920; hasta = a.hasta or N; cv2.setNumThreads(1)
 de = {}
 for i0, i1, q in tramos:
     for i in range(i0, i1): de[i] = q

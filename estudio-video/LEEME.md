@@ -194,3 +194,14 @@ Las mismas tomas del episodio, dibujadas con luz real. El episodio lleva `"cine"
 - `cine/plan.py` decide qué cuadros se renderizan: todos con velocidad, uno de cada dos en movimientos lentos.
 - `cine/lugares.json` sale de `motor/lugares.js`: `node cine/lugares.mjs > cine/lugares.json`.
 - No usar el prefiltro rápido del reductor de ruido: deja granitos en los cristales.
+
+## Garajes para votar (cine/garaje.py)
+
+Tres cocheras de tres pisos; los coches, colores y muros están en `cine/garaje.json` y el guion en `episodios/que-garaje.json`.
+
+1. `audio/narrador.py grabar` y `armar` (voz 1) → `voces/que-garaje.wav`
+2. `python3 cine/garaje_guion.py episodios/que-garaje.json voces/que-garaje.wav.tramos.json CARPETA` (cámara, luces y cortinas al ritmo de la voz)
+3. `python cine/garaje.py CARPETA/cuadros --modelos DIR --camino CARPETA/camino.json --ancho 640 --muestras 10` (reanudable) y `node cine/garaje_letras.mjs CARPETA`
+4. `python3 cine/garaje_sonido.py CARPETA voz.wav cancion.mp3 SEGUNDO mezcla.wav` y `python cine/acabado.py CARPETA mezcla.wav SALIDA.mp4`
+
+Imágenes para carrusel: `python cine/garaje.py SALIDA --modelos DIR --solo 0 --foto torre0 --ancho 1080 --muestras 40`.

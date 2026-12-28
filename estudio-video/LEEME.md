@@ -209,3 +209,11 @@ Imágenes para carrusel: `python cine/garaje.py SALIDA --modelos DIR --solo 0 --
 ### Garajes en caricatura (`cine/dibujo.py`)
 
 Los mismos garajes y el mismo camino, dibujados: `cine/garaje.py ... --ancho 1080 --caricatura` (con `--parte 0/3`, `1/3` y `2/3` corren tres procesos a la vez; unos 7 s por cuadro en total). El armado es `cine/acabado.py CARPETA AUDIO SALIDA --caricatura`: sin grano ni color de película, y los barridos se difuminan ahí. Voz, música y letreros no cambian.
+
+## Pendiente: del 3D a la foto real (videos de historia)
+
+Idea del dueño del canal para el Giulia, después de los garajes: la toma 3D termina en un cuadro idéntico a una foto (o video) de época y se funde con ella.
+
+- Candidatas: la presentación en Arese (9 de septiembre de 1963) y el Salón de Fráncfort de ese mes (ahí debutó, no en Ginebra); un Giulia GTA en curva con la rueda de adentro en el aire; video de carreras de los sesenta.
+- Cámara: marcar de 8 a 12 puntos del coche en la foto (centros de rueda, faros, esquinas de cristales), sacar la cámara con `cv2.solvePnP` sobre los mismos puntos del modelo y recrear alrededor el piso, el fondo y la luz.
+- Fundido: llegar a ese cuadro ya con el blanco y negro, el grano y el contraste de la foto; corregir lo que no case con flujo óptico y fundir en 6 a 10 cuadros.

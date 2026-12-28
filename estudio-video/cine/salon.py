@@ -2,7 +2,7 @@
    python cine/salon.py GUION.json SALIDA MODELOS --tomas a,b --cuadros 0,40 [--muestras 64] [--esc 1] [--gpu]"""
 import bpy, sys, json, math, os, argparse, random
 from mathutils import Vector, Matrix
-ap = argparse.ArgumentParser(); [ap.add_argument(x) for x in ("guion", "salida", "modelos")]; ap.add_argument("--tomas", default=""); ap.add_argument("--cuadros", default=""); ap.add_argument("--muestras", type=int, default=64); ap.add_argument("--esc", type=float, default=1); ap.add_argument("--gpu", action="store_true"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); [ap.add_argument(x) for x in ("guion", "salida", "modelos")]; ap.add_argument("--tomas", default=""); ap.add_argument("--cuadros", default=""); ap.add_argument("--paso", type=int, default=1); ap.add_argument("--muestras", type=int, default=64); ap.add_argument("--esc", type=float, default=1); ap.add_argument("--gpu", action="store_true"); a = ap.parse_args()
 G = json.load(open(a.guion)); bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles; random.seed(3)
 def mat(n, col, met=0., rug=.5, emite=0., **k):
     m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Metallic"].default_value = met; b.inputs["Roughness"].default_value = rug
@@ -57,7 +57,7 @@ def luz(p, mira, w, col, tam, tipo="AREA", cono=40):
     o = bpy.data.objects.new("l", l); esc.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(mira) - Vector(p)).to_track_quat("-Z", "Y").to_euler(); LU.append((l, w)); return o
 CA = (1, .86, .68); luz((0, -1.2, 5.6), (0, 0, .6), 330, (1, .93, .84), (5.0, 1.5)); luz((-4.8, -4.6, 4.2), (0, -.4, .7), 520, CA, (.25,), "SPOT", 46); luz((4.8, -3.6, 4.2), (0, 0, .7), 420, CA, (.25,), "SPOT", 46); luz((0, 3.6, 5.2), (0, .4, 1), 240, (.85, .92, 1), (4.5, .5)); luz((0, 2.5, 6), (0, 5.2, 3), 160, CA, (7, .4)); luz((-9, 2, 5), (-7.5, 1.5, 0), 130, CA, (1.5, 1.5)); luz((9, 2, 5), (7.5, 1.5, 0), 130, CA, (1.5, 1.5))
 w = bpy.data.worlds.new("w"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.5, .42, .36, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .05; esc.world = w
-R.engine = "CYCLES"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .012; cy.use_denoising = True; cy.max_bounces = 12; cy.transparent_max_bounces = 24; cy.sample_clamp_indirect = 4; cy.caustics_reflective = False; cy.caustics_refractive = False; esc.view_settings.view_transform = "AgX"; esc.view_settings.look = "AgX - High Contrast"; R.fps = 30; R.use_motion_blur = True; R.motion_blur_shutter = .5; R.resolution_x = round(1080 * a.esc); R.resolution_y = round(1920 * a.esc); R.image_settings.file_format = "PNG"; R.image_settings.color_mode = "RGB"
+R.use_persistent_data = True; R.engine = "CYCLES"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .012; cy.use_denoising = True; cy.max_bounces = 12; cy.transparent_max_bounces = 24; cy.sample_clamp_indirect = 4; cy.caustics_reflective = False; cy.caustics_refractive = False; esc.view_settings.view_transform = "AgX"; esc.view_settings.look = "AgX - High Contrast"; R.fps = 30; R.use_motion_blur = True; R.motion_blur_shutter = .5; R.resolution_x = round(1080 * a.esc); R.resolution_y = round(1920 * a.esc); R.image_settings.file_format = "PNG"; R.image_settings.color_mode = "RGB"
 if a.gpu:
     pr = bpy.context.preferences.addons["cycles"].preferences
     for tp in ("OPTIX", "CUDA", "HIP", "METAL"):
@@ -75,7 +75,7 @@ for t in G["tomas"]:
             for k, (l, w_) in enumerate(LU): e = min(max((i - 6 - [16, 0, 9, 22, 28, 34, 34][k]) / 10, 0), 1); l.energy = w_ * e * e * (3 - 2 * e); l.keyframe_insert("energy", frame=i)
         else:
             for l, w_ in LU: l.energy = w_
-    for i in ([int(x) for x in a.cuadros.split(",")] if a.cuadros else range(n)):
+    for i in ([int(x) for x in a.cuadros.split(",")] if a.cuadros else sorted(set(range(0, n, a.paso)) | {n - 1})):
         r = f"{os.path.abspath(a.salida)}/{t['id']}-{i:04d}.png"
         if not a.cuadros and os.path.exists(r): continue
         esc.frame_set(i); R.filepath = r; bpy.ops.render.render(write_still=True); print("cuadro", t["id"], i, flush=True)

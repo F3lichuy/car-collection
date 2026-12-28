@@ -115,7 +115,7 @@ if a.gpu:
     for tp in ("OPTIX", "CUDA", "HIP", "METAL"):
         try: pr.compute_device_type = tp; pr.get_devices(); [setattr(d, "use", d.type != "CPU") for d in pr.devices]; cy.device = "GPU"; break
         except TypeError: pass
-R.use_motion_blur = True; R.motion_blur_shutter = .5; R.fps = 30; R.resolution_x = round(1080 * a.esc); R.resolution_y = round(1920 * a.esc)
+R.use_persistent_data = True; R.use_motion_blur = True; R.motion_blur_shutter = .5; R.fps = 30; R.resolution_x = round(1080 * a.esc); R.resolution_y = round(1920 * a.esc)
 c = bpy.data.objects.new("c", bpy.data.cameras.new("c")); esc.collection.objects.link(c); esc.camera = c; c.data.sensor_fit = "HORIZONTAL"; c.data.clip_start = .05
 giro = [o for o in autos if o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith("tire")]; base = {o.name: o.matrix_world.copy() for o in autos}; cen = {o.name: sum((o.matrix_world @ Vector(k) for k in o.bound_box), Vector()) / 8 for o in giro}; ES = Matrix.Diagonal((*V.get("esc", [1, 1, 1]), 1)); esc.frame_start = 0; esc.frame_end = T["cuadros"]
 QA = {}

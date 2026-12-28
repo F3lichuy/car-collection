@@ -127,8 +127,9 @@ Garaje 3 (Objaverse, CC Attribution): "Mclaren 720s" de AndrewDeltoro (ac20678eb
 
 ## Giulia, versión historia (salón de 1963 y transiciones a foto real)
 Modelos (Sketchfab vía Objaverse, CC BY 4.0; los .glb no se suben):
-- "Alfa Romeo Giulia - 1965" de Márcio Meireles, https://sketchfab.com/3d-models/alfa-romeo-giulia-1965-ee5f8e442fc443b284d35c917671d144
+- (Ya no se usa: trompa, faros y escudo desproporcionados frente a las fotos) "Alfa Romeo Giulia - 1965" de Márcio Meireles, https://sketchfab.com/3d-models/alfa-romeo-giulia-1965-ee5f8e442fc443b284d35c917671d144
 - "Mini Cooper S" de kowalski_30, https://sketchfab.com/3d-models/mini-cooper-s-f4eaecb588254bfabf295fedfdf01775
 - "Fiat 500" de Francesco Coldesina (topfrank2013), https://sketchfab.com/3d-models/fiat-500-4606659ff31142e3b8080f995514452f
 Fotos y video reales (derechos de sus dueños): GTA frente a Autodelta c. 1967 y GTA n.º 26 de John French en Lakeside, 18 abr 1971 (ambas publicadas en primotipo.com); video "Mini Vs. Alfa GTA Track Battle At Goodwood" (archive.org).
 Relleno de fondos: LaMa (Carve/LaMa-ONNX, Apache 2.0). Letrero: Josefin Sans (OFL).
+El Giulia de todas las tomas es el GTA de siempre corregido con cine/proporcion.py: venía 4.7 % largo (2.46 m entre ejes; el real mide 2.35).

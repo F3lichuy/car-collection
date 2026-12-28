@@ -24,6 +24,9 @@ if E.get("rin"):  # el rin toma color; la llanta sigue negra
             n = m.node_tree.nodes; b_ = next(q for q in n if q.type == "BSDF_PRINCIPLED"); e_ = b_.inputs["Base Color"].links[0].from_socket if b_.inputs["Base Color"].links else None; print("rin", e_)
             if e_: r_ = n.new("ShaderNodeValToRGB"); r_.color_ramp.elements[0].position = .06; r_.color_ramp.elements[0].color = (.012, .012, .012, 1); r_.color_ramp.elements[1].position = .3; r_.color_ramp.elements[1].color = (*E["rin"], 1); m.node_tree.links.new(e_, r_.inputs[0]); m.node_tree.links.new(r_.outputs[0], b_.inputs["Base Color"])
 autos = [o for o in bpy.data.objects if o.type == "MESH"]
+for o in autos:  # cada rueda gira sobre su propio centro (si no, el desenfoque de movimiento la vuelve fantasma)
+    if o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith("tire"): z_ = sum((Vector(q) for q in o.bound_box), Vector()) / 8; o.data = o.data.copy(); o.data.transform(Matrix.Translation(-z_)); o.matrix_world = o.matrix_world @ Matrix.Translation(z_)
+bpy.context.view_layer.update()
 POS = E.get('postura')  # {giro: inclinación de la cámara, ruedas: {nombre: [dx,dy,dz,volante]}}
 for o in autos:
     o.parent = None
@@ -45,20 +48,8 @@ for o in autos:
             if (E['sin_espejos'] != 'izq' or c[0][0] > 0) and min(abs(c[0][0]), abs(c[0][1])) > .58 and c[1][0] > -.95 and c[1][1] < 0 and c[1][1] - c[1][0] < .3 and c[2][0] > .72 and c[2][1] < 1.16: fuera += isla
         if fuera: print("espejo fuera", o.name[:16], len(fuera)); bmesh.ops.delete(bm, geom=fuera, context="VERTS"); bm.transform(o.matrix_world.inverted()); bm.to_mesh(o.data)
         bm.free()
-def defensa(puntos, z, alto, sal):  # hoja cromada que envuelve la punta del coche
-    from mathutils.geometry import interpolate_bezier
-    P = [Vector((*p, z)) for p in puntos]; P = P + [Vector((-p.x, p.y, p.z)) for p in reversed(P[:-1])]; fin = []
-    for i in range(len(P) - 1):
-        p0, p1, p2, p3 = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
-        fin += [0.5 * ((2 * p1) + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3) for t in np.linspace(0, 1, 9)[:-1]]
-    fin.append(P[-1]); perfil = [(0, .5), (.55, .42), (.9, .2), (1, 0), (.9, -.2), (.55, -.42), (0, -.5), (-.1, 0)]; vs, fs = [], []
-    for i, p in enumerate(fin):
-        d = (fin[min(i + 1, len(fin) - 1)] - fin[max(i - 1, 0)]).normalized(); nn = Vector((d.y, -d.x, 0)); nn = nn if nn.y * math.copysign(1, p.y) > 0 or abs(nn.y) < .02 and nn.x * p.x > 0 else -nn; k = min(1, .55 + .45 * min(i, len(fin) - 1 - i) / 4); vs += [p + nn * u * sal + Vector((0, 0, w * alto * k)) for u, w in perfil]
-    m = len(perfil)
-    for i in range(len(fin) - 1): fs += [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for j in range(m)]
-    fs += [tuple(range(m)), tuple(range((len(fin) - 1) * m, len(fin) * m))]; me = bpy.data.meshes.new("defensa"); me.from_pydata(vs, [], fs); me.update(); [setattr(q, "use_smooth", True) for q in me.polygons]; o = bpy.data.objects.new("defensa", me); o.data.materials.append(cromo); esc.collection.objects.link(o)
-    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); autos.append(o)
-for d in E.get("defensas", []): defensa(*d)
+from piezas import defensa
+for d in E.get("defensas", []): autos.append(defensa(*d, cromo))
 if E.get("sombra_interior", 1): pass
 # --- la calle de la foto, invisible para la cámara, para que se refleje en la pintura
 W, H = V["tam"]; f = V["f"]; RT = Matrix(V["RT"]); C = RT.translation; ar, ab, iz, de = E["lienzo"]; img = bpy.data.images.load(os.path.abspath(a.carpeta + "/fondo.png")); LW, LH = W + iz + de, H + ar + ab; inv = RT.inverted()
@@ -93,9 +84,12 @@ if E.get("parches"):
     for j, pa in enumerate(E["parches"]):
         q4 = np.float32(pa["cuad"]); aw, ah = pa.get("tex", [256, 256]); T_ = cv2.getPerspectiveTransform(q4, np.float32([[0, 0], [aw, 0], [aw, ah], [0, ah]])); pt = cv2.warpPerspective(FO, T_, (aw, ah), flags=cv2.INTER_CUBIC); l_ = pt.astype(np.float32).mean(-1); u0, u1 = pa.get("umbral", [140, 190]); al = np.clip((l_ - u0) / (u1 - u0), 0, 1) if "umbral" in pa else np.ones_like(l_)
         if pa.get("clave") == "amarillo": hs = cv2.cvtColor(pt, cv2.COLOR_BGR2HSV); al = ((hs[..., 0] > 13) & (hs[..., 0] < 34) & (hs[..., 1] > 120) & (hs[..., 2] > 60)).astype(np.float32); al = cv2.morphologyEx(cv2.morphologyEx(al, cv2.MORPH_CLOSE, cv2.getStructuringElement(2, (27, 27))), cv2.MORPH_OPEN, cv2.getStructuringElement(2, (17, 17))); nc, lb, st, _ = cv2.connectedComponentsWithStats((al > .5).astype(np.uint8)); al = cv2.GaussianBlur(np.isin(lb, [z_ for z_ in range(1, nc) if st[z_, 4] > 2500]).astype(np.float32), (0, 0), 1.2)
+        if "polis" in pa:  # contornos limpios dibujados sobre la foto
+            al = np.zeros((ah * 2, aw * 2), np.float32); D2 = np.diag([2, 2, 1.]) @ T_; pin_ = lambda po, v_: cv2.fillPoly(al, [np.int32(cv2.perspectiveTransform(np.float32([po]), D2)[0])], v_)
+            [pin_(po, 1) for po in pa["polis"]]; [pin_(po, 0) for po in pa.get("huecos", [])]; al = cv2.resize(cv2.GaussianBlur(al, (0, 0), 1.5), (aw, ah), interpolation=cv2.INTER_AREA)
         for cx_, cy_, r_ in pa.get("tapa", []): z_ = cv2.perspectiveTransform(np.float32([[[cx_ + r_ * math.cos(t), cy_ + r_ * math.sin(t)] for t in np.linspace(0, 6.28, 24)]]), T_)[0]; cv2.fillPoly(al, [np.int32(z_)], 0)
         rgba = np.dstack([np.full((ah, aw, 3), np.array(pa["color"][::-1]) * 255) if "color" in pa else pt.astype(np.float32), al * 255]).astype(np.uint8); rgba[[0, -1]] = rgba[[0, -1]] * [1, 1, 1, 0]; rgba[:, [0, -1]] = rgba[:, [0, -1]] * [1, 1, 1, 0]; ruta = os.path.abspath(f"{a.carpeta}/parche{j}.png"); cv2.imwrite(ruta, rgba)
-        nu = pa.get("malla", 24); Ti = np.linalg.inv(T_); g_ = np.array([[aw * i / nu, ah * k / nu, 1] for k in range(nu + 1) for i in range(nu + 1)]) @ Ti.T; g_ = g_[:, :2] / g_[:, 2:]; g_ = g_ + rb(g_); vs = [pega(*q, .004) for q in g_]; iv = ((Matrix(V["Q"]) if "Q" in V else Matrix()) @ ES).inverted()
+        nu = pa.get("malla", 24); Ti = np.linalg.inv(T_); g_ = np.array([[aw * i / nu, ah * k / nu, 1] for k in range(nu + 1) for i in range(nu + 1)]) @ Ti.T; g_ = g_[:, :2] / g_[:, 2:]; g_ = g_ + rb(g_); vs = [pega(*q, .004 + j * .0012) for q in g_]; iv = ((Matrix(V["Q"]) if "Q" in V else Matrix()) @ ES).inverted()
         id0 = [q is not None for q in vs]; vs = [iv @ q if q is not None else Vector() for q in vs]; fs = [(k * (nu + 1) + i, k * (nu + 1) + i + 1, (k + 1) * (nu + 1) + i + 1, (k + 1) * (nu + 1) + i) for k in range(nu) for i in range(nu)]; fs = [q for q in fs if all(id0[z] for z in q) and max((vs[q[z]] - vs[q[z - 1]]).length for z in range(4)) < pa.get("salto", .12)]
         me = bpy.data.meshes.new("parche"); me.from_pydata(vs, [], fs); ul = me.uv_layers.new(); [setattr(ul.data[l.index], "uv", ((l.vertex_index % (nu + 1)) / nu, 1 - (l.vertex_index // (nu + 1)) / nu)) for l in me.loops]
         m = mat("parche", (1, 1, 1), 0, .5); n_ = m.node_tree.nodes; t_ = n_.new("ShaderNodeTexImage"); t_.image = bpy.data.images.load(ruta); m.node_tree.links.new(t_.outputs[0], n_["Principled BSDF"].inputs["Base Color"]); m.node_tree.links.new(t_.outputs[1], n_["Principled BSDF"].inputs["Alpha"]); me.materials.append(m); o = bpy.data.objects.new("parche", me); esc.collection.objects.link(o); autos.append(o); print("parche", j, len(fs))
@@ -124,6 +118,7 @@ if a.gpu:
 R.use_motion_blur = True; R.motion_blur_shutter = .5; R.fps = 30; R.resolution_x = round(1080 * a.esc); R.resolution_y = round(1920 * a.esc)
 c = bpy.data.objects.new("c", bpy.data.cameras.new("c")); esc.collection.objects.link(c); esc.camera = c; c.data.sensor_fit = "HORIZONTAL"; c.data.clip_start = .05
 giro = [o for o in autos if o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith("tire")]; base = {o.name: o.matrix_world.copy() for o in autos}; cen = {o.name: sum((o.matrix_world @ Vector(k) for k in o.bound_box), Vector()) / 8 for o in giro}; ES = Matrix.Diagonal((*V.get("esc", [1, 1, 1]), 1)); esc.frame_start = 0; esc.frame_end = T["cuadros"]
+QA = {}
 for i in range(-1, T["cuadros"] + 2):
     p = camino(E, V, i); c.matrix_world = Matrix(p["RT"]); w0 = p["ancho"]; c.data.angle_x = 2 * math.atan(w0 / 2 / f); c.data.shift_x = (p["cx"] - W / 2) / w0; c.data.shift_y = -(p["cy"] - H / 2) / w0
     c.keyframe_insert("location", frame=i); c.rotation_mode = "QUATERNION"; c.keyframe_insert("rotation_quaternion", frame=i); [c.data.keyframe_insert(k, frame=i) for k in ("lens", "shift_x", "shift_y")]
@@ -132,7 +127,7 @@ for i in range(-1, T["cuadros"] + 2):
     h = h; des = Matrix.Translation(h * T.get("avance", 0) * p["r"]); g = min(max(i / T.get("postura_llega", T["llega"]), 0), 1); g = g * g * (3 - 2 * g)
     for o in autos:
         b = base[o.name]; ru = o in giro; QF = Matrix(V["Q"]) if "Q" in V else Matrix(); QL = QN if "Q" in V else Matrix()
-        if ru: z = cen[o.name]; b = Matrix.Translation(z) @ Matrix.Rotation(p["avance"] / .33, 4, "X") @ Matrix.Translation(-z) @ b
+        if ru: z = cen[o.name]; b = Matrix.Translation(z) @ Matrix.Rotation(p["avance"] / .316, 4, "X") @ Matrix.Translation(-z) @ b
         if ru and POS and POS.get("ancho_llanta"): z = cen[o.name]; b = Matrix.Translation(z) @ Matrix.Scale(POS["ancho_llanta"], 4, (1, 0, 0)) @ Matrix.Translation(-z) @ b
         if ru and POS:
             k_ = ("D" if z.y < 0 else "T") + ("I" if z.x > 0 else "D"); dx, dy, dz, vo, ca = POS["ruedas"][k_]; zz = ES @ z; vo0 = POS.get("volante0", 0) if z.y < 0 else 0
@@ -140,7 +135,7 @@ for i in range(-1, T["cuadros"] + 2):
             A_ = QL @ giro_(vo0, 0); B_ = Matrix.Translation(Vector((dx, dy, dz))) @ QF @ giro_(vo, ca); 
         else: A_, B_ = QL, QF @ Matrix.Rotation(p["cabeceo"], 4, "X") if not ru else QF
         qa, qb = A_.to_quaternion(), B_.to_quaternion(); ce = ES @ (cen[o.name] if ru else Vector((0, 0, .5))); mz = Matrix.Translation((A_ @ ce).lerp(B_ @ ce, g)) @ qa.slerp(qb, g).to_matrix().to_4x4() @ Matrix.Translation(-ce)
-        o.rotation_mode = "QUATERNION"; o.matrix_world = des @ mz @ ES @ b; [o.keyframe_insert(k, frame=i) for k in ("location", "rotation_quaternion", "scale")]
+        o.rotation_mode = "QUATERNION"; o.matrix_world = des @ mz @ ES @ b; q_ = o.rotation_quaternion.copy(); q_ = -q_ if o.name in QA and q_.dot(QA[o.name]) < 0 else q_; o.rotation_quaternion = q_; QA[o.name] = q_; [o.keyframe_insert(k, frame=i) for k in ("location", "rotation_quaternion", "scale")]
 os.makedirs(a.carpeta + "/coche", exist_ok=True); L = range(T["cuadros"]) if a.cuadros == "todos" else [int(x) for x in a.cuadros.split(",")]
 for i in L:
     sal = f"{os.path.abspath(a.carpeta)}/coche/{i:04d}.png"

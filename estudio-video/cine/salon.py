@@ -28,29 +28,24 @@ for i in range(NX + 1): x = -16 + 32 * i / NX; y = 5.4 + .16 * math.sin(x * 9.5)
 fs = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(NX)]; malla("cortina", vs, fs, rojo, True)
 def letra(txt, p, alto, m, fuente, prof=.05, giro=0):
     c = bpy.data.curves.new("t", "FONT"); c.body = txt; c.align_x = "CENTER"; c.extrude = prof / 2; c.bevel_depth = .004; c.size = alto; c.font = bpy.data.fonts.load(os.path.abspath(fuente)); c.space_character = 1.06; o = bpy.data.objects.new("t", c); esc.collection.objects.link(o); o.location = p; o.rotation_euler = (math.radians(90), 0, math.radians(giro)); c.materials.append(m); return o
-F = G["fuente"]; letra(G["letrero"][0], (0, 5.0, 3.25), .62, mat("letra", (.95, .88, .72), 0, .4, 1.6), F); letra(G["letrero"][1], (0, 5.0, 2.72), .3, mat("letra2", (.85, .72, .45), .9, .3, .25), F)
-base, ms = coche(a.modelos + "/giulia65.glb", 4.08, (0, 0, H), G.get("giro", 0))
-def cam_mat(o, nombre, **k):
-    for m in o.data.materials:
-        if m and m.name.startswith(nombre):
-            b = next((q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED"), None)
-            for q, v in k.items():
-                s = b.inputs[q.replace("_", " ")]; [m.node_tree.links.remove(l) for l in list(s.links)]; s.default_value = v
-for o in ms:
-    cam_mat(o, "Car_Paint", Base_Color=(*G["color"], 1), Metallic=0., Roughness=.36, Coat_Weight=.7, Coat_Roughness=.05); cam_mat(o, "Glass_ext", Base_Color=(.75, .8, .8, 1), Transmission_Weight=1., Roughness=.0, Alpha=1., IOR=1.05); cam_mat(o, "Metal_-_Chrome", Roughness=.09); cam_mat(o, "tire", Roughness=.75, Base_Color=(.012, .012, .012, 1))
-AJ = coche.aj; pega = lambda o: (setattr(o, 'parent', base), setattr(o, 'matrix_basis', AJ))  # piezas en las medidas del modelo original
-for o in ms:
-    if o.name.split('.')[0] in ('Object_51', 'Object_52', 'Object_53', 'Object_54'): o.hide_render = True  # malla del GTA: el de 1963 llevaba barras cromadas
-barra = mat('barra', (.8, .8, .82), 1, .16); fy = lambda x: -2.352 + .035 * (x / .48) ** 2
-def tubo(pts, r):
-    vs, fs = [], []
-    for q in pts: vs += [(q[0] + (0 if abs(pts[0][2] - pts[-1][2]) < .01 else dx), q[1] + dy, q[2] + (dz if abs(pts[0][2] - pts[-1][2]) < .01 else 0)) for dy, dz, dx in ((-r, -r * .6, -r * .5), (-r, r * .6, r * .5), (r, r * .6, r * .5), (r, -r * .6, -r * .5))]
-    for i in range(len(pts) - 1): fs += [(i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j) for j in range(4)]
-    pega(malla('barra', vs, fs, barra))
-for j in range(9): z = -.182 + j * .0235; X = .43 if z < -.02 else .47; tubo([(x_ * X / 12, fy(x_ * X / 12), z) for x_ in range(-12, 13)], .0038)
-for x_ in (-.37, -.27, -.17, .17, .27, .37): tubo([(x_, fy(x_) + .006, -.188), (x_, fy(x_) + .006, .012)], .003)
-vs = [(0, 0, 0)] + [(.0285 * math.cos(t * math.pi / 32), 0, .0285 * math.sin(t * math.pi / 32)) for t in range(64)]; me = malla('emblema', [(x_, -2.4125, z_ - .0155) for x_, _, z_ in vs], [(0, 1 + (t + 1) % 64, 1 + t) for t in range(64)], mat('emblema', (1, 1, 1), 0, .3, Coat_Weight=1.)); pega(me)
-ul = me.data.uv_layers.new(); [setattr(ul.data[l.index], 'uv', (.5 + vs[l.vertex_index][0] / .0285 * .485, .5 + vs[l.vertex_index][2] / .0285 * .485)) for l in me.data.loops]; nt = me.data.materials[0].node_tree; ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(a.modelos + '/emblema-r.png'); nt.links.new(ti.outputs[0], nt.nodes['Principled BSDF'].inputs['Base Color'])
+F = G["fuente"]; letra(G["letrero"][0], (-1.0, 5.0, 3.25), .62, mat("letra", (.95, .88, .72), 0, .4, 1.6), F); letra(G["letrero"][1], (-1.0, 5.0, 2.72), .3, mat("letra2", (.85, .72, .45), .9, .3, .25), F)
+# el Giulia: mismo coche corregido a medidas de fábrica (cine/proporcion.py) que llega a las fotos
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from piezas import defensa
+with bpy.data.libraries.load(os.path.abspath(a.modelos + "/" + G["coche"])) as (de, al): al.objects = list(de.objects)
+base = bpy.data.objects.new("base", None); esc.collection.objects.link(base); base.location = (0, 0, H); base.rotation_euler = (0, 0, math.radians(G.get("giro", 0))); ms = [o for o in al.objects if o and o.type == "MESH"]; [esc.collection.objects.link(o) for o in ms]
+cromo = mat("cromo_c", (.8, .8, .82), 1, .1); vid = bpy.data.materials.new("vidrio"); vid.use_nodes = True; n = vid.node_tree.nodes; n.clear(); L = vid.node_tree.links; s_ = n.new("ShaderNodeOutputMaterial"); t_ = n.new("ShaderNodeBsdfTransparent"); t_.inputs[0].default_value = (.8, .85, .84, 1); g_ = n.new("ShaderNodeBsdfGlossy"); g_.inputs["Roughness"].default_value = .02; x_ = n.new("ShaderNodeMixShader"); f_ = n.new("ShaderNodeLayerWeight"); f_.inputs[0].default_value = .5; p_ = n.new("ShaderNodeMath"); p_.operation = "POWER"; p_.inputs[1].default_value = 3; q_ = n.new("ShaderNodeMapRange"); q_.inputs["To Min"].default_value = .06; q_.inputs["To Max"].default_value = .7; L.new(f_.outputs["Facing"], p_.inputs[0]); L.new(p_.outputs[0], q_.inputs["Value"]); L.new(q_.outputs[0], x_.inputs[0]); L.new(t_.outputs[0], x_.inputs[1]); L.new(g_.outputs[0], x_.inputs[2]); L.new(x_.outputs[0], s_.inputs[0])
+faro = mat("faro", (.9, .9, .88), .35, .22, .12, Coat_Weight=1., Coat_Roughness=.02); fn, fl = faro.node_tree.nodes, faro.node_tree.links; oc = fn.new("ShaderNodeTexCoord"); wa = fn.new("ShaderNodeTexWave"); wa.bands_direction = "X"; wa.inputs["Scale"].default_value = 38; bu = fn.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = .35; bu.inputs["Distance"].default_value = .004; fl.new(oc.outputs["Object"], wa.inputs[0]); fl.new(wa.outputs[0], bu.inputs["Height"]); fl.new(bu.outputs[0], fn["Principled BSDF"].inputs["Normal"])
+M = {"body": mat("pintura", G["color"], 0, .38, Coat_Weight=.6, Coat_Roughness=.06), "chrome": cromo, "glass": vid, "luz_faro": faro}
+for o in ms + [defensa(*d, cromo) for d in G.get("defensas", [])]:
+    o.parent = base; o.matrix_parent_inverse = Matrix()
+    for i, m in enumerate(o.data.materials):
+        if m and M.get(m.name.split(".")[0]): o.data.materials[i] = M[m.name.split(".")[0]]
+if G.get("barras"):  # parrilla de barras cromadas del coche de calle
+    x0, z0, z1, nb, yb = G["barras"]
+    for j in range(nb):
+        z = z0 + (z1 - z0) * j / (nb - 1); vs = []; r = .0032
+        for k_ in range(25): x = -x0 + 2 * x0 * k_ / 24; vs += [(x, yb + .16 * x * x + dy, z + dz) for dy, dz in ((-r, -r * .6), (-r, r * .6), (r, r * .6), (r, -r * .6))]
+        o = malla("barra", vs, [(i * 4 + q, i * 4 + (q + 1) % 4, i * 4 + 4 + (q + 1) % 4, i * 4 + 4 + q) for i in range(24) for q in range(4)], cromo); o.parent = base; o.matrix_parent_inverse = Matrix()
 for ru, la, p, g in G.get("fondo", []): coche(a.modelos + "/" + ru, la, p, g)
 for x in (-3.4, 3.4): # postes con cordón
     y = -3.9 if abs(x) < 2 else -3.1; lat = mat("laton", (.8, .62, .3), 1, .2); cilindro((x, y, 0), .13, .025, lat, 32); cilindro((x, y, 0), .022, .92, lat, 20)

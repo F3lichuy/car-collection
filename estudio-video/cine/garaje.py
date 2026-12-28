@@ -3,10 +3,19 @@
    camino.json: lista de cuadros [{"i":0,"c":[x,y,z],"m":[x,y,z],"fov":30,"luz":[[1,1,1],[1,1,1],[1,1,1]]}]"""
 import bpy, sys, os, json, math, argparse, time, random
 from mathutils import Matrix, Vector
-A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--garajes", default="garaje.json"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); A.add_argument("--jpg", action="store_true", help="cuadros en JPG 97: caben en resolución completa"); a = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument("salida"); A.add_argument("--modelos", required=True); A.add_argument("--solo", default="0,1,2"); A.add_argument("--foto"); A.add_argument("--garajes", default="garaje.json"); A.add_argument("--camino"); A.add_argument("--ancho", type=int, default=540); A.add_argument("--alto", type=int, default=0); A.add_argument("--muestras", type=int, default=16); A.add_argument("--caricatura", action="store_true"); A.add_argument("--parte", default="0/1"); A.add_argument("--gpu", action="store_true", help="usa la tarjeta gráfica si hay una compatible"); A.add_argument("--jpg", action="store_true", help="cuadros en JPG 97: caben en resolución completa"); a = A.parse_args()
 G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), a.garajes))); PI, AN, FO, SEP = G["piso"], G["ancho"], G["fondo"], G["separacion"]; SOLO = [int(x) for x in a.solo.split(",")]; os.makedirs(a.salida, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles
 R.engine = "CYCLES"; cy.device = "CPU"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"; cy.denoising_prefilter = "ACCURATE"; cy.denoising_quality = "BALANCED"
+if a.gpu:
+    pr = bpy.context.preferences.addons["cycles"].preferences
+    for t in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
+        try: ds = [x for x in pr.get_devices_for_type(t) if x.type == t]; pr.compute_device_type = t
+        except Exception: continue
+        if ds:
+            for x in pr.devices: x.use = x.type == t
+            cy.device = "GPU"; cy.denoising_use_gpu = True; print("tarjeta:", t, [x.name for x in ds], flush=True); break
+    else: print("tarjeta: ninguna compatible, sigue con el procesador", flush=True)
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.transparent_max_bounces = 8; cy.blur_glossy = 1.0; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.sample_clamp_direct = 12
 R.resolution_x = a.ancho; R.resolution_y = a.alto or a.ancho * 16 // 9; R.use_persistent_data = True; R.image_settings.file_format = "PNG"; R.image_settings.compression = 15
 if a.jpg: R.image_settings.file_format = "JPEG"; R.image_settings.quality = 97
@@ -110,7 +119,7 @@ def torre(g, X):
     if d["muro"] == "madera":
         for q in range(53): x = X - h + 0.08 + q * (AN - 0.16) / 52; caja(x - 0.026, x + 0.026, FO / 2 - 0.11, FO / 2 - 0.05, 0, 3 * PI, mu)
     caja(X - h, X + h, -FO / 2 - 0.02, -FO / 2 + 0.08, 3 * PI + az, 3 * PI + 0.75, negro)
-    f = bpy.data.curves.new("t", "FONT"); f.body = d["titulo"]; f.font = bpy.data.fonts.load("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", check_existing=True); f.size = 0.5; f.align_x = "CENTER"; f.align_y = "CENTER"; f.extrude = 0.02; f.materials.append(nuevo("letra", (1, 0.96, 0.9), 0.5, 0, 5)); o = bpy.data.objects.new("t", f); o.location = (X, -FO / 2 - 0.06, 3 * PI + 0.44); o.rotation_euler = (math.pi / 2, 0, 0); esc.collection.objects.link(o)
+    f = bpy.data.curves.new("t", "FONT"); f.body = d["titulo"]; f.font = bpy.data.fonts.load(os.environ.get("LETRA_GARAJE", "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"), check_existing=True); f.size = 0.5; f.align_x = "CENTER"; f.align_y = "CENTER"; f.extrude = 0.02; f.materials.append(nuevo("letra", (1, 0.96, 0.9), 0.5, 0, 5)); o = bpy.data.objects.new("t", f); o.location = (X, -FO / 2 - 0.06, 3 * PI + 0.44); o.rotation_euler = (math.pi / 2, 0, 0); esc.collection.objects.link(o)
     r = random.Random(g + 4); LUCES[g] = []; CORTINAS[g] = []; TUBOS[g] = []; lam = nuevo("lamina", [(0.3, 0.06, 0.045), (0.32, 0.34, 0.36), (0.13, 0.085, 0.055)][g], 0.42, 0.45)
     for k in range(3):  # k = 0 abajo; el primero de la lista va hasta arriba
         z = k * PI + az; zt = (k + 1) * PI; Lk = []; tubo = nuevo("tubo", (1, 0.97, 0.92), 0.5, 0, 14); TUBOS[g].append(tubo)

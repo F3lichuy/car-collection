@@ -2,7 +2,7 @@
    Escribe camino.json (cámara, luces y cortinas por cuadro, y cuáles se dibujan), plan.json (para acabado.py) y letras.json (para garaje_letras.mjs)."""
 import json, sys, os, math
 ep, tr, sal = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))["tramos"], sys.argv[3]; os.makedirs(sal, exist_ok=True)
-G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "garaje.json"))); PI, SEP, F = G["piso"], G["separacion"], 24; ALTO = 3 * PI + 0.8; COLA = 3.2
+G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ep.get("garajes", "garaje.json")))); PI, SEP, F = G["piso"], G["separacion"], 24; ALTO = 3 * PI + 0.8; COLA = 3.2
 sua = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0, min(1, u))); fuerte = lambda u: (lambda v: v ** 3 * (v * (6 * v - 15) + 10))(max(0, min(1, u))); mez = lambda a, b, u: [x + (y - x) * u for x, y in zip(a, b)]
 T = ep["tomas"]; ini = [max(0, x[0] - 0.08) if i else 0 for i, x in enumerate(tr)]; habla = [x[0] + x[3][-1] for x in tr]; fin = habla[-1] + COLA; S = []
 for i, t in enumerate(T):
@@ -25,7 +25,7 @@ for n, s in enumerate(S):
         t = f / F; u = (f - i0) / max(1, i1 - i0 - 1); luz = [[1] * 3 for _ in range(3)]; ab = [[1] * 3 for _ in range(3)]
         if s["plano"] == "todos":
             w = T[s["i"]]["texto"].split(); r = tr[s["i"]]; pal = lambda k: r[0] + r[3][k]
-            cortes = [pal(2), pal(5)] if n == 0 else [pal(next(k for k, p in enumerate(w) if p.startswith(x))) for x in ("Alemania", "Japón")]
+            cortes = [pal(k) for k in T[s["i"]]["cortes"]] if "cortes" in T[s["i"]] else [pal(2), pal(5)] if n == 0 else [pal(next(k for k, p in enumerate(w) if p.startswith(x))) for x in ("Alemania", "Japón")]
             x = latigo(s, t, cortes, [0, SEP, 2 * SEP]); c, m, fv = [x, -20.2 + 0.6 * u, ALTO / 2], [x, 0, ALTO / 2], 27.5
             if any(-0.2 < t - k < 0.32 for k in cortes): rap.add(f)
         elif s["plano"] == "final":
@@ -41,7 +41,7 @@ for n, s in enumerate(S):
             k = s["k"]; A, B, mA, mB, fv = CAM[s["g"]][k]; o = [s["g"] * SEP, 0, (2 - k) * PI + 0.14]; e = 0.7 * u + 0.3 * sua(u); c, m = [x + y for x, y in zip(o, mez(A, B, e))], [x + y for x, y in zip(o, mez(mA, mB, e))]
         q.append(f); Q.append(dict(toma=n, c=[round(x, 4) for x in c], m=[round(x, 4) for x in m], fov=round(fv, 3), luz=luz, abre=[[round(x, 3) for x in y] for y in ab]))
     d = sorted(set(q[::2]) | {q[-1]} | (rap & set(q)) | {x - 1 for x in rap if x - 1 in q}); dibuja += d; tramos.append([i0, i1, d])
-    if s["plano"] == "coche": x = G["garajes"][s["g"]]; letras.append(dict(tipo="coche", a=s["a"], z=s["z"], pais=x["pais"], g=s["g"] + 1, nombre=x["coches"][s["k"]]["n"], anio=x["coches"][s["k"]]["a"]))
+    if s["plano"] == "coche": x = G["garajes"][s["g"]]; letras.append(dict(tipo="coche", a=s["a"], z=s["z"], pais=ep["papeles"][s["k"]] if "papeles" in ep else x["pais"], tono=x["coches"][s["k"]].get("tono"), color=x["coches"][s["k"]].get("muestra") or x["coches"][s["k"]]["color"], g=s["g"] + 1, nombre=x["coches"][s["k"]]["n"], anio=x["coches"][s["k"]]["a"]))
     if s["plano"] == "final": letras.append(dict(tipo="final", a=s["a"] + 0.9, z=s["z"]))
     if n == 0: letras.append(dict(tipo="gancho", a=0, z=s["z"]))
 subs = []

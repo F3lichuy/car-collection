@@ -1,20 +1,17 @@
 {
  "piso": 2.62, "ancho": 5.3, "fondo": 4.2, "separacion": 6.1,
  "garajes": [
-  {"titulo": "GARAJE 1", "pais": "Exótico, finde y diario", "muro": "ladrillo", "acento": "#e8a25a",
-   "coches": [
-    {"n": "Lamborghini Aventador Roadster", "a": 2013, "glb": "aventador.glb", "hule": ["steer_circle_leather_84", "steer_circle_leather_83"], "largo": 4.78, "pintura": ["steer_circle_leather_7"], "color": "#c23c04", "vidrio": ["steer_circle_leather_15"]},
-    {"n": "Lotus Elise", "a": 1996, "glb": "elise.glb", "hule": ["CAR_black"], "largo": 3.73, "pintura": ["CAR_carros"], "color": "#0b3a1d", "vidrio": ["CAR_verre"]},
-    {"n": "Audi RS3", "a": 2023, "glb": "rs3.glb", "hule": ["RS3Audi_RS3SedanRewardRecycled_2023_Wheel1A_3D_3DWheel1A_Material1"], "largo": 4.54, "pintura": ["RS3Audi_RS3SedanRewardRecycled_2023Paint_Material1"], "color": "#43474a", "vidrio": ["RS3Audi_RS3SedanRewardRecycled_2023Window_Material1"]}]},
-  {"titulo": "GARAJE 2", "pais": "Exótico, finde y diario", "muro": "azulejo", "acento": "#cfe2ff",
-   "coches": [
-    {"n": "Ferrari 296 Speciale", "a": 2026, "glb": "f296.glb", "hule": ["Wheel1A"], "largo": 4.63, "pintura": ["Paint"], "color": "#a00808", "vidrio": ["GlassMtl"]},
-    {"n": "Jaguar XKR-S", "a": 2009, "glb": "xkrs.glb", "hule": ["Vehicle_Exterior_mm_tyre"], "largo": 4.79, "pintura": ["black_glass_002"], "color": "#0b3f9a", "vidrio": ["window_003", "glass_003"]},
-    {"n": "Audi RS4", "a": 2008, "glb": "rs4.glb", "hule": ["tyre"], "largo": 4.59, "pintura": ["carpaint"], "color": "#16181b", "vidrio": ["glass"]}]},
-  {"titulo": "GARAJE 3", "pais": "Exótico, finde y diario", "muro": "madera", "acento": "#ffb27a",
-   "coches": [
-    {"n": "McLaren 720S", "a": 2017, "glb": "720s.glb", "hule": ["Car_rubber_wheel.004", "Car_rubber_wheel.003"], "largo": 4.54, "pintura": ["McLaren"], "color": "#3d1170", "vidrio": ["glass"]},
-    {"n": "Porsche 718 Cayman GT4", "a": 2020, "glb": "gt4.glb", "hule": ["Tyre_Texture"], "largo": 4.46, "pintura": ["Gray_Vehicle_Paint"], "color": "#dd9c00", "vidrio": ["Dark_Glass"], "oscuro": ["Tyre_Texture"]},
-    {"n": "BMW M2", "a": 2016, "glb": "m2.glb", "hule": ["MAT_RIM1"], "largo": 4.47, "pintura": ["MAT_LIVERY"], "color": "#cfcfca", "vidrio": ["MAT_GLASS"], "quita": ["Piano"]}]}
+  {"titulo": "GARAJE 1", "pais": "Exótico, finde y diario", "muro": "ladrillo", "acento": "#e8a25a", "coches": [
+    {"n": "Lamborghini Aventador Roadster", "a": 2013, "glb": "aventador.glb", "hule": ["steer_circle_leather_84", "steer_circle_leather_83"], "largo": 4.78, "pintura": ["steer_circle_leather_7"], "color": "#93b2cc", "vidrio": ["steer_circle_leather_15"], "tono": "Azzurro Thetis", "acabado": "metalico"},
+    {"n": "Lotus Elise", "a": 1996, "glb": "elise.glb", "hule": ["CAR_black"], "largo": 3.73, "pintura": ["CAR_carros"], "color": "#a3a8aa", "vidrio": ["CAR_verre"], "tono": "Aluminio", "acabado": "metalico"},
+    {"n": "Audi RS3", "a": 2023, "glb": "rs3.glb", "hule": ["RS3Audi_RS3SedanRewardRecycled_2023_Wheel1A_3D_3DWheel1A_Material1"], "largo": 4.54, "pintura": ["RS3Audi_RS3SedanRewardRecycled_2023Paint_Material1"], "color": "#3b3f43", "vidrio": ["RS3Audi_RS3SedanRewardRecycled_2023Window_Material1"], "tono": "Daytona Gray", "acabado": "metalico"}]},
+  {"titulo": "GARAJE 2", "pais": "Exótico, finde y diario", "muro": "azulejo", "acento": "#cfe2ff", "coches": [
+    {"n": "Ferrari 296 Speciale", "a": 2026, "glb": "f296.glb", "hule": ["Wheel1A"], "largo": 4.63, "pintura": ["Paint"], "color": "#4c5054", "vidrio": ["GlassMtl"], "oscuro": ["CaliperAZone"], "quita": ["CaliperBadgeA"], "tono": "Grigio Silverstone", "acabado": "metalico"},
+    {"n": "Jaguar XKR-S", "a": 2009, "glb": "xkrs.glb", "hule": ["Vehicle_Exterior_mm_tyre"], "largo": 4.79, "pintura": ["black_glass_002"], "color": "#07080a", "vidrio": ["window_003", "glass_003"], "tono": "Ultimate Black", "acabado": "metalico"},
+    {"n": "Audi RS4", "a": 2008, "glb": "rs4.glb", "hule": ["tyre"], "largo": 4.59, "pintura": ["carpaint"], "color": "#b4b7b9", "vidrio": ["glass"], "tono": "Avus Silver", "acabado": "metalico"}]},
+  {"titulo": "GARAJE 3", "pais": "Exótico, finde y diario", "muro": "madera", "acento": "#ffb27a", "coches": [
+    {"n": "McLaren 720S", "a": 2019, "glb": "720s.glb", "hule": ["Car_rubber_wheel.004", "Car_rubber_wheel.003"], "largo": 4.54, "pintura": ["McLaren"], "color": "#83602c", "vidrio": ["glass"], "tono": "Aztec Gold", "acabado": "metalico"},
+    {"n": "Porsche 718 Cayman GT4", "a": 2021, "glb": "gt4.glb", "hule": ["Tyre_Texture"], "largo": 4.46, "pintura": ["Gray_Vehicle_Paint"], "color": "#b9b7ad", "vidrio": ["Dark_Glass"], "oscuro": ["Tyre_Texture"], "tono": "Crayon", "acabado": "solido"},
+    {"n": "BMW M2", "a": 2016, "glb": "m2.glb", "hule": ["MAT_RIM1"], "largo": 4.47, "pintura": ["MAT_LIVERY"], "color": "#0d1219", "vidrio": ["MAT_GLASS"], "quita": ["Piano"], "tono": "Black Sapphire", "acabado": "metalico"}]}
  ]
 }

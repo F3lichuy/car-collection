@@ -41,6 +41,12 @@ def losetas(nombre, c1, c2, junta, ancho, alto, corrido, rug, bulto, grosor):
     bu = n.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = bulto; bu.inputs["Distance"].default_value = 0.012; bu.invert = True; l.new(t.outputs["Fac"], bu.inputs["Height"]); l.new(bu.outputs[0], b.inputs["Normal"]); return m
 def vidrio(m, tinte=(0.3, 0.33, 0.34)):
     n, l = nodos(m); n.clear(); o = n.new("ShaderNodeOutputMaterial"); mx = n.new("ShaderNodeMixShader"); t = n.new("ShaderNodeBsdfTransparent"); g = n.new("ShaderNodeBsdfGlossy"); f = n.new("ShaderNodeFresnel"); f.inputs["IOR"].default_value = 1.38; t.inputs["Color"].default_value = (*tinte, 1); g.inputs["Roughness"].default_value = 0.05; g.inputs["Color"].default_value = (0.8, 0.85, 0.9, 1); l.new(f.outputs[0], mx.inputs[0]); l.new(t.outputs[0], mx.inputs[1]); l.new(g.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], o.inputs[0])
+def pintura(m, d):
+    """Pintura de fábrica: la base metálica se aclara de frente y se oscurece de canto (como la hojuela real) y encima va barniz nítido."""
+    n, l = nodos(m); n.clear(); o = n.new("ShaderNodeOutputMaterial"); b = n.new("ShaderNodeBsdfPrincipled"); l.new(b.outputs[0], o.inputs[0]); c = hexa(d["color"]); met = d["acabado"] == "metalico"
+    w = n.new("ShaderNodeLayerWeight"); w.inputs["Blend"].default_value = 0.45; q = n.new("ShaderNodeValToRGB"); l.new(w.outputs["Facing"], q.inputs[0]); l.new(q.outputs[0], b.inputs["Base Color"])
+    f0, f1 = (1.25, 0.4) if met else (1.0, 0.8); q.color_ramp.elements[0].color = (*[min(1, x * f0) for x in c], 1); q.color_ramp.elements[1].color = (*[x * f1 for x in c], 1)
+    b.inputs["Metallic"].default_value = 0.72 if met else 0; b.inputs["Roughness"].default_value = 0.34 if met else 0.5; b.inputs["Specular IOR Level"].default_value = 0.5; b.inputs["Coat Weight"].default_value = 1; b.inputs["Coat Roughness"].default_value = 0.045; b.inputs["Coat IOR"].default_value = 1.5
 def coche(d, x, z):
     ruta = next(p for p in (os.path.join(k, d["glb"]) for k in a.modelos.split(",")) if os.path.exists(p)); am, ao = set(bpy.data.materials), set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=ruta); obs = [o for o in bpy.data.objects if o not in ao]; mats = [m for m in bpy.data.materials if m not in am]
@@ -64,11 +70,12 @@ def coche(d, x, z):
         if q in d["pintura"]: PINT.append(m)
         if q in d["vidrio"]: VID.append(m)
         if q in d["pintura"]:
+            if "acabado" in d: pintura(m, d); continue
             n.clear(); o_ = n.new("ShaderNodeOutputMaterial"); b = n.new("ShaderNodeBsdfPrincipled"); l.new(b.outputs[0], o_.inputs[0]); b.inputs["Base Color"].default_value = (*hexa(d["color"]), 1); b.inputs["Metallic"].default_value = d.get("metal", 0.0); b.inputs["Roughness"].default_value = 0.4; b.inputs["Coat Weight"].default_value = 0.35; b.inputs["Coat Roughness"].default_value = 0.16; b.inputs["Specular IOR Level"].default_value = 0.35
         elif q in d["vidrio"]: vidrio(m)
         elif q in d.get("oscuro", []) and b:  # llantas o molduras que vienen grises
             for enl in list(b.inputs["Base Color"].links): l.remove(enl)
-            b.inputs["Base Color"].default_value = (0.014, 0.014, 0.015, 1); b.inputs["Metallic"].default_value = 0
+            b.inputs["Base Color"].default_value = (0.014, 0.014, 0.015, 1); b.inputs["Metallic"].default_value = 0; b.inputs["Emission Strength"].default_value = 0
         elif b:
             if not b.inputs["Roughness"].is_linked: b.inputs["Roughness"].default_value = max(0.16, b.inputs["Roughness"].default_value)
             if not b.inputs["Metallic"].is_linked: 
@@ -105,7 +112,11 @@ def torre(g, X):
             F += [(q * 10 + 2 * j, q * 10 + 2 * j + 1, q * 10 + 2 * j + 3, q * 10 + 2 * j + 2) for j in range(4)]
         me = bpy.data.meshes.new("cortina"); me.from_pydata(V, [], F); me.materials.append(lam); co = bpy.data.objects.new("cortina", me); co.location = (X, -FO / 2 + 0.03, zt - 0.02); esc.collection.objects.link(co); CORTINAS[g].append(co)
         for y in (-0.95, 0.75): caja(X - 1.9, X + 1.9, y - 0.03, y + 0.03, zt - 0.06, zt - 0.03, tubo); Lk.append(luz((X, y, zt - 0.08), (X, y, 0), 62, (1, 0.96, 0.9), 4.0, 0.32, y > 0))
-        Lk.append(luz((X, FO / 2 - 0.45, zt - 0.1), (X, FO / 2, z + 0.6), 26, ac, 4.6, 0.15, False)); Lk.append(luz((X, -FO / 2 - 2.4, z + 2.9), (X, -0.7, z + 0.7), 100, (1, 0.97, 0.93), 4.6, 0.9, False)); LUCES[g].append(Lk)
+        Lk.append(luz((X, FO / 2 - 0.45, zt - 0.1), (X, FO / 2, z + 0.6), 26, ac, 4.6, 0.15, False)); Lk.append(luz((X, -FO / 2 - 2.4, z + 2.9), (X, -0.7, z + 0.7), 100, (1, 0.97, 0.93), 4.6, 0.9, False));
+        if "acabado" in d["coches"][2 - k]:  # solo se ven en el barniz: una línea a lo largo del hombro y un velo tenue en el costado
+            for p_, w_, alto_ in (((X, -6.6, z + 3.3), 34, 0.35), ((X, -8.5, z + 0.9), 60, 2.0)):
+                o_ = luz(p_, (X, -0.7, z + 0.7), w_, (1, 0.98, 0.95), 7.0, alto_); o_.visible_diffuse = False; o_["solo_brillo"] = 1; Lk.append(o_)
+        LUCES[g].append(Lk)
         lado = 1 if (k + g) % 2 else -1; yb = FO / 2 - 0.42
         if k != 1:  # gabinete de herramienta y llantas apiladas contra el muro
             xm = X + lado * (h - 0.75); caja(xm - 0.45, xm + 0.45, yb - 0.2, yb + 0.25, z + 0.08, z + 0.98, mueble, 0.012); caja(xm - 0.47, xm + 0.47, yb - 0.22, yb + 0.27, z + 0.98, z + 1.02, negro, 0.006)

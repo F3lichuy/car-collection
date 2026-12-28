@@ -5,6 +5,7 @@ from mathutils import Vector, Matrix
 ap = argparse.ArgumentParser(); [ap.add_argument(x) for x in ("escena", "carpeta", "coche", "camaras")]
 ap.add_argument("--cuadros", default="todos"); ap.add_argument("--muestras", type=int, default=64); ap.add_argument("--esc", type=float, default=1); ap.add_argument("--gpu", action="store_true"); a = ap.parse_args()
 E = json.load(open(a.escena)); V = json.load(open(a.camaras))[E["sol"]]; T = E["mueve"]
+QN = Matrix(V['QN']) if 'QN' in V else Matrix()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from calca_camino import camino
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath(a.coche)); esc = bpy.context.scene; R = esc.render; cy = esc.cycles
 for o in list(bpy.data.objects):
@@ -13,10 +14,17 @@ def mat(n, col, met=0., rug=.5, **k):
     m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Metallic"].default_value = met; b.inputs["Roughness"].default_value = rug
     for q, v in k.items(): b.inputs[q.replace("_", " ")].default_value = v
     return m
-cromo = mat("cromo_c", (.78, .78, .8), 1, .16); M = {"body": mat("pintura", E.get("color", (.24, .004, .012)), 0, .42, Coat_Weight=E.get("laca", .55), Coat_Roughness=.03, Specular_IOR_Level=.05), "tire": None, "chrome": cromo, "luz_faro": mat("faro", (.5, .5, .5), .6, .28, Coat_Weight=1.)}
+cromo = mat("cromo_c", (.78, .78, .8), 1, .16); M = {"body": mat("pintura", E.get("color", (.24, .004, .012)), 0, .42, Coat_Weight=E.get("laca", .55), Coat_Roughness=.03, Specular_IOR_Level=.05), "tire": None, "chrome": cromo, "luz_faro": mat("faro", E.get("faro", (.5, .5, .5)), .6, .28, Coat_Weight=1.)}
 v = bpy.data.materials.new("vidrio"); v.use_nodes = True; n = v.node_tree.nodes; n.clear(); L = v.node_tree.links; s = n.new("ShaderNodeOutputMaterial"); t = n.new("ShaderNodeBsdfTransparent"); t.inputs[0].default_value = (.82, .86, .86, 1); g = n.new("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = .03; x = n.new("ShaderNodeMixShader"); f = n.new("ShaderNodeFresnel"); f.inputs[0].default_value = 1.6
 ma = n.new("ShaderNodeMapRange"); ma.inputs["To Min"].default_value = E.get("reflejo_vidrio", .3); L.new(f.outputs[0], ma.inputs["Value"]); L.new(ma.outputs[0], x.inputs[0]); L.new(t.outputs[0], x.inputs[1]); L.new(g.outputs[0], x.inputs[2]); L.new(x.outputs[0], s.inputs[0]); M["glass"] = v
+if E.get("faro_luz"): b_ = M["luz_faro"].node_tree.nodes["Principled BSDF"]; b_.inputs["Emission Color"].default_value = (1, .82, .45, 1); b_.inputs["Emission Strength"].default_value = E["faro_luz"]
+if E.get("rin"):  # el rin toma color; la llanta sigue negra
+    for m in bpy.data.materials:
+        if m.name.startswith("tire"):
+            n = m.node_tree.nodes; b_ = next(q for q in n if q.type == "BSDF_PRINCIPLED"); e_ = b_.inputs["Base Color"].links[0].from_socket if b_.inputs["Base Color"].links else None; print("rin", e_)
+            if e_: r_ = n.new("ShaderNodeValToRGB"); r_.color_ramp.elements[0].position = .06; r_.color_ramp.elements[0].color = (.012, .012, .012, 1); r_.color_ramp.elements[1].position = .3; r_.color_ramp.elements[1].color = (*E["rin"], 1); m.node_tree.links.new(e_, r_.inputs[0]); m.node_tree.links.new(r_.outputs[0], b_.inputs["Base Color"])
 autos = [o for o in bpy.data.objects if o.type == "MESH"]
+POS = E.get('postura')  # {giro: inclinación de la cámara, ruedas: {nombre: [dx,dy,dz,volante]}}
 for o in autos:
     o.parent = None
     for i, m in enumerate(o.data.materials):
@@ -33,7 +41,7 @@ for o in autos:
                     w = e.other_vert(z)
                     if w not in vis: vis.add(w); pila.append(w)
             c = [(min(z.co[i] for z in isla), max(z.co[i] for z in isla)) for i in range(3)]
-            if min(abs(c[0][0]), abs(c[0][1])) > .58 and c[1][0] > -.95 and c[1][1] < -.2 and c[1][1] - c[1][0] < .3 and c[2][0] > .72 and c[2][1] < 1.1: fuera += isla
+            if (E['sin_espejos'] != 'izq' or c[0][0] > 0) and min(abs(c[0][0]), abs(c[0][1])) > .58 and c[1][0] > -.95 and c[1][1] < -.2 and c[1][1] - c[1][0] < .3 and c[2][0] > .72 and c[2][1] < 1.1: fuera += isla
         if fuera: print("espejo fuera", o.name[:16], len(fuera)); bmesh.ops.delete(bm, geom=fuera, context="VERTS"); bm.transform(o.matrix_world.inverted()); bm.to_mesh(o.data)
         bm.free()
 def defensa(puntos, z, alto, sal):  # hoja cromada que envuelve la punta del coche
@@ -64,8 +72,8 @@ def malla(nom, fn, nu, nv, pot):
 ES = Matrix.Diagonal((*V.get("esc", [1, 1, 1]), 1)); bpy.context.view_layer.update()
 from mathutils.bvhtree import BVHTree
 arb = []
-for o in autos: t_ = o.data; t_.calc_loop_triangles(); mm = ES @ o.matrix_world; arb.append(([mm @ q.co for q in t_.vertices], [tuple(q.vertices) for q in t_.loop_triangles]))
-arb = [BVHTree.FromPolygons(x_, y_) for x_, y_ in arb if y_]
+for o in autos: t_ = o.data; t_.calc_loop_triangles(); mm = (Matrix(V['Q']) if 'Q' in V else Matrix()) @ ES @ o.matrix_world; arb.append(([mm @ q.co for q in t_.vertices], [tuple(q.vertices) for q in t_.loop_triangles]))
+llanta = [bool(o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('tire')) for o in autos]; arb = [BVHTree.FromPolygons(x_, y_) for (x_, y_), z_ in zip(arb, llanta) if y_ and not z_]
 def pega(px, py, sube):
     d = (RT.to_3x3() @ Vector(((px - W / 2) / f, -(py - H / 2) / f, -1))).normalized(); r = [q.ray_cast(C, d) for q in arb]; r = [q for q in r if q[0] is not None]; q = min(r, key=lambda z: z[3]) if r else None; return q[0] - d * sube if q else None
 for j, (col, pol) in enumerate(E.get("calcas", [])):
@@ -74,7 +82,22 @@ for j, (col, pol) in enumerate(E.get("calcas", [])):
     for k_ in (.34, .67, 1): vs += [pega(cx_ + (q[0] - cx_) * k_, cy_ + (q[1] - cy_) * k_, .003 + j * .0008) for q in den]
     if any(q is None for q in vs): print("calca fuera", j); continue
     m_ = len(den); fs = [(0, 1 + i, 1 + (i + 1) % m_) for i in range(m_)] + [(1 + r_ * m_ + i, 1 + r_ * m_ + (i + 1) % m_, 1 + (r_ + 1) * m_ + (i + 1) % m_, 1 + (r_ + 1) * m_ + i) for r_ in (0, 1) for i in range(m_)]
-    me = bpy.data.meshes.new("calca"); iv = ES.inverted(); me.from_pydata([iv @ q for q in vs], [], fs); me.materials.append(mat("calca", col, 0, .5)); o = bpy.data.objects.new("calca", me); esc.collection.objects.link(o); autos.append(o)
+    me = bpy.data.meshes.new("calca"); iv = ((Matrix(V['Q']) if 'Q' in V else Matrix()) @ ES).inverted(); me.from_pydata([iv @ q for q in vs], [], fs); me.materials.append(mat("calca", col, 0, .5)); o = bpy.data.objects.new("calca", me); esc.collection.objects.link(o); autos.append(o)
+# parches: pedazos de la foto (números, rótulos) que se pegan a la carrocería 3D; alfa = lo claro (o lo oscuro) de la foto
+if E.get("parches"):
+    import cv2; from scipy.interpolate import RBFInterpolator
+    pj = json.load(open(a.carpeta + "/puntos.json")); A1, A2 = np.array(pj["modelo"]), np.array(pj["foto"])
+    if E.get("extra"): x_ = np.array(E["extra"], float); A1 = np.r_[A1, x_[:, :2]]; A2 = np.r_[A2, x_[:, 2:]]
+    rb = RBFInterpolator(A2, A1 - A2, smoothing=E.get("suave", 20), kernel="thin_plate_spline"); FO = cv2.imread(E["foto"])
+    for j, pa in enumerate(E["parches"]):
+        q4 = np.float32(pa["cuad"]); aw, ah = pa.get("tex", [256, 256]); T_ = cv2.getPerspectiveTransform(q4, np.float32([[0, 0], [aw, 0], [aw, ah], [0, ah]])); pt = cv2.warpPerspective(FO, T_, (aw, ah), flags=cv2.INTER_CUBIC); l_ = pt.astype(np.float32).mean(-1); u0, u1 = pa.get("umbral", [140, 190]); al = np.clip((l_ - u0) / (u1 - u0), 0, 1) if "umbral" in pa else np.ones_like(l_)
+        if pa.get("clave") == "amarillo": hs = cv2.cvtColor(pt, cv2.COLOR_BGR2HSV); al = ((hs[..., 0] > 13) & (hs[..., 0] < 34) & (hs[..., 1] > 120) & (hs[..., 2] > 60)).astype(np.float32); al = cv2.morphologyEx(cv2.morphologyEx(al, cv2.MORPH_CLOSE, cv2.getStructuringElement(2, (27, 27))), cv2.MORPH_OPEN, cv2.getStructuringElement(2, (17, 17))); nc, lb, st, _ = cv2.connectedComponentsWithStats((al > .5).astype(np.uint8)); al = cv2.GaussianBlur(np.isin(lb, [z_ for z_ in range(1, nc) if st[z_, 4] > 2500]).astype(np.float32), (0, 0), 1.2)
+        for cx_, cy_, r_ in pa.get("tapa", []): z_ = cv2.perspectiveTransform(np.float32([[[cx_ + r_ * math.cos(t), cy_ + r_ * math.sin(t)] for t in np.linspace(0, 6.28, 24)]]), T_)[0]; cv2.fillPoly(al, [np.int32(z_)], 0)
+        rgba = np.dstack([np.full((ah, aw, 3), np.array(pa["color"][::-1]) * 255) if "color" in pa else pt.astype(np.float32), al * 255]).astype(np.uint8); rgba[[0, -1]] = rgba[[0, -1]] * [1, 1, 1, 0]; rgba[:, [0, -1]] = rgba[:, [0, -1]] * [1, 1, 1, 0]; ruta = os.path.abspath(f"{a.carpeta}/parche{j}.png"); cv2.imwrite(ruta, rgba)
+        nu = pa.get("malla", 24); Ti = np.linalg.inv(T_); g_ = np.array([[aw * i / nu, ah * k / nu, 1] for k in range(nu + 1) for i in range(nu + 1)]) @ Ti.T; g_ = g_[:, :2] / g_[:, 2:]; g_ = g_ + rb(g_); vs = [pega(*q, .004) for q in g_]; iv = ((Matrix(V["Q"]) if "Q" in V else Matrix()) @ ES).inverted()
+        id0 = [q is not None for q in vs]; vs = [iv @ q if q is not None else Vector() for q in vs]; fs = [(k * (nu + 1) + i, k * (nu + 1) + i + 1, (k + 1) * (nu + 1) + i + 1, (k + 1) * (nu + 1) + i) for k in range(nu) for i in range(nu)]; fs = [q for q in fs if all(id0[z] for z in q) and max((vs[q[z]] - vs[q[z - 1]]).length for z in range(4)) < pa.get("salto", .12)]
+        me = bpy.data.meshes.new("parche"); me.from_pydata(vs, [], fs); ul = me.uv_layers.new(); [setattr(ul.data[l.index], "uv", ((l.vertex_index % (nu + 1)) / nu, 1 - (l.vertex_index // (nu + 1)) / nu)) for l in me.loops]
+        m = mat("parche", (1, 1, 1), 0, .5); n_ = m.node_tree.nodes; t_ = n_.new("ShaderNodeTexImage"); t_.image = bpy.data.images.load(ruta); m.node_tree.links.new(t_.outputs[0], n_["Principled BSDF"].inputs["Base Color"]); m.node_tree.links.new(t_.outputs[1], n_["Principled BSDF"].inputs["Alpha"]); me.materials.append(m); o = bpy.data.objects.new("parche", me); esc.collection.objects.link(o); autos.append(o); print("parche", j, len(fs))
 med = (p1 + p2) / 2; malla("muro", lambda u, w: med + dm * ((u - .5) * 40) + Vector((0, 0, w * 9)), 80, 18, E.get("luz_muro", 1.))
 o = malla("piso_reflejo", lambda u, w: Vector(((u - .5) * 24, (w - .5) * 24, -.004)), 60, 60, E.get("luz_piso", 1.)); o.visible_diffuse = True
 me = bpy.data.meshes.new("sombra"); me.from_pydata([(-30, -30, 0), (30, -30, 0), (30, 30, 0), (-30, 30, 0)], [], [(0, 1, 2, 3)]); so = bpy.data.objects.new("sombra", me); so.is_shadow_catcher = True; so.visible_glossy = False; so.visible_diffuse = False; me.materials.append(mat("gris", (.35, .34, .34), 0, .9)); esc.collection.objects.link(so)
@@ -94,12 +117,18 @@ giro = [o for o in autos if o.data.materials and o.data.materials[0] and o.data.
 for i in range(-1, T["cuadros"] + 2):
     p = camino(E, V, i); c.matrix_world = Matrix(p["RT"]); w0 = p["ancho"]; c.data.angle_x = 2 * math.atan(w0 / 2 / f); c.data.shift_x = (p["cx"] - W / 2) / w0; c.data.shift_y = -(p["cy"] - H / 2) / w0
     c.keyframe_insert("location", frame=i); c.rotation_mode = "QUATERNION"; c.keyframe_insert("rotation_quaternion", frame=i); [c.data.keyframe_insert(k, frame=i) for k in ("lens", "shift_x", "shift_y")]
-    mv = Matrix.Translation(p["pos"]) @ Matrix.Rotation(p["cabeceo"], 4, "X")
+    h = Vector(T.get("rumbo", [0, 1, 0])); des = Matrix.Translation(h * T.get("avance", 0) * p["r"]); g = min(max(i / T.get("postura_llega", T["llega"]), 0), 1); g = g * g * (3 - 2 * g)
     for o in autos:
-        b = base[o.name]
-        if o in giro: z = cen[o.name]; b = Matrix.Translation(z) @ Matrix.Rotation(p["avance"] / .33, 4, "X") @ Matrix.Translation(-z) @ b; m = Matrix.Translation(p["pos"]) @ ES @ b
-        else: m = mv @ ES @ b
-        o.rotation_mode = "QUATERNION"; o.matrix_world = m; [o.keyframe_insert(k, frame=i) for k in ("location", "rotation_quaternion", "scale")]
+        b = base[o.name]; ru = o in giro; QF = Matrix(V["Q"]) if "Q" in V else Matrix(); QL = QN if "Q" in V else Matrix()
+        if ru: z = cen[o.name]; b = Matrix.Translation(z) @ Matrix.Rotation(p["avance"] / .33, 4, "X") @ Matrix.Translation(-z) @ b
+        if ru and POS and POS.get("ancho_llanta"): z = cen[o.name]; b = Matrix.Translation(z) @ Matrix.Scale(POS["ancho_llanta"], 4, (1, 0, 0)) @ Matrix.Translation(-z) @ b
+        if ru and POS:
+            k_ = ("D" if z.y < 0 else "T") + ("I" if z.x > 0 else "D"); dx, dy, dz, vo, ca = POS["ruedas"][k_]; zz = ES @ z; vo0 = POS.get("volante0", 0) if z.y < 0 else 0
+            giro_ = lambda v_, c_: Matrix.Translation(zz) @ Matrix.Rotation(math.radians(v_), 4, "Z") @ Matrix.Rotation(math.radians(c_), 4, "Y") @ Matrix.Translation(-zz)
+            A_ = QL @ giro_(vo0, 0); B_ = Matrix.Translation(Vector((dx, dy, dz))) @ QF @ giro_(vo, ca); 
+        else: A_, B_ = QL, QF @ Matrix.Rotation(p["cabeceo"], 4, "X") if not ru else QF
+        qa, qb = A_.to_quaternion(), B_.to_quaternion(); ce = ES @ (cen[o.name] if ru else Vector((0, 0, .5))); mz = Matrix.Translation((A_ @ ce).lerp(B_ @ ce, g)) @ qa.slerp(qb, g).to_matrix().to_4x4() @ Matrix.Translation(-ce)
+        o.rotation_mode = "QUATERNION"; o.matrix_world = des @ mz @ ES @ b; [o.keyframe_insert(k, frame=i) for k in ("location", "rotation_quaternion", "scale")]
 os.makedirs(a.carpeta + "/coche", exist_ok=True); L = range(T["cuadros"]) if a.cuadros == "todos" else [int(x) for x in a.cuadros.split(",")]
 for i in L:
     sal = f"{os.path.abspath(a.carpeta)}/coche/{i:04d}.png"

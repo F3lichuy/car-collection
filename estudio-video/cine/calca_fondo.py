@@ -27,10 +27,14 @@ if E.get("fuga"):  # calle y muro siguen hacia el punto de fuga: lo tapado se co
     mq = cv2.GaussianBlur((calle > 0).astype(np.float32), (0, 0), 25)[..., None]; bc = cv2.GaussianBlur(cap.astype(np.float32) * (calle > 0)[..., None], (0, 0), 25) / np.maximum(mq, 1e-4); cap = np.clip(cap + (lisa - bc) * kc * 0.85, 0, 255).astype(np.uint8)
     hecho &= ~pend; sua = cv2.GaussianBlur(cv2.dilate(hecho.astype(np.float32), np.ones((41, 41))), (0, 0), 14) * kc[..., 0] * todo * (falta == 0); sua[hecho] = 1; fondo = np.clip(fondo * (1 - sua[..., None]) + cap.astype(np.float32) * sua[..., None], 0, 255).astype(np.uint8); mc[hecho] = 0; print("por perspectiva", int(hecho.sum()), "faltan", int(pend.sum()))
 m = np.maximum(falta, mc)
+if E.get("refleja"):  # arriba y abajo se continúa en espejo (así también se puede hacer con cada cuadro de un video)
+    a0, a1 = iz + 9, iz + W - 9; cc = mc.copy(); mc0 = np.maximum(mc, 0); rellena(fondo, mc0, [iz, ar, iz + W, ar + H], E["zonas"][0][1]); fondo[:ar + 2, a0:a1] = fondo[ar + 2:2 * ar + 4, a0:a1][::-1]; fondo[ar + H - 2:, a0:a1] = fondo[ar + H - 4 - ab:ar + H - 2, a0:a1][::-1]
+    T[:ar + 2, a0:a1] = T[ar + 2:2 * ar + 4, a0:a1][::-1]; T[ar + H - 2:, a0:a1] = T[ar + H - 4 - ab:ar + H - 2, a0:a1][::-1]; m[:, a0:a1] = 0; mf[:, a0:a1] = 0; foto = T
 for z in E["zonas"]:  # [x0,y0,x1,y1 del lienzo], [muestra de grano en la foto]
     rellena(fondo, m, z[0], z[1])
 if E.get("cielo"):  # el cielo inventado conserva el tono del real
     y1 = ar + 10; c = T[ar + 10:ar + 90, iz + 10:iz + W - 10].reshape(-1, 3).mean(0); b = cv2.GaussianBlur(cv2.medianBlur(cv2.resize(fondo[:ar + 40], None, fx=.125, fy=.125, interpolation=cv2.INTER_AREA), 5), (0, 0), 6).astype(np.float32); b = cv2.resize(b, (fondo.shape[1], ar + 40)); k = np.clip((ar + 30 - np.arange(ar + 40)) / 60, 0, 1)[:, None, None]; k = np.minimum(k, 1)
     fondo[:ar + 40] = np.clip(fondo[:ar + 40] + (c - b) * k, 0, 255)
+if E.get("bn"): fondo = cv2.merge([cv2.cvtColor(fondo, cv2.COLOR_BGR2GRAY)] * 3); T = cv2.merge([cv2.cvtColor(T, cv2.COLOR_BGR2GRAY)] * 3)
 cv2.imwrite(f"{D}/fondo.png", fondo)
 g = np.where(mf[..., None] > 0, fondo, T); cv2.imwrite(f"{D}/foto.png", g); print("lienzo", fondo.shape, "sin llenar", int((m > 0).sum()))

@@ -3,15 +3,6 @@
  "crf": 17,
  "cola": 4,
  "marca": "BESPOKE ICONS",
- "titulo": {
-  "en": [
-   2,
-   "Alfa",
-   -0.3
-  ],
-  "dura": 3.2,
-  "html": "Alfa Romeo<br><em>Giulia Sprint GT</em><small>EL COCHE QUE DIBUJÓ UN SOLDADO</small>"
- },
  "tomas": [
   {
    "en": [
@@ -81,7 +72,8 @@
     2
    ],
    "t": "3d",
-   "d": "v3/abre"
+   "d": "v3/abre",
+   "pie": "El coche que dibujó un soldado"
   },
   {
    "en": [

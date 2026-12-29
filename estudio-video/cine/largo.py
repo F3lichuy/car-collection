@@ -112,8 +112,10 @@ def capa(x, f, x0, y0, k, sombra=0.):
     im = capas(f)
     if im is None or k <= 0: return
     h, w = im.shape[:2]; z = x[y0:y0 + h, x0:x0 + w]; al = im[..., 3:] * k
-    if sombra: g = cv2.resize(cv2.GaussianBlur(cv2.resize(im[..., 3], (w // 8, h // 8), interpolation=cv2.INTER_AREA), (0, 0), 5), (w, h))[..., None]; z *= 1 - np.clip(g * 3, 0, 1) * sombra * k
+    if sombra: g, a, b = velo(f, y0); x[a:b, x0:x0 + w] *= 1 - g * sombra * k  # sombra suave que se sale del recorte: sin orilla visible
     z *= 1 - al; z += im[..., :3] * 255 * al
+@lru_cache(16)
+def velo(f, y0, m=120): im = capas(f); h, w = im.shape[:2]; a, b = max(0, y0 - m), min(H, y0 + h + m); g = np.zeros((b - a, w), np.float32); g[y0 - a:y0 - a + h] = im[..., 3]; g = cv2.GaussianBlur(cv2.resize(g, (w // 8, (b - a) // 8), interpolation=cv2.INTER_AREA), (0, 0), 6); return cv2.resize(1 - np.exp(-g * 4.5), (w, b - a), interpolation=cv2.INTER_CUBIC).clip(0, 1)[..., None], a, b
 @lru_cache(64)
 def capas(f): im = cv2.imread(f"{LE}/{f}.png", -1); return None if im is None else im.astype(np.float32) / 255
 SU = json.load(open(LE + "/letras.json", encoding="utf-8"))["subs"] if os.path.exists(LE + "/letras.json") else []
@@ -121,8 +123,8 @@ def cuadro(c, crudo=False):
     x, i, j, n = fuente(c); x = np.ascontiguousarray(x); t = c / F
     for g, w in enumerate(SU):
         z = min(w[-1][2] + .35, SU[g + 1][0][1] - .04 if g + 1 < len(SU) else 1e9)
-        if w[0][1] - .04 <= t < z: k = max([q for q, p in enumerate(w) if t >= p[1] - .03] or [0]); capa(x, f"s-{g:03d}-{k}", 0, 880, min(1, (t - w[0][1] + .04) / .08), .5); break
-    if T[i].get("pie"): capa(x, f"p-{i:03d}", 0, 0, sm(min(1, max(0, (j - 5) / 10))) * min(1, max(0, (n - j) / 5)), .45)
+        if w[0][1] - .04 <= t < z: k = max([q for q, p in enumerate(w) if t >= p[1] - .03] or [0]); capa(x, f"s-{g:03d}-{k}", 0, 880, min(1, (t - w[0][1] + .04) / .08), .66); break
+    if T[i].get("pie"): capa(x, f"p-{i:03d}", 0, 0, sm(min(1, max(0, (j - 5) / 10))) * min(1, max(0, (n - j) / 5)), .62)
     if M.get("titulo") and (a := cuando(M["titulo"]["en"])) <= t < a + M["titulo"]["dura"]: capa(x, "titulo", 0, 0, sm(min(1, (t - a) / .5)) * min(1, (a + M["titulo"]["dura"] - t) / .4), .35)
     capa(x, "marca", 0, 0, .8); x *= np.clip((N - c) / 24, 0, 1); x = np.clip(x + np.random.default_rng(c % 7).uniform(-.5, .5, x.shape), 0, 255).astype(np.uint8); return x if crudo else x.tobytes()
 if __name__ == "__main__":

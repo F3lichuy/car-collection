@@ -42,7 +42,7 @@ subprocess.run([*PY, "cine/largo.py", "datos/montaje.json", C, "datos/voz.wav", 
 for k in range(n):
     if os.path.exists(f"{PA}/{k}.ok"): continue
     P.append((k, subprocess.Popen([*PY, "cine/largo.py", "datos/montaje.json", C, "datos/voz.wav", f"{PA}/{k}.mp4", "--tramo", f"{N * k // n},{N * (k + 1) // n}", "--paginas", "datos/pag"], env=E)))
-    if len(P) >= 3 or k == n - 1:
+    if len(P) >= (os.cpu_count() or 4) // 4 + 2 or k == n - 1:
         for j, p in P:
             if p.wait(): sys.exit(f"falló la parte {j}")
             open(f"{PA}/{j}.ok", "w").close()

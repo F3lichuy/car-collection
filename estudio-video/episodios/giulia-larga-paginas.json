@@ -1,0 +1,46 @@
+{
+ "paginas": [
+  {
+   "id": "esquis",
+   "tema": "El diseñador",
+   "izq": "<h1>Quería unos esquís</h1><h2>Giorgetto Giugiaro cuenta cómo empezó todo.</h2><img class=lle src=\"FOTOS/g/testudo.jpg\" style=\"object-position:100% 50%\"><div class=\"f pie\">Nuccio Bertone y Giorgetto Giugiaro con un dibujo a tamaño real del Chevrolet Testudo, 1963.</div>",
+   "der": "<p>Turín, Salón del Automóvil de 1959. Le presentan a Nuccio Bertone. Giugiaro quería ser pintor, y necesitaba dinero para unos esquís.</p><div class=\"q g\">«<mark>Necesito que dibujes un coche de verdad</mark>»</div><p>Era una prueba. Trabajó en los dibujos toda la semana. Bertone se los llevó a Alfa Romeo, sin avisarle.</p><div class=\"f pie\">Resumen de la entrevista de Giugiaro con Car Design News.</div>"
+  },
+  {
+   "id": "militar",
+   "tema": "El diseñador",
+   "izq": "<h1>Tres meses</h1><h2>El diseñador que se le iba al ejército.</h2><div class=q>«<mark>En tres meses, probablemente me toque el servicio militar.</mark>»</div><div class=q>«<mark>Encontraré la manera.</mark>»</div><div class=\"f pie\">Giugiaro y Bertone, según lo recuerda Giugiaro en Car Design News. Traducido del inglés.</div>",
+   "der": "<img class=lle src=\"FOTOS/g/boceto.jpg\" style=\"object-position:62% 50%\"><p>El Giulia GT, dibujado y firmado por Giugiaro.</p>"
+  },
+  {
+   "id": "ficha",
+   "tema": "La ficha",
+   "izq": "<img class=lle src=\"FOTOS/q/ai08.jpg\" style=\"object-position:70% 50%\">",
+   "der": "<h1>Giulia Sprint GT</h1><table><tr><td><mark>Motor</mark><td>1,570 cc, de aluminio</tr><tr><td><mark>Doble árbol de levas</mark><td>106 caballos</tr><tr><td><mark>Caja</mark><td>5 velocidades</tr><tr><td><mark>Frenos</mark><td>4 discos</tr><tr><td>Peso<td>950 kg</tr><tr class=a><td><mark>Velocidad</mark><td>más de 180 km/h</tr><tr><td><mark>Asientos</mark><td>2 + 2</tr></table><div class=\"f pie\">Alfa Romeo, 1963.</div>"
+  },
+  {
+   "id": "sebring",
+   "tema": "Sebring, 1966",
+   "izq": "<h1>El Alfa <mark>abollado</mark></h1><h2><mark>Se volcó en la práctica. Corrió así.</mark></h2><img class=lle src=\"FOTOS/g/sebring66c.jpg\" style=\"object-position:40% 60%;filter:contrast(1.05)\"><div class=\"f pie\">Un GTA en los pits de Sebring, 1966.</div>",
+   "der": "<h1>4 horas</h1><table><tr class=a><td><mark>1. Jochen Rindt</mark><td><mark>Alfa Romeo GTA</mark></tr><tr><td>2. Bob Tullius<td>Dodge Dart V8</tr></table><div class=q>Con una vuelta de ventaja, y él solo al volante.</div><p>Fue la primera carrera de la Trans-Am: 25 de marzo de 1966.</p><div class=\"f pie\">Resultados: Motor Sport y archivo de la Trans-Am.</div>"
+  },
+  {
+   "id": "adamich",
+   "tema": "Entrevista",
+   "izq": "<h1>Andrea de Adamich</h1><h2>Campeón de Europa con el GTA en 1966 y 1967.</h2><img class=lle src=\"FOTOS/h/14.jpg\" style=\"filter:contrast(1.05);object-position:50% 60%\"><div class=\"f pie\">GTA con placas de Udine, la ciudad donde nació Autodelta.</div>",
+   "der": "<div class=q>«La GTA 1600 es <mark>el Alfa Romeo al que más cariño le tengo.</mark>»</div><p>La rueda trasera de adentro se levantaba y patinaba. La solución fue el <i>slittone</i>.</p><div class=\"q g\">«Y el coche <mark>se volvió invencible.</mark>»</div><div class=\"f pie\">Entrevista en Veloce, marzo de 2023. Traducido del italiano.</div>"
+  },
+  {
+   "id": "robo",
+   "tema": "Entrevista",
+   "izq": "<img class=lle src=\"FOTOS/h/08.jpg\" style=\"object-position:60% 50%\">",
+   "der": "<h1>Se lo robaron para un asalto</h1><h2>El GTA rojo de Andrea de Adamich.</h2><p>Lo dejó en la plaza Amendola, en Milán. Cuando regresó, ya no estaba. Le pidió ayuda a los carabineros, y <mark>por la radio buscaban un Giulia rojo.</mark></p><div class=q><mark>Con él acababan de asaltar una tabaquería.</mark></div><div class=\"f pie\">Lo contó De Adamich a Veloce, en 2023. Foto: un GTA de la época.</div>"
+  },
+  {
+   "id": "hezemans",
+   "tema": "Entrevista",
+   "izq": "<h1>Diez coches para romper</h1><img class=lle src=\"FOTOS/p/balacco.jpg\" style=\"object-position:50% 75%\"><div class=\"f pie\">Balocco, la pista de pruebas de Alfa Romeo, en los años sesenta.</div>",
+   "der": "<h2>Toine Hezemans, piloto del GTAm.</h2><div class=\"q g\">«<mark>Nos invitaron a romperlos todos.</mark>»</div><p>Cada pieza que se rompía, se reforzaba. <mark>Fueron tres meses y 26 mejoras.</mark> Después de eso, ya no había manera de romperlo.</p><p>En 1970 fue campeón de Europa.</p><div class=\"f pie\">Entrevista de 2013. Traducido del inglés.</div>"
+  }
+ ]
+}

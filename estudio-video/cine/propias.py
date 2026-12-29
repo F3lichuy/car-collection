@@ -5,8 +5,10 @@ ALFA = dict(rojo=(.30, .008, .012), blanco=(.72, .69, .60), gris=(.16, .17, .18)
 pinta = lambda c: mat("pintura", ALFA.get(c, c), 0, .38, Coat_Weight=.6, Coat_Roughness=.06)
 def luminoso(n, col, f): m = mat(n, col, 0, .4, Emission_Strength=f); m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (*col, 1); return m
 def vacio(p=(0, 0, 0)): o = bpy.data.objects.new("v", None); bpy.context.scene.collection.objects.link(o); o.location = p; return o
-def cil(r, h, p, m, rot=(0, 0, 0), v=48, r2=None): bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r, radius2=r if r2 is None else r2, depth=h, location=p, rotation=rot); o = bpy.context.object; o.data.materials.append(m); [setattr(q, "use_smooth", len(q.vertices) == 4) for q in o.data.polygons]; return o
-def bola(r, p, m, e=(1, 1, 1)): bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=r, location=p); o = bpy.context.object; o.scale = e; o.data.materials.append(m); [setattr(q, "use_smooth", True) for q in o.data.polygons]; return o
+def cil(r, h, p, m, rot=(0, 0, 0), v=48, r2=None):  # sin operadores de Blender: así no se frena cuando la escena ya es grande
+    t = [math.tau * k / v for k in range(v)]; r2 = r if r2 is None else r2; o = malla("cil", [(q * math.cos(a_), q * math.sin(a_), z) for q, z in ((r, -h / 2), (r2, h / 2)) for a_ in t], [(k, (k + 1) % v, v + (k + 1) % v, v + k) for k in range(v)] + [tuple(range(v - 1, -1, -1)), tuple(range(v, 2 * v))], m); o.location = p; o.rotation_euler = rot; [setattr(q, "use_smooth", len(q.vertices) == 4) for q in o.data.polygons]; return o
+def bola(r, p, m, e=(1, 1, 1), a=40, b=20):
+    vs = [(r * math.sin(math.pi * j / b) * math.cos(math.tau * i / a), r * math.sin(math.pi * j / b) * math.sin(math.tau * i / a), r * math.cos(math.pi * j / b)) for j in range(1, b) for i in range(a)] + [(0, 0, r), (0, 0, -r)]; n_ = len(vs); o = malla("bola", vs, [(a * j + i, a * (j + 1) + i, a * (j + 1) + (i + 1) % a, a * j + (i + 1) % a) for j in range(b - 2) for i in range(a)] + [(n_ - 2, i, (i + 1) % a) for i in range(a)] + [(n_ - 1, a * (b - 2) + (i + 1) % a, a * (b - 2) + i) for i in range(a)], m); o.location = p; o.scale = e; [setattr(q, "use_smooth", True) for q in o.data.polygons]; return o
 def texto(t, p, alto, m, rot=(math.pi / 2, 0, 0), grosor=.004, esp=1.05): c = bpy.data.curves.new("t", "FONT"); c.body = t; c.align_x = "CENTER"; c.align_y = "CENTER"; c.size = alto; c.extrude = grosor; c.space_character = esp; c.font = bpy.data.fonts.load(MO + "/letrero.ttf", check_existing=True); o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); o.location = p; o.rotation_euler = rot; c.materials.append(m); return o
 def liso(o, nivel=2): m = o.modifiers.new("s", "BEVEL"); m.width = .004; m.segments = nivel; return o
 def mundo(col, f): w = bpy.data.worlds.new("w"); w.use_nodes = True; b = w.node_tree.nodes["Background"]; b.inputs[0].default_value = (*col, 1); b.inputs[1].default_value = f; bpy.context.scene.world = w
@@ -172,12 +174,66 @@ def quinientos(T):
     random.seed(500); k = 0
     for j in range(25):
         for i in range(20): o = vacio(((i - 9.5) * 2.75, j * 5.2, 0)); o.instance_type = "COLLECTION"; o.instance_collection = co["blanco" if random.random() < .16 and (i, j) not in ((9, 0), (10, 0)) else "rojo"]; k += 1
-    print("GTA formados:", k); ra = mat("raya", (.7, .68, .6), 0, .7); [plano(-29, 29, j * 5.2 + 2.55, j * 5.2 + 2.65, .004, ra) for j in range(-1, 25)]; mu = ruido_mat("fabrica", (.45, .40, .32), (.55, .50, .41), .5, rel=.05); caja(-70, 70, 150, 165, 0, 11, mu); [caja(x - 1.6, x + 1.6, 149.9, 150, 3, 9, mat("vano", (.10, .14, .17), 0, .1)) for x in range(-68, 70, 5)]; [malla("sierra", [(x, 150, 11), (x + 10, 150, 11), (x + 10, 150, 16), (x, 165, 11), (x + 10, 165, 11), (x + 10, 165, 16)], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2)], mu) for x in range(-70, 70, 10)]; cielo_real(T.get("sol", 34), T.get("sol_giro", 235), .11)
+    print("GTA formados:", k); ra = mat("raya", (.7, .68, .6), 0, .7); [plano(-29, 29, j * 5.2 + 2.55, j * 5.2 + 2.65, .004, ra) for j in range(-1, 25)]; mu = ruido_mat("fabrica", (.45, .40, .32), (.55, .50, .41), .5, rel=.05); caja(-70, 70, 150, 165, 0, 11, mu); [caja(x - 1.6, x + 1.6, 149.9, 150, 3, 9, mat("vano", (.10, .14, .17), 0, .1)) for x in range(-68, 70, 5)]; [malla("sierra", [(x, 150, 11), (x + 10, 150, 11), (x + 10, 150, 16), (x, 165, 11), (x + 10, 165, 11), (x + 10, 165, 16)], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2)], mu) for x in range(-70, 70, 10)]; ar = arbol_base(); [copia(ar, (x, y, e * .75), (e, e, e * .9), random.uniform(0, 6)) for x, y in [(sx * random.uniform(78, 120), y + random.uniform(-3, 3)) for sx in (-1, 1) for y in range(-60, 230, 5)] + [(x + random.uniform(-3, 3), random.uniform(178, 215)) for x in range(-130, 131, 5)] for e in (random.uniform(5, 9),)]; [caja(s_ * 74 - .1, s_ * 74 + .1, -80, 165, 0, 2.2, mu) for s_ in (-1, 1)]; cielo_real(T.get("sol", 34), T.get("sol_giro", 235), .11)
 
 # ---------- pistas y carreteras
 def arbol_base():
     ho = ruido_mat("hoja", (.025, .055, .014), (.06, .11, .03), 6., rel=.6); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=1, location=(0, 0, -60)); co = bpy.context.object; co.data.materials.append(ho); d = bpy.data.textures.new("c", "CLOUDS"); d.noise_scale = .35; mo = co.modifiers.new("d", "DISPLACE"); mo.texture = d; mo.strength = .9; d2 = bpy.data.textures.new("c2", "CLOUDS"); d2.noise_scale = .08; m2 = co.modifiers.new("d2", "DISPLACE"); m2.texture = d2; m2.strength = .32; [bpy.ops.object.modifier_apply(modifier=z) for z in ("d", "d2")]; [setattr(q, "use_smooth", True) for q in co.data.polygons]; return co
 def copia(o, p, s=(1, 1, 1), r=0): q = bpy.data.objects.new(o.name, o.data); bpy.context.scene.collection.objects.link(q); q.location = p; q.scale = s; q.rotation_euler = (0, 0, r); return q
+PEND = []
+def coleccion(n, hace):  # algo que se repite muchas veces: se junta en una sola malla y luego solo se copia
+    an = set(bpy.data.objects); hace(); bpy.context.view_layer.update(); nu = [o for o in bpy.data.objects if o not in an]; vs, fs, ms, mi, sm = [], [], [], [], []; dg = bpy.context.evaluated_depsgraph_get()
+    for o in nu:
+        if o.type != "MESH": continue
+        e = o.evaluated_get(dg); me = e.to_mesh(); b = len(vs); M_ = o.matrix_world; vs += [tuple(M_ @ v.co) for v in me.vertices]; sl = [q.material for q in e.material_slots] or [None]; k = []
+        for m in sl:
+            if m not in ms: ms.append(m)
+            k.append(ms.index(m))
+        for f in me.polygons: fs.append([b + q for q in f.vertices]); mi.append(k[min(f.material_index, len(k) - 1)]); sm.append(f.use_smooth)
+        e.to_mesh_clear()
+    m = bpy.data.meshes.new(n); m.from_pydata(vs, [], fs); [m.materials.append(q.original if q else None) for q in ms]; m.polygons.foreach_set("material_index", mi); m.polygons.foreach_set("use_smooth", sm); m.update(); [bpy.data.objects.remove(o) for o in nu]; return m
+def grupo(n, hace): an = set(bpy.data.objects); hace(); q = bpy.data.collections.new(n); [(q.objects.link(o), bpy.context.scene.collection.objects.unlink(o)) for o in [o for o in bpy.data.objects if o not in an]]; return q
+def repite(q, p, r=0, e=1): PEND.append((q, p, r, e))
+def suelta():
+    for q, p, r, e in PEND: g = isinstance(q, bpy.types.Collection); o = bpy.data.objects.new("rep", None if g else q); g and (setattr(o, "instance_type", "COLLECTION"), setattr(o, "instance_collection", q)); bpy.context.scene.collection.objects.link(o); o.location = p; o.rotation_euler = (0, 0, r); o.scale = (e,) * 3
+    print("copias:", len(PEND)); PEND.clear()
+def persona(k, camisa, pant, piel=(.42, .24, .15), sombrero=None, brazo=0):
+    def a():
+        pi, ca, pa = mat("piel", piel, 0, .6), mat("camisa", camisa, 0, .85), mat("pantalon", pant, 0, .9); [cil(.075, .86, (s * .085, 0, .43), pa, v=10, r2=.095) for s in (-1, 1)]; o = cil(.155, .60, (0, 0, 1.13), ca, v=14, r2=.20); o.scale = (1.05, .62, 1); bola(.10, (0, 0, 1.44), ca, (2.0, 1.05, .55), 14, 8); cil(.05, .10, (0, 0, 1.50), pi, v=10); bola(.105, (0, 0, 1.64), pi, (.86, 1, 1.18), 14, 8); bola(.112, (0, .015, 1.675), mat("pelo", (.03, .018, .01) if k % 3 else (.22, .13, .05), 0, .7), (.9, 1, 1.02), 14, 8)
+        for s in (-1, 1): al = brazo and s > 0; o = cil(.042, .58, (s * .235, -.05 if not al else -.16, 1.16 if not al else 1.52), ca if not al else pi, (math.radians(10 if not al else 38), math.radians(-7 * s), 0), v=10)
+        if sombrero: cil(.20, .015, (0, 0, 1.73), mat("paja_s", sombrero, 0, .8), v=20); cil(.115, .10, (0, 0, 1.78), mat("paja_s2", sombrero, 0, .8), v=20, r2=.095)
+    return coleccion(f"persona{k}", a)
+def gente():
+    c = [(.72, .70, .64), (.55, .05, .04), (.06, .14, .32), (.70, .48, .08), (.72, .70, .64), (.10, .24, .14), (.50, .56, .62), (.62, .30, .20)]; p = [(.16, .14, .10), (.04, .05, .10), (.30, .26, .18), (.05, .05, .05)]; return [persona(k, c[k], p[k % 4], (.42, .24, .15) if k % 4 else (.14, .07, .04), (.62, .52, .32) if k % 3 == 1 else None, k % 5 == 2) for k in range(8)]
+def avion():
+    al = mat("aluminio_a", (.62, .64, .66), .9, .32); fr = mat("franja", (.35, .03, .02), 0, .4); fu = _pieza([(0, 0), (.45, .25), (.95, 1.1), (1.2, 2.6), (1.25, 6), (1.2, 11), (.85, 15), (.35, 18.6), (0, 19)], al, 28); fu.rotation_euler = (math.radians(-84), 0, 0); fu.location = (0, 0, 2.6); ala = lambda vs, m: malla("ala", vs, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], m)
+    for s in (-1, 1):
+        ala([(s * .9, 5, 2.0), (s * 14, 7.2, 3.1), (s * 14, 8.7, 3.1), (s * .9, 9.8, 2.0), (s * .9, 5, 2.35), (s * 14, 7.2, 3.2), (s * 14, 8.7, 3.2), (s * .9, 9.8, 2.35)], al); ala([(0, 16.6, 4.4), (s * 4, 17.4, 4.5), (s * 4, 18.4, 4.5), (0, 18.8, 4.4), (0, 16.6, 4.55), (s * 4, 17.4, 4.58), (s * 4, 18.4, 4.58), (0, 18.8, 4.55)], al)
+        o = _pieza([(0, 0), (.42, .12), (.62, .6), (.62, 2.2), (.35, 4.2), (0, 4.6)], al, 24); o.rotation_euler = (math.radians(-90), 0, 0); o.location = (s * 3.4, 3.6, 2.35); [malla("helice", [(s * 3.4 + math.cos(t) * q - math.sin(t) * w, 3.55, 2.35 + math.sin(t) * q + math.cos(t) * w) for q, w in ((.1, -.07), (1.6, -.09), (1.6, .09), (.1, .07))], [(0, 1, 2, 3)], mat("helice", (.03, .03, .03), 0, .4)) for t in (.5, .5 + math.tau / 3, .5 + 2 * math.tau / 3)]; cil(.48, .34, (s * 3.4, 5, .48), mat("llanta_a", (.02, .02, .02), 0, .8), (0, math.pi / 2, 0)); cil(.07, 1.6, (s * 3.4, 5.1, 1.2), al)
+    ala([(-.07, 15.6, 4.3), (.07, 15.6, 4.3), (.07, 19.2, 4.4), (-.07, 19.2, 4.4), (-.05, 17.6, 7.2), (.05, 17.6, 7.2), (.05, 19.2, 7.2), (-.05, 19.2, 7.2)], fr)
+def ambiente(R_):  # lo que rodea la pista de Sebring: público, coches estacionados, puente, hangares, aviones y árboles
+    ge = gente(); ca = [grupo("mini", lambda: otro("mini.glb", 3.05, (0, 0, 0), 0)), grupo("fiat", lambda: otro("fiat500.glb", 2.97, (0, 0, 0), 0))] + [grupo(t + c, lambda: giulia((0, 0, 0), 0, pintura=pinta(c)) if t == "giulia" else acompana(t, (0, 0, 0), 0, c)) for t, c in (("mustang", "azul"), ("mustang", "plata"), ("mustang", "rojo"), ("sedan", "blanco"), ("sedan", "verde"), ("sedan", "gris"), ("giulia", "gris"))]
+    ma = mat("poste", (.62, .60, .54), 0, .7); [(caja(s * 12.3 - .04, s * 12.3 + .04, y - .04, y + .04, 0, 1.05, ma)) for s in (-1, 1) for y in range(-420, 170, 3)]; [caja(s * 12.3 - .02, s * 12.3 + .02, -420, 168, z, z + .09, ma) for s in (-1, 1) for z in (.5, .94)]
+    y = -420
+    while y < 168:
+        for s in (-1, 1):
+            for x0 in (12.9, 13.7, 14.6):
+                if R_.random() < (.80 if x0 < 13 else .55): repite(R_.choice(ge), (s * (x0 + R_.uniform(-.2, .2)), y + R_.uniform(-.25, .25), 0), (math.pi / 2 if s < 0 else -math.pi / 2) + R_.uniform(-.7, .7), R_.uniform(.93, 1.06))
+        y += .85
+    for y in range(-416, 168, 3): [repite(R_.choice(ca), (s * x + R_.uniform(-.3, .3), y + R_.uniform(-.2, .2), 0), math.pi / 2 * s * (1 if fila % 2 else -1) + R_.uniform(-.05, .05)) for s in (-1, 1) for fila, x in enumerate((18.5, 25, 34)) if R_.random() < .86 and not (s > 0 and x < 26)]
+    co = [mat("anuncio", c, 0, .6) for c in ((.50, .03, .02), (.66, .63, .55), (.03, .10, .26), (.62, .42, .04))]; bl, ne = mat("letra_b", (.75, .72, .65), 0, .6), mat("letra_n", (.03, .03, .03), 0, .6); nom = ["SEBRING", "FLORIDA", "1966", "TRANS-AM"]
+    for k, y in enumerate(range(-412, 165, 12)):
+        for s in (-1, 1): m = (k + (s > 0)) % 4; caja(s * 12.2 - .03, s * 12.2 + .03, y - 2.4, y + 2.4, .08, .92, co[m]); texto(nom[m], (s * 12.15, y, .5), .62, ne if m in (1, 3) else bl, (math.pi / 2, 0, -s * math.pi / 2), .002)
+    for y in (-330, -190, -62, 46, 128):
+        rj = mat("puente", (.52, .04, .03), 0, .5); [caja(s * 11.7 - .3, s * 11.7 + .3, y - .8, y + .8, 0, 5.2, mat("andamio", (.5, .5, .48), .4, .5)) for s in (-1, 1)]; caja(-12.4, 12.4, y - 1, y + 1, 5.0, 5.2, ma); caja(-12.4, 12.4, y - 1.06, y - .98, 5.2, 6.7, rj); caja(-12.4, 12.4, y + .98, y + 1.06, 5.2, 6.7, rj); texto("SEBRING  INTERNATIONAL  RACEWAY", (0, y - 1.09, 5.95), .95, bl, grosor=.01); [repite(R_.choice(ge), (x, y + R_.uniform(-.4, .4), 5.2), R_.choice((0, math.pi))) for x in range(-11, 12, 2)]
+    te = [mat("carpa", c, 0, .8) for c in ((.70, .67, .58), (.55, .05, .04), (.72, .52, .10))]
+    for k, y in enumerate(range(-400, 160, 27)): x = -46 - (k % 2) * 7; cil(6.2, 3.0, (x, y, 4.2), te[k % 3], v=4, r2=.15); [cil(.05, 2.8, (x + a_ * 4.1, y + b_ * 4.1, 1.4), ma, v=8) for a_ in (-1, 0, 1) for b_ in (-1, 0, 1) if a_ or b_]
+    ha = ruido_mat("hangar", (.42, .43, .42), (.55, .55, .52), .4, rel=.1); os_ = mat("puerta", (.05, .055, .06), 0, .6)
+    for y in range(-400, 170, 62): K = 24; malla("hangar", [(-92 - 17 * math.cos(math.pi * j / K) * 1., yy, 11 * math.sin(math.pi * j / K)) for yy in (y, y + 40) for j in range(K + 1)], [(j, j + 1, K + 2 + j, K + 1 + j) for j in range(K)] + [tuple(range(K, -1, -1)), tuple(range(K + 1, 2 * K + 2))], ha); caja(-74.8, -74.6, y + 8, y + 32, 0, 1.2, os_)
+    av = coleccion("avion", avion); [repite(av, (54 + (k % 2) * 16, y, 0), math.radians(-62 + 9 * (k % 3))) for k, y in enumerate(range(-400, 170, 38))]; ar = arbol_base()
+    for y in range(-520, 240, 6): [copia(ar, (s * R_.uniform(118, 160), y + R_.uniform(-3, 3), e * .75), (e, e, e * .85), R_.uniform(0, 6)) for s in (-1, 1) for e in (R_.uniform(5, 9),)]
+    [copia(ar, (x, y0 + R_.uniform(-6, 6), e * .75), (e, e, e * .85), R_.uniform(0, 6)) for y0 in (-560, 300) for x in range(-150, 151, 6) for e in (R_.uniform(6, 10),)]; go = mat("goma", (.10, .095, .085), 0, .8); [plano(x - .11, x + .11, a_, a_ + l_, .0035, go) for x, a_, l_ in [(R_.uniform(-6, 6), R_.uniform(-400, 120), R_.uniform(18, 60)) for _ in range(46)]]
+    for k, y in enumerate(range(-405, 165, 15)): s = 1 if k % 2 else -1; cil(.04, 7, (s * 16.4, y, 3.5), ma, v=8); malla("bandera", [(s * 16.4 + u * 1.7, y + .16 * math.sin(u * 7 + k), 6.9 - w * 1.05 - .12 * u) for u in [q / 8 for q in range(9)] for w in (0, 1)], [(2 * q, 2 * q + 1, 2 * q + 3, 2 * q + 2) for q in range(8)], co[k % 4])
 def aerodromo(T):  # Sebring: las pistas de concreto de un aeródromo, plano y con pacas de paja
     n = T["cuadros"]; v = T.get("v", 1.25); random.seed(12); cc = mat("concreto", (.46, .44, .39), 0, .85); tex(cc, ES + "/asfalto.jpg", tinte=(1.35, 1.28, 1.12)); tex(cc, ES + "/asfalto-normal.jpg", nc=True); plano(-9, 9, -420, 160, 0, cc, .2); ju = mat("junta", (.05, .045, .04), 0, .9); [caja(-9, 9, y - .02, y + .02, 0, .003, ju) for y in range(-420, 160, 6)]; [caja(x - .02, x + .02, -420, 160, 0, .003, ju) for x in (-4.5, 0, 4.5)]
     pa = mat("pasto", (.1, .12, .05), 0, .95); tex(pa, ES + "/pasto.jpg", tinte=(1.15, .98, .62)); plano(-400, -9, -900, 400, -.02, pa, .25); plano(9, 400, -900, 400, -.02, pa, .25); pj = ruido_mat("paja", (.42, .29, .10), (.60, .44, .18), 14., rel=.6); paca = caja(-.5, .5, -.24, .24, 0, .42, pj); paca.location.z = -20
@@ -191,7 +247,7 @@ def aerodromo(T):  # Sebring: las pistas de concreto de un aeródromo, plano y c
     ma = mat("madera", (.36, .30, .22), 0, .85); lon = [mat("lona", c, 0, .8) for c in ((.55, .05, .04), (.70, .68, .60), (.05, .13, .30))]
     for y in range(-380, 140, 60): x = 19; [caja(x + j * .8, x + j * .8 + .75, y, y + 22, .5 + j * .45, .56 + j * .45, ma) for j in range(7)]; [caja(x + j * .8 + .1, x + j * .8 + .4, y + e * .55, y + e * .55 + .36, .56 + j * .45, 1.25 + j * .45, random.choice(lon)) for j in range(7) for e in range(40) if random.random() < .72]; caja(x - .2, x + 6, y, y + 22, 5.0, 5.06, lon[1]); [caja(x + a_, x + a_ + .08, y + b_, y + b_ + .08, 0, 5, ma) for a_ in (-.2, 5.9) for b_ in (0, 11, 21.9)]
     if T.get("meta") is not None: y0 = T["meta"]; bl, ne = mat("bl", (.72, .7, .64), 0, .7), mat("ne", (.02, .02, .02), 0, .7); [plano(-9 + i * .6, -8.4 + i * .6, y0 + j * .6, y0 + .6 + j * .6, .006, bl if (i + j) % 2 else ne) for i in range(30) for j in range(3)]
-    A = pone(T, n, v, T["autos"])
+    A = pone(T, n, v, T["autos"]); ambiente(random.Random(66)); suelta()
     cielo_real(T.get("sol", 38), T.get("sol_giro", 215), .11, T.get("fuerza", 1)); return 0 if T.get("fija") else v
 def curva(T):  # una curva de verdad: el coche gira, se recarga hacia afuera y la rueda de adentro queda en el aire
     n = T["cuadros"]; v, R = T.get("v", .6), T.get("radio", 42); random.seed(4); ce = Vector((R, 0, 0)); K = 360

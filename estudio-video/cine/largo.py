@@ -34,7 +34,7 @@ def audio(s):
         k = t.get("ruido"); [pon(a / F, *ruido[k])] if k else None
     for a, b, t in zip(ini, fin, T):
         c = t.get("c", t)
-        if c.get("son"): x = leer(c["f"], "-ss", str(c["s"]), d=(b - a) / F); u = np.arange(len(x)) / SR; x *= (np.clip(u / .25, 0, 1) * np.clip((len(x) / SR - u) / .35, 0, 1))[:, None]; pon(a / F, x * .05 / max(1e-4, np.sqrt((x ** 2).mean())), c["son"])
+        if c.get("son") and c["t"] == "video": x = leer(c["f"], "-ss", str(c["s"]), d=(b - a) / F); u = np.arange(len(x)) / SR; x *= (np.clip(u / .25, 0, 1) * np.clip((len(x) / SR - u) / .35, 0, 1))[:, None]; pon(a / F, x * .05 / max(1e-4, np.sqrt((x ** 2).mean())), c["son"])
     Vz = leer(voz); Vz = np.pad(Vz, ((0, max(0, n - len(Vz))), (0, 0)))[:n]; MU = np.zeros((n, 2)); ca = M["canciones"]; ts = [0 if i == 0 else cuando(c["en"]) for i, c in enumerate(ca)] + [n / SR + 9]
     for c, t0, t1 in zip(ca, ts, ts[1:]):
         fu = c.get("cruza", 1.6); t0 = max(0, t0 - fu / 2); x = leer(c["f"], "-ss", str(c["s"]), d=min(t1 + fu / 2, n / SR) - t0); x *= .10 / np.sqrt((x ** 2).mean()) * c.get("g", 1); u = np.arange(len(x)) / SR; x *= (np.clip(u / fu, 0, 1) ** .5 * np.clip((t1 + fu / 2 - t0 - u) / fu, 0, 1) ** .5)[:, None]; i = int(t0 * SR); x = x[:n - i]; MU[i:i + len(x)] += x
@@ -96,7 +96,7 @@ def contenido(i, t, j, n, a, an, al):
         if t.get("iguala") and "_l" not in t: t["_l"] = luces(i, t)
         o = hace(D3, t["d"], lambda: Tresd(f"{C}/{t['d']}")); r = t.get("r", [o.hay[0], o.hay[-1]]); k = r[0] + j * t["v"] if t.get("v") else r[0] + (r[1] - r[0]) * u
         if t.get("llega"): k = r[1] - (n - 1 - j)  # termina justo en el cuadro que empata con la foto
-        return ajusta(o(k), t)
+        x = ajusta(o(k), t); return x if (an, al) == (W, H) else encuadra(x, t, u, an or W, al or H)
     if t["t"] == "foto": return encuadra(foto(t["f"]), t, u, an, al)
     if t["t"] == "video": return encuadra(hace(VI, i, lambda: Video(t, n))(j), t, u, an, al)
     if t["t"] == "pagina": return pagina(t, j, a)

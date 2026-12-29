@@ -133,3 +133,16 @@ Modelos (Sketchfab vía Objaverse, CC BY 4.0; los .glb no se suben):
 Fotos y video reales (derechos de sus dueños): GTA frente a Autodelta c. 1967 y GTA n.º 26 de John French en Lakeside, 18 abr 1971 (ambas publicadas en primotipo.com); video "Mini Vs. Alfa GTA Track Battle At Goodwood" (archive.org).
 Relleno de fondos: LaMa (Carve/LaMa-ONNX, Apache 2.0). Letrero: Josefin Sans (OFL).
 El Giulia de todas las tomas es el GTA de siempre corregido con cine/proporcion.py: venía 4.7 % largo (2.46 m entre ejes; el real mide 2.35).
+
+## Modelos y música del video largo del Giulia
+| Recurso | Autor | Licencia |
+|---|---|---|
+| Ford Mustang 1965 (corregido en `modelos/preparar_epoca.py`) | David_Holiday, Sketchfab | CC BY |
+| Alfa Romeo Giulia sedán «Rusted alfa romeo old car» (restaurado) | mimekiru, Sketchfab | CC BY |
+| Cámara de cine Eumig C16R | n.tendetnik, Sketchfab | CC BY |
+| Mini | kowalski_30, Sketchfab | CC BY |
+| Fiat 500 | Francesco Coldesina, Sketchfab | CC BY |
+| «Octopussy» y «Strange Italian Song» | Juanitos | libre con crédito |
+| «Latche Swing» | Hungaria | libre con crédito |
+
+Lo demás (esquís, motor, báscula, radio, eje con slittone, aeródromo, costa, peralte, fábrica) está modelado en `cine/propias.py`.

@@ -4,8 +4,8 @@
 import sys, json, os, subprocess, wave, glob, threading, numpy as np, cv2
 from functools import lru_cache; from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lienzo import Set
-cv2.setNumThreads(1); M = json.load(open(sys.argv[1])); C, voz, sal = sys.argv[2:5]; F, W, H = M["fps"], 1920, 1080; LE = C + "/letras"; X = sys.argv[5:]; op = lambda k: X[X.index(k) + 1] if k in X else None
-V = json.load(open(voz + ".tramos.json")); TR = V["tramos"]; limpia = lambda s: "".join(c for c in s.lower() if c.isalnum())
+cv2.setNumThreads(1); M = json.load(open(sys.argv[1], encoding="utf-8")); C, voz, sal = sys.argv[2:5]; F, W, H = M["fps"], 1920, 1080; LE = C + "/letras"; X = sys.argv[5:]; op = lambda k: X[X.index(k) + 1] if k in X else None
+V = json.load(open(voz + ".tramos.json", encoding="utf-8")); TR = V["tramos"]; limpia = lambda s: "".join(c for c in s.lower() if c.isalnum())
 def cuando(e):
     x = TR[e[0]]; w = [limpia(q) for q in x[2].split()]
     if len(e) == 1 or e[1] == 0: k = 0
@@ -13,7 +13,7 @@ def cuando(e):
     else: k = next((i for i, q in enumerate(w) if q.startswith(limpia(e[1]))), None); assert k is not None, (e, x[2])
     return x[0] + x[3][k] + (e[2] if len(e) > 2 else 0)
 T = M["tomas"]; ini = [0 if i == 0 else round((cuando(t["en"]) - .12) * F) for i, t in enumerate(T)]; N = round((TR[-1][0] + TR[-1][3][-1] + M.get("cola", 3)) * F); fin = ini[1:] + [N]; assert all(b - a > 12 for a, b in zip(ini, fin)), [(i, T[i]["en"], b - a) for i, (a, b) in enumerate(zip(ini, fin)) if b - a <= 12]
-if "--lista" in X: [print(i, a, f"{(b - a) / F:.1f}s", t["t"], t.get("d") or t.get("f") or (t["set"], t["c"].get("f") or t["c"].get("pagina"))) for i, (a, b, t) in enumerate(zip(ini, fin, T))]; print("total", N / F); sys.exit()
+if "--lista" in X: [print(i, a, f"{(b - a) / F:.1f}s", t["t"], t.get("d") or t.get("f") or (t["set"], t["c"].get("f") or t["c"].get("pagina"))) for i, (a, b, t) in enumerate(zip(ini, fin, T))]; print("total", N / F); print(json.dumps(dict(ini=ini, fin=fin))); sys.exit()
 if "--letras" in X:
     os.makedirs(LE, exist_ok=True); subs = []
     for x in TR:
@@ -54,7 +54,7 @@ class Tresd:  # cuadros salteados de un render; lo que falta se completa con flu
         if i != j: u = (t - i) / (j - i); h, w = A.shape[:2]; m = lambda im, fl, k: cv2.remap(im, XX[:h, :w] + fl[..., 0] * k, YY[:h, :w] + fl[..., 1] * k, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); A = cv2.addWeighted(m(A, b, u), 1 - u, m(B, f, 1 - u), u, 0)
         return A if A.shape[1] == W else cv2.resize(A, (W, H), interpolation=cv2.INTER_LANCZOS4)
 class Video:  # lee por bloques con ffmpeg
-    def __init__(s, t, n): v = t.get("v", 1); fi = f"setpts=PTS/{v},fps={F}" + (",bwdif" if t.get("entre") else ""); p = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", t["f"]], capture_output=True, text=True).stdout.strip().split(",")[:2]; s.w, s.h = map(int, p); s.t, s.n, s.fi = t, n, fi; s.d = None; s.l = threading.Lock()
+    def __init__(s, t, n): v = t.get("v", 1); fi = f"setpts=PTS/{v},fps={F}" + (",bwdif" if t.get("entre") else ""); q = cv2.VideoCapture(t["f"]); s.w, s.h = int(q.get(3)), int(q.get(4)); q.release(); s.t, s.n, s.fi = t, n, fi; s.d = None; s.l = threading.Lock()
     def __call__(s, j):
         with s.l:
             if s.d is None: b = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(s.t["s"]), "-t", str(s.n / F * s.t.get("v", 1) + .3), "-i", s.t["f"], "-vf", s.fi, "-frames:v", str(s.n), "-f", "rawvideo", "-pix_fmt", "yuv420p", "-"], capture_output=True).stdout; s.d = np.frombuffer(b, np.uint8).reshape(-1, s.h * 3 // 2, s.w)
@@ -78,6 +78,13 @@ def encuadra(im, t, u, an, al):  # recorte con movimiento: "de" y "a" = [cx, cy,
     if t.get("papel"): o = (o * np.array([.76, .87, .93])).astype(np.uint8)
     if t.get("bn"): o = cv2.cvtColor(cv2.cvtColor(o, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
     return o
+GR = np.float32([.114, .587, .299])
+def luces(i, t):  # el 3D toma la luz de la foto a la que llega (solo brillo), para que el corte no salte
+    u = Tresd(f"{C}/{t['d']}")(1e9).astype(np.float32); r = contenido(i + 1, T[i + 1], 0, max(2, fin[i + 1] - ini[i + 1]), ini[i + 1], W, H).astype(np.float32); VI.pop(i + 1, None); p = np.linspace(2, 98, 17); x, y = [np.maximum.accumulate(np.percentile(q[60:1000] @ GR, p) + np.arange(17) * 1e-2) for q in (u, r)]; n = np.arange(256.); c = np.interp(n, np.r_[0, x, 255], np.r_[0, y, 255]) * t["iguala"] + n * (1 - t["iguala"]); return np.convolve(np.pad(c, 12, mode="edge"), np.ones(25) / 25, "valid")
+def ajusta(x, t):
+    if t.get("bn"): x = np.repeat((x.astype(np.float32) @ GR)[..., None], 3, 2)
+    if "_l" in t: x = x.astype(np.float32); l = (x @ GR)[..., None]; x = np.clip(x * np.clip(np.interp(l, np.arange(256), t["_l"]) / np.maximum(l, 1), .3, 2.2), 0, 255)
+    return x
 D3, VI, SE = {}, {}, {}; PR = {"tele": (1040, 768), "revista": None, "proyector": (1440, 960)}; cand = threading.Lock()
 def hace(d, k, f):
     with cand:
@@ -86,9 +93,10 @@ def hace(d, k, f):
 def contenido(i, t, j, n, a, an, al):
     u = j / max(1, n - 1)
     if t["t"] == "3d":
+        if t.get("iguala") and "_l" not in t: t["_l"] = luces(i, t)
         o = hace(D3, t["d"], lambda: Tresd(f"{C}/{t['d']}")); r = t.get("r", [o.hay[0], o.hay[-1]]); k = r[0] + j * t["v"] if t.get("v") else r[0] + (r[1] - r[0]) * u
         if t.get("llega"): k = r[1] - (n - 1 - j)  # termina justo en el cuadro que empata con la foto
-        return o(k)
+        return ajusta(o(k), t)
     if t["t"] == "foto": return encuadra(foto(t["f"]), t, u, an, al)
     if t["t"] == "video": return encuadra(hace(VI, i, lambda: Video(t, n))(j), t, u, an, al)
     if t["t"] == "pagina": return pagina(t, j, a)
@@ -108,7 +116,7 @@ def capa(x, f, x0, y0, k, sombra=0.):
     z *= 1 - al; z += im[..., :3] * 255 * al
 @lru_cache(64)
 def capas(f): im = cv2.imread(f"{LE}/{f}.png", -1); return None if im is None else im.astype(np.float32) / 255
-SU = json.load(open(LE + "/letras.json"))["subs"] if os.path.exists(LE + "/letras.json") else []
+SU = json.load(open(LE + "/letras.json", encoding="utf-8"))["subs"] if os.path.exists(LE + "/letras.json") else []
 def cuadro(c, crudo=False):
     x, i, j, n = fuente(c); x = np.ascontiguousarray(x); t = c / F
     for g, w in enumerate(SU):

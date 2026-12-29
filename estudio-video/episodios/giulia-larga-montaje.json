@@ -389,20 +389,29 @@
    "en": [
     14
    ],
+   "t": "3d",
+   "d": "v3/autodelta",
+   "iguala": 0.7
+  },
+  {
+   "en": [
+    14,
+    "taller"
+   ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/p/autu.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/m/autodelta.jpg",
    "ruido": "foto",
    "de": [
     0.5,
-    0.55,
+    0.5474,
     1
    ],
    "a": [
-    0.42,
-    0.6,
-    1.25
+    0.5,
+    0.56,
+    1.12
    ],
-   "pie": "Taller de Autodelta"
+   "pie": "Autodelta, Milán"
   },
   {
    "en": [
@@ -432,12 +441,29 @@
    "en": [
     15
    ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/p/autu.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.55,
+    1.02
+   ],
+   "a": [
+    0.42,
+    0.6,
+    1.25
+   ],
+   "pie": "El taller de Autodelta"
+  },
+  {
+   "en": [
+    15,
+    "lámina",
+    -0.15
+   ],
    "t": "3d",
-   "d": "v3/aluminio",
-   "r": [
-    60,
-    329
-   ]
+   "d": "v3/aluminio"
   },
   {
    "en": [
@@ -542,11 +568,7 @@
     19
    ],
    "t": "3d",
-   "d": "v3/monza",
-   "r": [
-    0,
-    239
-   ]
+   "d": "v3/monza"
   },
   {
    "en": [
@@ -833,7 +855,9 @@
     29
    ],
    "t": "3d",
-   "d": "v3/curva"
+   "d": "v3/curva",
+   "iguala": 0.7,
+   "bn": 1
   },
   {
    "en": [
@@ -1255,7 +1279,8 @@
     41
    ],
    "t": "3d",
-   "d": "v3/goodwood"
+   "d": "v3/goodwood",
+   "iguala": 0.7
   },
   {
    "en": [

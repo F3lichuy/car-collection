@@ -741,22 +741,27 @@
   {
    "en": [
     24,
-    "con"
+    "No"
    ],
    "t": "set",
-   "set": "tele_cerca",
+   "set": "tele",
    "c": {
-    "t": "video",
-    "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/v/seb.mov",
-    "s": 1008.5,
+    "t": "3d",
+    "d": "v3/llegada",
+    "bn": 1,
     "de": [
      0.5,
      0.5,
      1
+    ],
+    "a": [
+     0.5,
+     0.5,
+     1.05
     ]
    },
    "ruido": "tele",
-   "pie": "Sebring, años sesenta"
+   "pie": "La llegada en Sebring, recreada en 3D"
   },
   {
    "en": [

@@ -212,7 +212,7 @@ def costa(T):  # carretera junto al mar: de día, al atardecer o de noche
     for y in range(-500, 200, 26): x = random.uniform(12, 30); yy = y + random.uniform(-6, 6); z = h(x, yy); a_ = random.uniform(6, 9); cil(.16, a_, (x, yy, z + a_ / 2), mat("tronco", (.13, .08, .05), 0, .9), v=10, r2=.1); copia(ma, (x, yy, z + a_), (3.4, 3.4, 1.0), random.uniform(0, 6))
     noc = T.get("noche"); A = pone(T, n, v, T["autos"])
     if T.get("camara"): cx, cy, cz = T["camara"]; b = camara_prensa((cx, cy, cz), (cx + 2.5, cy + 10, cz), 0)
-    if noc: mundo((.03, .055, .14), .9); s = bpy.data.lights.new("luna", "SUN"); s.energy = .22; s.color = (.55, .68, 1); s.angle = .02; q = bpy.data.objects.new("luna", s); q.rotation_euler = (math.radians(50), 0, math.radians(-110)); bpy.context.scene.collection.objects.link(q)
+    if noc: mundo((.03, .055, .14), .9); s = bpy.data.lights.new("luna", "SUN"); s.energy = 1.1; s.color = (.55, .68, 1); s.angle = .02; q = bpy.data.objects.new("luna", s); q.rotation_euler = (math.radians(48), 0, math.radians(-28)); bpy.context.scene.collection.objects.link(q)
     else: cielo_real(T.get("sol", 30), T.get("sol_giro", 250), .10, T.get("fuerza", 1.1))
     return 0 if T.get("fija") else v
 def peralte(T):  # la curva inclinada de Monza

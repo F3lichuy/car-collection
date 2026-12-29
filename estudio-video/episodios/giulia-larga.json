@@ -53,7 +53,7 @@
   {
    "texto": "Ahí, en el cuartel, nace el Giulia GT.",
    "cap": "soldado",
-   "decir": "Ahí, en el cuartel, nace el Giulia ge te.",
+   "decir": "Ahí, en el cuartel, nace el Giulia, ge, te.",
    "n": 8
   },
   {
@@ -101,13 +101,13 @@
   },
   {
    "texto": "Y al motor le ponen dos bujías por cilindro. Pasa de 106 caballos a 170, ya listo para correr.",
-   "decir": "Y al motor le ponen dos bujías por cilindro. Pasa de ciento seis caballos a ciento setenta, ya listo para correr.",
+   "decir": "Y al motor le ponen dos bujías por cilindro. Pasa de ciento seis caballos a ciento setenta caballos, ya listo para correr.",
    "cap": "autodelta",
    "n": 16
   },
   {
-   "texto": "Febrero de 1965, Ámsterdam. Nace el GTA. La A es de alleggerita: aligerada.",
-   "decir": "Febrero de mil novecientos sesenta y cinco, Ámsterdam. Nace el ge te a. La a es de aleyerita: aligerada.",
+   "texto": "Febrero de 1965, Ámsterdam. Nace el GTA. La letra A viene de alleggerita: aligerada.",
+   "decir": "Febrero de mil novecientos sesenta y cinco, Ámsterdam. Nace el ge te a. La letra a viene de aleyerita: aligerada.",
    "tema": true,
    "cap": "autodelta",
    "n": 17

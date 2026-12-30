@@ -28,7 +28,7 @@ for f, k in (("epoca", "escenas"), ("salon", "tomas"), ("empalmes", "escenas"), 
     json.dump(G, open(f"{sal}/episodios/{f}.json", "w"), indent=1)
 assert usa == set(cu), set(cu) - usa
 for f in ("utileria", "piezas", "propias", "epoca", "salon", "empalme", "archivo", "lienzo", "largo"): shutil.copy(f"{B}/cine/{f}.py", sal + "/cine")
-shutil.copy(B + "/cine/largo_compu.py", sal + "/en_tu_compu.py"); [shutil.copy(f"{B}/episodios/calcas/{f}", sal + "/episodios/calcas") for f in os.listdir(B + "/episodios/calcas") if f.endswith(".json")]
+shutil.copy(B + "/cine/largo_compu.py", sal + "/en_tu_compu.py"); shutil.copy(B + "/cine/hacer_render.bat", sal + "/HACER RENDER.bat"); [shutil.copy(f"{B}/episodios/calcas/{f}", sal + "/episodios/calcas") for f in os.listdir(B + "/episodios/calcas") if f.endswith(".json")]
 codigo = "".join(open(f"{B}/cine/{f}.py").read() for f in ("epoca", "propias", "empalme", "salon")); [shutil.copy(f"{B}/escenarios/{f}", sal + "/escenarios") for f in os.listdir(B + "/escenarios") if os.path.isfile(f"{B}/escenarios/{f}") and re.search(rf'["/]{re.escape(f.rsplit(".", 1)[0])}["./]', codigo)]
 [shutil.copy(f"{mods}/{f}", sal + "/modelos") for f in ("dibujo.png", "emblema.png", "emblema-r.png", "fiat500.glb", "mini.glb", "giulia-corregido.blend", "letrero.ttf", *(("mustang.blend", "sedan.blend", "camara.glb") if "prensa" in cu or "transam" in cu else ()))]
 json.dump(cu, open(D + "/cuadros.json", "w")); print("cuadros 3D:", sum(cu.values()), cu); print("total", fin[-1] / M["fps"], "s")

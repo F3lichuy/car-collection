@@ -1,5 +1,5 @@
 """Render y armado del video largo del Giulia en una computadora con tarjeta gráfica (Windows, Mac o Linux).
-   python en_tu_compu.py prueba  -> cinco cuadros de muestra en la carpeta prueba/
+   python en_tu_compu.py prueba  -> cuadros de muestra en la carpeta prueba/ y cuánto tardaría todo
    python en_tu_compu.py borrador -> el video completo en baja calidad (carpeta borrador/), para revisar
    python en_tu_compu.py todo    -> dibuja lo que falte (se puede cortar y repetir) y arma giulia-larga.mp4"""
 import sys, os, json, shutil, subprocess, time, glob
@@ -8,12 +8,12 @@ if not shutil.which("ffmpeg"):
     import imageio_ffmpeg; f = os.path.join(BIN, "ffmpeg.exe" if os.name == "nt" else "ffmpeg")
     if not os.path.exists(f): shutil.copy(imageio_ffmpeg.get_ffmpeg_exe(), f)
     E["PATH"] = BIN + os.pathsep + E["PATH"]
-que = sys.argv[1] if len(sys.argv) > 1 else "prueba"; M = sys.argv[2] if len(sys.argv) > 2 else "160"; BO = que == "borrador"; M = "24" if BO and len(sys.argv) < 3 else M; C = "borrador" if BO else "datos"; RAP = ("monza", "campeon", "goodwood", "curva", "autodelta", "monza_b", "transam", "mustangs", "solo", "campeon2", "rueda", "rueda_b", "costa", "tarde", "fuga", "persecucion", "rodaje", "peralte", "motor1", "bujias", "pistones", "robo", "quinientos", "letras", "llegada"); paso = lambda t: (8 if BO else 4) if t in UT else (3 if t in RAP else 6) if BO else 1; GPU = [] if "--cpu" in sys.argv else ["--gpu"]; ESC = sys.argv[sys.argv.index("--esc") + 1] if "--esc" in sys.argv else ".5" if BO else "1"; CU = json.load(open("datos/cuadros.json"))
+que = sys.argv[1] if len(sys.argv) > 1 else "prueba"; M = sys.argv[2] if len(sys.argv) > 2 else "256"; BO = que == "borrador"; M = "24" if BO and len(sys.argv) < 3 else M; C = "borrador" if BO else "datos"; RAP = ("monza", "campeon", "goodwood", "curva", "autodelta", "monza_b", "transam", "mustangs", "solo", "campeon2", "rueda", "rueda_b", "costa", "tarde", "fuga", "persecucion", "rodaje", "peralte", "motor1", "bujias", "pistones", "robo", "quinientos", "letras", "llegada"); paso = lambda t: (8 if BO else 4) if t in UT else (3 if t in RAP else 6) if BO else 1; GPU = [] if "--cpu" in sys.argv else ["--gpu"]; ESC = sys.argv[sys.argv.index("--esc") + 1] if "--esc" in sys.argv else ".5" if BO else "1"; CU = json.load(open("datos/cuadros.json"))
 F = {"salon": "salon", "epoca": "epoca", "empalmes": "empalme"}; donde = {t["id"]: f for f in F for t in (lambda G: G.get("escenas", G.get("tomas")))(json.load(open(f"episodios/{f}.json")))}; UT = [t["id"] for t in json.load(open("episodios/utileria.json"))["utileria"]]
 def dibuja(t, salida, *ex):
     if t in UT: c = ["cine/archivo.py", "episodios/utileria.json", salida, "modelos", "escenarios"]
     else: f = donde[t]; c = [f"cine/{F[f]}.py", f"episodios/{f}.json", salida, "modelos"] + ([] if f == "salon" else ["escenarios"])
-    return subprocess.run([*PY, *c, "--tomas", t, "--muestras", M, "--esc", ESC, *GPU, *ex], env=E, stdout=None if que == "prueba" else subprocess.DEVNULL).returncode
+    return subprocess.run([*PY, *c, "--tomas", t, "--muestras", M, "--esc", ESC, *GPU, *ex], env=E, stdout=subprocess.DEVNULL, stderr=open("registro.txt", "a")).returncode
 def tarjeta():
     import bpy; p = bpy.context.preferences.addons["cycles"].preferences
     for q in ("OPTIX", "CUDA", "HIP", "METAL"):
@@ -22,10 +22,17 @@ def tarjeta():
         if d: return f"{q}: {d}"
     return "NINGUNA (se usaría el procesador, no conviene)"
 if que == "prueba":
-    print("tarjeta:", tarjeta(), flush=True); shutil.rmtree("prueba", ignore_errors=True)
-    for t, k in (("abre", 110), ("monza", 60), ("calle", 50), ("cuartel", 200), ("goodwood", CU["goodwood"] - 1)): a = time.time(); dibuja(t, "prueba", "--cuadros", str(k)); print(f"== {t}: {time.time() - a:.0f} s (incluye abrir la escena)", flush=True)
+    tj = tarjeta(); print("tarjeta:", tj, flush=True); "NINGUNA" in tj and GPU and sys.exit("no veo la tarjeta gráfica; actualiza el controlador de NVIDIA"); shutil.rmtree("prueba", ignore_errors=True)
+    ts = []
+    for t in ("abre", "transam", "llegada", "peralte", "calle"):
+        if t not in CU: continue
+        k = CU[t] // 2; a = time.time(); mal = dibuja(t, "prueba", "--cuadros", f"{k},{k + 1},{k + 2}"); f = sorted(glob.glob(f"prueba/{t}-????.png"), key=os.path.getmtime)
+        if mal or len(f) < 3: sys.exit(f"falló {t}: mira registro.txt")
+        g = (os.path.getmtime(f[-1]) - os.path.getmtime(f[0])) / 2; ts.append(g); print(f"== {t}: {time.time() - a:.0f} s en total, {g:.1f} s por cuadro", flush=True)
+    n = sum(CU.values()) + 630; print(f"todo el video: {n} cuadros, unas {(n * sum(ts) / len(ts) + 60 * 50) / 3600:.1f} horas; libres en el disco: {shutil.disk_usage(B).free / 1e9:.0f} GB (conviene tener 25)")
     sys.exit()
 if BO: os.makedirs(C, exist_ok=True); shutil.copytree("datos/letras", C + "/letras", dirs_exist_ok=True); shutil.copy("datos/mezcla.wav", C)
+if os.name == "nt": import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)  # que Windows no se duerma mientras dibuja
 def falta():
     q = {}
     for t in list(CU) + UT:

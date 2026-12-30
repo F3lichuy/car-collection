@@ -236,10 +236,10 @@ def aire(T):  # el aire se mete debajo y levanta la trompa
                 for f in (-1, n + 1): w.inputs[2].default_value = j * .37 - f * .10 + 100; w.inputs[2].keyframe_insert("default_value", frame=f)
     cielo_real(T.get("sol", 26), T.get("sol_giro", 250), .10); return 0 if T.get("fija") else v
 def webers(T):  # la gasolina se desborda sobre el motor caliente
-    n = T["cuadros"]; m = pon(V12(), (0, 0, .42)); ne = mat("pared", (.03, .03, .032), .3, .5); caja(-1.2, 1.2, -.62, -.58, 0, 1.1, ne); caja(-.95, -.90, -.6, 1.2, 0, .9, ne); plano(-3, 3, -3, 3, .02, ne); ga = mat("gasolina", (.95, .62, .16), 0, .03, Transmission_Weight=.92, IOR=1.4); f0 = T.get("desde", 14); random.seed(2)
+    n = T["cuadros"]; m = pon(V12(), (0, 0, .42)); ne = mat("pared", (.03, .03, .032), .3, .5); caja(-1.2, 1.2, -.62, -.58, 0, 1.1, ne); caja(-.95, -.90, -.6, 1.2, 0, .9, ne); plano(-3, 3, -3, 3, .02, ne); ga = mat("gasolina", (.95, .62, .16), 0, .03, Transmission_Weight=.92, IOR=1.4, Emission_Strength=.35); ga.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, .55, .12, 1); f0 = T.get("desde", 14); random.seed(2)
     yc, zc = .185, .42 + .32 + .16
     for k in range(T.get("gotas", 26)):
-        x = random.choice((-.317, -.207, -.097, .097, .207, .317)) + random.uniform(-.03, .03); a_ = f0 + k * (n - f0) / 30 + random.uniform(-2, 2); o = bola(.0065 * random.uniform(.7, 1.3), (0, 0, 0), ga, (1, 1, 1.35), 14, 10); s = random.choice((-1, 1)); y0 = s * yc
+        x = random.choice((-.317, -.207, -.097, .097, .207, .317)) + random.uniform(-.03, .03); a_ = f0 + k * (n - f0) / 30 + random.uniform(-2, 2); o = bola(.012 * random.uniform(.7, 1.3), (0, 0, 0), ga, (1, 1, 1.35), 14, 10); s = random.choice((-1, 1)); y0 = s * yc
         for f in range(-1, n + 2):
             t = (f - a_) / 30; p = (x, y0 + s * .052, zc + .02) if t < 0 else (x, y0 + s * (.052 + .012 * min(t, 1)), zc + .02 - min(.10, .10 * (t / .5) ** 2) - 4.9 * max(0, t - .5) ** 2); vis = -.05 < t and p[2] > .30; o.location = p if vis else (0, 0, -5); o.keyframe_insert("location", frame=f)
     if T.get("fuego"):  # prende: lenguas de fuego que ondulan y su luz

@@ -96,7 +96,9 @@ def contenido(i, t, j, n, a, an, al):
         if t.get("iguala") and "_l" not in t: t["_l"] = luces(i, t)
         o = hace(D3, t["d"], lambda: Tresd(f"{C}/{t['d']}")); r = t.get("r", [o.hay[0], o.hay[-1]]); k = r[0] + j * t["v"] if t.get("v") else r[0] + (r[1] - r[0]) * u
         if t.get("llega"): k = r[1] - (n - 1 - j)  # termina justo en el cuadro que empata con la foto
-        x = ajusta(o(k), t); return x if (an, al) == (W, H) else encuadra(x, t, u, an or W, al or H)
+        x = ajusta(o(k), t)
+        if t.get("tine"): a_, b_ = t["tine"]; q = min(max((j / F - a_) / (b_ - a_), 0), 1); q = q * q * (3 - 2 * q); x = x.astype(np.float32); x = x * q + (x @ GR)[..., None] * (1 - q)  # del blanco y negro de la foto al color
+        return x if (an, al) == (W, H) else encuadra(x, t, u, an or W, al or H)
     if t["t"] == "foto": return encuadra(foto(t["f"]), t, u, an, al)
     if t["t"] == "video": return encuadra(hace(VI, i, lambda: Video(t, n))(j), t, u, an, al)
     if t["t"] == "pagina": return pagina(t, j, a)

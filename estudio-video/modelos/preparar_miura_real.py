@@ -1,9 +1,9 @@
 """Miura realista a partir de los modelos leídos con modelos/yft.py: en metros, frente a -Y, piso en z = 0, con ruedas, puertas, cofre, tapa, volante y motor aparte.
-   python -I modelos/preparar_miura_real.py CARPETA/nombre SALIDA.blend [sv]"""
+   python -I modelos/preparar_miura_real.py CARPETA/nombre SALIDA.blend [sv|espada]"""
 import bpy, sys, json, os, re, math
 import numpy as np
 from mathutils import Matrix, Vector
-f, sal = sys.argv[1:3]; SV = "sv" in sys.argv; J = json.load(open(f + ".json")); A = np.load(f + ".npz"); T = os.path.dirname(f) + "/tex/"; H = J["huesos"]; MH = A["huesos"]
+f, sal = sys.argv[1:3]; SV = "sv" in sys.argv; ESP = "espada" in sys.argv; J = json.load(open(f + ".json")); A = np.load(f + ".npz"); T = os.path.dirname(f) + "/tex/"; H = J["huesos"]; MH = A["huesos"]
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene.collection; IM = {}
 def img(n, nc=False):
     if (n, nc) not in IM:
@@ -35,6 +35,18 @@ def vidrio(n, tinte=(.86, .90, .89), ior=1.45, extra=0):  # vidrio delgado: deja
 GRIS = (.34, .35, .36)
 def hace(k, m):
     t = [x for x in m["tex"]]; d = t[0] if t else ""; nm = next((x for x in t if re.search(r"(nrm|nrml|_nm|_n|normal)$", x) and "blank" not in x and "psfix" not in x and "generic" not in x), None); h = f"{m['archivo']:08x}"; n = f"j{k}_{d}"[:60]
+    if ESP:
+        if h == "fe0dfcf6": return base("body", (.5, .5, .5), 0, .35, Coat_Weight=.7, Coat_Roughness=.05)
+        if h in ("2315a09a", "b88dc892"): return vidrio("cristal") if d.startswith(("vehicle", "defrost")) else vidrio("mica_clara", (.95, .95, .95), extra=.02)
+        if h == "15c02012" or d == "glass_lights": return base("mica", (.42, .010, .006), 0, .12, Coat_Weight=1., Transmission_Weight=.3) if d in ("emissive_rear",) else vidrio("luz_faro", (.96, .96, .95), 1.5, .05)
+        if d == "chrome0": return base("cromo", (.72, .72, .73), 1, .13)
+        if d == "vehicle_generic_smallspecmap": return base("rin", (.42, .43, .44), .95, .33) if h == "80e16bee" else base("satin", (.45, .45, .46), .9, .35)
+        if d.startswith("tyre"): return base("llanta", (.012, .012, .013), 0, .78)
+        if d == "brakedisc": return base("disco", (.30, .30, .31), .95, .35)
+        if h == "a9218c5d" or d == "carpet": return base("alfombra", (.03, .022, .016), 0, .95)
+        if d in ("apc_black",): return base("cuero_asiento", (.07, .035, .018), 0, .5)
+        if d in ("alu_grey_001", "black_titanium", "specmap_grey01"): return base(d, (.30, .30, .31) if d != "black_titanium" else (.08, .08, .085), .9, .4)
+        if d in ("black", "plastic", "0097", ""): return base("negro", (.010, .010, .011), 0, .46)
     if h in ("fe0dfcf6",) or (h == "79ee0741" and k == 6): return base("body", (.5, .5, .5), 0, .35, Coat_Weight=.7, Coat_Roughness=.05)
     if h == "c333cc82" or (h == "79ee0741"): return base("faldon", (.50, .51, .52), .7, .42, Coat_Weight=.3)
     if h in ("2315a09a", "b88dc892") and d != "ext_light_glass": return vidrio("cristal")
@@ -64,12 +76,14 @@ MIC = dict(ambar=len(J["mats"]), mica=len(J["mats"]) + 1, mica_clara=len(J["mats
 MA = [hace(k, m) for k, m in enumerate(J["mats"])] + [base("ambar", (.75, .22, .01), 0, .12, Coat_Weight=1., Transmission_Weight=.3), base("mica", (.42, .010, .006), 0, .12, Coat_Weight=1., Transmission_Weight=.3), vidrio("mica_clara", (.95, .95, .95), extra=.02)]
 GIRO = Matrix.Rotation(math.pi, 4, "Z"); GR = {}; ru = {}
 FIJO = lambda n: "tapa" if n in ("boot", "taillight_l", "taillight_r", "indicator_lr", "indicator_rr", "reversinglight_l", "reversinglight_r") else "cofre" if n in ("bonnet", "headlight_l", "headlight_r", "light_cover", "misc_a") and not (SV and n == "misc_a") else "puerta_i" if n in ("door_dside_f", "window_lf") else "puerta_d" if n in ("door_pside_f", "window_rf") else "volante" if n == "steeringwheel" else None if n.startswith("wheelmesh") or n in ("extra_1", "extra_11") else "carroceria"
-MOT = ("engine_chassis", "rims_clr", "ext_decal", "undercarriage_001_diff")
+if ESP: FIJO = lambda n: None if n.startswith(("wheelmesh", "hub", "exhaust_", "extra_", "bobble", "interiorlight", "dashglow", "overheat", "slip", "neon")) else "carroceria"
+MOT = () if ESP else ("engine_chassis", "rims_clr", "ext_decal", "undercarriage_001_diff")
 def agrega(g, P, N, uv, I, mi): g = GR.setdefault(g, dict(P=[], N=[], U=[], I=[], M=[], n=0)); g["P"].append(P); g["N"].append(N); g["U"].append(uv); g["I"].append(I.astype("i8") + g["n"]); g["M"].append(np.full(len(I), mi)); g["n"] += len(P)
 fi = {}
 for i, g in enumerate(J["geos"]):
     P = A[f"{i}_pos"][:, :3].astype("f8"); N = A[f"{i}_nor"][:, :3].astype("f8"); uv = A[f"{i}_uv0"].astype("f8") if f"{i}_uv0" in A else np.zeros((len(P), 2)); I = A[f"{i}_I"]; d = (J["mats"][g["mat"]]["tex"] or [""])[0]
     if f"{J['mats'][g['mat']]['archivo']:08x}" == "2315a09a": continue  # segunda capa del parabrisas (la que se estrella en el juego)
+    if ESP and d in ("phone_basecolor", "buttons_basecolor", "pb01", "pb02", "speaker_002_diff", "jaeger"): continue
     if g["pre"]: fi.setdefault("r", []).append((P, N, uv, I, g["mat"])); continue
     if g["skin"]:
         h = A[f"{i}_hueso"]; k = np.take_along_axis(h, A[f"{i}_peso"].argmax(1)[:, None], 1)[:, 0]

@@ -143,8 +143,8 @@ _GE = []
 def gente():
     g, n, c, az, ve, be = (.10, .10, .11), (.022, .023, .028), (.13, .085, .05), (.03, .045, .09), (.07, .08, .05), (.42, .34, .22); m = (.30, .17, .11)
     return [figura(0, g, g, corbata=(.25, .02, .02), pose="barbilla"), figura(1, az, az, corbata=(.05, .05, .06), pose="cruzados", pelo=(.10, .06, .03)), figura(2, (.40, .06, .05), (.4, .06, .05), mujer=True, pose="cruzados", pelo=(.16, .08, .03)), figura(3, be, n, corbata=(.03, .06, .15), sombrero=(.12, .09, .06), abrigo=True, pose="bolsillo"), figura(4, n, n, corbata=(.4, .4, .38), pose="foto"), figura(5, (.08, .19, .24), n, mujer=True, pose="senala", pelo=(.45, .30, .12)), figura(6, c, g, corbata=(.10, .03, .02), pose="senala", piel=m), figura(7, ve, be, pose="abajo", pelo=(.22, .20, .18)), figura(8, (.62, .56, .44), n, mujer=True, pose="abajo", pelo=(.02, .014, .010)), figura(9, g, n, corbata=(.02, .02, .02), pose="cruzados", pelo=(.28, .27, .26))]
-def publico(L):  # [x, y, hacia dónde mira (grados)]
-    ge = gente(); random.seed(12); [repite(ge[(k * 7 + int(abs(x) * 3)) % 10], (x, y, 0), D(g) + random.uniform(-.3, .3), random.uniform(.95, 1.05)) for k, (x, y, g) in enumerate(L)]
+def publico(L):  # [x, y, hacia dónde mira (grados), cuál persona (opcional)]
+    ge = gente(); random.seed(12); [repite(ge[q[0] if q else (k * 7 + int(abs(x) * 3)) % 10], (x, y, 0), D(g) + random.uniform(-.3, .3), random.uniform(.95, 1.05)) for k, (x, y, g, *q) in enumerate(L)]
 def ronda(cx, cy, rx, ry, n, a0=0, a1=360, filas=1, sem=3):  # gente alrededor de algo, viendo al centro
     R_ = random.Random(sem); r = []
     for f in range(filas):
@@ -319,11 +319,11 @@ def museo(T):  # sala oscura con los coches de la historia, uno junto a otro
         otro("lp400.glb", 4.14, (x, y, 0), g) if t == "lp400" else giulia((x, y, 0), g, pintura=PR.pinta(c)) if t == "giulia" else otro("mini.glb", 3.05, (x, y, 0), g) if t == "mini" else acompana(t, (x, y, 0), g, c); luz((x - 1.2, y - .8, 5.2), (x, y, .4), 260, (1, .93, .84), (1.0, 4.2)); luz((x + 2.6, y + 2.2, 3.4), (x, y, .5), 90, (1, .82, .60), (.5, 3)); cil(3.0, .02, (x, y, .001 - .002 * i_), mat("disco", (.10, .095, .09), 0, .35), v=96)
     T.get("letrero") and texto(T["letrero"], (T.get("letrero_x", 0), 8.95, 3.6), 1.1, luminoso("letra_m", (1, .84, .58), 1.6), grosor=.05); luz((0, -8, 6), (0, 0, .5), 260, (.8, .88, 1), (12, 1)); mundo((.3, .28, .28), .08); return 0
 def _toro():  # un toro de lidia, de frente a -Y; metros reales: 1.45 a la cruz
-    ne = mat("pelo_t", (.010, .008, .007), 0, .42, Sheen_Weight=.4); cu = mat("cuerno", (.50, .43, .32), 0, .35); pe = mat("pezuna", (.03, .025, .02), 0, .5)
+    ne = ruido_mat("pelo_t", (.004, .0035, .003), (.011, .008, .006), 9, rel=.35, det=12); ne.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .80; cu = mat("cuerno", (.50, .43, .32), 0, .35); pe = mat("pezuna", (.03, .025, .02), 0, .5)
     miembro([(0, 1.28, 1.02), (0, 1.18, 1.05), (0, .95, 1.03), (0, .60, .97), (0, .20, .94), (0, -.15, .95), (0, -.45, 1.02), (0, -.70, 1.10), (0, -.95, 1.12), (0, -1.12, 1.10)], [.10, .24, .315, .33, .345, .37, .385, .34, .25, .17], ne, 20)
     bola(.30, (0, -.52, 1.24), ne, (.72, 1.25, .75), 24, 14); miembro([(0, -1.02, 1.14), (0, -1.18, 1.08), (0, -1.33, .95), (0, -1.45, .80), (0, -1.50, .70)], [.17, .175, .135, .095, .075], ne, 16)
     for s in (-1, 1):
-        tubo([(s * .10, -1.12, 1.22), (s * .26, -1.16, 1.25), (s * .38, -1.26, 1.30), (s * .40, -1.40, 1.42), (s * .36, -1.46, 1.55)], .030, cu, v=12); bola(.03, (s * .36, -1.46, 1.55), cu, (.7, .7, 1.6), 10, 8); bola(.07, (s * .22, -1.04, 1.14), ne, (1.5, .5, .7), 12, 8); bola(.016, (s * .135, -1.26, 1.07), pe, a=10, b=8)
+        tubo([(s * .10, -1.12, 1.22), (s * .26, -1.16, 1.25), (s * .35, -1.25, 1.27), (s * .375, -1.37, 1.33), (s * .35, -1.45, 1.42)], .030, cu, v=12); bola(.03, (s * .35, -1.45, 1.42), cu, (.7, .7, 1.6), 10, 8); bola(.07, (s * .22, -1.04, 1.14), ne, (1.5, .5, .7), 12, 8); bola(.016, (s * .135, -1.26, 1.07), pe, a=10, b=8)
         miembro([(s * .17, -.52, .95), (s * .19, -.55, .70), (s * .175, -.55, .48), (s * .17, -.58, .28), (s * .17, -.57, .10)], [.17, .115, .075, .055, .058], ne); miembro([(s * .16, 1.00, 1.00), (s * .19, 1.02, .74), (s * .17, 1.15, .50), (s * .17, 1.16, .28), (s * .17, 1.10, .10)], [.24, .175, .085, .058, .058], ne); [cil(.066, .11, (s * .17, y, .055), pe, v=14, r2=.054) for y in (-.58, 1.09)]
     tubo([(0, 1.30, 1.18), (0, 1.40, 1.05), (.02, 1.41, .75), (.03, 1.38, .48)], .022, ne, v=8); bola(.06, (.03, 1.38, .42), ne, (.8, .8, 2.), 12, 8)
 def dehesa(T):  # el rancho de Sevilla: encinas, cerca y el toro al atardecer

@@ -23,12 +23,14 @@ for f, k in (("epoca", "escenas"), ("salon", "tomas"), ("empalmes", "escenas"), 
             n = cu[t["id"]]
             for z in ("pela", "cae", "flash", "prende"):
                 if z in t: q = t[z]; t[z] = [round(e * n / t["cuadros"]) for e in q] if isinstance(q, list) else round(q * n / t["cuadros"])
+            if t.get("tipo") in ("salon", "fantasma", "aire", "webers"):  # los movimientos del Miura también se estiran a lo que dura la toma
+                e = n / t["cuadros"]; [t.__setitem__(z, [round(q * e) if i < 2 else q for i, q in enumerate(t[z])]) for z in ("abre", "gira", "cuando") if z in t]; [t.__setitem__(z, max(1, round(t[z] * e)) if t[z] > 0 else t[z]) for z in ("fuego", "desde") if z in t]
             t["cuadros"] = n; usa.add(t["id"])
     if "fuente" in G: G["fuente"] = "modelos/letrero.ttf"
     json.dump(G, open(f"{sal}/episodios/{f}.json", "w"), indent=1)
 assert usa == set(cu), set(cu) - usa
-for f in ("utileria", "piezas", "propias", "epoca", "salon", "empalme", "archivo", "lienzo", "largo"): shutil.copy(f"{B}/cine/{f}.py", sal + "/cine")
+for f in ("utileria", "piezas", "propias", "miura", "epoca", "salon", "empalme", "archivo", "lienzo", "largo"): shutil.copy(f"{B}/cine/{f}.py", sal + "/cine")
 shutil.copy(B + "/cine/largo_compu.py", sal + "/en_tu_compu.py"); shutil.copy(B + "/cine/hacer_render.bat", sal + "/HACER RENDER.bat"); [shutil.copy(f"{B}/episodios/calcas/{f}", sal + "/episodios/calcas") for f in os.listdir(B + "/episodios/calcas") if f.endswith(".json")]
-codigo = "".join(open(f"{B}/cine/{f}.py").read() for f in ("epoca", "propias", "empalme", "salon")); [shutil.copy(f"{B}/escenarios/{f}", sal + "/escenarios") for f in os.listdir(B + "/escenarios") if os.path.isfile(f"{B}/escenarios/{f}") and re.search(rf'["/]{re.escape(f.rsplit(".", 1)[0])}["./]', codigo)]
-[shutil.copy(f"{mods}/{f}", sal + "/modelos") for f in ("dibujo.png", "emblema.png", "emblema-r.png", "fiat500.glb", "mini.glb", "giulia-corregido.blend", "letrero.ttf", *(("mustang.blend", "sedan.blend", "camara.glb") if "prensa" in cu or "transam" in cu else ()))]
+codigo = "".join(open(f"{B}/cine/{f}.py").read() for f in ("epoca", "propias", "miura", "empalme", "salon")); [shutil.copy(f"{B}/escenarios/{f}", sal + "/escenarios") for f in os.listdir(B + "/escenarios") if os.path.isfile(f"{B}/escenarios/{f}") and re.search(rf'["/]{re.escape(f.rsplit(".", 1)[0])}["./]', codigo)]
+[shutil.copy(f"{mods}/{f}", sal + "/modelos") for f in ("dibujo.png", "emblema.png", "emblema-r.png", "fiat500.glb", "mini.glb", "giulia-corregido.blend", "letrero.ttf", *(("mustang.blend", "sedan.blend", "camara.glb") if "prensa" in cu or "transam" in cu else ()), *(("dibujo-miura.png", "miura.blend", "miura-sv.blend", "lp400.glb") if PRE == "miura" else ()))]
 json.dump(cu, open(D + "/cuadros.json", "w")); print("cuadros 3D:", sum(cu.values()), cu); print("total", fin[-1] / M["fps"], "s")

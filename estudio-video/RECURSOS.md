@@ -146,3 +146,12 @@ El Giulia de todas las tomas es el GTA de siempre corregido con cine/proporcion.
 | «Latche Swing» | Hungaria | libre con crédito |
 
 Lo demás (esquís, motor, báscula, radio, eje con slittone, aeródromo, costa, peralte, fábrica) está modelado en `cine/propias.py`.
+
+## Video largo del Miura
+| Recurso | Autor / fuente | Licencia |
+|---|---|---|
+| Lamborghini Miura (corregido en `modelos/preparar_miura.py`; de ahí sale también el SV) | jpo1703, Sketchfab b66505649b6944bba4e5b4f04d748eb7 | CC BY 4.0 |
+| «Bossa Antigua», «Dances and Dames», «Samba Isobel», «Spy Glass», «Faster Does It», «Lobby Time» | Kevin MacLeod (incompetech.com) | CC BY 4.0, con crédito |
+
+Mustang, sedán, Mini y cámara: los mismos del Giulia. V12, chasis, salones, casino, Alpes, chalet, palacio, dehesa y gente: modelados en `cine/miura.py`.
+Fotos y videos reales (derechos de sus dueños; no se suben): Lamborghini / Polo Storico, Archivio Bertone vía Domus, Classic & Sports Car, FIA, Silodrome, groundspeed.gr, Motor1, Carrozzieri Italiani; tráiler de «The Italian Job» (Paramount, 1969); «Drive Experience» de Davide Cironi (se conserva su marca); entrevista de 60 Minutes al sha (CBS, 1976), estos tres vía archive.org.

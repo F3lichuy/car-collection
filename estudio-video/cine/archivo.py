@@ -65,11 +65,11 @@ def proyector(T):
     luz((-2.6, -1.5, 2.6), (0, 0, .8), 45, (1, .74, .5), (.5, .5)); luz((2.6, -2.2, 2.2), (.3, -1, .8), 26, (.55, .7, 1), (.6, .6)); return pts, pon, []
 for T in [t for t in G["utileria"] if t["id"].split("_")[0] in a.tomas.split(",") or t["id"] in a.tomas.split(",")]:
     bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles; comunes(); import utileria; pts, pon, _ = {"tele": tele, "revista": revista, "proyector": proyector}[T["id"].split("_")[0]](T); n = T["cuadros"]
-    c = S(bpy.data.objects.new("c", bpy.data.cameras.new("c"))); esc.camera = c; c.data.sensor_fit = "HORIZONTAL"; c.data.clip_start = .01; c.data.dof.use_dof = True; c.data.dof.aperture_fstop = T.get("f", 5.6); R.use_persistent_data = True; R.engine = "CYCLES"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .015; cy.use_denoising = True; cy.max_bounces = 7; cy.sample_clamp_indirect = 4; cy.caustics_reflective = False; cy.caustics_refractive = False; esc.view_settings.view_transform = "Raw"; esc.view_settings.exposure = -2; R.resolution_x, R.resolution_y = (round(q * a.esc) for q in G["lienzo"]); R.image_settings.file_format = "PNG"; R.image_settings.color_depth = "16"; R.image_settings.color_mode = "RGB"
+    c = S(bpy.data.objects.new("c", bpy.data.cameras.new("c"))); esc.camera = c; c.data.sensor_fit = "HORIZONTAL"; c.data.clip_start = .01; c.data.dof.use_dof = True; c.data.dof.aperture_fstop = T.get("f", 5.6); R.use_persistent_data = True; R.engine = "CYCLES"; cy.samples = a.muestras; cy.use_adaptive_sampling = True; cy.adaptive_threshold = float(os.environ.get("UMBRAL", .015)); cy.use_denoising = True; cy.max_bounces = 7; cy.sample_clamp_indirect = 4; cy.caustics_reflective = False; cy.caustics_refractive = False; esc.view_settings.view_transform = "Raw"; esc.view_settings.exposure = -2; R.resolution_x, R.resolution_y = (round(q * a.esc) for q in G["lienzo"]); R.image_settings.file_format = "PNG"; R.image_settings.color_depth = "16"; R.image_settings.color_mode = "RGB"
     if a.gpu:
         pr = bpy.context.preferences.addons["cycles"].preferences
         for tp in ("OPTIX", "CUDA", "HIP", "METAL"):
-            try: pr.compute_device_type = tp; pr.get_devices(); [setattr(d, "use", d.type != "CPU") for d in pr.devices]; cy.device = "GPU"; break
+            try: pr.compute_device_type = tp; pr.get_devices(); [setattr(d, "use", d.type != "CPU") for d in pr.devices]; cy.device = "GPU"; cy.denoising_use_gpu = True; break
             except TypeError: pass
     os.makedirs(a.salida, exist_ok=True); cams = []; W, H = G["lienzo"]
     def camara(i):

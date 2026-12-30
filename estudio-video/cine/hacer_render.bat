@@ -14,9 +14,9 @@ where uv >nul 2>nul || set "UV=%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe"
 set "PY=%~dp0.venv\Scripts\python.exe"
 :listo
 echo Uso "%PY%"
-if exist prueba\ok.txt goto todo
+if exist prueba\ok2.txt goto todo
 "%PY%" -W ignore en_tu_compu.py prueba || goto mal
-echo ok> prueba\ok.txt
+echo ok> prueba\ok2.txt
 echo.
 echo Mira las imagenes de la carpeta "prueba". Si se ven bien, sigue el video completo.
 pause

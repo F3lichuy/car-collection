@@ -49,21 +49,21 @@ D([30],"rep-bertone"); P([30,"piden",.25],n+"do15.jpg","Miura de los primeros a�
 D([32],"rep-puerto"); P([33],F+"rep/fi72.png","Lamborghini Miura SV",de=[.5,.5,1.0],a=[.45,.52,1.2]); D([33,"aire",-.3],"aire"); D([33,"levantaba",-.3],"aire2"); V([33,"dirección",-.3],sv,200.2,C,v=.68,de=[.5,.5,1.05]); 
 Z([34],"revista_der",pag("frenos",(0,[34,"Lo"]))); P([35],g+"04.jpg","Los carburadores, arriba del motor",de=[.5,.45,1.05],a=[.52,.4,1.4]); D([35,"Si"],"gotas"); D([35,"caía"],"fuego"); 
 # película
-Z([36],"tele",vid(v+"ij-miura.mp4",.1,de=[.5,.5,1.3]),"«The Italian Job», 1969",prende=1); D([36,"necesita",-.3],"alpes"); V([36,"Y"],v+"ij2.mp4",231.2,"«The Italian Job», 1969",son=.8,de=[.5,.5,1.02])
-V([37],v+"ij2.mp4",236.45,"«The Italian Job», 1969",son=.8,de=[.45,.42,1.05],a=[.52,.46,1.2]); D([37,"manejar",-.35],"tunel") ; P([37,"Naranja"],n+"cs42.jpg","El Miura de la película, hoy",de=[.5,.5,1.05],a=[.48,.52,1.25])
+Z([36],"tele",vid(v+"ij-miura.mp4",.1,de=[.5,.5,1.3]),"«The Italian Job», 1969",prende=1); D([36,"necesita",-.3],"alpes"); V([36,"Y"],v+"ij2.mp4",234.0,"«The Italian Job», 1969",son=.8,de=[.5,.5,1.02]); V([36,"barranco",-.25],v+"ij2.mp4",236.45,"«The Italian Job», 1969",son=.8,de=[.45,.42,1.05],a=[.55,.48,1.15])
+V([37],v+"ij2.mp4",219.2,"«The Italian Job», 1969",son=.8,de=[.5,.5,1.05],a=[.55,.5,1.2]); D([37,"manejar",-.35],"tunel") ; P([37,"Naranja"],n+"cs42.jpg","El Miura de la película, hoy",de=[.5,.5,1.05],a=[.48,.52,1.25])
 P([38],n+"do06.jpg","Los asientos originales del coche",de=[.5,.5,1.0],a=[.55,.5,1.2]); Z([38,"Enzo"],"revista_der",pag("moruzzi",(0,[38,"negros",-.6])))
 P([39],F+"cabecera.jpg","«The Italian Job», 1969",de=[.42,.5,1.32],a=[.25,.52,1.7]); Z([39,"Si"],"tele",vid(v+"ij-miura.mp4",1.1,de=[.5,.5,1.3]),"«The Italian Job», 1969",prende=1); P([39,"blancas",-.95],F+"cabecera.jpg","«The Italian Job», 1969",de=[.10,.58,2.6],a=[.10,.60,3.0],ruido=None)
 V([40],v+"ij-minis.mp4",0,"«The Italian Job», 1969",de=[.5,.5,1.3]); P([40,"Y"],n+"cs41.jpg","El Miura de la película, hoy",de=[.5,.5,1.05],a=[.5,.52,1.25]); P([40,"apareció"],g+"07.jpg",de=[.5,.55,1.0],a=[.5,.58,1.25]); P([40,"2019",-.35],n+"do01.jpg","Chasis 3586, certificado en 2019",de=[.5,.55,1.05],a=[.55,.6,1.3])
 P([40,"confirmó",-.3],n+"do08.jpg",de=[.5,.6,1.05],a=[.5,.66,1.35])
 # dueños
 P([41],n+"cs37.jpg",de=[.5,.5,1.0],a=[.5,.52,1.2]); D([42],"estrellas"); P([42,"Miles"],n+"fi73.jpg",de=[.5,.55,1.05],a=[.45,.58,1.3]); P([42,"rompió",-.4],n+"la62.jpg",de=[.43,.5,1.0],a=[.43,.52,1.4])
-P([43],am("437516"),"Lamborghini Miura S",de=[.5,.55,1.05],a=[.5,.58,1.25]); Z([43,"Panama",-.1],"tele",vid(v+"panama.mp4",157.0),"Van Halen, «Panama», 1984",prende=1); P([43,"Miura",-.35],am("261492"),"El V12, en un Miura S",de=[.55,.5,1.05],a=[.52,.45,1.3])
+Z([43],"tele",vid(v+"panama.mp4",157.0),"Van Halen, «Panama», 1984",prende=1); P([43,"Miura",-.35],am("261492"),"El V12, en un Miura S",de=[.55,.5,1.05],a=[.52,.45,1.3])
 V([43,"fin",.1],v+"panama.mp4",163.0,"«Panama», video oficial, 1984. El motor es el Miura",son=2.8,solo=1,de=[.5,.5,1.0],a=[.5,.5,1.05])
 # jota
 D([44],"noche3"); D([44,"sus",-.2],"rep-jota"); P([44,"competencia",.2],F+"rep/jota70.png","El Jota original, 1970",de=[.5,.6,1.0],a=[.45,.64,1.3])
 Z([45],"revista_der",pag("wallace",(0,[45,"demostrar",-.35]))); 
 P([46],J+"jo2.jpg","El Jota original, 1970",de=[.45,.62,1.05],a=[.42,.70,1.5]); D([46,"Lo"],"obra"); D([46,"todavía"],"obra2")
-P([47],J+"v1.jpg","Miura SVJ, 1972",de=[.5,.55,1.05],a=[.48,.6,1.25]); P([47,"fábrica"],J+"v2.jpg","Otro de los SVJ, con dorado",de=[.5,.5,1.0],a=[.52,.55,1.25]); P([47,"El"],J+"sa.jpg","El SVJ del sha, 1971",de=[.5,.5,1.05],a=[.5,.55,1.25]); Z([47,"sha",-.1],"tele",vid(v+"cbs.mp4",22,de=[.5,.42,1.4]),"El sha de Irán, en CBS, 1976",prende=1); P([47,"granate,",-.1],n+"cs51.jpg","El SVJ del sha",de=[.5,.62,1.5],a=[.55,.68,1.9])
+P([47],J+"v1.jpg","Miura SVJ, 1972",de=[.5,.55,1.05],a=[.48,.6,1.25]); P([47,"fábrica"],J+"v2.jpg","Otro de los SVJ, con dorado",de=[.5,.5,1.0],a=[.52,.55,1.25]); Z([47,"primero",-.3],"tele",vid(v+"cbs.mp4",22,de=[.5,.42,1.4]),"El sha de Irán, en CBS, 1976",prende=1); P([47,"granate,",-.1],n+"cs51.jpg","El SVJ del sha",de=[.5,.62,1.5],a=[.55,.68,1.9])
 # sha
 D([48],"chalet"); D([48,"antes"],"nieve"); D([48,"Con"],"clavos")
 D([49],"palacio"); V([49,"1979",-.35],v+"cbs.mp4",42,"El sha de Irán, en CBS, 1976",de=[.5,.45,1.36]); D([49,"coche",-.4],"polvo")

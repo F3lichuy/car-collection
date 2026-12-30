@@ -1276,7 +1276,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij2.mp4",
-   "s": 231.2,
+   "s": 234.0,
    "son": 0.8,
    "de": [
     0.5,
@@ -1287,7 +1287,9 @@
   },
   {
    "en": [
-    37
+    36,
+    "barranco",
+    -0.25
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij2.mp4",
@@ -1299,8 +1301,28 @@
     1.05
    ],
    "a": [
-    0.52,
-    0.46,
+    0.55,
+    0.48,
+    1.15
+   ],
+   "pie": "«The Italian Job», 1969"
+  },
+  {
+   "en": [
+    37
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij2.mp4",
+   "s": 219.2,
+   "son": 0.8,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.55,
+    0.5,
     1.2
    ],
    "pie": "«The Italian Job», 1969"
@@ -1599,27 +1621,6 @@
    "en": [
     43
    ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/1969-Lamborghini-Miura-P400-S-by-Bertone_437516-scaled.jpg",
-   "de": [
-    0.5,
-    0.55,
-    1.05
-   ],
-   "a": [
-    0.5,
-    0.58,
-    1.25
-   ],
-   "ruido": "foto",
-   "pie": "Lamborghini Miura S"
-  },
-  {
-   "en": [
-    43,
-    "Panama",
-    -0.1
-   ],
    "t": "set",
    "set": "tele",
    "c": {
@@ -1811,28 +1812,8 @@
   {
    "en": [
     47,
-    "El"
-   ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/j/sa.jpg",
-   "de": [
-    0.5,
-    0.5,
-    1.05
-   ],
-   "a": [
-    0.5,
-    0.55,
-    1.25
-   ],
-   "ruido": "foto",
-   "pie": "El SVJ del sha, 1971"
-  },
-  {
-   "en": [
-    47,
-    "sha",
-    -0.1
+    "primero",
+    -0.3
    ],
    "t": "set",
    "set": "tele",

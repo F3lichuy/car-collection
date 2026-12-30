@@ -68,12 +68,12 @@
     -0.25
    ],
    "t": "video",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij-barranco.mp4",
-   "s": 1.85,
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij2.mp4",
+   "s": 231.0,
    "de": [
     0.5,
-    0.5,
-    1.35
+    0.55,
+    1.1
    ]
   },
   {
@@ -954,7 +954,49 @@
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
    "s": 269.3,
-   "son": 1.3,
+   "son": 1.7,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "pie": "Lamborghini Miura SV"
+  },
+  {
+   "en": [
+    28,
+    "fin",
+    -0.05
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
+   "s": 230.08,
+   "fa": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
+   "sa": 790.8,
+   "sd": 6.3,
+   "son": 2.6,
+   "solo": 1,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.42,
+    0.56,
+    1.15
+   ],
+   "pie": "El escape del Miura"
+  },
+  {
+   "en": [
+    28,
+    "fin",
+    2.45
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
+   "s": 793.3,
    "de": [
     0.5,
     0.5,
@@ -1233,12 +1275,13 @@
     "Y"
    ],
    "t": "video",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij-barranco.mp4",
-   "s": 0.05,
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij2.mp4",
+   "s": 231.2,
+   "son": 0.8,
    "de": [
     0.5,
     0.5,
-    1.3
+    1.02
    ],
    "pie": "«The Italian Job», 1969"
   },
@@ -1247,12 +1290,18 @@
     37
    ],
    "t": "video",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij-barranco.mp4",
-   "s": 5.4,
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/ij2.mp4",
+   "s": 236.45,
+   "son": 0.8,
    "de": [
-    0.5,
-    0.5,
-    1.3
+    0.45,
+    0.42,
+    1.05
+   ],
+   "a": [
+    0.52,
+    0.46,
+    1.2
    ],
    "pie": "«The Italian Job», 1969"
   },
@@ -1568,18 +1617,19 @@
   {
    "en": [
     43,
-    "ese"
+    "Panama",
+    -0.1
    ],
-   "t": "video",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
-   "s": 226.4,
-   "son": 1.6,
-   "de": [
-    0.5,
-    0.5,
-    1.05
-   ],
-   "pie": "Lamborghini Miura SV"
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "video",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/panama.mp4",
+    "s": 157.0
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "Van Halen, «Panama», 1984"
   },
   {
    "en": [
@@ -1609,15 +1659,21 @@
     0.1
    ],
    "t": "video",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
-   "s": 764.95,
-   "son": 1.8,
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/panama.mp4",
+   "s": 163.0,
+   "son": 2.8,
+   "solo": 1,
    "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
     0.5,
     0.5,
     1.05
    ],
-   "pie": "Lamborghini Miura SV"
+   "pie": "«Panama», video oficial, 1984. El motor es el Miura"
   },
   {
    "en": [
@@ -1625,26 +1681,6 @@
    ],
    "t": "3d",
    "d": "v3/noche3"
-  },
-  {
-   "en": [
-    44,
-    "En"
-   ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/gs/09.jpg",
-   "de": [
-    0.5,
-    0.6,
-    1.05
-   ],
-   "a": [
-    0.45,
-    0.62,
-    1.3
-   ],
-   "ruido": "foto",
-   "pie": "Un Miura convertido a Jota"
   },
   {
    "en": [
@@ -1662,19 +1698,19 @@
     0.2
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/cs50.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/rep/jota70.png",
    "de": [
     0.5,
-    0.55,
+    0.6,
     1.0
    ],
    "a": [
-    0.42,
-    0.58,
-    1.25
+    0.45,
+    0.64,
+    1.3
    ],
    "ruido": "foto",
-   "pie": "Un Miura convertido a Jota"
+   "pie": "El Jota original, 1970"
   },
   {
    "en": [
@@ -1703,19 +1739,19 @@
     46
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/cs52.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/j/jo2.jpg",
    "de": [
-    0.5,
-    0.5,
+    0.45,
+    0.62,
     1.05
    ],
    "a": [
-    0.5,
-    0.55,
-    1.3
+    0.42,
+    0.7,
+    1.5
    ],
    "ruido": "foto",
-   "pie": "Miura SVR, hijo del Jota"
+   "pie": "El Jota original, 1970"
   },
   {
    "en": [
@@ -1738,7 +1774,7 @@
     47
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/gs/10.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/j/v1.jpg",
    "de": [
     0.5,
     0.55,
@@ -1747,15 +1783,56 @@
    "a": [
     0.48,
     0.6,
-    1.3
+    1.25
    ],
    "ruido": "foto",
-   "pie": "Miura SVJ"
+   "pie": "Miura SVJ, 1972"
   },
   {
    "en": [
     47,
-    "Entre"
+    "fábrica"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/j/v2.jpg",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.52,
+    0.55,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "Otro de los SVJ, con dorado"
+  },
+  {
+   "en": [
+    47,
+    "El"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/j/sa.jpg",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.5,
+    0.55,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "El SVJ del sha, 1971"
+  },
+  {
+   "en": [
+    47,
+    "sha",
+    -0.1
    ],
    "t": "set",
    "set": "tele",
@@ -1772,6 +1849,27 @@
    "ruido": "tele",
    "prende": 1,
    "pie": "El sha de Irán, en CBS, 1976"
+  },
+  {
+   "en": [
+    47,
+    "granate,",
+    -0.1
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/cs51.jpg",
+   "de": [
+    0.5,
+    0.62,
+    1.5
+   ],
+   "a": [
+    0.55,
+    0.68,
+    1.9
+   ],
+   "ruido": "foto",
+   "pie": "El SVJ del sha"
   },
   {
    "en": [
@@ -1833,19 +1931,19 @@
     50
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/cs51.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/j/sb.jpg",
    "de": [
     0.5,
-    0.55,
-    1.05
+    0.5,
+    1.0
    ],
    "a": [
-    0.48,
+    0.52,
     0.58,
     1.25
    ],
    "ruido": "foto",
-   "pie": "Miura SVJ"
+   "pie": "El SVJ del sha, hoy"
   },
   {
    "en": [
@@ -1858,31 +1956,22 @@
   {
    "en": [
     50,
-    "actor",
-    -0.3
-   ],
-   "t": "3d",
-   "d": "v3/rep-svj"
-  },
-  {
-   "en": [
-    50,
     "Pagó"
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/carpixel.net-1971-lamborghini-miura-svj-47638-hd-e1626126163508.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/cs51.jpg",
    "de": [
     0.5,
-    0.5,
+    0.52,
     1.0
    ],
    "a": [
-    0.42,
-    0.55,
-    1.3
+    0.48,
+    0.58,
+    1.25
    ],
    "ruido": "foto",
-   "pie": "Miura SVJ"
+   "pie": "El SVJ del sha, hoy"
   },
   {
    "en": [
@@ -1936,10 +2025,20 @@
   {
    "en": [
     52,
-    "Lo"
+    "Lo",
+    -0.1
    ],
    "t": "3d",
    "d": "v3/countach"
+  },
+  {
+   "en": [
+    52,
+    "el",
+    -0.1
+   ],
+   "t": "3d",
+   "d": "v3/countach2"
   },
   {
    "en": [

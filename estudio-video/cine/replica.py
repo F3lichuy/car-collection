@@ -4,7 +4,7 @@ import bpy, json, math, os
 from mathutils import Vector, Matrix
 import propias as PR
 from propias import *
-COL = dict(gris66=(.125, .125, .125), blanco=(.70, .70, .70), azul=(.002, .095, .165), svj=(.25, .010, .045), miura=(.62, .075, .006), jota=(.80, .18, .004), amarillo=(.90, .50, .001))
+COL = dict(gris66=(.125, .125, .125), blanco=(.70, .70, .70), azul=(.002, .095, .165), svj=(.25, .010, .045), rojo70=(.34, .006, .003), miura=(.62, .075, .006), jota=(.80, .18, .004), amarillo=(.90, .50, .001))
 def _foto(n, ruta, f=1., piso=False, alfa=False, uv=None):  # la foto tal cual, sin luz encima; en el piso se oscurece donde pisa algo
     m = bpy.data.materials.new(n); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o = N.new("ShaderNodeOutputMaterial"); t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(ruta, check_existing=True); t.extension = "EXTEND"; t.interpolation = "Cubic"
     if uv: L.new(uv(N, L), t.inputs[0])

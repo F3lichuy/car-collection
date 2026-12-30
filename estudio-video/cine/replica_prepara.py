@@ -2,8 +2,10 @@
    python cine/replica_prepara.py REPLICA.json CARPETA_MODELOS_ONNX SALIDA   (los .onnx: sam/vision_encoder, sam/prompt_encoder_mask_decoder, lama)"""
 import json, sys, os, cv2, numpy as np, onnxruntime as ort
 J = json.load(open(sys.argv[1])); J.get("sin_silueta") and J.pop("silueta"); MO, SA = sys.argv[2:4]; os.makedirs(SA, exist_ok=True); im = cv2.imread(J["foto"]); H, W = im.shape[:2]; so = ort.SessionOptions(); so.intra_op_num_threads = 4
-E = ort.InferenceSession(f"{MO}/sam/vision_encoder.onnx", so); De = ort.InferenceSession(f"{MO}/sam/prompt_encoder_mask_decoder.onnx", so); cache = {}
+sesion = lambda: (ort.InferenceSession(f"{MO}/sam/vision_encoder.onnx", so), ort.InferenceSession(f"{MO}/sam/prompt_encoder_mask_decoder.onnx", so)); E = De = None; cache = {}
 def sam(caja, si, no):  # caja en px de la foto: el recorte se agranda para tener buen filo
+    global E, De
+    if E is None: E, De = sesion()
     x0, y0, x1, y1 = [int(v) for v in caja]; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1); s = 1024 / max(x1 - x0, y1 - y0); k = (x0, y0, x1, y1)
     if k not in cache:
         r = cv2.resize(im[y0:y1, x0:x1], None, fx=s, fy=s, interpolation=cv2.INTER_CUBIC)[:1024, :1024, ::-1].astype(np.float32); r = (r - [123.675, 116.28, 103.53]) / [58.395, 57.12, 57.375]; p = np.zeros((1024, 1024, 3), np.float32); p[:r.shape[0], :r.shape[1]] = r; cache[k] = E.run(None, {"pixel_values": p.transpose(2, 0, 1)[None]})

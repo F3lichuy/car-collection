@@ -1,5 +1,5 @@
 import json,os,glob
-S="/tmp/claude-0/s/740390758028/scratchpad/miura/"; F=S+"f/"; n=F+"n/"; g=F+"gs/"; v=S+"v/"; q="/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/"; am=lambda k:glob.glob(F+f"ci/*{k}*")[0]
+S="/tmp/claude-0/s/740390758028/scratchpad/miura/"; F=S+"f/"; n=F+"n/"; g=F+"gs/"; v=S+"v/"; J=F+"j/"; q="/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/"; am=lambda k:glob.glob(F+f"ci/*{k}*")[0]
 T=[]
 def s(en,t,pie=None,**k): d=dict(en=en,t=t,**k); d.update(pie=pie) if pie else 0; T.append(d)
 D=lambda en,d,pie=None,**k:s(en,"3d",pie,d="v3/"+d,**k)
@@ -10,7 +10,7 @@ foto=lambda f,**k:dict(t="foto",f=f,**k); vid=lambda f,ss,**k:dict(t="video",f=f
 gen=F+"ci/lamborghini-miura-1966-geneva.jpg"; tor=F+"ci/lamborghini-p400-torino-1965.jpg"; svj=am("carpixel"); sv=v+"sv.mp4"; C="Lamborghini Miura SV"
 # gancho: solo material real
 P([0],gen,"Salón de Ginebra, 1966",de=[.45,.6,1.0],a=[.40,.62,1.25],ruido=None); P([0,"Y"],n+"do04.jpg",de=[.5,.52,1.0],a=[.66,.48,1.35])
-P([1],g+"02.jpg",de=[.5,.35,1.05],a=[.5,.3,1.3]); V([1,"quemaba",-.25],v+"ij-barranco.mp4",1.85,de=[.5,.5,1.35]); V([1,"despegaba",-.25],sv,64.0,v=.58,de=[.5,.5,1.05]); P([1,"todos",-.2],n+"do21.jpg",de=[.45,.42,1.1],a=[.4,.42,1.3])
+P([1],g+"02.jpg",de=[.5,.35,1.05],a=[.5,.3,1.3]); V([1,"quemaba",-.25],v+"ij2.mp4",231.0,de=[.5,.55,1.1]); V([1,"despegaba",-.25],sv,64.0,v=.58,de=[.5,.5,1.05]); P([1,"todos",-.2],n+"do21.jpg",de=[.45,.42,1.1],a=[.4,.42,1.3])
 V([2],sv,433.6,de=[.5,.5,1.05]); P([2,"Lamborghini"],F+"rep/fi72.png",de=[.45,.5,1.0],a=[.42,.52,1.25])
 # patrón
 Z([3],"tele",foto(n+"do20.jpg",bn=1,de=[.5,.36,1.0],a=[.55,.40,1.25]),"Ferruccio Lamborghini",prende=1); D([3,"lleva"],"linea65"); P([3,"Rápidos,",-.2],n+"cs30.jpg","Lamborghini 350 GT",de=[.5,.5,1.0],a=[.52,.52,1.2])
@@ -40,35 +40,37 @@ D([24],"ginebra"); D([24,"jefe",-.25],"prensa"); D([24,"uno",-.1],"rep-ginebra")
 P([26],n+"la64.jpg",de=[.45,.5,1.05],a=[.42,.5,1.5]); D([26,"Ferruccio"],"dehesa"); P([26,"rancho",-.1],F+"to/a4.jpg","Toros de Miura, en el rancho de la familia",de=[.72,.66,1.35],a=[.60,.64,1.75]); P([26,"criador",-.1],F+"to/a7.jpg","Jocinero, toro de Miura, 1862",de=[.52,.42,1.05],a=[.55,.36,1.35])
 P([27],n+"cs54.jpg","Lamborghini Aventador: también lleva nombre de toro",de=[.5,.5,1.0],a=[.5,.52,1.2])
 # mónaco
-D([28],"casino"); D([28,"estaciona",-.3],"plaza"); V([28,"lo",-.1],sv,269.3,C,son=1.3,de=[.5,.5,1.05]); 
+D([28],"casino"); D([28,"estaciona",-.3],"plaza"); V([28,"lo",-.1],sv,269.3,C,son=1.7,de=[.5,.5,1.05])
+# el escape, con el micrófono atrás: la música se calla (solo) y se oye completo
+V([28,"fin",-.05],sv,230.08,"El escape del Miura",fa=sv,sa=790.8,sd=6.3,son=2.6,solo=1,de=[.5,.5,1.05],a=[.42,.56,1.15]); V([28,"fin",2.45],sv,793.3,C,de=[.5,.5,1.05])
 D([29],"rodeado"); Z([29,"Un"],"revista_der",pag("jenk",(0,[29,"más"])))
 D([30],"rep-bertone"); P([30,"piden",.25],n+"do15.jpg","Miura de los primeros años",de=[.5,.55,1.06],a=[.5,.58,1.2]); P([31],n+"do22.jpg","La línea de producción, en Sant'Agata",de=[.5,.55,1.0],a=[.5,.55,1.0]); D([31,"vender",.1],"fabrica",tine=[.35,1.6]); D([31,"más",-.15],"rep-quinientos"); P([31,"sesenta.",-.1],n+"do12.jpg","El Miura número 500",de=[.5,.52,1.15],a=[.52,.45,1.35])
 # peligro
 D([32],"rep-puerto"); P([33],F+"rep/fi72.png","Lamborghini Miura SV",de=[.5,.5,1.0],a=[.45,.52,1.2]); D([33,"aire",-.3],"aire"); D([33,"levantaba",-.3],"aire2"); V([33,"dirección",-.3],sv,200.2,C,v=.68,de=[.5,.5,1.05]); 
 Z([34],"revista_der",pag("frenos",(0,[34,"Lo"]))); P([35],g+"04.jpg","Los carburadores, arriba del motor",de=[.5,.45,1.05],a=[.52,.4,1.4]); D([35,"Si"],"gotas"); D([35,"caía"],"fuego"); 
 # película
-Z([36],"tele",vid(v+"ij-miura.mp4",.1,de=[.5,.5,1.3]),"«The Italian Job», 1969",prende=1); D([36,"necesita",-.3],"alpes"); V([36,"Y"],v+"ij-barranco.mp4",.05,"«The Italian Job», 1969",de=[.5,.5,1.3])
-V([37],v+"ij-barranco.mp4",5.4,"«The Italian Job», 1969",de=[.5,.5,1.3]); D([37,"manejar",-.35],"tunel") ; P([37,"Naranja"],n+"cs42.jpg","El Miura de la película, hoy",de=[.5,.5,1.05],a=[.48,.52,1.25])
+Z([36],"tele",vid(v+"ij-miura.mp4",.1,de=[.5,.5,1.3]),"«The Italian Job», 1969",prende=1); D([36,"necesita",-.3],"alpes"); V([36,"Y"],v+"ij2.mp4",231.2,"«The Italian Job», 1969",son=.8,de=[.5,.5,1.02])
+V([37],v+"ij2.mp4",236.45,"«The Italian Job», 1969",son=.8,de=[.45,.42,1.05],a=[.52,.46,1.2]); D([37,"manejar",-.35],"tunel") ; P([37,"Naranja"],n+"cs42.jpg","El Miura de la película, hoy",de=[.5,.5,1.05],a=[.48,.52,1.25])
 P([38],n+"do06.jpg","Los asientos originales del coche",de=[.5,.5,1.0],a=[.55,.5,1.2]); Z([38,"Enzo"],"revista_der",pag("moruzzi",(0,[38,"negros",-.6])))
 P([39],F+"cabecera.jpg","«The Italian Job», 1969",de=[.42,.5,1.32],a=[.25,.52,1.7]); Z([39,"Si"],"tele",vid(v+"ij-miura.mp4",1.1,de=[.5,.5,1.3]),"«The Italian Job», 1969",prende=1); P([39,"blancas",-.95],F+"cabecera.jpg","«The Italian Job», 1969",de=[.10,.58,2.6],a=[.10,.60,3.0],ruido=None)
 V([40],v+"ij-minis.mp4",0,"«The Italian Job», 1969",de=[.5,.5,1.3]); P([40,"Y"],n+"cs41.jpg","El Miura de la película, hoy",de=[.5,.5,1.05],a=[.5,.52,1.25]); P([40,"apareció"],g+"07.jpg",de=[.5,.55,1.0],a=[.5,.58,1.25]); P([40,"2019",-.35],n+"do01.jpg","Chasis 3586, certificado en 2019",de=[.5,.55,1.05],a=[.55,.6,1.3])
 P([40,"confirmó",-.3],n+"do08.jpg",de=[.5,.6,1.05],a=[.5,.66,1.35])
 # dueños
 P([41],n+"cs37.jpg",de=[.5,.5,1.0],a=[.5,.52,1.2]); D([42],"estrellas"); P([42,"Miles"],n+"fi73.jpg",de=[.5,.55,1.05],a=[.45,.58,1.3]); P([42,"rompió",-.4],n+"la62.jpg",de=[.43,.5,1.0],a=[.43,.52,1.4])
-P([43],am("437516"),"Lamborghini Miura S",de=[.5,.55,1.05],a=[.5,.58,1.25]); V([43,"ese"],sv,226.4,C,son=1.6,de=[.5,.5,1.05]); P([43,"Miura",-.35],am("261492"),"El V12, en un Miura S",de=[.55,.5,1.05],a=[.52,.45,1.3])
-V([43,"fin",.1],sv,764.95,C,son=1.8,de=[.5,.5,1.05])
+P([43],am("437516"),"Lamborghini Miura S",de=[.5,.55,1.05],a=[.5,.58,1.25]); Z([43,"Panama",-.1],"tele",vid(v+"panama.mp4",157.0),"Van Halen, «Panama», 1984",prende=1); P([43,"Miura",-.35],am("261492"),"El V12, en un Miura S",de=[.55,.5,1.05],a=[.52,.45,1.3])
+V([43,"fin",.1],v+"panama.mp4",163.0,"«Panama», video oficial, 1984. El motor es el Miura",son=2.8,solo=1,de=[.5,.5,1.0],a=[.5,.5,1.05])
 # jota
-D([44],"noche3"); P([44,"En"],g+"09.jpg","Un Miura convertido a Jota",de=[.5,.6,1.05],a=[.45,.62,1.3]); D([44,"sus",-.2],"rep-jota"); P([44,"competencia",.2],n+"cs50.jpg","Un Miura convertido a Jota",de=[.5,.55,1.0],a=[.42,.58,1.25])
+D([44],"noche3"); D([44,"sus",-.2],"rep-jota"); P([44,"competencia",.2],F+"rep/jota70.png","El Jota original, 1970",de=[.5,.6,1.0],a=[.45,.64,1.3])
 Z([45],"revista_der",pag("wallace",(0,[45,"demostrar",-.35]))); 
-P([46],n+"cs52.jpg","Miura SVR, hijo del Jota",de=[.5,.5,1.05],a=[.5,.55,1.3]); D([46,"Lo"],"obra"); D([46,"todavía"],"obra2")
-P([47],g+"10.jpg","Miura SVJ",de=[.5,.55,1.05],a=[.48,.6,1.3]); Z([47,"Entre"],"tele",vid(v+"cbs.mp4",22,de=[.5,.42,1.4]),"El sha de Irán, en CBS, 1976",prende=1)
+P([46],J+"jo2.jpg","El Jota original, 1970",de=[.45,.62,1.05],a=[.42,.70,1.5]); D([46,"Lo"],"obra"); D([46,"todavía"],"obra2")
+P([47],J+"v1.jpg","Miura SVJ, 1972",de=[.5,.55,1.05],a=[.48,.6,1.25]); P([47,"fábrica"],J+"v2.jpg","Otro de los SVJ, con dorado",de=[.5,.5,1.0],a=[.52,.55,1.25]); P([47,"El"],J+"sa.jpg","El SVJ del sha, 1971",de=[.5,.5,1.05],a=[.5,.55,1.25]); Z([47,"sha",-.1],"tele",vid(v+"cbs.mp4",22,de=[.5,.42,1.4]),"El sha de Irán, en CBS, 1976",prende=1); P([47,"granate,",-.1],n+"cs51.jpg","El SVJ del sha",de=[.5,.62,1.5],a=[.55,.68,1.9])
 # sha
 D([48],"chalet"); D([48,"antes"],"nieve"); D([48,"Con"],"clavos")
 D([49],"palacio"); V([49,"1979",-.35],v+"cbs.mp4",42,"El sha de Irán, en CBS, 1976",de=[.5,.45,1.36]); D([49,"coche",-.4],"polvo")
-P([50],n+"cs51.jpg","Miura SVJ",de=[.5,.55,1.05],a=[.48,.58,1.25]); D([50,"Y"],"subasta"); D([50,"actor",-.3],"rep-svj"); P([50,"Pagó"],svj,"Miura SVJ",de=[.5,.5,1.0],a=[.42,.55,1.3])
+P([50],J+"sb.jpg","El SVJ del sha, hoy",de=[.5,.5,1.0],a=[.52,.58,1.25]); D([50,"Y"],"subasta"); P([50,"Pagó"],n+"cs51.jpg","El SVJ del sha, hoy",de=[.5,.52,1.0],a=[.48,.58,1.25])
 # cierre
 D([51],"rep-sv"); P([51,"Más"],n+"cs48.jpg","Lamborghini Miura SV",de=[.5,.62,1.0],a=[.5,.62,1.25]); D([51,"Sin"],"sinpestanas")
-V([52],sv,853.4,C,de=[.5,.5,1.05]); D([52,"Lo"],"countach")
+V([52],sv,853.4,C,de=[.5,.5,1.05]); D([52,"Lo",-.1],"countach"); D([52,"el",-.1],"countach2")
 P([53],n+"do02.jpg",de=[.5,.5,1.0],a=[.5,.45,1.3])
 V([53,"Desde"],sv,904.45,"Un Ferrari F40 y un Miura: los dos, con el motor atrás",v=.93,de=[.5,.5,1.05])
 D([54],"noche4"); P([54,"que"],n+"do18.jpg",de=[.5,.6,1.15],a=[.5,.62,1.3])

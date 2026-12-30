@@ -219,7 +219,7 @@
    "decir": "Mil novecientos sesenta y ocho. Una película inglesa necesita un Miura para los Alpes. Y otro para tirarlo por el barranco."
   },
   {
-   "texto": "Para el choque usan uno que ya estaba destrozado. Para manejar, uno nuevo, sacado de la línea de producción. Naranja, idéntico.",
+   "texto": "El que tiran ya estaba destrozado, de un choque. Para manejar, uno nuevo, sacado de la línea de producción. Naranja, idéntico.",
    "cap": "pelicula",
    "n": 37
   },
@@ -271,15 +271,16 @@
    "n": 45
   },
   {
-   "texto": "Solo hubo uno. Lo vendieron, y poco después se estrelló en una carretera de Brescia que todavía no se inauguraba. Se quemó completo.",
+   "texto": "Solo hubo uno: rojo, con la parte baja plateada. Lo vendieron, y poco después se estrelló en una carretera de Brescia que todavía no se inauguraba. Se quemó completo.",
    "cap": "jota",
    "n": 46,
-   "decir": "Solo hubo uno. Lo vendieron, y poco después se estrelló en una carretera de Bresha que todavía no se inauguraba. Se quemó completo."
+   "decir": "Solo hubo uno: rojo, con la parte baja plateada. Lo vendieron, y poco después se estrelló en una carretera de Bresha que todavía no se inauguraba. Se quemó completo."
   },
   {
-   "texto": "Entonces otros clientes pidieron el suyo. Entre ellos, el sha de Irán.",
+   "texto": "Entonces otros clientes pidieron el suyo. La fábrica solo reconoció cinco, y los llamó SVJ. El primero fue para el sha de Irán: granate, con plata.",
    "cap": "jota",
-   "n": 47
+   "n": 47,
+   "decir": "Entonces otros clientes pidieron el suyo. La fábrica solo reconoció cinco, y los llamó ese ve jota. El primero fue para el sha de Irán: granate, con plata."
   },
   {
    "texto": "Se lo entregaron en secreto, en su chalet de Suiza, antes de la Navidad de 1971. Con llantas de clavos, para la nieve.",

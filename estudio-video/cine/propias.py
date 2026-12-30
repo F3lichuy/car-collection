@@ -323,3 +323,4 @@ def radio(T):
     mundo((.2, .22, .3), .07)
 
 from miura import *  # los sets del Miura viven en su propio archivo
+from replica import replica  # la foto real recreada en 3D

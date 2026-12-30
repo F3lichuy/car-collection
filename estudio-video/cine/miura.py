@@ -77,8 +77,9 @@ def cristal(col=(.95, .30, .05), k=.24):  # carrocería transparente
 def transparente(obs, g):
     for o in obs: [o.data.materials.__setitem__(i, g) for i in range(len(o.data.materials))]
 def faros_m(b, w):  # prende los faros del Miura
-    m = luminoso("faro_on", (1, .90, .70), 9)
+    m = luminoso("faro_on", (1, .90, .70), 9); ro = luminoso("calavera", (1, .03, .01), 5)
     for o in b.children_recursive:
+        if o.name.startswith("tapa"): [o.data.materials.__setitem__(i, ro) for i, q in enumerate(o.data.materials) if q and q.name.split(".")[0] in ("mica", "luz_faro")]; continue
         for i, q in enumerate(o.data.materials if o.type == "MESH" else ()):
             if q and q.name.startswith("luz_faro"): o.data.materials[i] = m
     [setattr(foco_calle((s * .58, -2.06, .50), (s * .75, -11, .05), w), "parent", b) for s in (-1, 1)]
@@ -88,8 +89,9 @@ def abre(b, n, f0, f1, a0, a1, eje=(0, 2.02, .42)):  # la tapa trasera, con bisa
     t = next(o for o in b.children if o.name.startswith("tapa")); h = vacio(eje); h.parent = b; t.parent = h; t.matrix_parent_inverse = Matrix(); t.location = -Vector(eje)
     for f in range(-1, n + 2, 1): u = min(max((f - f0) / max(1, f1 - f0), 0), 1); u = u * u * (3 - 2 * u); h.rotation_euler = (-D(a0 + (a1 - a0) * u), 0, 0); h.keyframe_insert("rotation_euler", frame=f)
     return h
+def sin_motor(b): [bpy.data.objects.remove(o) for o in list(b.children_recursive) if o.name.startswith("motor")]  # quita el motor de fábrica del modelo, para poner el nuestro
 def hueco(b, que="motor"):  # lo que hay debajo de la tapa: paredes negras y el motor, o los costales del peso falso
-    ne = mat("hueco", (.018, .018, .02), .1, .6); P = [caja(-.62, .62, .60, 1.85, .16, .18, ne), caja(-.66, .66, .56, .60, .16, .80, ne), caja(-.60, .60, 1.80, 1.84, .16, .52, ne)] + [caja(min(s * .56, s * .60), max(s * .56, s * .60), .60, 1.82, .16, .60, ne) for s in (-1, 1)]; [setattr(o, "parent", b) for o in P]
+    sin_motor(b); ne = mat("hueco", (.018, .018, .02), .1, .6); P = [caja(-.62, .62, .60, 1.85, .16, .18, ne), caja(-.66, .66, .56, .60, .16, .80, ne), caja(-.60, .60, 1.80, 1.84, .16, .52, ne)] + [caja(min(s * .56, s * .60), max(s * .56, s * .60), .60, 1.82, .16, .60, ne) for s in (-1, 1)]; [setattr(o, "parent", b) for o in P]
     if que == "motor": return pon(V12(), MOTOR, padre=b)
     if que == "nada": return
     co = ruido_mat("costal", (.30, .22, .12), (.42, .32, .19), 60., rel=.5); pl = mat("plomo", (.20, .21, .23), .8, .5); cu = mat("cuerda", (.45, .34, .18), 0, .9); random.seed(5)
@@ -141,6 +143,12 @@ def figura(k, ropa, pant, camisa=(.70, .69, .65), corbata=None, piel=(.46, .27, 
     return coleccion(f"figura{k}", a)
 _GE = []
 def gente():
+    f = os.path.join(MO, "gente.blend")
+    if os.path.exists(f):  # personas realistas
+        with bpy.data.libraries.load(f) as (a, b): b.objects = [n for n in a.objects if n.startswith("persona")]
+        r = []
+        for k in range(len(b.objects)): c = bpy.data.collections.new(f"persona{k}"); c.objects.link(next(o for o in b.objects if o.name.split(".")[0] == f"persona{k}")); r.append(c)
+        return r
     g, n, c, az, ve, be = (.10, .10, .11), (.022, .023, .028), (.13, .085, .05), (.03, .045, .09), (.07, .08, .05), (.42, .34, .22); m = (.30, .17, .11)
     return [figura(0, g, g, corbata=(.25, .02, .02), pose="barbilla"), figura(1, az, az, corbata=(.05, .05, .06), pose="cruzados", pelo=(.10, .06, .03)), figura(2, (.40, .06, .05), (.4, .06, .05), mujer=True, pose="cruzados", pelo=(.16, .08, .03)), figura(3, be, n, corbata=(.03, .06, .15), sombrero=(.12, .09, .06), abrigo=True, pose="bolsillo"), figura(4, n, n, corbata=(.4, .4, .38), pose="foto"), figura(5, (.08, .19, .24), n, mujer=True, pose="senala", pelo=(.45, .30, .12)), figura(6, c, g, corbata=(.10, .03, .02), pose="senala", piel=m), figura(7, ve, be, pose="abajo", pelo=(.22, .20, .18)), figura(8, (.62, .56, .44), n, mujer=True, pose="abajo", pelo=(.02, .014, .010)), figura(9, g, n, corbata=(.02, .02, .02), pose="cruzados", pelo=(.28, .27, .26))]
 def publico(L):  # [x, y, hacia dónde mira (grados), cuál persona (opcional)]
@@ -173,7 +181,7 @@ def salon(T):  # un salón del automóvil de los sesenta: Turín 1965 o Ginebra 
 def _candado(b):  # un candado simbólico colgado de la tapa
     la = mat("laton_c", (.62, .43, .14), 1, .28); g = vacio((0, 2.19, .60)); g.parent = b; q = liso(caja(-.035, .035, -.014, .014, -.075, -.01, la), 3); q.parent = g; q = tubo([(-.022, 0, -.012), (-.022, 0, .025), (0, 0, .046), (.022, 0, .025), (.022, 0, -.012)], .006, U.cromo); q.parent = g; q = cil(.007, .004, (0, .016, -.045), mat("ojo", (.01, .01, .01), 0, .6), (math.pi / 2, 0, 0)); q.parent = g
 def fantasma(T):  # el coche transparente: dónde va el motor y cómo lo acuestan; con el Mini al lado si se pide
-    n = T["cuadros"]; al, ac, os_, br, cr = _metales(); b, ru = acompana("miura", (T.get("x", 0), 0, 0), T.get("giro", 0), "miura"); g = cristal(); transparente([o for o in b.children if o not in ru], g); m = pon(V12(), MOTOR, padre=b)
+    n = T["cuadros"]; al, ac, os_, br, cr = _metales(); b, ru = acompana("miura", (T.get("x", 0), 0, 0), T.get("giro", 0), "miura"); sin_motor(b); g = cristal(); transparente([o for o in b.children if o not in ru], g); m = pon(V12(), MOTOR, padre=b)
     if T.get("gira"):  # primero a lo largo, como todos; luego atravesado
         f0, f1 = T["gira"]
         for f in range(-1, n + 2): u = min(max((f - f0) / (f1 - f0), 0), 1); u = u * u * (3 - 2 * u); m.rotation_euler = (0, 0, D(-90) * (1 - u)); m.location = (0, .78 + .15 * u, .40 + .30 * math.sin(math.pi * u)); [m.keyframe_insert(q, frame=f) for q in ("rotation_euler", "location")]
@@ -291,7 +299,7 @@ def nieve(T):  # el chalet de Suiza, en Navidad, con el Jota rojo
     an = Vector((8.0, 3.2, 0)); repite(pn, (an.x, an.y, h(an.x, an.y)), 0, .78); col = [(1, .1, .05), (1, .7, .2), (.1, .5, 1), (.15, 1, .3)]  # el árbol con foquitos
     for k in range(84): t = k * .62; u = k / 84; r = 1.28 * (1 - u) + .05; bola(.032, (an.x + r * math.cos(t), an.y + r * math.sin(t), h(an.x, an.y) + 1.35 + 4.9 * u), luminoso(f"foquito{k % 4}", col[k % 4], 16), a=8, b=6)
     for x in range(-22, 23): u = x / 22; bola(.035, (u * (X + 1.4), Y0 - 1.95, zc - .05 - abs(u) * (zc - zt + .85) * .98), luminoso("foco_t", (1, .78, .42), 18), a=8, b=6)
-    b, _ = acompana("miura", (*T.get("en", (0, .4)), .0), T.get("giro", 25), T.get("color", "corsa")); T.get("faros") and faros_m(b, 380); 
+    b, _ = acompana(T.get("modelo", "miura-svj"), (*T.get("en", (0, .4)), .0), T.get("giro", 25), T.get("color", "corsa")); T.get("faros") and faros_m(b, 380); 
     ge = gente(); [repite(ge[k], (x, y, .08), D(g)) for k, x, y, g in T.get("gente", [(0, 2.9, 2.6, -40), (4, 3.7, 2.1, -55), (2, -3.6, 3.0, 50), (6, .4, 4.6, 0)])]; suelta()
     co = bola(.012, (0, 0, -9), mat("copo", (.95, .96, 1), 0, .9, Emission_Strength=.4), a=6, b=4); R_ = random.Random(6)
     for k in range(T.get("copos", 520)):
@@ -306,7 +314,7 @@ def palacio(T):  # la cochera del palacio: arcos, mosaico y guardias; luego, añ
     for y, prof in ((7.0, 1),):
         for x in (-12, -6, 0, 6, 12): c = arco(x, y, 4.2, 5.0, 0); placa([(x - 3, 0)] + [(q[0], q[1]) for q in c] + [(x + 3, 0), (x + 3, 7), (x - 3, 7)], [], .5, "y", y, mu); tubo([(q[0], y - .28, q[1]) for q in c], .09, a1, v=8, n=2); caja(x - 2.6, x + 2.6, y + 2.6, y + 2.7, 0, 5.4, mat("fondo_a", (.10, .16, .20), 0, .6)); [cil(.05, 4.2, (x + (j - 2) * .8, y + 2.5, 2.1), a2, v=8) for j in range(5)]
     caja(-20, 20, 6.7, 7.0, 6.2, 6.8, a1); [bola(.13, (x * .5, 6.66, 6.5), a2, (1, .3, 1), 12, 8) for x in range(-38, 39)]; [caja(s * 14, s * 14.2, -16, 8, 0, 7, mu) if s > 0 else caja(-14.2, -14, -16, 8, 0, 7, mu) for s in (-1, 1)]; caja(-20, 20, -16, 9, 7, 7.1, mat("techo", (.26, .20, .13), 0, .8))
-    b, _ = acompana("miura", (0, .5, 0), T.get("giro", -30), T.get("color", "corsa")); otros = [("mustang", -7.6, 2.8, -28, "azul"), ("giulia", 7.4, 3.2, 30, "gris"), ("sedan", -11.6, -2.5, -60, "negro")]; [giulia((x, y, 0), g, pintura=PR.pinta(c)) if t == "giulia" else acompana(t, (x, y, 0), g, c) for t, x, y, g, c in otros]
+    b, _ = acompana(T.get("modelo", "miura-svj"), (0, .5, 0), T.get("giro", -30), T.get("color", "corsa")); otros = [("mustang", -7.6, 2.8, -28, "azul"), ("giulia", 7.4, 3.2, 30, "gris"), ("sedan", -11.6, -2.5, -60, "negro")]; [giulia((x, y, 0), g, pintura=PR.pinta(c)) if t == "giulia" else acompana(t, (x, y, 0), g, c) for t, x, y, g, c in otros]
     if po:
         for m in bpy.data.materials:  # polvo: capa mate sobre lo que mira hacia arriba
             if not m.use_nodes or "Principled BSDF" not in m.node_tree.nodes or m.name.split(".")[0] not in ("pintura", "negro", "cristal", "chrome", "luz_faro", "rin", "llanta"): continue

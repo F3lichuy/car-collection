@@ -131,7 +131,7 @@
     "Lamborghini"
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/fi72.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/rep/fi72.png",
    "de": [
     0.45,
     0.5,
@@ -532,20 +532,8 @@
     "último",
     -0.15
    ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/wk/1967_Miura_and_Nuccio.jpg",
-   "de": [
-    0.5,
-    0.7,
-    1.0
-   ],
-   "a": [
-    0.58,
-    0.45,
-    1.25
-   ],
-   "ruido": "foto",
-   "pie": "Nuccio Bertone con un Miura, 1967"
+   "t": "3d",
+   "d": "v3/rep-nuccio"
   },
   {
    "en": [
@@ -554,19 +542,19 @@
     -0.3
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/do15.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/wk/1967_Miura_and_Nuccio.jpg",
    "de": [
     0.5,
-    0.5,
-    1.1
+    0.6,
+    1.0
    ],
    "a": [
-    0.5,
     0.6,
-    1.35
+    0.42,
+    1.25
    ],
    "ruido": "foto",
-   "pie": "Miura de los primeros años"
+   "pie": "Nuccio Bertone con un Miura, 1967"
   },
   {
    "en": [
@@ -764,19 +752,8 @@
    "en": [
     21
    ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/lamborghini-miura-1966-geneva.jpg",
-   "de": [
-    0.6,
-    0.45,
-    1.1
-   ],
-   "a": [
-    0.45,
-    0.6,
-    1.2
-   ],
-   "ruido": "foto",
+   "t": "3d",
+   "d": "v3/rep-ginebra2",
    "pie": "Salón de Ginebra, 1966"
   },
   {
@@ -847,35 +824,33 @@
   },
   {
    "en": [
-    25
+    24,
+    "uno",
+    -0.1
    ],
-   "t": "set",
-   "set": "tele",
-   "c": {
-    "t": "foto",
-    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/lamborghini-miura-1966-geneva.jpg",
-    "de": [
-     0.5,
-     0.55,
-     1.05
-    ],
-    "a": [
-     0.45,
-     0.6,
-     1.2
-    ]
-   },
-   "ruido": "tele",
-   "prende": 1,
-   "pie": "Salón de Ginebra, 1966"
+   "t": "3d",
+   "d": "v3/rep-ginebra"
   },
   {
    "en": [
     25,
-    "El"
+    "estrella",
+    -0.3
    ],
-   "t": "3d",
-   "d": "v3/estrella"
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/lamborghini-miura-1966-geneva.jpg",
+   "de": [
+    0.5,
+    0.56,
+    1.0
+   ],
+   "a": [
+    0.45,
+    0.6,
+    1.2
+   ],
+   "ruido": "foto",
+   "pie": "Salón de Ginebra, 1966"
   },
   {
    "en": [
@@ -996,43 +971,41 @@
    "en": [
     30
    ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/si75.jpg",
-   "de": [
-    0.42,
-    0.6,
-    1.0
-   ],
-   "a": [
-    0.4,
-    0.55,
-    1.2
-   ],
-   "ruido": "foto"
+   "t": "3d",
+   "d": "v3/rep-bertone"
   },
   {
    "en": [
     31
    ],
    "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/do22.jpg",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/do15.jpg",
    "de": [
-    0.35,
-    0.35,
-    1.6
+    0.5,
+    0.55,
+    1.06
    ],
    "a": [
-    0.6,
     0.5,
-    1.1
+    0.6,
+    1.3
    ],
    "ruido": "foto",
-   "pie": "La fábrica, en Sant'Agata"
+   "pie": "Miura de los primeros años"
   },
   {
    "en": [
     31,
-    "Terminaron"
+    "unos",
+    -0.1
+   ],
+   "t": "3d",
+   "d": "v3/rep-quinientos"
+  },
+  {
+   "en": [
+    31,
+    "setecientos"
    ],
    "t": "foto",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/do12.jpg",
@@ -1053,19 +1026,33 @@
    "en": [
     32
    ],
-   "t": "video",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
-   "s": 289.7,
-   "de": [
-    0.5,
-    0.5,
-    1.05
-   ],
-   "pie": "Lamborghini Miura SV"
+   "t": "3d",
+   "d": "v3/rep-puerto"
   },
   {
    "en": [
     33
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/rep/fi72.png",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.45,
+    0.52,
+    1.2
+   ],
+   "ruido": "foto",
+   "pie": "Lamborghini Miura SV"
+  },
+  {
+   "en": [
+    33,
+    "aire",
+    -0.3
    ],
    "t": "3d",
    "d": "v3/aire"
@@ -1603,19 +1590,29 @@
   {
    "en": [
     44,
-    "construye"
+    "sus",
+    -0.2
+   ],
+   "t": "3d",
+   "d": "v3/rep-jota"
+  },
+  {
+   "en": [
+    44,
+    "competencia",
+    0.2
    ],
    "t": "foto",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/cs50.jpg",
    "de": [
     0.5,
     0.55,
-    1.05
+    1.0
    ],
    "a": [
     0.42,
     0.58,
-    1.3
+    1.25
    ],
    "ruido": "foto",
    "pie": "Un Miura convertido a Jota"
@@ -1737,20 +1734,8 @@
     48,
     "Con"
    ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/carpixel.net-1971-lamborghini-miura-svj-47638-hd-e1626126163508.jpg",
-   "de": [
-    0.55,
-    0.55,
-    1.1
-   ],
-   "a": [
-    0.62,
-    0.62,
-    1.6
-   ],
-   "ruido": "foto",
-   "pie": "Miura SVJ"
+   "t": "3d",
+   "d": "v3/clavos"
   },
   {
    "en": [
@@ -1808,29 +1793,17 @@
     50,
     "Y"
    ],
-   "t": "foto",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/carpixel.net-1971-lamborghini-miura-svj-47638-hd-e1626126163508.jpg",
-   "de": [
-    0.5,
-    0.5,
-    1.0
-   ],
-   "a": [
-    0.45,
-    0.55,
-    1.3
-   ],
-   "ruido": "foto",
-   "pie": "Miura SVJ"
+   "t": "3d",
+   "d": "v3/subasta"
   },
   {
    "en": [
     50,
-    "teléfono",
-    -0.4
+    "actor",
+    -0.3
    ],
    "t": "3d",
-   "d": "v3/subasta"
+   "d": "v3/rep-svj"
   },
   {
    "en": [
@@ -1840,14 +1813,14 @@
    "t": "foto",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/ci/carpixel.net-1971-lamborghini-miura-svj-47638-hd-e1626126163508.jpg",
    "de": [
-    0.6,
-    0.6,
-    1.7
+    0.5,
+    0.5,
+    1.0
    ],
    "a": [
-    0.35,
+    0.42,
     0.55,
-    1.4
+    1.3
    ],
    "ruido": "foto",
    "pie": "Miura SVJ"
@@ -1856,16 +1829,8 @@
    "en": [
     51
    ],
-   "t": "video",
-   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/v/sv.mp4",
-   "s": 12.8,
-   "v": 0.9,
-   "de": [
-    0.5,
-    0.5,
-    1.05
-   ],
-   "pie": "Lamborghini Miura SV"
+   "t": "3d",
+   "d": "v3/rep-sv"
   },
   {
    "en": [
@@ -1876,13 +1841,13 @@
    "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/n/cs48.jpg",
    "de": [
     0.5,
-    0.55,
-    1.05
+    0.62,
+    1.0
    ],
    "a": [
     0.5,
-    0.6,
-    1.3
+    0.62,
+    1.25
    ],
    "ruido": "foto",
    "pie": "Lamborghini Miura SV"

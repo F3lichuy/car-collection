@@ -32,7 +32,7 @@ q = P[:, :2]; c0 = (q.min(0) + q.max(0)) / 2; ev, R = np.linalg.eigh(np.cov((q -
 LL = (np.stack([np.abs(C[:, 0]), C[:, 1]], 1) - c0) @ R / (sa * 1.03); sel &= (LL ** 2).sum(1) < 1
 bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.where(sel)[0]], context="FACES"); bm.to_mesh(me); bm.free()
 B = arbol([cof, O["carroceria"], O["puerta_i"], O["puerta_d"]], ("body",))
-aco = M.new("acrilico"); aco.use_nodes = True; N, LK = aco.node_tree.nodes, aco.node_tree.links; N.clear(); o_ = N.new("ShaderNodeOutputMaterial"); t = N.new("ShaderNodeBsdfTransparent"); t.inputs[0].default_value = (.93, .94, .94, 1); g = N.new("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = .03; dfu = N.new("ShaderNodeBsdfDiffuse"); dfu.inputs[0].default_value = (.8, .8, .78, 1); x1 = N.new("ShaderNodeMixShader"); x1.inputs[0].default_value = .10; fr = N.new("ShaderNodeFresnel"); fr.inputs[0].default_value = 1.5; x2 = N.new("ShaderNodeMixShader"); LK.new(t.outputs[0], x1.inputs[1]); LK.new(dfu.outputs[0], x1.inputs[2]); LK.new(fr.outputs[0], x2.inputs[0]); LK.new(x1.outputs[0], x2.inputs[1]); LK.new(g.outputs[0], x2.inputs[2]); LK.new(x2.outputs[0], o_.inputs[0])
+aco = M.new("acrilico"); aco.use_nodes = True; N, LK = aco.node_tree.nodes, aco.node_tree.links; N.clear(); o_ = N.new("ShaderNodeOutputMaterial"); t = N.new("ShaderNodeBsdfTransparent"); t.inputs[0].default_value = (.93, .94, .94, 1); g = N.new("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = .03; dfu = N.new("ShaderNodeBsdfDiffuse"); dfu.inputs[0].default_value = (.8, .8, .78, 1); x1 = N.new("ShaderNodeMixShader"); x1.inputs[0].default_value = .30; fr = N.new("ShaderNodeFresnel"); fr.inputs[0].default_value = 1.5; x2 = N.new("ShaderNodeMixShader"); LK.new(t.outputs[0], x1.inputs[1]); LK.new(dfu.outputs[0], x1.inputs[2]); LK.new(fr.outputs[0], x2.inputs[0]); LK.new(x1.outputs[0], x2.inputs[1]); LK.new(g.outputs[0], x2.inputs[2]); LK.new(x2.outputs[0], o_.inputs[0])
 lente = mat("luz_faro", (.92, .92, .90), .1, .08, Coat_Weight=1., Coat_Roughness=.02)
 for s in (-1, 1):
     A = []
@@ -85,7 +85,7 @@ per = [(x, y) for x, y in per if y is not None and y < -1.3]; V, F = [], []
 for x, y in per:
     n = 1 - (abs(x) / .82) ** 4; V += [(x, y + .03, .225), (x * 1.005, y - .004, .205), (x * 1.015, y - .020 - .018 * n, .162), (x * 1.015, y - .018 - .018 * n, .152), (x, y + .05, .156)]
 for i in range(len(per) - 1): F += [(5 * i + j, 5 * i + 5 + j, 5 * i + 6 + j, 5 * i + 1 + j) for j in range(4)]
-sp = malla("spoiler", V, F, mat("spoiler_neg", (.010, .010, .010), 0, .62) if not JO else body); print("spoiler", len(per), [round(v, 3) for v in (per[0] + per[len(per) // 2])] if per else "")
+sp = None if JO else malla("spoiler", V, F, mat("spoiler_neg", (.010, .010, .010), 0, .62) if not JO else body); print("spoiler", len(per), [round(v, 3) for v in (per[0] + per[len(per) // 2])] if per else "")
 # ---- tapón de gasolina de competencia en el cofre, a un lado de las entradas
 z = baja(-.30, -1.06) or .7; V, F = [], []
 for r, h in ((0, .022), (.03, .021), (.044, .016), (.048, .006), (.056, .004), (.058, -.004)):

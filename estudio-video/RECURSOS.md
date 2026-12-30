@@ -156,6 +156,9 @@ Lo demás (esquís, motor, báscula, radio, eje con slittone, aeródromo, costa,
 | Lamborghini 400 GT (`modelos/kn5.py`, `modelos/preparar_400gt.py`) | VelosModsWorkshop, assettoworld.com | derechos de sus dueños; no se sube |
 | Toros de Miura en la finca y dibujo de Jocinero (1862, Biblioteca Nacional de España) | ganaderiamiura.com | derechos de sus dueños |
 | Miura Jota y SVJ | hechos por nosotros sobre el SV (`modelos/preparar_jota.py`): no hay modelo descargable | — |
+| Lamborghini Countach LP400 (1974) | mod de BeamNG.drive «Countach», beamng.com/threads/90377 (LP400 acreditado a John Tanner y otros); preparado con `modelos/beam.py` y `modelos/preparar_countach.py` | derechos de sus dueños |
+| Fotos del Jota original y de los SVJ | supercarnostalgia.com; la del SVJ del sha en la calle, Autogespot | derechos de sus dueños |
+| «Panama», Van Halen (video oficial) y arranque de «The Italian Job» | copias en Dailymotion (x2bomcv, x3flf90) | derechos de Warner y Paramount; posible reclamo automático |
 | Personas (cuerpos, trajes, vestidos, sombreros, pelo) | MakeHuman / MPFB 2 y toigo, aethelraed (`modelos/preparar_gente.py`) | CC0 |
 | «Bossa Antigua», «Dances and Dames», «Samba Isobel», «Spy Glass», «Faster Does It», «Lobby Time» | Kevin MacLeod (incompetech.com) | CC BY 4.0, con crédito |
 

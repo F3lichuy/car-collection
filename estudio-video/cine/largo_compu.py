@@ -39,10 +39,16 @@ def falta():
         n = CU[t] if t in CU else next(u["cuadros"] for u in json.load(open("episodios/utileria.json"))["utileria"] if u["id"] == t); d = len(set(range(0, n, paso(t))) | {n - 1}); h = len(glob.glob(f"{C}/v3/{t}-????.png")) if t in CU else (len(glob.glob(f"{C}/ut/{t}-?-????.png")) // 2 if os.path.exists(f"{C}/ut/{t}.json") else 0)
         if h < d: q[t] = d - h
     return q
+def enfria():  # las laptops se calientan: si la tarjeta pasa de 84 grados, espera a que baje a 70 antes de la siguiente escena
+    for i in range(20):
+        try: g = int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"], capture_output=True, text=True, timeout=20).stdout.split()[0])
+        except (OSError, ValueError, IndexError, subprocess.TimeoutExpired): return
+        if g < (84 if i == 0 else 71): return
+        print(f"tarjeta a {g} grados, la dejo descansar", flush=True); time.sleep(30)
 for vuelta in range(4):
     q = falta()
     if not q: break
-    for k, t in enumerate(q): print(time.strftime("%H:%M"), f"vuelta {vuelta + 1}, escena {k + 1} de {len(q)}: {t}", flush=True); dibuja(t, C + ("/ut" if t in UT else "/v3"), "--paso", str(paso(t)))
+    for k, t in enumerate(q): print(time.strftime("%H:%M"), f"vuelta {vuelta + 1}, escena {k + 1} de {len(q)}: {t}", flush=True); enfria(); dibuja(t, C + ("/ut" if t in UT else "/v3"), "--paso", str(paso(t)))
 if falta(): sys.exit(f"faltan cuadros: {falta()}; vuelve a correrlo")
 L = json.loads(subprocess.run([*PY, "cine/largo.py", "datos/montaje.json", C, "datos/voz.wav", "x", "--lista", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=E, check=True).stdout.splitlines()[-1]); N = L["fin"][-1]; n = 9; PA = "partes-" + C; NO = json.load(open("datos/montaje.json", encoding="utf-8")).get("nombre", "giulia-larga"); SA = NO + ("-borrador.mp4" if BO else ".mp4"); os.makedirs(PA, exist_ok=True); print(time.strftime("%H:%M"), "armando el video", flush=True)
 subprocess.run([*PY, "cine/largo.py", "datos/montaje.json", C, "datos/voz.wav", C + "-hoja.jpg", "--hoja", "7", "--paginas", "datos/pag"], env=E, check=True); P = []

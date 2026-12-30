@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title Giulia - render final
+title Render final
 set "PY="
 for %%D in ("%~dp0..\garaje-render" "%USERPROFILE%\Documents\garaje-render" "%USERPROFILE%\OneDrive\Documents\garaje-render" "%USERPROFILE%\OneDrive\Documentos\garaje-render" "%USERPROFILE%\Documentos\garaje-render" "%~dp0.") do if not defined PY if exist "%%~D\.venv\Scripts\python.exe" set "PY=%%~D\.venv\Scripts\python.exe"
 if defined PY goto listo
@@ -23,7 +23,7 @@ pause
 :todo
 "%PY%" -W ignore en_tu_compu.py todo || goto mal
 echo.
-echo LISTO: giulia-larga.mp4
+echo LISTO: el video esta en esta carpeta
 start "" .
 pause
 exit /b 0

@@ -1,14 +1,14 @@
-"""Render y armado del video largo del Giulia en una computadora con tarjeta gráfica (Windows, Mac o Linux).
+"""Render y armado del video largo en una computadora con tarjeta gráfica (Windows, Mac o Linux).
    python en_tu_compu.py prueba  -> cuadros de muestra en la carpeta prueba/ y cuánto tardaría todo
    python en_tu_compu.py borrador -> el video completo en baja calidad (carpeta borrador/), para revisar
-   python en_tu_compu.py todo    -> dibuja lo que falte (se puede cortar y repetir) y arma giulia-larga.mp4"""
+   python en_tu_compu.py todo    -> dibuja lo que falte (se puede cortar y repetir) y arma NOMBRE.mp4 (lo dice datos/montaje.json)"""
 import sys, os, json, shutil, subprocess, time, glob
 B = os.path.dirname(os.path.abspath(__file__)); os.chdir(B); E = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", UMBRAL=os.environ.get("UMBRAL", ".04")); BIN = os.path.join(B, "bin"); os.makedirs(BIN, exist_ok=True); PY = [sys.executable, "-W", "ignore"]
 if not shutil.which("ffmpeg"):
     import imageio_ffmpeg; f = os.path.join(BIN, "ffmpeg.exe" if os.name == "nt" else "ffmpeg")
     if not os.path.exists(f): shutil.copy(imageio_ffmpeg.get_ffmpeg_exe(), f)
     E["PATH"] = BIN + os.pathsep + E["PATH"]
-que = sys.argv[1] if len(sys.argv) > 1 else "prueba"; M = sys.argv[2] if len(sys.argv) > 2 else "64"; BO = que == "borrador"; M = "24" if BO and len(sys.argv) < 3 else M; C = "borrador" if BO else "datos"; RAP = ("monza", "campeon", "goodwood", "curva", "autodelta", "monza_b", "transam", "mustangs", "solo", "campeon2", "rueda", "rueda_b", "costa", "tarde", "fuga", "persecucion", "rodaje", "peralte", "motor1", "bujias", "pistones", "robo", "quinientos", "letras", "llegada"); paso = lambda t: (8 if BO else 4) if t in UT else (3 if t in RAP else 6) if BO else 1; GPU = [] if "--cpu" in sys.argv else ["--gpu"]; ESC = sys.argv[sys.argv.index("--esc") + 1] if "--esc" in sys.argv else ".5" if BO else "1"; CU = json.load(open("datos/cuadros.json"))
+que = sys.argv[1] if len(sys.argv) > 1 else "prueba"; M = sys.argv[2] if len(sys.argv) > 2 else "64"; BO = que == "borrador"; M = "24" if BO and len(sys.argv) < 3 else M; C = "borrador" if BO else "datos"; RAP = ("monza", "campeon", "goodwood", "curva", "autodelta", "monza_b", "transam", "mustangs", "solo", "campeon2", "rueda", "rueda_b", "costa", "tarde", "fuga", "persecucion", "rodaje", "peralte", "motor1", "bujias", "pistones", "robo", "quinientos", "letras", "llegada", "aire", "aire2", "alpes", "tunel", "obra", "obra2", "doce", "fuego", "gotas", "gira", "abre", "cierra", "noche2"); paso = lambda t: (8 if BO else 4) if t in UT else (3 if t in RAP else 6) if BO else 1; GPU = [] if "--cpu" in sys.argv else ["--gpu"]; ESC = sys.argv[sys.argv.index("--esc") + 1] if "--esc" in sys.argv else ".5" if BO else "1"; CU = json.load(open("datos/cuadros.json"))
 F = {"salon": "salon", "epoca": "epoca", "empalmes": "empalme"}; donde = {t["id"]: f for f in F for t in (lambda G: G.get("escenas", G.get("tomas")))(json.load(open(f"episodios/{f}.json")))}; UT = [t["id"] for t in json.load(open("episodios/utileria.json"))["utileria"]]
 def dibuja(t, salida, *ex):
     if t in UT: c = ["cine/archivo.py", "episodios/utileria.json", salida, "modelos", "escenarios"]
@@ -44,7 +44,7 @@ for vuelta in range(4):
     if not q: break
     for k, t in enumerate(q): print(time.strftime("%H:%M"), f"vuelta {vuelta + 1}, escena {k + 1} de {len(q)}: {t}", flush=True); dibuja(t, C + ("/ut" if t in UT else "/v3"), "--paso", str(paso(t)))
 if falta(): sys.exit(f"faltan cuadros: {falta()}; vuelve a correrlo")
-L = json.loads(subprocess.run([*PY, "cine/largo.py", "datos/montaje.json", C, "datos/voz.wav", "x", "--lista", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=E, check=True).stdout.splitlines()[-1]); N = L["fin"][-1]; n = 9; PA = "partes-" + C; SA = "giulia-larga-borrador.mp4" if BO else "giulia-larga.mp4"; os.makedirs(PA, exist_ok=True); print(time.strftime("%H:%M"), "armando el video", flush=True)
+L = json.loads(subprocess.run([*PY, "cine/largo.py", "datos/montaje.json", C, "datos/voz.wav", "x", "--lista", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=E, check=True).stdout.splitlines()[-1]); N = L["fin"][-1]; n = 9; PA = "partes-" + C; NO = json.load(open("datos/montaje.json", encoding="utf-8")).get("nombre", "giulia-larga"); SA = NO + ("-borrador.mp4" if BO else ".mp4"); os.makedirs(PA, exist_ok=True); print(time.strftime("%H:%M"), "armando el video", flush=True)
 subprocess.run([*PY, "cine/largo.py", "datos/montaje.json", C, "datos/voz.wav", C + "-hoja.jpg", "--hoja", "7", "--paginas", "datos/pag"], env=E, check=True); P = []
 for k in range(n):
     if os.path.exists(f"{PA}/{k}.ok"): continue

@@ -150,8 +150,13 @@ Lo demás (esquís, motor, báscula, radio, eje con slittone, aeródromo, costa,
 ## Video largo del Miura
 | Recurso | Autor / fuente | Licencia |
 |---|---|---|
-| Lamborghini Miura (corregido en `modelos/preparar_miura.py`; de ahí sale también el SV) | jpo1703, Sketchfab b66505649b6944bba4e5b4f04d748eb7 | CC BY 4.0 |
+| Lamborghini Miura P400 (preparado con `modelos/yft.py` y `modelos/preparar_miura_real.py`) | «1967 Lamborghini Miura P400», modelo de Forza / Turn 10, piezas de adi_armstrong, gta5-mods.com | derechos de sus dueños; no se sube |
+| Lamborghini Miura SV | «Lamborghini Miura P400 SV '72», modelo de Assetto Corsa convertido por adi_armstrong, gta5-mods.com | derechos de sus dueños; no se sube |
+| Miura Jota y SVJ | hechos por nosotros sobre el SV (`modelos/preparar_jota.py`): no hay modelo descargable | — |
+| Personas (cuerpos, trajes, vestidos, sombreros, pelo) | MakeHuman / MPFB 2 y toigo, aethelraed (`modelos/preparar_gente.py`) | CC0 |
 | «Bossa Antigua», «Dances and Dames», «Samba Isobel», «Spy Glass», «Faster Does It», «Lobby Time» | Kevin MacLeod (incompetech.com) | CC BY 4.0, con crédito |
 
-Mustang, sedán, Mini y cámara: los mismos del Giulia. V12, chasis, salones, casino, Alpes, chalet, palacio, dehesa y gente: modelados en `cine/miura.py`.
+Mustang, sedán, Mini y cámara: los mismos del Giulia. V12, chasis, salones, casino, Alpes, chalet, palacio y dehesa: modelados en `cine/miura.py`.
 Fotos y videos reales (derechos de sus dueños; no se suben): Lamborghini / Polo Storico, Archivio Bertone vía Domus, Classic & Sports Car, FIA, Silodrome, groundspeed.gr, Motor1, Carrozzieri Italiani; tráiler de «The Italian Job» (Paramount, 1969); «Drive Experience» de Davide Cironi (se conserva su marca); entrevista de 60 Minutes al sha (CBS, 1976), estos tres vía archive.org.
+
+Réplicas (`cine/replica_prepara.py` + `cine/replica.py`): el 3D copia la cámara de una foto real y termina en el mismo encuadre; luego corte directo a la foto intacta. Las personas y el lugar salen de la propia foto, sin alterarlos.

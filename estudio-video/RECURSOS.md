@@ -153,6 +153,7 @@ Lo demás (esquís, motor, báscula, radio, eje con slittone, aeródromo, costa,
 | Lamborghini Miura P400 (preparado con `modelos/yft.py` y `modelos/preparar_miura_real.py`) | «1967 Lamborghini Miura P400», modelo de Forza / Turn 10, piezas de adi_armstrong, gta5-mods.com | derechos de sus dueños; no se sube |
 | Lamborghini Miura SV | «Lamborghini Miura P400 SV '72», modelo de Assetto Corsa convertido por adi_armstrong, gta5-mods.com | derechos de sus dueños; no se sube |
 | Lamborghini Espada 400 GT (1973) | ResNonVerba, gta5-mods.com | derechos de sus dueños; no se sube |
+| Lamborghini 400 GT (`modelos/kn5.py`, `modelos/preparar_400gt.py`) | VelosModsWorkshop, assettoworld.com | derechos de sus dueños; no se sube |
 | Miura Jota y SVJ | hechos por nosotros sobre el SV (`modelos/preparar_jota.py`): no hay modelo descargable | — |
 | Personas (cuerpos, trajes, vestidos, sombreros, pelo) | MakeHuman / MPFB 2 y toigo, aethelraed (`modelos/preparar_gente.py`) | CC0 |
 | «Bossa Antigua», «Dances and Dames», «Samba Isobel», «Spy Glass», «Faster Does It», «Lobby Time» | Kevin MacLeod (incompetech.com) | CC BY 4.0, con crédito |

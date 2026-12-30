@@ -63,6 +63,15 @@ def _lona(k):  # un coche tapado con lona: la tela cae sobre la silueta y se arr
     pts = [((i - 30) * d + .022 * noise.noise((i * .3, j * .22, k + 3 * F[i, j])) * (F[i, j] < .75), (j - 70) * d + .022 * noise.noise((i * .22, j * .3, k + 9)) * (F[i, j] < .75), max(.004, F[i, j] + .016 * noise.noise((i * .16, j * .11, k)) + .010 * noise.noise((i * .4, j * .35, k)))) for i in range(nx) for j in range(ny)]
     te = ruido_mat("lona", (.34, .31, .25), (.44, .40, .33), 2.5, rel=.05); ca = [(i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1) for i in range(nx - 1) for j in range(ny - 1) if max(F[i, j], F[i + 1, j], F[i, j + 1], F[i + 1, j + 1]) > .03]
     o = malla("lona", pts, ca, te); [setattr(p, "use_smooth", True) for p in o.data.polygons]; m = o.modifiers.new("s", "SUBSURF"); m.levels = m.render_levels = 1
+MOLDE = {}
+def coche(que, pos, giro, col):  # el segundo coche del mismo modelo comparte las mallas del primero: solo cambia la pintura
+    if que not in MOLDE: b, ru = acompana(que, pos, giro, col); MOLDE[que] = b; return b
+    a = MOLDE[que]; p = pinta(col); b = vacio()
+    for o in a.children:
+        q = bpy.data.objects.new(o.name, o.data); bpy.context.scene.collection.objects.link(q); q.parent = b; q.location = o.location; q.rotation_mode = o.rotation_mode; q.rotation_euler = o.rotation_euler; q.scale = o.scale
+        for k, s in enumerate(o.material_slots):
+            if s.material and s.material.name.split(".")[0] == "pintura": q.material_slots[k].link = "OBJECT"; q.material_slots[k].material = p
+    b.location = pos; b.rotation_euler = (0, 0, math.radians(giro)); return b
 def fabrica(T):
     n = T["cuadros"]; no = T.get("noche"); random.seed(5)
     pi = mat("loseta", (.085, .042, .030), 0, .30); N, L = pi.node_tree.nodes, pi.node_tree.links; g = N.new("ShaderNodeNewGeometry"); b = N.new("ShaderNodeTexBrick"); b.inputs["Scale"].default_value = 1; b.inputs["Brick Width"].default_value = .245; b.inputs["Row Height"].default_value = .122; b.inputs["Mortar Size"].default_value = .004
@@ -98,8 +107,9 @@ def fabrica(T):
         [repite(vg, (x + random.uniform(-.04, .04), y, Z), random.uniform(-.03, .03), E8) for x, y0 in (((6.95, -4.9), (9.1, -5.4)) if not T.get("puesto") else ((10.6, -5.4), (12.4, -5.0))) for y in [y0 + 1.45 * k for k in range(9)]]
     # los coches
     CO = T.get("linea", [["miura", "marfil"], ["miura", "lima"], ["miura", "blanco"], ["miura", "giallo"], ["miura", "azulm"]]); DX = [0, -.06, -.05, .04, -.14]; DY = [0, 6.73, 14.56, 22.46, 31.67, 39.5, 47]
-    for k, (m, c) in enumerate(CO): acompana(m, (DX[k % 5], DY[k], 0), 0, c)
-    for m, c, x, y, gi in T.get("otros", []): acompana(m, (x, y, 0), gi, c)
+    MOLDE.clear()
+    for k, (m, c) in enumerate(CO): coche(m, (DX[k % 5], DY[k], 0), 0, c)
+    for m, c, x, y, gi in T.get("otros", []): coche(m, (x, y, 0), gi, c)
     for x, y, c in T.get("tapas", [(11.0, -9.75, "marfil"), (10.9, -11.75, "giallo")] if mq and mq != "gt" else []):  # las tapas traseras, en fila antes de montarse
         b, ru = acompana("miura", (x, y, 0), 180, c); [bpy.data.objects.remove(o) for o in list(b.children) if o.name.split(".")[0] != "tapa"]
     if T.get("lonas"): lo = [coleccion(f"lona{k}", lambda k=k: _lona(k)) for k in range(2)]; [repite(lo[k % 2], (x, y, 0), math.radians(g)) for k, (x, y, g) in enumerate(T["lonas"])]

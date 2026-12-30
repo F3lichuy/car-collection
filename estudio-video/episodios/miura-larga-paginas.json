@@ -1,0 +1,40 @@
+{
+ "paginas": [
+  {
+   "id": "mini",
+   "tema": "La idea",
+   "izq": "<h1>La idea estaba en el Mini</h1><img class=lle src=\"FOTOS/n/do09.jpg\" style=\"object-fit:contain;background:#fff\"><div class=\"f pie\">El Miura por dentro: el V12, atravesado detrás de los asientos.</div>",
+   "der": "<h2>Gian Paolo Dallara, ingeniero del Miura.</h2><div class=\"q g\">«<mark>Yo pensaba que el Mini era una obra maestra absoluta.</mark>»</div><p>Motor y caja de cambios en una sola pieza, de lado a lado. En el Mini, cuatro cilindros. <mark>En el Miura, doce.</mark></p><div class=\"f pie\">Declaración de Dallara. Traducido del inglés.</div>"
+  },
+  {
+   "id": "pleito",
+   "tema": "El pleito",
+   "izq": "<h1>¿Quién lo dibujó?</h1><img class=lle src=\"FOTOS/n/do17.jpg\" style=\"object-position:50% 30%\"><div class=\"f pie\">Nuccio Bertone y Marcello Gandini.</div>",
+   "der": "<h2>Marcello Gandini</h2><div class=\"q\">«<mark>Yo hice el Miura. Lo hice solo, y en tres meses.</mark>»</div><h2>Giorgetto Giugiaro</h2><div class=\"q\">«<mark>El setenta por ciento del diseño es mío.</mark>»</div><div class=\"f pie\">Gandini, en Carrozzieri Italiani. Giugiaro, en una entrevista de 1996. Traducidos.</div>"
+  },
+  {
+   "id": "jenk",
+   "tema": "La prensa",
+   "izq": "<img class=lle src=\"FOTOS/n/si75.jpg\" style=\"object-position:45% 60%\">",
+   "der": "<h1>Mónaco, 1966</h1><h2>Denis Jenkinson, en Motor Sport.</h2><div class=\"q g\">«Debe de ser <mark>la concepción más emocionante de un gran turismo que se ha construido.</mark>»</div><div class=\"f pie\">Motor Sport, agosto de 1966. Traducido del inglés.</div>"
+  },
+  {
+   "id": "frenos",
+   "tema": "Los defectos",
+   "izq": "<img class=lle src=\"FOTOS/n/cs44.jpg\" style=\"object-position:22% 60%\">",
+   "der": "<h1>Lo admitió su propio ingeniero</h1><div class=\"q g\">«<mark>Le faltaban frenos, sin remedio.</mark>»</div><p>Gian Paolo Dallara, sobre los primeros Miura.</p><div class=\"f pie\">Traducido del inglés: «hopelessly underbraked».</div>"
+  },
+  {
+   "id": "moruzzi",
+   "tema": "La película",
+   "izq": "<img class=lle src=\"FOTOS/n/do06.jpg\" style=\"object-position:70% 40%\">",
+   "der": "<h1>Los asientos cambiados</h1><h2>Enzo Moruzzi, de la fábrica, llevó y manejó el coche en la filmación.</h2><p>La piel era blanca, y el coche se tenía que entregar nuevo. <mark>Le puso unos asientos negros de pruebas.</mark></p><p><mark>Las cabeceras se quedaron blancas.</mark></p><div class=\"f pie\">Contado por Moruzzi. Foto: el coche de la película, chasis 3586.</div>"
+  },
+  {
+   "id": "wallace",
+   "tema": "El Jota",
+   "izq": "<img class=lle src=\"FOTOS/gs/09.jpg\" style=\"object-position:45% 60%\"><div class=\"f pie\">Un Miura convertido con las especificaciones del Jota.</div>",
+   "der": "<h1>El Miura de los sábados</h1><table><tr><td>Peso<td>360 kg menos</tr><tr><td>Potencia<td>más de 400 caballos</tr><tr class=a><td>Construidos<td>1</tr></table><div class=\"q g\">«<mark>Para demostrar que se podía.</mark>»</div><div class=\"f pie\">Bob Wallace, piloto de pruebas de Lamborghini. Traducido del inglés.</div>"
+  }
+ ]
+}

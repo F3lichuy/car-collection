@@ -38,7 +38,8 @@ def pone(T, n, v, lista):  # [tipo, x, y, color, número, extras]
     for k in lista:
         t, x, y, c, num, *ex = k
         b, ru = (giulia((x, y, 0), 0, pintura=pinta(c), num=num) if t == "giulia" else (otro("mini.glb", 3.05, (x, y, 0), 0), []) if t == "mini" else acompana(t, (x, y, 0), 0, c)); anda(b, ru, n, v * (ex[0].get("v", 1) if ex else 1), y, .316 if t == "giulia" else .325, x)
-        if ex and ex[0].get("faros"): faros(b, ex[0]["faros"], 1.97 if t == "giulia" else 1.98)
+        if ex and ex[0].get("faros") and t.startswith("miura"): faros_m(b, ex[0]["faros"])
+        elif ex and ex[0].get("faros"): faros(b, ex[0]["faros"], 1.97 if t == "giulia" else 1.98)
         if ex and ex[0].get("torreta"): torreta(b, n)
         S_.append((b, ru, k))
     return S_
@@ -184,7 +185,7 @@ PEND = []
 def coleccion(n, hace):  # algo que se repite muchas veces: se junta en una sola malla y luego solo se copia
     an = set(bpy.data.objects); hace(); bpy.context.view_layer.update(); nu = [o for o in bpy.data.objects if o not in an]; vs, fs, ms, mi, sm = [], [], [], [], []; dg = bpy.context.evaluated_depsgraph_get()
     for o in nu:
-        if o.type != "MESH": continue
+        if o.type not in ("MESH", "CURVE", "FONT"): continue
         e = o.evaluated_get(dg); me = e.to_mesh(); b = len(vs); M_ = o.matrix_world; vs += [tuple(M_ @ v.co) for v in me.vertices]; sl = [q.material for q in e.material_slots] or [None]; k = []
         for m in sl:
             if m not in ms: ms.append(m)
@@ -320,3 +321,5 @@ def radio(T):
     luz((.35, -.75, .75), (.05, 0, .12), 6, (1, .86, .68), (.3, .3)); luz((-.55, -.15, .62), (0, 0, .1), 7, (1, .74, .42), (.16, .16)); luz((.13, -.12, .24), (.05, -.3, 0), .35, (1, .6, .2), (.2, .06)); az = luz((1.5, -.9, 1.1), (0, .1, .15), 0, (.08, .26, 1), (.5, .7)).data
     for f in range(-2, n + 3, 1): az.energy = 34 * max(0, math.sin(f * math.tau / 26)) ** 6; az.keyframe_insert("energy", frame=f)
     mundo((.2, .22, .3), .07)
+
+from miura import *  # los sets del Miura viven en su propio archivo

@@ -871,10 +871,44 @@
   {
    "en": [
     26,
-    "don"
+    "rancho",
+    -0.1
    ],
-   "t": "3d",
-   "d": "v3/toro"
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/to/a4.jpg",
+   "de": [
+    0.72,
+    0.66,
+    1.35
+   ],
+   "a": [
+    0.6,
+    0.64,
+    1.75
+   ],
+   "ruido": "foto",
+   "pie": "Toros de Miura, en el rancho de la familia"
+  },
+  {
+   "en": [
+    26,
+    "criador",
+    -0.1
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/miura/f/to/a7.jpg",
+   "de": [
+    0.52,
+    0.42,
+    1.05
+   ],
+   "a": [
+    0.55,
+    0.36,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Jocinero, toro de Miura, 1862"
   },
   {
    "en": [

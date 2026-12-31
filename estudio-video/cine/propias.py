@@ -22,7 +22,10 @@ def acompana(que, pos, giro, col):  # mustang.blend / sedan.blend: igual que giu
     for o in al.objects:
         bpy.context.scene.collection.objects.link(o); o.parent = base
         for i, m in enumerate(o.data.materials):
-            if m and m.name.split(".")[0] == "body": o.data.materials[i] = p
+            if m and m.name.split(".")[0] == "body":
+                r = m.node_tree.nodes.get("rotulo")  # coche con calcas: la pintura va debajo de ellas
+                if r: r.inputs[6].default_value = (*ALFA.get(col, col), 1) if not isinstance(col, bpy.types.Material) else r.inputs[6].default_value
+                else: o.data.materials[i] = p
         if o.name.startswith("rueda"): o.rotation_mode = "XYZ"; ru.append(o)
     base.location = pos; base.rotation_euler = (0, 0, math.radians(giro)); return base, ru
 def torreta(base, n, f=26, techo=1.40):  # la luz azul de la patrulla, girando
@@ -325,3 +328,4 @@ def radio(T):
 from miura import *  # los sets del Miura viven en su propio archivo
 from replica import replica  # la foto real recreada en 3D
 from fabrica import fabrica  # Sant'Agata, 1968
+from alfa155 import *  # el 155: calle, DTM y Silverstone

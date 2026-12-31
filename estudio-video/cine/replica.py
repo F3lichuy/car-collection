@@ -4,7 +4,7 @@ import bpy, json, math, os
 from mathutils import Vector, Matrix
 import propias as PR
 from propias import *
-COL = dict(gris66=(.125, .125, .125), blanco=(.70, .70, .70), azul=(.002, .095, .165), svj=(.25, .010, .045), rojo70=(.34, .006, .003), miura=(.62, .075, .006), jota=(.80, .18, .004), amarillo=(.90, .50, .001))
+COL = dict(gris66=(.125, .125, .125), blanco=(.70, .70, .70), azul=(.002, .095, .165), svj=(.25, .010, .045), rojo70=(.34, .006, .003), miura=(.62, .075, .006), jota=(.80, .18, .004), alfa=(.40, .010, .008), primer=(.42, .42, .42), amarillo=(.90, .50, .001))
 def _foto(n, ruta, f=1., piso=False, alfa=False, uv=None):  # la foto tal cual, sin luz encima; en el piso se oscurece donde pisa algo
     m = bpy.data.materials.new(n); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o = N.new("ShaderNodeOutputMaterial"); t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(ruta, check_existing=True); t.extension = "EXTEND"; t.interpolation = "Cubic"
     if uv: L.new(uv(N, L), t.inputs[0])
@@ -46,7 +46,7 @@ def replica(T):
     p = mat("laca", COL[T.get("color", J["color"])], 0, J.get("rug", .34), Coat_Weight=J.get("laca", .8), Coat_Roughness=.05); b, ru = PR.acompana(T.get("modelo", J["modelo"]), (0, 0, 0), 0, "miura")
     for o in b.children_recursive:
         for i, m in enumerate(o.data.materials if o.type == "MESH" else ()):
-            if m and m.name.startswith("pint"): o.data.materials[i] = p
+            if m and m.name.startswith("pint") and not m.name.startswith("pintura2"): o.data.materials[i] = p
     if J.get("oro"):
         oro = mat("oro", (.46, .33, .15), .85, .38)
         for o in b.children_recursive:

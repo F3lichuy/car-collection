@@ -1,0 +1,1782 @@
+{
+ "nombre": "alfa155-larga",
+ "fps": 30,
+ "crf": 17,
+ "cola": 7,
+ "marca": "BESPOKE ICONS",
+ "tomas": [
+  {
+   "en": [
+    0
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/italp/04.img",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.42,
+    0.58,
+    1.25
+   ],
+   "ruido": null,
+   "pie": "Alfa Romeo 155, 1992"
+  },
+  {
+   "en": [
+    0,
+    "Decían"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/italp/05.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.55,
+    0.55,
+    1.35
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    1
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
+   "s": 152,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ]
+  },
+  {
+   "en": [
+    1,
+    "y",
+    -0.1
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/alvo/02.img",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.55,
+    0.62,
+    1.3
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    2
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x5ufrdn.mp4",
+   "s": 6,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "en": [
+    2,
+    "Alfa"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/14.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.62,
+    0.52,
+    1.3
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    3
+   ],
+   "t": "3d",
+   "d": "v3/bosque35",
+   "bn": 1,
+   "pie": "Nürburgring"
+  },
+  {
+   "en": [
+    3,
+    "Gran"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/08.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.52,
+    0.45,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo en un Gran Premio de los treinta"
+  },
+  {
+   "en": [
+    4
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/12.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.45,
+    0.5,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "Auto Union"
+  },
+  {
+   "en": [
+    4,
+    "italiano",
+    -0.3
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/11.img",
+   "de": [
+    0.5,
+    0.35,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.22,
+    1.6
+   ],
+   "ruido": "foto",
+   "pie": "Tazio Nuvolari"
+  },
+  {
+   "en": [
+    4,
+    "llega"
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "foto",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/07.img",
+    "bn": 1,
+    "de": [
+     0.5,
+     0.5,
+     1.05
+    ],
+    "a": [
+     0.58,
+     0.5,
+     1.25
+    ]
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "El Alfa Romeo P3"
+  },
+  {
+   "en": [
+    5
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/09.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.32,
+    0.55,
+    1.5
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    5,
+    "revienta",
+    -0.35
+   ],
+   "t": "3d",
+   "d": "v3/llanta",
+   "bn": 1
+  },
+  {
+   "en": [
+    5,
+    "Nuvolari"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/07.img",
+   "de": [
+    0.6,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.45,
+    0.5,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Nuvolari, con el Alfa Romeo P3"
+  },
+  {
+   "en": [
+    5,
+    "pasa",
+    0.45
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/06.img",
+   "de": [
+    0.5,
+    0.3,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.22,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "Tazio Nuvolari"
+  },
+  {
+   "en": [
+    6
+   ],
+   "t": "3d",
+   "d": "v3/bosque35b",
+   "bn": 1
+  },
+  {
+   "en": [
+    7
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x10o38t.mp4",
+   "s": 16,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "Anuncio del Alfa Romeo 155"
+  },
+  {
+   "en": [
+    7,
+    "presenta",
+    -0.2
+   ],
+   "t": "3d",
+   "d": "v3/estreno",
+   "pie": "Salón de Ginebra, 1992"
+  },
+  {
+   "en": [
+    7,
+    "cuña",
+    -0.45
+   ],
+   "t": "3d",
+   "d": "v3/rep-press"
+  },
+  {
+   "en": [
+    7,
+    "cola",
+    -0.1
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/italp/04.img",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.68,
+    0.55,
+    1.5
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    8
+   ],
+   "t": "3d",
+   "d": "v3/plataforma"
+  },
+  {
+   "en": [
+    8,
+    "lo"
+   ],
+   "t": "3d",
+   "d": "v3/adelante"
+  },
+  {
+   "en": [
+    8,
+    "Para"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/ph/00.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.38,
+    0.58,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo 155"
+  },
+  {
+   "en": [
+    8,
+    "eso"
+   ],
+   "t": "3d",
+   "d": "v3/gemelos"
+  },
+  {
+   "en": [
+    9
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "video",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x430lp.mp4",
+    "s": 36,
+    "de": [
+     0.5,
+     0.5,
+     1.36
+    ]
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "Lancia Delta Integrale"
+  },
+  {
+   "en": [
+    9,
+    "después"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x430lp.mp4",
+   "s": 83.5,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "Lancia Delta Integrale"
+  },
+  {
+   "en": [
+    9,
+    "ganarlo",
+    0.35
+   ],
+   "t": "3d",
+   "d": "v3/rally"
+  },
+  {
+   "en": [
+    9,
+    "Y"
+   ],
+   "t": "3d",
+   "d": "v3/nave"
+  },
+  {
+   "en": [
+    10
+   ],
+   "t": "3d",
+   "d": "v3/pasa"
+  },
+  {
+   "en": [
+    10,
+    "turbo,",
+    -0.2
+   ],
+   "t": "3d",
+   "d": "v3/integral"
+  },
+  {
+   "en": [
+    10,
+    "llaman",
+    -0.25
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/08.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.62,
+    0.45,
+    1.6
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo 155 GTA, 1992"
+  },
+  {
+   "en": [
+    11
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/10.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.48,
+    0.5,
+    1.2
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo 155 GTA, 1992"
+  },
+  {
+   "en": [
+    11,
+    "corren"
+   ],
+   "t": "3d",
+   "d": "v3/veinte"
+  },
+  {
+   "en": [
+    12
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/15.img",
+   "de": [
+    0.42,
+    0.42,
+    1.05
+   ],
+   "a": [
+    0.4,
+    0.35,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Giorgio Pianta, a la izquierda"
+  },
+  {
+   "en": [
+    12,
+    "mira",
+    0.1
+   ],
+   "t": "3d",
+   "d": "v3/pianta"
+  },
+  {
+   "en": [
+    12,
+    "DTM"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
+   "s": 48,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "DTM, 1993"
+  },
+  {
+   "en": [
+    13
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/quoti/02.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.5,
+    0.58,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "DTM, 1993"
+  },
+  {
+   "en": [
+    13,
+    "seis",
+    -0.1
+   ],
+   "t": "3d",
+   "d": "v3/seis"
+  },
+  {
+   "en": [
+    13,
+    "casi"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/05.img",
+   "de": [
+    0.5,
+    0.35,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.62,
+    1.15
+   ],
+   "ruido": "foto",
+   "pie": "El V6, desarmado"
+  },
+  {
+   "en": [
+    14
+   ],
+   "t": "3d",
+   "d": "v3/rep-proto"
+  },
+  {
+   "en": [
+    14,
+    "Carrocería"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/17.img",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.55,
+    0.6,
+    1.15
+   ],
+   "ruido": "foto",
+   "pie": "Prototipo del 155 para el DTM"
+  },
+  {
+   "en": [
+    14,
+    "fibra",
+    -0.1
+   ],
+   "t": "3d",
+   "d": "v3/capas"
+  },
+  {
+   "en": [
+    14,
+    "motor"
+   ],
+   "t": "3d",
+   "d": "v3/v6"
+  },
+  {
+   "en": [
+    14,
+    "Tracción"
+   ],
+   "t": "3d",
+   "d": "v3/cuatro"
+  },
+  {
+   "en": [
+    15
+   ],
+   "t": "3d",
+   "d": "v3/tacometro"
+  },
+  {
+   "en": [
+    15,
+    "revoluciones"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/06.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.45,
+    0.4,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "El V6 del 155 DTM"
+  },
+  {
+   "en": [
+    15,
+    "Y"
+   ],
+   "t": "3d",
+   "d": "v3/peso"
+  },
+  {
+   "en": [
+    16
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/quoti/01.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.52,
+    1.12
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo 155 V6 TI"
+  },
+  {
+   "en": [
+    16,
+    "dentro",
+    -0.25
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/stell/29.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.45,
+    0.55,
+    1.3
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    16,
+    "fin",
+    0.05
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x3od4ow.mp4",
+   "s": 3.2,
+   "son": 2.6,
+   "solo": 1,
+   "de": [
+    0.5,
+    0.5,
+    1.02
+   ],
+   "pie": "El escape del V6"
+  },
+  {
+   "en": [
+    16,
+    "fin",
+    2.7
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x3od4ow.mp4",
+   "s": 120,
+   "son": 2.6,
+   "solo": 1,
+   "de": [
+    0.5,
+    0.5,
+    1.02
+   ],
+   "pie": "El V6 del 155, desde adentro"
+  },
+  {
+   "en": [
+    17
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x5ufrdn.mp4",
+   "s": 1.5,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "pie": "Alessandro Nannini"
+  },
+  {
+   "en": [
+    17,
+    "Nicola"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/12.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.42,
+    0.42,
+    1.45
+   ],
+   "ruido": "foto",
+   "pie": "Nicola Larini, de rojo, con su equipo"
+  },
+  {
+   "en": [
+    17,
+    "piloto",
+    0.1
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/11.img",
+   "de": [
+    0.55,
+    0.45,
+    1.1
+   ],
+   "a": [
+    0.72,
+    0.38,
+    1.7
+   ],
+   "ruido": "foto",
+   "pie": "Larini, a la derecha, atrás"
+  },
+  {
+   "en": [
+    17,
+    "Y"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/nann/05.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.45,
+    1.2
+   ],
+   "ruido": "foto",
+   "pie": "Alessandro Nannini"
+  },
+  {
+   "en": [
+    18
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/nann2/28.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "Nannini, en el Benetton"
+  },
+  {
+   "en": [
+    18,
+    "Pero"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/nann2/24.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.48,
+    0.5,
+    1.3
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    18,
+    "helicóptero",
+    -0.45
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "nannini",
+    "marca": [
+     [
+      0,
+      [
+       18,
+       "antebrazo",
+       -0.3
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    19
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/nann2/41.img",
+   "de": [
+    0.5,
+    0.35,
+    1.0
+   ],
+   "a": [
+    0.42,
+    0.3,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "Nannini, después del accidente"
+  },
+  {
+   "en": [
+    19,
+    "Fórmula",
+    -0.3
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/nann2/22.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.5,
+    0.4,
+    1.25
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    19,
+    "vuelve"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x5ufrdn.mp4",
+   "s": 3.6,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "en": [
+    19,
+    "Con"
+   ],
+   "t": "3d",
+   "d": "v3/siete"
+  },
+  {
+   "en": [
+    20
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/diario/02.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.6,
+    0.6,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Zolder, 4 de abril de 1993"
+  },
+  {
+   "en": [
+    20,
+    "Llueve"
+   ],
+   "t": "3d",
+   "d": "v3/zolder1"
+  },
+  {
+   "en": [
+    20,
+    "ejército",
+    -0.7
+   ],
+   "t": "3d",
+   "d": "v3/zolder2"
+  },
+  {
+   "en": [
+    20,
+    "Alfa"
+   ],
+   "t": "3d",
+   "d": "v3/zolder3"
+  },
+  {
+   "en": [
+    21
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
+   "s": 51,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "DTM, 1993"
+  },
+  {
+   "en": [
+    21,
+    "Segunda"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/entus/09.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.55,
+    0.62,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Un 155, entre los Mercedes"
+  },
+  {
+   "en": [
+    21,
+    "Danner",
+    -0.3
+   ],
+   "t": "3d",
+   "d": "v3/zolder4"
+  },
+  {
+   "en": [
+    21,
+    "Uno,"
+   ],
+   "t": "3d",
+   "d": "v3/podio"
+  },
+  {
+   "en": [
+    22
+   ],
+   "t": "3d",
+   "d": "v3/ring1"
+  },
+  {
+   "en": [
+    22,
+    "El",
+    -0.1
+   ],
+   "t": "3d",
+   "d": "v3/ring2"
+  },
+  {
+   "en": [
+    22,
+    "Más"
+   ],
+   "t": "3d",
+   "d": "v3/ring3"
+  },
+  {
+   "en": [
+    22,
+    "alemanes",
+    -0.35
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/diario/03.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.45,
+    0.5,
+    1.2
+   ],
+   "ruido": "foto",
+   "pie": "Mercedes 190 E, 1993"
+  },
+  {
+   "en": [
+    23
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/stell/25.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.5,
+    0.4,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "Nicola Larini, con el número 8"
+  },
+  {
+   "en": [
+    23,
+    "Gana"
+   ],
+   "t": "3d",
+   "d": "v3/ring4"
+  },
+  {
+   "en": [
+    23,
+    "Y"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
+   "s": 108,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "DTM, 1993"
+  },
+  {
+   "en": [
+    24
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/06.img",
+   "de": [
+    0.5,
+    0.3,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.24,
+    1.2
+   ],
+   "ruido": "foto",
+   "pie": "Tazio Nuvolari"
+  },
+  {
+   "en": [
+    24,
+    "en"
+   ],
+   "t": "3d",
+   "d": "v3/rep-larini"
+  },
+  {
+   "en": [
+    24,
+    "rojo.",
+    -0.05
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/alvo/02.img",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.58,
+    1.12
+   ],
+   "ruido": "foto",
+   "pie": "Nicola Larini, DTM 1993"
+  },
+  {
+   "en": [
+    24,
+    "fin",
+    0.75
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "video",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
+    "s": 156,
+    "son": 1.5,
+    "de": [
+     0.5,
+     0.5,
+     1.36
+    ]
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "DTM, 1993"
+  },
+  {
+   "en": [
+    24,
+    "fin",
+    3.3
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
+   "s": 188,
+   "son": 1.5,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "DTM, 1993"
+  },
+  {
+   "en": [
+    25
+   ],
+   "t": "3d",
+   "d": "v3/ring5"
+  },
+  {
+   "en": [
+    25,
+    "Y"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
+   "s": 223.5,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "La tabla final de 1993"
+  },
+  {
+   "en": [
+    25,
+    "contó",
+    -0.5
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "coyote",
+    "marca": [
+     [
+      0,
+      [
+       25,
+       "orejas,",
+       -0.4
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    26
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x4ykgr7.mp4",
+   "s": 0,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "pie": "Silverstone, 1994"
+  },
+  {
+   "en": [
+    26,
+    "Y"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/topgear/22.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.55,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "El 155 del campeonato británico"
+  },
+  {
+   "en": [
+    27
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/ph/06.img",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.42,
+    0.42,
+    1.4
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo 155 Silverstone"
+  },
+  {
+   "en": [
+    27,
+    "En"
+   ],
+   "t": "3d",
+   "d": "v3/cajuela1"
+  },
+  {
+   "en": [
+    27,
+    "sirven",
+    -0.2
+   ],
+   "t": "3d",
+   "d": "v3/cajuela2"
+  },
+  {
+   "en": [
+    27,
+    "calle",
+    -0.6
+   ],
+   "t": "3d",
+   "d": "v3/cajuela3"
+  },
+  {
+   "en": [
+    27,
+    "carreras",
+    -0.45
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/topgear/12.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.28,
+    0.48,
+    1.7
+   ],
+   "ruido": "foto",
+   "pie": "El coche de Tarquini"
+  },
+  {
+   "en": [
+    28
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/tct/06.img",
+   "de": [
+    0.5,
+    0.6,
+    1.05
+   ],
+   "a": [
+    0.42,
+    0.66,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "Gabriele Tarquini, 1994"
+  },
+  {
+   "en": [
+    28,
+    "Los"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x4ykgr7.mp4",
+   "s": 22,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "pie": "Campeonato británico, 1994"
+  },
+  {
+   "en": [
+    28,
+    "Ford"
+   ],
+   "t": "3d",
+   "d": "v3/prueba"
+  },
+  {
+   "en": [
+    29
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x4ykgr7.mp4",
+   "s": 74.6,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "pie": "Campeonato británico, 1994"
+  },
+  {
+   "en": [
+    29,
+    "Alfa"
+   ],
+   "t": "3d",
+   "d": "v3/camion"
+  },
+  {
+   "en": [
+    30
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/topgear/19.img",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.42,
+    0.5,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "El 155 de Tarquini"
+  },
+  {
+   "en": [
+    30,
+    "Y"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/topgear/07.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.42,
+    0.52,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "Campeones en 1994"
+  },
+  {
+   "en": [
+    31
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x3365ny.mp4",
+   "s": 360,
+   "de": [
+    0.5,
+    0.5,
+    1.36
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.42
+   ],
+   "pie": "Norisring, 1996"
+  },
+  {
+   "en": [
+    31,
+    "Solo"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/stell/27.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.42,
+    0.5,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "Los mandos del 155 DTM"
+  },
+  {
+   "en": [
+    31,
+    "costar",
+    -0.35
+   ],
+   "t": "3d",
+   "d": "v3/dinero"
+  },
+  {
+   "en": [
+    31,
+    "En"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/auto/08.img",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.55,
+    0.6,
+    1.25
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo 155 V6 TI, 1996"
+  },
+  {
+   "en": [
+    32
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x3od4or.mp4",
+   "s": 66,
+   "de": [
+    0.5,
+    0.5,
+    1.02
+   ],
+   "pie": "Nannini cuenta la carrera de Singen"
+  },
+  {
+   "en": [
+    32,
+    "gana"
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "video",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x3od4or.mp4",
+    "s": 6,
+    "de": [
+     0.5,
+     0.5,
+     1.3
+    ]
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "Alessandro Nannini, hoy"
+  },
+  {
+   "en": [
+    33
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x6as1x9.mp4",
+   "s": 2,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "pie": "Diepholz, 1996"
+  },
+  {
+   "en": [
+    33,
+    "campeonato",
+    -0.3
+   ],
+   "t": "3d",
+   "d": "v3/vacio"
+  },
+  {
+   "en": [
+    34
+   ],
+   "t": "3d",
+   "d": "v3/calle"
+  },
+  {
+   "en": [
+    34,
+    "1998"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/gta/06.img",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.5,
+    0.42,
+    1.3
+   ],
+   "ruido": "foto",
+   "pie": "Alfa Romeo 155"
+  },
+  {
+   "en": [
+    34,
+    "carreras",
+    -0.35
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/quoti/00.img",
+   "de": [
+    0.5,
+    0.7,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.85,
+    1.5
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    35
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/gta/07.img",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.42,
+    0.5,
+    1.3
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    35,
+    "Solo"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x5ufrdn.mp4",
+   "s": 7.2,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "en": [
+    36
+   ],
+   "t": "3d",
+   "d": "v3/final"
+  }
+ ],
+ "canciones": [
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Funkorama.mp3",
+   "s": 0
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Hot Swing.mp3",
+   "s": 0,
+   "en": [
+    3
+   ]
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Rollin at 5.mp3",
+   "s": 0,
+   "en": [
+    7
+   ]
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Getting it Done.mp3",
+   "s": 0,
+   "en": [
+    9
+   ],
+   "g": 0.9
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Shades of Spring.mp3",
+   "s": 0,
+   "en": [
+    17
+   ]
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Raving Energy.mp3",
+   "s": 2,
+   "en": [
+    20
+   ],
+   "g": 0.9
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Dirt Rhodes.mp3",
+   "s": 0,
+   "en": [
+    26
+   ]
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Spy Glass.mp3",
+   "s": 2,
+   "en": [
+    31
+   ]
+  },
+  {
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/mus/Funkorama.mp3",
+   "s": 70,
+   "en": [
+    34
+   ]
+  }
+ ]
+}

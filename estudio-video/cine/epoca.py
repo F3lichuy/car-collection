@@ -90,7 +90,7 @@ def monza(T):
             for j in range(4): plano(-6 + i * .5, -5.5 + i * .5, y0 + j * .5, y0 + .5 + j * .5, .006, bla if (i + j) % 2 else ne)
     return 0 if T.get("fija") else v
 for T in [t for t in G["escenas"] if t["id"] in a.tomas.split(",")]:
-    bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles; comunes(); n = T["cuadros"]; v = {"mesa": mesa, "aluminio": aluminio, "monza": monza, "campeon": monza, "calle": calle}.get(T.get("tipo", T["id"]), getattr(PR, T.get("tipo", T["id"]), None))(T) or 0
+    bpy.ops.wm.read_factory_settings(use_empty=True); esc = bpy.context.scene; R = esc.render; cy = esc.cycles; comunes(); n = T["cuadros"]; T["_rw"] = (lambda q: q[0] / q[1])(G.get("lienzo", [16, 9])); v = {"mesa": mesa, "aluminio": aluminio, "monza": monza, "campeon": monza, "calle": calle}.get(T.get("tipo", T["id"]), getattr(PR, T.get("tipo", T["id"]), None))(T) or 0
     c = bpy.data.objects.new("c", bpy.data.cameras.new("c")); esc.collection.objects.link(c); esc.camera = c; c.data.sensor_fit = "HORIZONTAL"; c.data.clip_start = .01; c.data.clip_end = 2000; c.data.dof.use_dof = True; c.data.dof.aperture_fstop = T.get("f", 4)
     if T.get("_camara"): c.data.dof.use_dof = False; c.rotation_mode = "QUATERNION"; [T["_camara"](c, i) for i in range(-1, n + 1)]
     for i in range(-1, n + 1) if not T.get("_camara") else ():

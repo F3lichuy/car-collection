@@ -1,0 +1,55 @@
+{
+ "titulo": "Alfa Romeo Giulia · reel",
+ "formato": "vertical",
+ "marca": "Bespoke Icons",
+ "estado": "borrador",
+ "tomas": [
+  {
+   "texto": "Este coche lo dibujó un soldado. En un cuartel, mientras hacía el servicio militar.",
+   "n": 0,
+   "tema": true
+  },
+  {
+   "texto": "Se llamaba Giorgetto Giugiaro. Y solo quería dinero para comprarse unos esquís.",
+   "n": 1,
+   "decir": "Se llamaba Yoryeto Yuyaro. Y solo quería dinero para comprarse unos esquís."
+  },
+  {
+   "texto": "De esos dibujos nació el Alfa Romeo Giulia.",
+   "n": 2
+  },
+  {
+   "texto": "Luego, Autodelta le quita doscientos kilos, y lo manda a correr. Le ponen GTA.",
+   "n": 3,
+   "tema": true,
+   "decir": "Luego, Autodelta le quita doscientos kilos, y lo manda a correr. Le ponen ge te a."
+  },
+  {
+   "texto": "1966. Sebring, Florida. Enfrente tiene Mustangs, con motores del triple de tamaño.",
+   "n": 4,
+   "decir": "Mil novecientos sesenta y seis. Sebring, Florida. Enfrente tiene Mustangs, con motores del triple de tamaño."
+  },
+  {
+   "texto": "Y un día antes, lo vuelcan en la práctica. Ya no hay tiempo de arreglarlo.",
+   "n": 5
+  },
+  {
+   "texto": "Así, todo abollado, sale a la pista. Cuatro horas, con un solo piloto.",
+   "n": 6
+  },
+  {
+   "texto": "¿Qué pasó? Te lo cuento completo.",
+   "n": 7,
+   "tema": true
+  },
+  {
+   "texto": "También, por qué levantaba una rueda en las curvas. Y cómo terminó en un asalto.",
+   "n": 8
+  },
+  {
+   "texto": "El video completo está en YouTube. El link está en mi perfil.",
+   "n": 9,
+   "decir": "El video completo está en YouTube. El linc está en mi perfil."
+  }
+ ]
+}

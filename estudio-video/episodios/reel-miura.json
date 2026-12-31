@@ -1,0 +1,53 @@
+{
+ "titulo": "Lamborghini Miura · reel",
+ "formato": "vertical",
+ "marca": "Bespoke Icons",
+ "estado": "borrador",
+ "tomas": [
+  {
+   "texto": "Este coche se presentó sin motor. Y nadie se dio cuenta.",
+   "n": 0,
+   "tema": true
+  },
+  {
+   "texto": "Salón de Ginebra, 1966. El Lamborghini Miura es la estrella. Pero el cofre está cerrado con llave.",
+   "n": 1,
+   "decir": "Salón de Ginebra, mil novecientos sesenta y seis. El Lamborguini Miura es la estrella. Pero el cofre está cerrado con llave."
+  },
+  {
+   "texto": "Días antes, descubrieron que el motor no cabía. Así que rellenaron el hueco con peso.",
+   "n": 2
+  },
+  {
+   "texto": "Los periodistas piden verlo. Y les dicen que no, uno por uno.",
+   "n": 3
+  },
+  {
+   "texto": "Lo empezaron tres muchachos, en sus ratos libres. Doce cilindros, atravesados, pegados a tu espalda.",
+   "n": 4,
+   "tema": true
+  },
+  {
+   "texto": "Era hermoso. Y peligroso. A más de doscientos cuarenta, se le levantaba la trompa. Y varios terminaron en llamas.",
+   "n": 5
+  },
+  {
+   "texto": "Aun así, todos querían uno. Hasta el sha de Irán, que recibió el suyo en secreto.",
+   "n": 6,
+   "tema": true
+  },
+  {
+   "texto": "Vino una revolución, y ese coche desapareció. Años después, lo compró un actor de Hollywood.",
+   "n": 7
+  },
+  {
+   "texto": "¿Quién? Te lo cuento completo.",
+   "n": 8
+  },
+  {
+   "texto": "El video completo está en YouTube. El link está en mi perfil.",
+   "n": 9,
+   "decir": "El video completo está en YouTube. El linc está en mi perfil."
+  }
+ ]
+}

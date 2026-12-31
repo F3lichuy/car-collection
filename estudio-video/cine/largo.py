@@ -4,7 +4,7 @@
 import sys, json, os, subprocess, wave, glob, threading, numpy as np, cv2
 from functools import lru_cache; from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lienzo import Set
-cv2.setNumThreads(1); M = json.load(open(sys.argv[1], encoding="utf-8")); C, voz, sal = sys.argv[2:5]; F, W, H = M["fps"], 1920, 1080; LE = C + "/letras"; X = sys.argv[5:]; op = lambda k: X[X.index(k) + 1] if k in X else None
+cv2.setNumThreads(1); M = json.load(open(sys.argv[1], encoding="utf-8")); C, voz, sal = sys.argv[2:5]; F, W, H = M["fps"], *M.get("lienzo", [1920, 1080]); VE = H > W; LE = C + "/letras"; X = sys.argv[5:]; op = lambda k: X[X.index(k) + 1] if k in X else None
 V = json.load(open(voz + ".tramos.json", encoding="utf-8")); TR = V["tramos"]; limpia = lambda s: "".join(c for c in s.lower() if c.isalnum())
 def cuando(e):
     x = TR[e[0]]; w = [limpia(q) for q in x[2].split()]
@@ -20,8 +20,8 @@ if "--letras" in X:
         w = x[2].split(); g = []
         for k, p in enumerate(w):
             g.append((p, x[0] + x[3][k], x[0] + x[3][k + 1])); la = sum(len(y[0]) + 1 for y in g)
-            if p[-1] in ".?!" or (p[-1] in ",:;" and la > 16) or la > 34 and len(w) - k > 2 or k == len(w) - 1: subs.append(g); g = []
-    json.dump(dict(subs=subs, pies=[t.get("pie", "") for t in T], marca=M["marca"], titulo=M.get("titulo")), open(LE + "/letras.json", "w"), ensure_ascii=False); sys.exit()
+            if p[-1] in ".?!" or (p[-1] in ",:;" and la > 16) or la > (17 if M.get("lienzo") else 34) and len(w) - k > (1 if M.get("lienzo") else 2) or k == len(w) - 1: subs.append(g); g = []
+    json.dump(dict(subs=subs, pies=[t.get("pie", "") for t in T], marca=M["marca"], titulo=M.get("titulo"), lienzo=[W, H]), open(LE + "/letras.json", "w"), ensure_ascii=False); sys.exit()
 def audio(s):
     SR = 48000; n = int(N / F * SR); r = np.random.default_rng(5)
     def leer(f, *ex, d=N / F): x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", *ex, "-i", f, "-ac", "2", "-ar", str(SR), "-t", str(d), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float); return x
@@ -125,13 +125,13 @@ def cuadro(c, crudo=False):
     x, i, j, n = fuente(c); x = np.ascontiguousarray(x); t = c / F
     for g, w in enumerate(SU):
         z = min(w[-1][2] + .35, SU[g + 1][0][1] - .04 if g + 1 < len(SU) else 1e9)
-        if w[0][1] - .04 <= t < z: k = max([q for q, p in enumerate(w) if t >= p[1] - .03] or [0]); capa(x, f"s-{g:03d}-{k}", 0, 880, min(1, (t - w[0][1] + .04) / .08), .66); break
-    if T[i].get("pie"): capa(x, f"p-{i:03d}", 0, 0, sm(min(1, max(0, (j - 5) / 10))) * min(1, max(0, (n - j) / 5)), .62)
+        if w[0][1] - .04 <= t < z: k = max([q for q, p in enumerate(w) if t >= p[1] - .03] or [0]); capa(x, f"s-{g:03d}-{k}", 0, 1270 if VE else 880, min(1, (t - w[0][1] + .04) / .08), .66); break
+    if T[i].get("pie"): capa(x, f"p-{i:03d}", 0, 190 if VE else 0, sm(min(1, max(0, (j - 5) / 10))) * min(1, max(0, (n - j) / 5)), .62)
     if M.get("titulo") and (a := cuando(M["titulo"]["en"])) <= t < a + M["titulo"]["dura"]: capa(x, "titulo", 0, 0, sm(min(1, (t - a) / .5)) * min(1, (a + M["titulo"]["dura"] - t) / .4), .35)
-    capa(x, "marca", 0, 0, .8); x *= np.clip((N - c) / 24, 0, 1); x = np.clip(x + np.random.default_rng(c % 7).uniform(-.5, .5, x.shape), 0, 255).astype(np.uint8); return x if crudo else x.tobytes()
+    capa(x, "marca", 0, 110 if VE else 0, .8); x *= np.clip((N - c) / 24, 0, 1); x = np.clip(x + np.random.default_rng(c % 7).uniform(-.5, .5, x.shape), 0, 255).astype(np.uint8); return x if crudo else x.tobytes()
 if __name__ == "__main__":
     if op("--hoja"):  # hoja de contacto: un cuadro a la mitad de cada toma
-        with ThreadPoolExecutor(4) as ex: q = list(ex.map(lambda i: cv2.resize(cuadro((ini[i] * 2 + fin[i] * 3) // 5, True), (480, 270), interpolation=cv2.INTER_AREA), range(len(T))))
+        with ThreadPoolExecutor(4) as ex: q = list(ex.map(lambda i: cv2.resize(cuadro((ini[i] * 2 + fin[i] * 3) // 5, True), (270, 480) if VE else (480, 270), interpolation=cv2.INTER_AREA), range(len(T))))
         k = int(op("--hoja")); q += [np.zeros_like(q[0])] * (-len(q) % k); [cv2.putText(im, f"{i} {ini[i] / F:.0f}s", (6, 18), 0, .5, (0, 255, 255), 1, cv2.LINE_AA) for i, im in enumerate(q) if i < len(T) and "--limpia" not in X]; cv2.imwrite(sal, np.vstack([np.hstack(q[i:i + k]) for i in range(0, len(q), k)]), [cv2.IMWRITE_JPEG_QUALITY, 90]); sys.exit()
     a, b = map(int, op("--tramo").split(",")) if op("--tramo") else (0, N); b = min(b, N); son = [] if op("--tramo") else ["-i", C + "/mezcla.wav", "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(F), "-i", "-", *son, "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", str(M.get("crf", 17)), "-pix_fmt", "yuv420p", "-movflags", "+faststart", sal], stdin=subprocess.PIPE)

@@ -15,5 +15,9 @@ Opcionales, también en Secrets: `SERPAPI_KEY` (suma la búsqueda inversa de Goo
 
 Sin la función, el alta por foto ofrece Google Lens con un toque y llena el formulario con el título que pegues.
 
+## 3. Salas de retos: jugar con amigos (1 minuto)
+Supabase → **SQL Editor** → New query → pega todo `supabase/salas-retos.sql` → **Run**. Se puede correr varias veces.
+Crea las salas con enlace, el reloj común, los puntos por orden de llegada y el ranking. Sin este paso, "Jugar con amigos" avisa que las salas todavía no están activas; lo demás sigue igual.
+
 ## Dar de alta una marca nueva
 La cuenta administradora puede publicar cualquier marca y queda dada de alta sola. O en SQL: `insert into marcas(nombre) values ('Marca');`

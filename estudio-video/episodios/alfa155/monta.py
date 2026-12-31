@@ -19,7 +19,7 @@ P([4],"maestro/12","Auto Union",de=[.5,.5,1.05],a=[.45,.5,1.3]); P([4,"italiano"
 P([5],"maestro/09",de=[.5,.55,1.05],a=[.32,.55,1.5]); D([5,"revienta",-.35],"llanta",bn=1); P([5,"Nuvolari"],"maestro/07","Nuvolari, con el Alfa Romeo P3",de=[.6,.5,1.0],a=[.45,.5,1.35]); P([5,"pasa",.45],"maestro/06","Tazio Nuvolari",de=[.5,.3,1.0],a=[.5,.22,1.3])
 D([6],"bosque35b",bn=1)
 # la calle
-V([7],spot,16,"Anuncio del Alfa Romeo 155",**Q); D([7,"presenta",-.2],"estreno","Salón de Ginebra, 1992"); D([7,"cuña",-.45],"rep-press"); P([7,"cola",-.1],"italp/04",de=[.5,.55,1.0],a=[.68,.55,1.5])
+V([7],spot,16,"Anuncio del Alfa Romeo 155",**Q); D([7,"presenta",-.2],"estreno","Salón de Ginebra, 1992"); D([7,"155",.55],"rep-press"); P([7,"cola",-.1],"italp/04",de=[.5,.55,1.0],a=[.68,.55,1.5])
 D([8],"plataforma"); D([8,"lo"],"adelante"); P([8,"Para"],"ph/00","Alfa Romeo 155",de=[.5,.55,1.05],a=[.38,.58,1.35]); D([8,"eso"],"gemelos")
 # lancia
 Z([9],"tele",vid(del_,36,de=[.5,.5,1.36]),"Lancia Delta Integrale",prende=1); V([9,"después"],del_,83.5,"Lancia Delta Integrale",**Q); D([9,"ganarlo",.35],"rally"); D([9,"Y"],"nave")
@@ -28,8 +28,8 @@ P([11],"entus/10","Alfa Romeo 155 GTA, 1992",de=[.5,.5,1.0],a=[.48,.5,1.2]); D([
 # la locura
 P([12],"entus/15","Giorgio Pianta, a la izquierda",de=[.42,.42,1.05],a=[.40,.35,1.35]); D([12,"mira",.1],"pianta"); V([12,"DTM"],dtm,48,"DTM, 1993",**Q)
 P([13],"quoti/02","DTM, 1993",de=[.5,.55,1.05],a=[.5,.58,1.25]); D([13,"seis",-.1],"seis"); P([13,"casi"],"entus/05","El V6, desarmado",de=[.5,.35,1.0],a=[.5,.62,1.15])
-D([14],"rep-proto"); P([14,"Carrocería"],"entus/17","Prototipo del 155 para el DTM",de=[.5,.55,1.0],a=[.55,.6,1.15]); D([14,"fibra",-.1],"capas"); D([14,"motor"],"v6"); D([14,"Tracción"],"cuatro")
-D([15],"tacometro"); P([15,"revoluciones"],"entus/06","El V6 del 155 DTM",de=[.5,.5,1.05],a=[.45,.4,1.3]); D([15,"Y"],"peso")
+D([13,"fin",.15],"rep-proto"); P([14,"nuevo",-.15],"entus/17","Prototipo del 155 para el DTM",de=[.5,.55,1.0],a=[.55,.6,1.15]); D([14,"fibra",-.1],"capas"); D([14,"motor"],"v6"); D([14,"Tracción"],"cuatro")
+D([15],"tacometro"); D([15,"Y"],"peso")
 P([16],"quoti/01","Alfa Romeo 155 V6 TI",de=[.5,.5,1.0],a=[.5,.52,1.12]); P([16,"dentro",-.25],"stell/29",de=[.5,.5,1.05],a=[.45,.55,1.3]); 
 V([16,"fin",.05],lar,3.2,"El escape del V6",son=2.6,solo=1,de=[.5,.5,1.02]); V([16,"fin",2.7],lar,120,"El V6 del 155, desde adentro",son=2.6,solo=1,de=[.5,.5,1.02])
 # pilotos
@@ -37,11 +37,12 @@ V([17],ad,1.5,"Alessandro Nannini",de=[.5,.5,1.05]); P([17,"Nicola"],"entus/12",
 P([18],"nann2/28","Nannini, en el Benetton",de=[.5,.5,1.05],a=[.5,.45,1.25]); P([18,"Pero"],"nann2/24",de=[.5,.5,1.05],a=[.48,.5,1.3]); Z([18,"helicóptero",-.45],"revista_der",pag("nannini",(0,[18,"antebrazo",-.3])))
 P([19],"nann2/41","Nannini, después del accidente",de=[.5,.35,1.0],a=[.42,.30,1.25]); P([19,"Fórmula",-.3],"nann2/22",de=[.5,.5,1.05],a=[.5,.4,1.25]); V([19,"vuelve"],ad,3.6,de=[.5,.5,1.05]); D([19,"Con"],"siete")
 # zolder
-P([20],"diario/02","Zolder, 4 de abril de 1993",de=[.5,.5,1.0],a=[.60,.60,1.35]); D([20,"Llueve"],"zolder1"); D([20,"ejército",-.7],"zolder2"); D([20,"Alfa"],"zolder3")
+P([20],"diario/02","Zolder, 4 de abril de 1993",de=[.5,.5,1.0],a=[.60,.60,1.35]); D([20,"Bélgica",-.1],"zolder1"); D([20,"ejército",-.7],"zolder2"); D([20,"Alfa"],"zolder3")
 V([21],dtm,51,"DTM, 1993",**Q); P([21,"Segunda"],"entus/09","Un 155, entre los Mercedes",de=[.5,.55,1.05],a=[.55,.62,1.35]); D([21,"Danner",-.3],"zolder4"); D([21,"Uno,"],"podio")
+V([21,"fin",.5],dtm,209,"El podio, DTM 1993",son=1.6,**Q)
 # el ring
 D([22],"ring1"); D([22,"El",-.1],"ring2"); D([22,"Más"],"ring3"); P([22,"alemanes",-.35],"diario/03","Mercedes 190 E, 1993",de=[.5,.5,1.0],a=[.45,.5,1.2])
-P([23],"stell/25","Nicola Larini, con el número 8",de=[.5,.5,1.05],a=[.5,.4,1.3]); D([23,"Gana"],"ring4"); V([23,"Y"],dtm,108,"DTM, 1993",**Q)
+P([23],"stell/25","Nicola Larini, con el número 8",de=[.5,.5,1.05],a=[.5,.4,1.3]); D([23,"corrido",-.2],"ring4"); V([23,"Y"],dtm,108,"DTM, 1993",**Q)
 P([24],"maestro/06","Tazio Nuvolari",de=[.5,.3,1.0],a=[.5,.24,1.2]); D([24,"en"],"rep-larini"); P([24,"rojo.",-.05],"alvo/02","Nicola Larini, DTM 1993",de=[.5,.55,1.0],a=[.5,.58,1.12])
 Z([24,"fin",.75],"tele",vid(dtm,156,son=1.5,de=[.5,.5,1.36]),"DTM, 1993",prende=1); V([24,"fin",3.3],dtm,188,"DTM, 1993",son=1.5,**Q)
 D([25],"ring5"); V([25,"Y"],dtm,223.5,"La tabla final de 1993",**Q); Z([25,"contó",-.5],"revista_der",pag("coyote",(0,[25,"orejas,",-.4]))); 

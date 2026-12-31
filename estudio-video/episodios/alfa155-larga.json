@@ -45,11 +45,11 @@
    "n": 6
   },
   {
-   "texto": "1992. Alfa Romeo ya es de Fiat, y presenta el 155. Es una cuña, con la cola muy levantada.",
+   "texto": "En 1992, Alfa Romeo ya es de Fiat, y presenta el 155. Es una cuña, con la cola muy levantada.",
    "cap": "calle",
    "n": 7,
    "tema": true,
-   "decir": "mil novecientos noventa y dos. Alfa Romeo ya es de Fiat, y presenta el ciento cincuenta y cinco. Es una cuña, con la cola muy levantada."
+   "decir": "En mil novecientos noventa y dos, Alfa Romeo ya es de Fiat, y presenta el ciento cincuenta y cinco. Es una cuña, con la cola muy levantada."
   },
   {
    "texto": "Pero abajo comparte plataforma con el Fiat Tempra. Y lo peor: la tracción ya no va atrás. Va adelante. Para un alfista, eso era traición.",
@@ -161,11 +161,11 @@
    "n": 25
   },
   {
-   "texto": "1994. Ahora, Inglaterra. Y aquí ganan con una trampa que no era trampa.",
+   "texto": "En 1994, toca Inglaterra. Y aquí ganan con una trampa que no era trampa.",
    "cap": "cajuela",
    "n": 26,
    "tema": true,
-   "decir": "mil novecientos noventa y cuatro. Ahora, Inglaterra. Y aquí ganan con una trampa que no era trampa."
+   "decir": "En mil novecientos noventa y cuatro, toca Inglaterra. Y aquí ganan con una trampa que no era trampa."
   },
   {
    "texto": "Alfa vende una edición especial, el Silverstone. En la cajuela vienen unas piezas sueltas: sirven para levantar el alerón. Como el coche de la calle las trae, el de carreras las puede usar.",

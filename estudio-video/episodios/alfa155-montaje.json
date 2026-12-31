@@ -170,14 +170,14 @@
    "t": "foto",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/11.img",
    "de": [
-    0.54,
-    0.2,
+    0.5,
+    0.14,
     1.0
    ],
    "a": [
-    0.54,
-    0.145,
-    1.1
+    0.53,
+    0.12,
+    1.12
    ],
    "ruido": "foto",
    "pie": "Tazio Nuvolari"
@@ -720,7 +720,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x3od4ow.mp4",
-   "s": 5,
+   "s": 5.5,
    "son": 2.6,
    "solo": 1,
    "de": [

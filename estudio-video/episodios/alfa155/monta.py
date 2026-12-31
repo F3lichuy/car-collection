@@ -15,7 +15,7 @@ V([1],dtm,154.2,**Q); P([1,"y",-.1],"alvo/02",de=[.5,.55,1.0],a=[.55,.62,1.3])
 V([2],ad,6,de=[.5,.5,1.05]); P([2,"Alfa"],"entus/14",de=[.5,.5,1.0],a=[.62,.52,1.3])
 # 1935
 D([3],"bosque35","Nürburgring",bn=1); P([3,"Gran"],"maestro/08","Alfa Romeo en un Gran Premio de los treinta",de=[.5,.5,1.05],a=[.52,.45,1.35])
-P([4],"maestro/12","Auto Union",de=[.5,.5,1.05],a=[.45,.5,1.3]); P([4,"italiano",-.3],"maestro/11","Tazio Nuvolari",de=[.54,.20,1.0],a=[.54,.145,1.1]); Z([4,"llega"],"tele",foto("maestro/07",bn=1,de=[.5,.5,1.05],a=[.58,.5,1.25]),"El Alfa Romeo P3",prende=1)
+P([4],"maestro/12","Auto Union",de=[.5,.5,1.05],a=[.45,.5,1.3]); P([4,"italiano",-.3],"maestro/11","Tazio Nuvolari",de=[.5,.14,1.0],a=[.53,.12,1.12]); Z([4,"llega"],"tele",foto("maestro/07",bn=1,de=[.5,.5,1.05],a=[.58,.5,1.25]),"El Alfa Romeo P3",prende=1)
 P([5],"maestro/09",de=[.5,.55,1.05],a=[.32,.55,1.5]); D([5,"revienta",-.35],"llanta",bn=1); P([5,"Nuvolari"],"maestro/07","Nuvolari, con el Alfa Romeo P3",de=[.6,.5,1.0],a=[.45,.5,1.35]); P([5,"pasa",.45],"maestro/06","Tazio Nuvolari",de=[.5,.3,1.0],a=[.5,.22,1.3])
 D([6],"bosque35b",bn=1)
 # la calle
@@ -31,7 +31,7 @@ P([13],"quoti/02","DTM, 1993",de=[.5,.55,1.05],a=[.5,.58,1.25]); D([13,"seis",-.
 D([13,"fin",.15],"rep-proto"); P([14,"nuevo",-.15],"entus/17","Prototipo del 155 para el DTM",de=[.5,.55,1.0],a=[.55,.6,1.15]); D([14,"fibra",-.1],"capas"); D([14,"motor"],"v6"); D([14,"Tracción"],"cuatro")
 D([15],"tacometro"); D([15,"Y"],"peso")
 P([16],"quoti/01","Alfa Romeo 155 V6 TI",de=[.5,.5,1.0],a=[.5,.52,1.12]); P([16,"dentro",-.25],"stell/29",de=[.5,.5,1.05],a=[.45,.55,1.3]); 
-V([16,"fin",.05],lar,5,"El escape del V6",son=2.6,solo=1,de=[.5,.5,1.02]); V([16,"fin",2.7],lar,120,"El V6 del 155, desde adentro",son=2.6,solo=1,de=[.5,.5,1.02])
+V([16,"fin",.05],lar,5.5,"El escape del V6",son=2.6,solo=1,de=[.5,.5,1.02]); V([16,"fin",2.7],lar,120,"El V6 del 155, desde adentro",son=2.6,solo=1,de=[.5,.5,1.02])
 # pilotos
 V([17],ad,1.5,"Alessandro Nannini",de=[.5,.5,1.05]); P([17,"Nicola"],"entus/12","Nicola Larini, de rojo, con su equipo",de=[.5,.5,1.05],a=[.42,.42,1.45]); P([17,"piloto",.1],"entus/11","Larini, a la derecha, atrás",de=[.55,.45,1.1],a=[.72,.38,1.7]); P([17,"Y"],"nann/05","Alessandro Nannini",de=[.5,.5,1.0],a=[.5,.45,1.2])
 P([18],"nann2/28","Nannini, en el Benetton",de=[.5,.5,1.05],a=[.5,.45,1.25]); P([18,"Pero"],"nann2/24",de=[.5,.5,1.05],a=[.48,.5,1.3]); Z([18,"helicóptero",-.45],"revista_der",pag("nannini",(0,[18,"antebrazo",-.3])))

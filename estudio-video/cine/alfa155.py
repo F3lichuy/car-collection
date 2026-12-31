@@ -41,7 +41,8 @@ def pista(T):
         if llu:  # mojado: charcos que reflejan
             N, L = asf.node_tree.nodes, asf.node_tree.links; no = N.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = .45; no.inputs["Detail"].default_value = 5; g = N.new("ShaderNodeNewGeometry"); L.new(g.outputs["Position"], no.inputs["Vector"]); r = N.new("ShaderNodeMapRange"); r.inputs[1].default_value = .42; r.inputs[2].default_value = .62; r.inputs[3].default_value = .05; r.inputs[4].default_value = .30; L.new(no.outputs[0], r.inputs[0]); q = N["Principled BSDF"]; L.new(r.outputs[0], q.inputs["Roughness"]); q.inputs["Specular IOR Level"].default_value = .8; next(k for k in N if k.type == "NORMAL_MAP").inputs[0].default_value = .22
     tira("pista", [-an, -an / 2, 0, an / 2, an], asf); pa = mat("pasto", (.1, .14, .05), 0, .95); tex(pa, ES + "/pasto.jpg", tinte=(.42, .50, .26) if llu else (.72, .82, .42)); bl = mat("linea", (.70, .68, .62), 0, .5 if llu else .7)
-    if not tie:
+    vj = T.get("viejo")  # años treinta: ni rayas, ni bordes de colores, ni guardarraíl; setos y mojones de piedra
+    if not tie and not vj:
         [tira("raya", [s * (an - .28), s * (an - .14)] if s > 0 else [s * (an - .14), s * (an - .28)], bl, zs=[.006, .006]) for s in (-1, 1)]; pn = [mat("piano", c, 0, .4) for c in ((.50, .03, .02), (.70, .68, .62))]
         for s in (-1, 1): x0, x1 = sorted((s * an, s * (an + .95))); tira("piano", [x0, x1], pn[0], zs=[.012, .06] if s > 0 else [.06, .012], mats=[pn[1]], cual=lambda q: int(q / 1.5) % 2, salta=lambda q, s=s: s * cur(q) < abs(A) / L_ ** 2 * .30)
     # terreno: la orilla plana y luego el monte
@@ -49,7 +50,10 @@ def pista(T):
     for sd in (-1, 1): xs = sorted(sd * q for q in [an - .02, an + 1.2, an + 2.4, an + 3.2] + [an + 4.4 + 2.2 * k for k in range(26)]); tira("orilla", xs, pa if not tie else ruido_mat("monte_t", (.10, .11, .045), (.24, .20, .10), 1.1, rel=.7), .3, zs=lambda s, x: lo(s, x) - .015)
     gu = mat("guia", (.50, .52, .53), .85, .42); po = mat("poste_g", (.36, .36, .35), .4, .6); go = an + 2.7
     en = lambda s, x, z=0: donde(s, x).to_translation() + Vector((0, 0, lo(s, x) + z))
-    if not tie and not zol:
+    if vj:
+        se = ruido_mat("seto", (.030, .060, .018), (.085, .130, .040), 7., rel=1.); mj = coleccion("mojon", lambda: liso(caja(-.09, .09, -.09, .09, 0, .62, mat("piedra_m", (.62, .60, .55), 0, .8))))
+        for sd in (-1, 1): xs = [go, go + .10, go + .45, go + .85, go + .95]; zs = [0, .78, .92, .78, 0]; tira("seto", sorted(sd * x for x in xs), se, zs=zs); [repite(mj, en(q, sd * (an + .9))) for q in ss[::7]]
+    if not tie and not zol and not vj:
         for sd in (-1, 1):
             for z in (.32, .66): tira("guarda", [sd * go, sd * go + .001], gu, zs=[z, z + .30]); tira("guarda2", [sd * (go - .035), sd * (go - .034)], gu, zs=[z + .10, z + .20])
             pq = coleccion("poste_g", lambda: caja(-.05, .05, -.05, .05, 0, 1.0, po)); [repite(pq, en(s, sd * (go + .07))) for s in ss[::2]]

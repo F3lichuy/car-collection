@@ -108,7 +108,9 @@
     24,
     50
    ],
-   "sol": 50
+   "sol": 42,
+   "sol_giro": 15,
+   "fuerza": 0.8
   },
   {
    "id": "bosque35b",
@@ -152,8 +154,9 @@
     24,
     50
    ],
-   "sol": 44,
-   "sol_giro": 170
+   "sol": 40,
+   "sol_giro": 345,
+   "fuerza": 0.8
   },
   {
    "id": "ring1",

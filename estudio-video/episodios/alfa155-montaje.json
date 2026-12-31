@@ -49,7 +49,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
-   "s": 152,
+   "s": 154.2,
    "de": [
     0.5,
     0.5,
@@ -170,14 +170,14 @@
    "t": "foto",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/f/w/maestro/11.img",
    "de": [
-    0.5,
-    0.35,
+    0.54,
+    0.2,
     1.0
    ],
    "a": [
-    0.5,
-    0.22,
-    1.6
+    0.54,
+    0.145,
+    1.1
    ],
    "ruido": "foto",
    "pie": "Tazio Nuvolari"
@@ -542,7 +542,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
-   "s": 48,
+   "s": 61.4,
    "de": [
     0.5,
     0.5,
@@ -720,7 +720,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x3od4ow.mp4",
-   "s": 3.2,
+   "s": 5,
    "son": 2.6,
    "solo": 1,
    "de": [
@@ -997,7 +997,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
-   "s": 51,
+   "s": 53.4,
    "de": [
     0.5,
     0.5,
@@ -1055,7 +1055,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
-   "s": 209,
+   "s": 213.2,
    "son": 1.6,
    "de": [
     0.5,
@@ -1149,7 +1149,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
-   "s": 108,
+   "s": 110,
    "de": [
     0.5,
     0.5,
@@ -1269,7 +1269,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x8zywd.mp4",
-   "s": 223.5,
+   "s": 211,
    "de": [
     0.5,
     0.5,
@@ -1280,7 +1280,7 @@
     0.5,
     1.42
    ],
-   "pie": "La tabla final de 1993"
+   "pie": "«Larini, campeón 93. Bravo, Nicola»"
   },
   {
    "en": [
@@ -1707,7 +1707,7 @@
    ],
    "t": "video",
    "f": "/tmp/claude-0/s/740390758028/scratchpad/a155/v/x5ufrdn.mp4",
-   "s": 7.2,
+   "s": 5.75,
    "de": [
     0.5,
     0.5,

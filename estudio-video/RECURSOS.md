@@ -166,3 +166,16 @@ Mustang, sedán, Mini y cámara: los mismos del Giulia. V12, chasis, salones, ca
 Fotos y videos reales (derechos de sus dueños; no se suben): Lamborghini / Polo Storico, Archivio Bertone vía Domus, Classic & Sports Car, FIA, Silodrome, groundspeed.gr, Motor1, Carrozzieri Italiani; tráiler de «The Italian Job» (Paramount, 1969); «Drive Experience» de Davide Cironi (se conserva su marca); entrevista de 60 Minutes al sha (CBS, 1976), estos tres vía archive.org.
 
 Réplicas (`cine/replica_prepara.py` + `cine/replica.py`): el 3D copia la cámara de una foto real y termina en el mismo encuadre; luego corte directo a la foto intacta. Las personas y el lugar salen de la propia foto, sin alterarlos.
+
+## Video largo del Alfa Romeo 155
+| Recurso | Autor / fuente | Licencia |
+|---|---|---|
+| Alfa Romeo 155 Q4 (1992) | OhiOcinu, modelo de Forza Motorsport 7 | derechos de sus dueños; no se sube |
+| Alfa Romeo 155 V6 TI DTM (1993) | locotomb, Assetto Corsa | derechos de sus dueños; no se sube |
+| Lancia Delta Integrale | Wanted188 | derechos de sus dueños; no se sube |
+| Mercedes-Benz 190 E Evo II | 00AbOlFaZl00, modelo de Forza Horizon 4; los dibujos de carreras son nuestros | derechos de sus dueños; no se sube |
+| Fiat Tempra | mod de GTA V, gta5-mods.com | derechos de sus dueños; no se sube |
+| «Funkorama», «Hot Swing», «Rollin at 5», «Getting it Done», «Shades of Spring», «Raving Energy», «Dirt Rhodes», «Spy Glass» | Kevin MacLeod (incompetech.com) | CC BY 4.0, con crédito |
+
+Fotos y videos reales (derechos de sus dueños; no se suben): Alfa Romeo, Stellantis Heritage, Quotidiano Motori, AlVolante, ClubAlfa, PistonHeads, Top Gear, Autosprint; anuncios de época del 155 y del Delta, resumen del DTM 1993, BTCC 1994, Norisring 1996, «Drive Experience» de Davide Cironi (copias en Dailymotion).
+Pistas, talleres, báscula, tacómetro, V6, carrocería de carbono, cajuela del Silverstone, camión y podio: modelados en `cine/alfa155.py`. Réplicas: foto de prensa de 1992, prototipo del DTM y Larini en 1993.

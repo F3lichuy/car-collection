@@ -41,9 +41,10 @@ Calidad final: 64 muestras, `UMBRAL=.04`, reductor de ruido en la tarjeta. Nada 
 5. `python en_tu_compu.py borrador` para revisar. Al cambiar una escena, borrar sus cuadros para que se repitan.
 
 ## Dónde está cada cosa
-- `cine/epoca.py` dibuja una escena; `propias.py`, `miura.py`, `fabrica.py`, `utileria.py` y `salon.py` son los sets. Un tipo de escena es una función con ese nombre visible desde `propias.py`.
+- `cine/epoca.py` dibuja una escena; `propias.py`, `miura.py`, `alfa155.py`, `fabrica.py`, `utileria.py` y `salon.py` son los sets. Un tipo de escena es una función con ese nombre visible desde `propias.py`.
 - `cine/replica_prepara.py` y `cine/replica.py`: la foto recreada en 3D. Se saca la cámara de la foto (PnP con puntos del coche), se reparten las capas a su distancia y se pone el coche real.
 - `cine/fabrica.py`: la fábrica de Sant'Agata medida sobre la foto de la línea de producción.
+- `cine/alfa155.py`: pista con bosque o lluvia (`pista`), plataforma con mecánica a la vista, coche despiezado (`capas`), báscula, tacómetro, taller, podio, camión y cajuela. Sirve para cualquier video de carreras.
 - Modelos: `modelos/yft.py` (GTA V), `modelos/kn5.py` (Assetto Corsa), `usdz_a_glb.py`; después un `preparar_*.py` deja frente a −Y, piso en z = 0, metros, material `body` y `rueda0`–`rueda3` aparte (−X adelante, −X atrás, +X adelante, +X atrás).
 
 ## Cuidados

@@ -4,7 +4,7 @@ import bpy, json, math, os
 from mathutils import Vector, Matrix
 import propias as PR
 from propias import *
-COL = dict(gris66=(.125, .125, .125), blanco=(.70, .70, .70), azul=(.002, .095, .165), svj=(.25, .010, .045), rojo70=(.34, .006, .003), miura=(.62, .075, .006), jota=(.80, .18, .004), alfa=(.40, .010, .008), primer=(.42, .42, .42), amarillo=(.90, .50, .001))
+COL = dict(gris66=(.125, .125, .125), blanco=(.70, .70, .70), azul=(.002, .095, .165), svj=(.25, .010, .045), rojo70=(.34, .006, .003), miura=(.62, .075, .006), jota=(.80, .18, .004), alfa=(.40, .010, .008), primer=(.50, .50, .50), corsa=(.42, .010, .010), amarillo=(.90, .50, .001))
 def _foto(n, ruta, f=1., piso=False, alfa=False, uv=None):  # la foto tal cual, sin luz encima; en el piso se oscurece donde pisa algo
     m = bpy.data.materials.new(n); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o = N.new("ShaderNodeOutputMaterial"); t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(ruta, check_existing=True); t.extension = "EXTEND"; t.interpolation = "Cubic"
     if uv: L.new(uv(N, L), t.inputs[0])
@@ -43,8 +43,8 @@ def replica(T):
     if J.get("cielo"): z = J["cielo"]; malla("cielo", [c0 + rayo(x, y) * z for x, y in ((-W, 2 * H), (2 * W, 2 * H), (2 * W, -H), (-W, -H))], [(0, 1, 2, 3)], fo)
     for k in J["capas"]:
         x0, y0, x1, y1 = k["px"]; o = malla(k["id"], [c0 + rayo(x, y) * k["z"] for x, y in ((x0, y1), (x1, y1), (x1, y0), (x0, y0))], [(0, 1, 2, 3)], _foto(k["id"], f"{D_}/{k['id']}.png", alfa=True)); u = o.data.uv_layers.new(name="u"); [setattr(u.data[i], "uv", q) for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]
-    p = mat("laca", COL[T.get("color", J["color"])], 0, J.get("rug", .34), Coat_Weight=J.get("laca", .8), Coat_Roughness=.05); b, ru = PR.acompana(T.get("modelo", J["modelo"]), (0, 0, 0), 0, "miura")
-    for o in b.children_recursive:
+    p = mat("laca", COL[T.get("color", J["color"])], 0, J.get("rug", .34), Coat_Weight=J.get("laca", .8), Coat_Roughness=.05); b, ru = PR.acompana(T.get("modelo", J["modelo"]), (0, 0, 0), 0, J["librea"] if J.get("librea") else "miura")
+    for o in () if J.get("librea") else b.children_recursive:  # con librea, el coche conserva sus dibujos
         for i, m in enumerate(o.data.materials if o.type == "MESH" else ()):
             if m and m.name.startswith("pint") and not m.name.startswith("pintura2"): o.data.materials[i] = p
     if J.get("oro"):
@@ -52,6 +52,11 @@ def replica(T):
         for o in b.children_recursive:
             for i, m in enumerate(o.data.materials if o.type == "MESH" else ()):
                 if m and (m.name.startswith("faldon") or (m.name.startswith(("rin", "maza")) and o.name.startswith("rueda"))): o.data.materials[i] = oro
+    if J.get("rines"):
+        ri = mat("rin_r", J["rines"], .2, .35)
+        for o in b.children_recursive:
+            for i, m in enumerate(o.data.materials if o.type == "MESH" else ()):
+                if m and m.name.startswith("rin") and o.name.startswith("rueda"): o.data.materials[i] = ri
     if J.get("faro"):  # el reflector del faro, encendido por la luz del lugar
         fa = mat("faro_r", (.85, .85, .83), .3, .22, Coat_Weight=1., Coat_Roughness=.02)
         for o in b.children_recursive:
@@ -59,6 +64,8 @@ def replica(T):
                 if m and m.name.startswith("luz_faro"): o.data.materials[i] = fa
     if J.get("vidrio_atras"): _vidrio(next(o for o in b.children if o.name.startswith("tapa")))
     if J.get("placa"): _placa(J["placa"], b)
+    if J.get("placa_del"):
+        t_, y_, z_, a_ = J["placa_del"]; o = caja(-a_, a_, y_ - .012, y_ + .02, z_ - .058, z_ + .058, mat("placa_n", (.008, .008, .008), 0, .35)); o.parent = b; c = bpy.data.curves.new("t", "FONT"); c.body = t_; c.font = bpy.data.fonts.load(PR.MO + "/letrero.ttf"); c.size = .055; c.align_x = "CENTER"; c.align_y = "CENTER"; c.extrude = .0006; o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); o.location = (0, y_ - .0126, z_); o.rotation_euler = (math.pi / 2, 0, 0); c.materials.append(mat("placa_b", (.80, .80, .78), 0, .4)); o.parent = b
     if J.get("sin_ruedas"): ng = mat("vacio", (.004, .004, .004), 0, 1); [setattr(caja(s * .68 - .07, s * .68 + .07, y - .36, y + .36, .30, .66, ng), "parent", b) for s in (-1, 1) for y in (-1.221, 1.3)]
     J.get("sin_ruedas") and [bpy.data.objects.remove(o) for o in list(b.children) if o.name.startswith(("rueda", "motor"))]
     if J.get("giran"):

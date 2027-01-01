@@ -126,9 +126,9 @@ def cuadro(c, crudo=False):
     for g, w in enumerate(SU):
         z = min(w[-1][2] + .35, SU[g + 1][0][1] - .04 if g + 1 < len(SU) else 1e9)
         if w[0][1] - .04 <= t < z: k = max([q for q, p in enumerate(w) if t >= p[1] - .03] or [0]); capa(x, f"s-{g:03d}-{k}", 0, 1270 if VE else 880, min(1, (t - w[0][1] + .04) / .08), .66); break
-    if T[i].get("pie"): capa(x, f"p-{i:03d}", 0, 190 if VE else 0, sm(min(1, max(0, (j - 5) / 10))) * min(1, max(0, (n - j) / 5)), .62)
+    if T[i].get("pie"): capa(x, f"p-{i:03d}", 0, 190 if VE else 0, sm(min(1, max(0, (j - 5) / 10))) * min(1, max(0, (n - j) / 5)), 1.1 if VE else .62)
     if M.get("titulo") and (a := cuando(M["titulo"]["en"])) <= t < a + M["titulo"]["dura"]: capa(x, "titulo", 0, 0, sm(min(1, (t - a) / .5)) * min(1, (a + M["titulo"]["dura"] - t) / .4), .35)
-    capa(x, "marca", 0, 110 if VE else 0, .8); x *= np.clip((N - c) / 24, 0, 1); x = np.clip(x + np.random.default_rng(c % 7).uniform(-.5, .5, x.shape), 0, 255).astype(np.uint8); return x if crudo else x.tobytes()
+    capa(x, "marca", 0, 110 if VE else 0, .8, .5 * VE); x *= np.clip((N - c) / 24, 0, 1); x = np.clip(x + np.random.default_rng(c % 7).uniform(-.5, .5, x.shape), 0, 255).astype(np.uint8); return x if crudo else x.tobytes()
 if __name__ == "__main__":
     if op("--hoja"):  # hoja de contacto: un cuadro a la mitad de cada toma
         with ThreadPoolExecutor(4) as ex: q = list(ex.map(lambda i: cv2.resize(cuadro((ini[i] * 2 + fin[i] * 3) // 5, True), (270, 480) if VE else (480, 270), interpolation=cv2.INTER_AREA), range(len(T))))

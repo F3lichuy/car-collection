@@ -24,7 +24,7 @@ REELS = {
  T([2], D("abre")), T([2, "cabía", -.45], D("nocabe", r=[0, 40])), T([2, "rellenaron", -.3], D("lastre")),
  T([3], D("ginebra")), T([3, "dicen", -.15], D("prensa")),
  T([4], F(MI + "/f/gs/02.jpg", pie="Ferruccio Lamborghini y Gian Paolo Dallara, 1963")), T([4, "Doce"], F(MI + "/f/n/do11.jpg", (.3, .5, 1), (.6, .5, 1.05), pie="El V12")), T([4, "atravesados", -.1], D("gira")), T([4, "pegados", -.1], F(MI + "/f/gs/05.jpg")),
- T([5], P(MI + "/v/sv.mp4", 269.3, (.47, .5, 1))), T([5, "A"], D("aire")), T([5, "levantaba", -.25], D("aire2")), T([5, "terminaron", -.4], D("fuego")),
+ T([5], P(MI + "/v/sv.mp4", 269.3, (.47, .5, 1))), T([5, "A"], D("aire", r=[0, 129], v=2)), T([5, "levantaba", -.25], D("aire2", r=[0, 129], v=2)), T([5, "terminaron", -.4], D("fuego")),
  T([6], F(MI + "/f/n/do21.jpg", (.3, .3, 1.28), (.6, .3, 1.32))), T([6, "Hasta"], TV(P(MI + "/v/cbs.mp4", 22), pie="El sha de Irán, en CBS, 1976")), T([6, "recibió", -.3], D("nieve")),
  T([7], P(MI + "/v/cbs.mp4", 42, (.5, .45, 1.36), pie="El sha de Irán, en CBS, 1976")), T([7, "coche", -.3], D("polvo")), T([7, "lo", -.1], D("subasta")),
  T([8], F(MI + "/f/j/sb.jpg", (.62, .5, 1), (.6, .55, 1.15), pie="El coche del sha, hoy")),

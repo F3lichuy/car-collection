@@ -31,8 +31,8 @@ window.Sala=(()=>{
   const servible=u=>/^https:\/\/((upload|thumb)\.wikimedia\.org|[a-z0-9]+\.supabase\.co\/storage\/v1\/(object|render\/image)\/public)\//.test(u||"")&&u.length<680;
   async function coches(){
     const cat=await loadCatalogIndex(), vistos=new Set(), l=[];
-    cat.forEach(e=>{ const k=zqLabel(e).toLowerCase(); if(servible(e.image)&&e.name&&!vistos.has(k)&&!zqHidden(e)){ vistos.add(k); l.push({brand:e.brand,name:e.name,year:e.year,image:e.image}); } });
-    QUIZ_CARS.forEach(([brand,name,year,image])=>{ const e={brand,name,year,image}, k=zqLabel(e).toLowerCase(); if(servible(image)&&!vistos.has(k)&&!zqHidden(e)){ vistos.add(k); l.push(e); } });
+    cat.forEach(e=>{ const k=zqLabel(e).toLowerCase(); if(servible(e.image)&&zqZona(e.image)!==""&&e.name&&!vistos.has(k)&&!zqHidden(e)){ vistos.add(k); l.push({brand:e.brand,name:e.name,year:e.year,image:e.image}); } });
+    QUIZ_CARS.forEach(([brand,name,year,image])=>{ const e={brand,name,year,image}, k=zqLabel(e).toLowerCase(); if(servible(image)&&zqZona(image)!==""&&!vistos.has(k)&&!zqHidden(e)){ vistos.add(k); l.push(e); } });
     return l;
   }
   const conTiempo=(p,x,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(x),ms))]);
@@ -62,7 +62,7 @@ window.Sala=(()=>{
     for(const j of c.juegos){
       if(j==="foto"){
         const l=await reparteBien((c.nivel>1?dep:epoca).filter(e=>c.nivel===1||hermanos(e)>=3),n,usados);
-        const focos=await Promise.all(l.map(e=>conTiempo(zqFocus(mini(e.image)),[50,58],6000)));
+        const focos=await Promise.all(l.map(e=>conTiempo(zqFocus(mini(e.image),e.image),[50,58,3],6000)));
         l.forEach((e,i)=>{ const ops=pqOpciones(e,todos,c.nivel), r=zqLabel(e); q.push({tipo:"foto",img:e.image,foco:focos[i].map(x=>Math.round(x)),opciones:ops.map(t=>({t})),correcta:ops.indexOf(r),res:{t:r,y:String(e.year||"")}}); });
       }else if(j==="sonido"){
         const l=[]; let b=gmShuffle(SQ_ALL.filter(x=>c.epoca!=="classic"||x.year<1990)); if(b.length<n) b=gmShuffle(SQ_ALL);
@@ -158,7 +158,7 @@ window.Sala=(()=>{
       if(st.fase==="cuenta"){ const s=Math.ceil((h-a)/1000), e=$("#rtCuenta"); if(e){ const x=String(Math.max(1,Math.min(3,s))); if(e.textContent!==x) e.textContent=x; } }
       if(st.fase==="pregunta"){
         const k=Math.max(0,Math.min(1,(a-i)/(h-i))), b=$("#rtBarra"), s=$("#rtSeg"); if(b) b.style.transform=`scaleX(${1-k})`; if(s){ const x=String(Math.max(0,Math.ceil((h-Math.max(a,i))/1000))); if(s.textContent!==x) s.textContent=x; }
-        const z=$("#rtZoom"); if(z){ const de=7, hasta=st.config.nivel>=3?2.2:1.25; z.style.transform=`scale(${(de*Math.pow(hasta/de,k)).toFixed(3)})`; }
+        const z=$("#rtZoom"); if(z){ const f=st.pregunta.foco||[50,58,3], de=Math.min(5,f[2]||5), hasta=st.config.nivel>=3?2.2:1.25; zqAcerca(z,f,de*Math.pow(hasta/de,k)); }
         const v=$("#rtJuego"); if(v&&a>=i&&v.classList.contains("rt-pronto")){ v.classList.remove("rt-pronto"); }
         const id=st.partida+"|"+st.n; if(a>=i&&st.pregunta.tipo==="sonido"&&sonada!==id){ sonada=id; suena(); }
       }
@@ -223,7 +223,7 @@ window.Sala=(()=>{
     return `<div class="panel rt">${cabeza()}<div class="rt-cuenta"><div class="rt-l">${a}</div><p>${b}</p><div id="rtCuenta" aria-live="polite">3</div></div></div>`; }
   function pregunta(){ const p=st.pregunta, par=p.tipo==="duelo"||p.tipo==="torneo";
     const tit={foto:"¿Qué coche es?",sonido:"¿Qué coche suena?",duelo:"¿Cuál es más antiguo?",torneo:p.ronda||"¿Con cuál te quedas?",tier:p.titulo||"¿En qué tier va?"}[p.tipo];
-    const escena=par?"":`<div class="${p.tipo==="sonido"?"sq-stage":"zq-stage"}">${p.tipo==="foto"?`<img id="rtZoom" class="rt-zoom" src="${esc(mini(p.img))}" alt="Detalle de un coche" draggable="false" style="transform:scale(7);transform-origin:${(p.foco||[50,58]).map(x=>Number(x)||50).join("% ")}%">`:p.tipo==="tier"?`<img src="${esc(mini(p.img))}" alt="">`:`<button class="sq-play" id="sqPlay" onclick="Sala.suena()" aria-label="Escuchar"><span class="sq-ic"></span></button><canvas class="sq-viz" id="sqViz"></canvas><div class="sq-listens">Toca para escuchar otra vez</div>`}</div>`;
+    const escena=par?"":`<div class="${p.tipo==="sonido"?"sq-stage":"zq-stage"}">${p.tipo==="foto"?`<img id="rtZoom" class="rt-zoom" src="${esc(mini(p.img))}" alt="Detalle de un coche" draggable="false" style="opacity:0" onload="this.style.opacity=1">`:p.tipo==="tier"?`<img src="${esc(mini(p.img))}" alt="">`:`<button class="sq-play" id="sqPlay" onclick="Sala.suena()" aria-label="Escuchar"><span class="sq-ic"></span></button><canvas class="sq-viz" id="sqViz"></canvas><div class="sq-listens">Toca para escuchar otra vez</div>`}</div>`;
     const ops=par?`<div class="gm-vs">${p.opciones.map((o,i)=>`<button class="gm-vs-card" data-o="${i}" onclick="Sala.responde(${i})"><div class="ph"><img src="${esc(mini(o.img))}" alt=""></div><div class="cap"><div class="t">${esc(o.t)}</div></div></button>`).join('<div class="vsmid">VS</div>')}</div>`
       :`<div class="zq-opts ${p.tipo==="tier"?"rt-tiers":""}">${p.opciones.map((o,i)=>`<button class="zq-opt" data-o="${i}" onclick="Sala.responde(${i})">${esc(o.t)}</button>`).join("")}</div>`;
     return `<div class="panel rt rt-pronto" id="rtJuego">${cabeza()}<div class="rt-tiempo"><i id="rtBarra"></i></div><h3 class="rt-tit">${esc(tit)}</h3>${par?ops:`<div class="zq-body">${escena}<div class="zq-panel">${ops}</div></div>`}<p class="rt-aviso-r" id="rtAviso" role="status"></p><div id="rtListos" class="rt-listos"></div></div>`; }

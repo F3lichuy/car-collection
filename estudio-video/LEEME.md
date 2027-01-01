@@ -221,3 +221,6 @@ Idea del dueño del canal para el Giulia, después de los garajes: la toma 3D te
 - Candidatas: la presentación en Arese (9 de septiembre de 1963) y el Salón de Fráncfort de ese mes (ahí debutó, no en Ginebra); un Giulia GTA en curva con la rueda de adentro en el aire; video de carreras de los sesenta.
 - Cámara: marcar de 8 a 12 puntos del coche en la foto (centros de rueda, faros, esquinas de cristales), sacar la cámara con `cv2.solvePnP` sobre los mismos puntos del modelo y recrear alrededor el piso, el fondo y la luz.
 - Fundido: llegar a ese cuadro ya con el blanco y negro, el grano y el contraste de la foto; corregir lo que no case con flujo óptico y fundir en 6 a 10 cuadros.
+
+## Reels de un minuto que mandan al video largo (`episodios/reels/`)
+`guiones.py` escribe los guiones, `monta.py CARPETA` convierte a vertical las escenas del video largo (misma cámara, otro lente) y arma el montaje de `tomas.py`. `cine/largo.py` toma el tamaño de `"lienzo": [1080, 1920]`. En tomas con fondo muy rápido, usar `v=2` y dibujar un cuadro sí y uno no: el flujo óptico embarra los árboles.

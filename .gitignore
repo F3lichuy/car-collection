@@ -3,3 +3,4 @@ models/*.src.glb
 supabase/.temp/
 node_modules/
 mercado/.capturas/
+models/golf-mk1.glb

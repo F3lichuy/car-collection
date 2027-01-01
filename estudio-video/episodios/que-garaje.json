@@ -1,0 +1,21 @@
+{
+ "titulo": "¿Con qué garaje te quedas?",
+ "comentario": "Se dibuja con cine/garaje.py (coches, colores y muros en cine/garaje.json), no con render.mjs; aquí van la voz y las tomas.",
+ "tomas": [
+  {"plano": "todos", "texto": "Tres garajes, nueve leyendas, y solo te puedes quedar con uno."},
+  {"plano": "torre", "g": 0, "tema": true, "texto": "Garaje uno, Italia: pura pasión."},
+  {"plano": "coche", "g": 0, "k": 0, "texto": "El Giulia, que Giugiaro dibujó a los 25 años.", "decir": "El Yulia, que Yuyaro dibujó a los veinticinco años."},
+  {"plano": "coche", "g": 0, "k": 1, "texto": "El Countach, el póster de toda una generación.", "decir": "El Cúntach, el póster de toda una generación."},
+  {"plano": "coche", "g": 0, "k": 2, "texto": "Y el Delta, seis mundiales de rally seguidos."},
+  {"plano": "torre", "g": 1, "tema": true, "texto": "Garaje dos, Alemania: pura ingeniería."},
+  {"plano": "coche", "g": 1, "k": 0, "texto": "El 300 SL, el más rápido del mundo en su época.", "decir": "El trescientos ese ele, el más rápido del mundo en su época."},
+  {"plano": "coche", "g": 1, "k": 1, "texto": "El 911 Turbo, al que apodaron hacedor de viudas.", "decir": "El nueve once Turbo, al que apodaron hacedor de viudas."},
+  {"plano": "coche", "g": 1, "k": 2, "texto": "Y el M3, un auto de carreras con placas.", "decir": "Y el eme tres, un auto de carreras con placas."},
+  {"plano": "torre", "g": 2, "tema": true, "texto": "Garaje tres, Japón: los que le ganaron a todos."},
+  {"plano": "coche", "g": 2, "k": 0, "texto": "El 240Z, el deportivo que sí podías pagar.", "decir": "El dos cuarenta zeta, el deportivo que sí podías pagar."},
+  {"plano": "coche", "g": 2, "k": 1, "texto": "El NSX, afinado con ayuda de Ayrton Senna.", "decir": "El ene ese equis, afinado con ayuda de Áirton Sena."},
+  {"plano": "coche", "g": 2, "k": 2, "texto": "Y el Skyline, Godzilla, prohibido por años en Estados Unidos.", "decir": "Y el Scáilain, Godzila, prohibido por años en Estados Unidos."},
+  {"plano": "todos", "tema": true, "texto": "Italia te enamora, Alemania nunca falla y Japón te gana en el semáforo."},
+  {"plano": "final", "texto": "¿Con cuál te quedas: uno, dos o tres?"}
+ ]
+}

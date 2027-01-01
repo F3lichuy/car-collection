@@ -1,0 +1,66 @@
+{
+  "titulo": "Alfa Romeo Giulia Sprint GT · El coupé del escalón",
+  "marca": "BESPOKE ICONS",
+  "descripcion": "El coupé familiar que Alfa Romeo convirtió en campeón de Europa. La historia del Giulia Sprint GT y del GTA. 🍀",
+  "hashtags": [
+    "#alfaromeo",
+    "#giulia",
+    "#gta",
+    "#classiccars",
+    "#bespokeicons",
+    "#carhistory"
+  ],
+  "palabrasPorSegundo": 2.9,
+  "coches": {
+    "sprint": {
+      "modelo": "../../models/alfa-giulia.glb",
+      "largo": 4.08,
+      "color": "#8f1d1f"
+    },
+    "gta": {
+      "modelo": "../../models/alfa-giulia.glb",
+      "largo": 4.08,
+      "color": "#ecebe4"
+    }
+  },
+
+  "tomas": [
+    {"tipo": "estudio", "camara": "orbita", "angulo": 25, "giro": 50, "entrada": "blanco", "titulo": "Alfa Romeo", "subtitulo": "Giulia Sprint GT · 1963", "texto": "Este coupé familiar fue campeón de Europa tres años seguidos."},
+
+    {"tipo": "pista", "camara": "lateral", "cielo": "dia", "velocidad": 95, "texto": "Todo empezó en 1963, en la fábrica nueva de Alfa Romeo en Arese."},
+
+    {"tipo": "estudio", "camara": "acercamiento", "angulo": 330, "titulo": "Bertone", "subtitulo": "Diseño de Giorgetto Giugiaro", "texto": "Lo dibujó en Bertone un diseñador de apenas veinticinco años: Giorgetto Giugiaro."},
+
+    {"tipo": "estudio", "camara": "detalle", "punto": "frente", "titulo": "Scalino", "subtitulo": "El escalón", "texto": "Tenía un detalle raro: el cofre no llegaba hasta la nariz. Dejaba un escalón."},
+
+    {"tipo": "estudio", "camara": "frente", "texto": "En Italia lo llamaron scalino."},
+
+    {"tipo": "dato", "valor": "1570", "unidad": "cc", "etiqueta": "4 cilindros · doble árbol de levas", "titulo": "Motor", "subtitulo": "Bloque de aluminio", "texto": "Debajo, un cuatro cilindros de aluminio con doble árbol de levas."},
+
+    {"tipo": "velocimetro", "valor": 180, "maximo": 220, "unidad": "km/h", "titulo": "Velocidad máxima", "texto": "Pasaba de ciento ochenta kilómetros por hora."},
+
+    {"tipo": "estudio", "camara": "orbita", "angulo": 120, "giro": 60, "ficha": {"titulo": "Ficha", "filas": [["Motor", "1.6 L DOHC"], ["Caja", "5 velocidades"], ["Frenos", "Disco ×4"], ["Carrocería", "Bertone"]]}, "texto": "Cinco velocidades y frenos de disco en las cuatro ruedas. En 1963, eso no era normal."},
+
+    {"tipo": "pista", "camara": "persecucion", "cielo": "dia", "velocidad": 140, "texto": "Pero Alfa quería ganar carreras."},
+
+    {"tipo": "estudio", "coche": "gta", "camara": "cenital", "entrada": "blanco", "titulo": "GTA", "subtitulo": "Gran Turismo Alleggerita", "texto": "Así nació el GTA. La A es de alleggerita: aligerado."},
+
+    {"tipo": "comparar", "coches": ["sprint", "gta"], "etiquetas": [{"arriba": "Sprint GT", "valor": "Acero"}, {"arriba": "GTA", "valor": "Aluminio", "destacar": true}], "texto": "Cambiaron el acero por aluminio. Unos doscientos kilos menos."},
+
+    {"tipo": "produccion", "cantidad": 500, "etiqueta": "GTA para homologar", "porIcono": 10, "titulo": "Producción", "texto": "Para poder correrlo, tenían que fabricar quinientos."},
+
+    {"tipo": "pista", "coche": "gta", "camara": "giro", "cielo": "atardecer", "velocidad": 120, "titulo": "Autodelta", "texto": "Con Autodelta, el GTA ganó el campeonato europeo de turismos en 1966, 67 y 68."},
+
+    {"tipo": "pista", "coche": "gta", "camara": "paso", "cielo": "atardecer", "velocidad": 150, "texto": "Coches con mucho más motor lo veían escaparse en las curvas."},
+
+    {"tipo": "foto", "foto": "fotos/alfa-gta-carrera.jpg", "titulo": "1966", "subtitulo": "Campeonato Europeo de Turismos", "pie": "Pon aquí una foto de archivo con permiso de uso", "texto": "Un coupé de calle convertido en leyenda."},
+
+    {"tipo": "estudio", "coche": "gta", "camara": "lateral", "texto": "Hoy, un GTA original vale más que muchos deportivos nuevos."},
+
+    {"tipo": "estudio", "camara": "trasera", "texto": "Y todo empezó con un coupé familiar..."},
+
+    {"tipo": "estudio", "camara": "detalle", "punto": "frente", "angulo": 40, "texto": "y un escalón en el cofre."},
+
+    {"tipo": "cierre", "marca": "BESPOKE ICONS", "lema": "Historias de coches únicos", "salida": "negro", "duracion": 3.5}
+  ]
+}

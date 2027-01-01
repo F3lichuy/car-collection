@@ -1,0 +1,53 @@
+{
+ "titulo": "Alfa Romeo 155 · reel",
+ "formato": "vertical",
+ "marca": "Bespoke Icons",
+ "estado": "borrador",
+ "tomas": [
+  {
+   "texto": "A este Alfa Romeo lo odiaron. Decían que era un Fiat disfrazado.",
+   "n": 0,
+   "tema": true
+  },
+  {
+   "texto": "Y algo tenía: el 155 compartía plataforma con el Fiat Tempra.",
+   "n": 1,
+   "decir": "Y algo tenía: el ciento cincuenta y cinco compartía plataforma con el Fiat Témpra."
+  },
+  {
+   "texto": "Entonces, Alfa lo hace todo nuevo, para correr. Fibra de carbono. Tracción en las cuatro ruedas. Y un V6 de más de once mil revoluciones.",
+   "n": 2,
+   "tema": true,
+   "decir": "Entonces, Alfa lo hace todo nuevo, para correr. Fibra de carbono. Tracción en las cuatro ruedas. Y un ve seis de más de once mil revoluciones."
+  },
+  {
+   "texto": "En 1993 van a Alemania, a pelear contra Mercedes en su propia casa.",
+   "n": 3,
+   "tema": true,
+   "decir": "En mil novecientos noventa y tres van a Alemania, a pelear contra Mercedes en su propia casa."
+  },
+  {
+   "texto": "Uno de sus pilotos, Alessandro Nannini, había perdido el antebrazo en un helicóptero. Se lo reimplantaron. Y volvió a correr.",
+   "n": 4
+  },
+  {
+   "texto": "El otro, Nicola Larini, llega a Nürburgring. Más de veinte kilómetros entre árboles. Nunca había corrido ahí.",
+   "n": 5,
+   "decir": "El otro, Nicola Larini, llega a Niurburgrin. Más de veinte kilómetros entre árboles. Nunca había corrido ahí."
+  },
+  {
+   "texto": "¿Qué pasó? Te lo cuento completo.",
+   "n": 6,
+   "tema": true
+  },
+  {
+   "texto": "También, una trampa que no era trampa. Y el día que Alfa recogió todo, y se fue.",
+   "n": 7
+  },
+  {
+   "texto": "El video completo está en YouTube. El link está en mi perfil.",
+   "n": 8,
+   "decir": "El video completo está en YouTube. El linc está en mi perfil."
+  }
+ ]
+}

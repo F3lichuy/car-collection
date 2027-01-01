@@ -1,0 +1,276 @@
+{
+ "titulo": "Alfa Romeo Giulia · El coche que dibujó un soldado",
+ "formato": "horizontal",
+ "marca": "Bespoke Icons",
+ "tomas": [
+  {
+   "texto": "Este coche lo dibujó un soldado. En un cuartel, mientras hacía el servicio militar.",
+   "tema": true,
+   "cap": "gancho",
+   "n": 0
+  },
+  {
+   "texto": "Le ganó a coches con el triple de motor. Lo usaron para un asalto. Y en las curvas, levantaba una rueda.",
+   "cap": "gancho",
+   "n": 1
+  },
+  {
+   "texto": "Esta es la historia del Alfa Romeo Giulia Sprint GT.",
+   "decir": "Esta es la historia del Alfa Romeo Giulia Sprint ge te.",
+   "cap": "gancho",
+   "n": 2
+  },
+  {
+   "texto": "Turín, 1959. Un muchacho que quiere ser pintor necesita dinero para comprarse unos esquís.",
+   "decir": "Turín, mil novecientos cincuenta y nueve. Un muchacho que quiere ser pintor necesita dinero para comprarse unos esquís.",
+   "tema": true,
+   "cap": "soldado",
+   "n": 3
+  },
+  {
+   "texto": "En el Salón del Automóvil le presentan a Nuccio Bertone, el carrocero, y le pide trabajo. Bertone lo pone a prueba: necesito que dibujes un coche de verdad.",
+   "decir": "En el Salón del Automóvil le presentan a Nucho Bertone, el carrocero, y le pide trabajo. Bertone lo pone a prueba: necesito que dibujes un coche de verdad.",
+   "cap": "soldado",
+   "n": 4
+  },
+  {
+   "texto": "El muchacho se llama Giorgetto Giugiaro. Trabaja toda la semana en los dibujos. Y sin avisarle, Bertone se los lleva a Alfa Romeo.",
+   "tema": true,
+   "cap": "soldado",
+   "n": 5
+  },
+  {
+   "texto": "A Alfa le gustan. Pero hay un problema: en tres meses, a Giugiaro le toca el servicio militar. Bertone le contesta: encontraré la manera.",
+   "cap": "soldado",
+   "n": 6
+  },
+  {
+   "texto": "Y la encontró: le cambian la dirección, y lo mandan con las tropas alpinas, cerca de Turín. En lugar de marchar, hace retratos del coronel. Y también, dibuja coches.",
+   "tema": true,
+   "cap": "soldado",
+   "n": 7
+  },
+  {
+   "texto": "Ahí, en el cuartel, nace el Giulia GT.",
+   "cap": "soldado",
+   "decir": "Ahí, en el cuartel, nace el Giulia, ge, te.",
+   "n": 8
+  },
+  {
+   "texto": "9 de septiembre de 1963. En su fábrica nueva de Arese, a las afueras de Milán, Alfa Romeo lo presenta a la prensa.",
+   "decir": "Nueve de septiembre de mil novecientos sesenta y tres. En su fábrica nueva de Arese, a las afueras de Milán, Alfa Romeo lo presenta a la prensa.",
+   "tema": true,
+   "cap": "escalon",
+   "n": 9
+  },
+  {
+   "texto": "Y parece tener un error: el cofre no llega hasta la nariz, deja un escalón. En Italia le pusieron nombre: scalino.",
+   "decir": "Y parece tener un error: el cofre no llega hasta la nariz, deja un escalón. En Italia le pusieron nombre: escalino.",
+   "cap": "escalon",
+   "n": 10
+  },
+  {
+   "texto": "Abajo lleva lo mejor de la casa: motor de aluminio, doble árbol de levas, cinco velocidades y frenos de disco en las cuatro ruedas.",
+   "tema": true,
+   "cap": "escalon",
+   "n": 11
+  },
+  {
+   "texto": "Pasa de 180 kilómetros por hora. Y caben cuatro.",
+   "decir": "Pasa de ciento ochenta kilómetros por hora. Y caben cuatro.",
+   "cap": "escalon",
+   "n": 12
+  },
+  {
+   "texto": "Pero en las pistas manda otro: el Ford Cortina de Lotus. Y para ganarle, al Giulia le sobra peso.",
+   "tema": true,
+   "cap": "autodelta",
+   "n": 13
+  },
+  {
+   "texto": "Alfa se lo encarga a Autodelta, su taller de carreras. Al frente, un ingeniero que venía de Ferrari: Carlo Chiti.",
+   "decir": "Alfa se lo encarga a Autodelta, su taller de carreras. Al frente, un ingeniero que venía de Ferrari: Carlo Quiti.",
+   "cap": "autodelta",
+   "n": 14
+  },
+  {
+   "texto": "Su receta es quitar. La lámina de acero se vuelve aluminio. Las ventanas, plástico. Los rines, magnesio. Unos doscientos kilos menos.",
+   "tema": true,
+   "cap": "autodelta",
+   "n": 15
+  },
+  {
+   "texto": "Y al motor le ponen dos bujías por cilindro. Pasa de 106 caballos a 170, ya listo para correr.",
+   "decir": "Y al motor le ponen dos bujías por cilindro. Pasa de ciento seis caballos a ciento setenta caballos, ya listo para correr.",
+   "cap": "autodelta",
+   "n": 16
+  },
+  {
+   "texto": "Febrero de 1965, Ámsterdam. Nace el GTA. La letra A viene de alleggerita: aligerada.",
+   "decir": "Febrero de mil novecientos sesenta y cinco, Ámsterdam. Nace el ge te a. La letra a viene de aleyerita: aligerada.",
+   "tema": true,
+   "cap": "autodelta",
+   "n": 17
+  },
+  {
+   "texto": "Hacen 500. Por fuera, casi nada los delata: la parrilla de malla, los rines y las manijas.",
+   "decir": "Hacen quinientos. Por fuera, casi nada los delata: la parrilla de malla, los rines y las manijas.",
+   "cap": "autodelta",
+   "n": 18
+  },
+  {
+   "texto": "20 de marzo de 1966. Monza. Primera fecha del campeonato europeo. Los primeros siete lugares son para el GTA.",
+   "decir": "Veinte de marzo de mil novecientos sesenta y seis. Monza. Primera fecha del campeonato europeo. Los primeros siete lugares son para el ge te a.",
+   "tema": true,
+   "cap": "1966",
+   "n": 19
+  },
+  {
+   "texto": "Cinco días después, del otro lado del mar: Sebring, Florida. La primera carrera en la historia de la Trans-Am.",
+   "decir": "Cinco días después, del otro lado del mar: Síbring, Florida. La primera carrera en la historia de la Trans Am.",
+   "tema": true,
+   "cap": "1966",
+   "n": 20
+  },
+  {
+   "texto": "Enfrente tiene Mustangs, Darts y Barracudas. Motores V8, con el triple de tamaño.",
+   "decir": "Enfrente tiene Mustangs, Darts y Barracudas. Motores ve ocho, con el triple de tamaño.",
+   "cap": "1966",
+   "n": 21
+  },
+  {
+   "texto": "Y el GTA llega golpeado: un día antes lo volcaron en la práctica, y ya no hubo tiempo de arreglarlo.",
+   "decir": "Y el ge te a llega golpeado: un día antes lo volcaron en la práctica, y ya no hubo tiempo de arreglarlo.",
+   "tema": true,
+   "cap": "1966",
+   "n": 22
+  },
+  {
+   "texto": "Así, todo abollado, lo maneja un austriaco de 23 años: Jochen Rindt. Corre las cuatro horas él solo.",
+   "decir": "Así, todo abollado, lo maneja un austriaco de veintitrés años: Yojen Rint. Corre las cuatro horas él solo.",
+   "cap": "1966",
+   "n": 23
+  },
+  {
+   "texto": "Y gana. No su categoría: la carrera completa, con una vuelta de ventaja.",
+   "cap": "1966",
+   "n": 24
+  },
+  {
+   "texto": "Cuatro años después, sería campeón del mundo de Fórmula 1.",
+   "decir": "Cuatro años después, sería campeón del mundo de Fórmula Uno.",
+   "cap": "1966",
+   "n": 25
+  },
+  {
+   "texto": "Pero el GTA tenía un defecto. Lo contó Andrea de Adamich, campeón de Europa con este coche en 1966 y en 1967.",
+   "decir": "Pero el ge te a tenía un defecto. Lo contó Andrea de Ádamich, campeón de Europa con este coche en mil novecientos sesenta y seis y en mil novecientos sesenta y siete.",
+   "tema": true,
+   "cap": "rueda",
+   "n": 26
+  },
+  {
+   "texto": "En las curvas, la rueda trasera de adentro se levantaba, y patinaba.",
+   "cap": "rueda",
+   "n": 27
+  },
+  {
+   "texto": "La solución fue una pieza en el eje trasero, el slittone. Carga el peso atrás, aunque adelante falte.",
+   "decir": "La solución fue una pieza en el eje trasero, el eslitone. Carga el peso atrás, aunque adelante falte.",
+   "tema": true,
+   "cap": "rueda",
+   "n": 28
+  },
+  {
+   "texto": "Por eso, en las fotos, la rueda que vuela es la de adelante. No es un error: es toda la fuerza llegando al piso.",
+   "cap": "rueda",
+   "n": 29
+  },
+  {
+   "texto": "De Adamich lo resumió así: el coche se volvió invencible.",
+   "cap": "rueda",
+   "decir": "De Ádamich lo resumió así: el coche se volvió invencible.",
+   "n": 30
+  },
+  {
+   "texto": "Y para la calle, Autodelta le prestaba uno rojo. Un día lo estaciona en Milán, regresa, y ya no está. Se lo robaron.",
+   "tema": true,
+   "cap": "asalto",
+   "n": 31
+  },
+  {
+   "texto": "Se acerca a los carabineros, y escucha la radio: buscan a unos ladrones en un Giulia rojo. Era el suyo. Lo acababan de usar para asaltar una tabaquería.",
+   "cap": "asalto",
+   "n": 32
+  },
+  {
+   "texto": "Hasta el cine italiano lo quiso para sus persecuciones.",
+   "tema": true,
+   "cap": "asalto",
+   "n": 33
+  },
+  {
+   "texto": "A finales de 1967 llega el 1750. Cuatro faros, más motor, y sin escalón. El cofre por fin llega hasta la nariz.",
+   "decir": "A finales de mil novecientos sesenta y siete llega el diecisiete cincuenta. Cuatro faros, más motor, y sin escalón. El cofre por fin llega hasta la nariz.",
+   "tema": true,
+   "cap": "crece",
+   "n": 34
+  },
+  {
+   "texto": "En 1968, un GTA más chico, de 1300. Alfa lo anuncia así: la Giulia que gana. Y ganó dos títulos europeos.",
+   "decir": "En mil novecientos sesenta y ocho, un ge te a más chico, de mil trescientos. Alfa lo anuncia así: la Giulia que gana. Y ganó dos títulos europeos.",
+   "tema": true,
+   "cap": "crece",
+   "n": 35
+  },
+  {
+   "texto": "Y en 1970, el más salvaje: el GTAm. Más ancho, de dos litros, con más de 200 caballos para 940 kilos.",
+   "decir": "Y en mil novecientos setenta, el más salvaje: el ge te a eme. Más ancho, de dos litros, con más de doscientos caballos para novecientos cuarenta kilos.",
+   "tema": true,
+   "cap": "crece",
+   "n": 36
+  },
+  {
+   "texto": "Su piloto, Toine Hezemans, contó cómo lo probaron: les dieron unos diez coches, con la orden de romperlos todos.",
+   "decir": "Su piloto, Tuan Jésemans, contó cómo lo probaron: les dieron unos diez coches, con la orden de romperlos todos.",
+   "cap": "crece",
+   "n": 37
+  },
+  {
+   "texto": "Tres meses y 26 refuerzos después, ya no había manera de romperlo. Ese año, Hezemans fue campeón de Europa.",
+   "decir": "Tres meses y veintiséis refuerzos después, ya no había manera de romperlo. Ese año, Jésemans fue campeón de Europa.",
+   "cap": "crece",
+   "n": 38
+  },
+  {
+   "texto": "El último sale a mediados de los setenta. De aquel dibujo nacieron más de 190 mil coches.",
+   "decir": "El último sale a mediados de los setenta. De aquel dibujo nacieron más de ciento noventa mil coches.",
+   "tema": true,
+   "cap": "hoy",
+   "n": 39
+  },
+  {
+   "texto": "En 2020, Alfa revive las siglas: un Giulia GTA de 540 caballos. ¿Cuántos hicieron? 500. Igual que la primera vez.",
+   "decir": "En dos mil veinte, Alfa revive las siglas: un Giulia ge te a de quinientos cuarenta caballos. ¿Cuántos hicieron? Quinientos. Igual que la primera vez.",
+   "cap": "hoy",
+   "n": 40
+  },
+  {
+   "texto": "Y más de sesenta años después, el original sigue corriendo así.",
+   "tema": true,
+   "cap": "hoy",
+   "n": 41
+  },
+  {
+   "texto": "Todo, por un muchacho que quería comprarse unos esquís.",
+   "cap": "hoy",
+   "n": 42
+  },
+  {
+   "texto": "Y el escalón, ¿tú se lo dejarías, o se lo quitarías?",
+   "tema": true,
+   "cap": "hoy",
+   "n": 43
+  }
+ ]
+}

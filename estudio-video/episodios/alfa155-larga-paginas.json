@@ -1,0 +1,16 @@
+{
+ "paginas": [
+  {
+   "id": "nannini",
+   "tema": "El piloto",
+   "izq": "<h1>Octubre de 1990</h1><img class=lle src=\"FOTOS/nann2/13.jpg\" style=\"object-fit:contain;background:#0b4a35\"><div class=\"f pie\">Portada de Autosprint, días después: «¡Puede lograrlo!»</div>",
+   "der": "<h2>Alessandro Nannini, ganador del Gran Premio de Japón de 1989.</h2><p>Su helicóptero se accidenta junto al viñedo de la familia, cerca de Siena. <mark>Pierde el antebrazo derecho.</mark></p><p>Los médicos se lo vuelven a unir en una operación de muchas horas. Recupera parte del movimiento de la mano.</p><table><tr><td>Edad<td>31 años</tr><tr><td>Podios en Fórmula 1<td>9</tr><tr class=a><td>Victorias<td>1</tr></table>"
+  },
+  {
+   "id": "coyote",
+   "tema": "El campeonato",
+   "izq": "<img class=lle src=\"FOTOS/alv93/16.jpg\" style=\"object-position:50% 50%\"><div class=\"f pie\">Nicola Larini, con el 155 número 8. DTM, 1993.</div>",
+   "der": "<h1>Diez de veinte</h1><h2>Nicola Larini, sobre los alemanes, años después.</h2><div class=\"q g\">«<mark>Bajaron las orejas</mark>, como Willy el Coyote.»</div><div class=\"f pie\">Declaración de Larini. Traducida del italiano.</div>"
+  }
+ ]
+}

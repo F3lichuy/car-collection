@@ -1,0 +1,20 @@
+{
+ "piso": 2.62, "ancho": 5.3, "fondo": 4.2, "separacion": 6.1,
+ "garajes": [
+  {"titulo": "GARAJE 1", "pais": "Italia", "muro": "ladrillo", "acento": "#e8a25a",
+   "coches": [
+    {"n": "Alfa Romeo Giulia Sprint GT", "a": 1965, "glb": "giulia.glb", "hule": ["tire"], "largo": 4.08, "pintura": ["body"], "color": "#0f3d22", "vidrio": ["glass"], "faro": ["luz_faro"]},
+    {"n": "Lamborghini Countach LP400", "a": 1974, "glb": "lamborghini-countach-lp400.glb", "hule": ["tire"], "largo": 4.14, "pintura": ["body_paint"], "color": "#dd9400", "vidrio": ["vidrio"]},
+    {"n": "Lancia Delta Integrale Evo 2", "a": 1993, "glb": "85614131.glb", "hule": ["Tire"], "largo": 3.9, "pintura": ["Paint"], "color": "#7d0a0a", "vidrio": ["glass"], "quita": ["Red_Suns", "Legion", "Legend"]}]},
+  {"titulo": "GARAJE 2", "pais": "Alemania", "muro": "azulejo", "acento": "#cfe2ff",
+   "coches": [
+    {"n": "Mercedes-Benz 300 SL", "a": 1954, "glb": "505241c8.glb", "hule": ["tire"], "largo": 4.52, "pintura": ["main_color"], "color": "#8f979c", "metal": 0.45, "vidrio": ["Material.004"]},
+    {"n": "Porsche 911 Turbo (930)", "a": 1975, "glb": "8568d9d1.glb", "hule": ["930_tire"], "largo": 4.29, "pintura": ["paint"], "color": "#b83a06", "vidrio": ["glass"], "quita": ["material_0", "coat", "930_wunderbaum"]},
+    {"n": "BMW M3 E30", "a": 1986, "glb": "8fa21fe9.glb", "hule": ["Material.018"], "largo": 4.35, "pintura": ["Material.001"], "color": "#d6d4cc", "vidrio": ["Material.005"]}]},
+  {"titulo": "GARAJE 3", "pais": "Japón", "muro": "madera", "acento": "#ffb27a",
+   "coches": [
+    {"n": "Nissan Fairlady 240Z", "a": 1970, "glb": "0d9286eb.glb", "hule": ["Material.011"], "largo": 4.14, "pintura": ["Material.001"], "color": "#7c9410", "vidrio": ["Material"]},
+    {"n": "Honda NSX", "a": 1990, "glb": "1cc15628.glb", "hule": ["Material.011"], "largo": 4.41, "pintura": ["Material.003"], "color": "#8c0c0c", "vidrio": ["Material.004"]},
+    {"n": "Nissan Skyline GT-R R34", "a": 1999, "glb": "ff8fb225.glb", "hule": ["Material.010"], "largo": 4.6, "pintura": ["Material.001"], "color": "#0b3088", "vidrio": ["Material.006"]}]}
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "_por_nodo": {
+  "Main_Body": "body_paint",
+  "red_glass": "mica_roja",
+  "orange": "mica_ambar",
+  "glass_clea": "vidrio",
+  "emblems|logo": "dorado",
+  "chrom|trim": "chrome",
+  "steel": "acero",
+  "wheel_tire|^wheel__": "tire",
+  "inner": "rin",
+  "rubbe|plast|Black": "negro"
+ },
+ "mat": {
+  "mica_roja": {
+   "color": [
+    0.4,
+    0.006,
+    0.006
+   ],
+   "opaco": 0.9,
+   "metal": 0,
+   "rugoso": 0.08
+  },
+  "mica_ambar": {
+   "color": [
+    0.7,
+    0.2,
+    0.01
+   ],
+   "opaco": 0.9,
+   "metal": 0,
+   "rugoso": 0.08
+  },
+  "vidrio": {
+   "color": [
+    0.015,
+    0.018,
+    0.02
+   ],
+   "opaco": 0.75,
+   "metal": 0,
+   "rugoso": 0.03
+  },
+  "dorado": {
+   "color": [
+    0.7,
+    0.5,
+    0.12
+   ],
+   "metal": 0.9,
+   "rugoso": 0.25
+  },
+  "chrome": {
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "metal": 0.95,
+   "rugoso": 0.15
+  },
+  "acero": {
+   "color": [
+    0.5,
+    0.5,
+    0.52
+   ],
+   "metal": 0.9,
+   "rugoso": 0.3
+  },
+  "tire": {
+   "color": [
+    0.018,
+    0.018,
+    0.019
+   ],
+   "metal": 0,
+   "rugoso": 0.8
+  },
+  "rin": {
+   "color": [
+    0.55,
+    0.55,
+    0.57
+   ],
+   "metal": 0.85,
+   "rugoso": 0.3
+  },
+  "negro": {
+   "color": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "metal": 0.1,
+   "rugoso": 0.5
+  },
+  "body_paint": {
+   "color": [
+    0.5,
+    0.3,
+    0.01
+   ],
+   "metal": 0.1,
+   "rugoso": 0.28
+  }
+ }
+}

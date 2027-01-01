@@ -1,0 +1,1441 @@
+{
+ "fps": 30,
+ "crf": 17,
+ "cola": 4,
+ "marca": "BESPOKE ICONS",
+ "tomas": [
+  {
+   "en": [
+    0
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/Motor-Valley-stories-intervista-a-Giorgetto-Giugiaro-media-slider-01-landscape-02.jpg",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.55,
+    0.55,
+    1.18
+   ]
+  },
+  {
+   "en": [
+    0,
+    "En"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/testudo.jpg",
+   "de": [
+    0.8,
+    0.48,
+    1.25
+   ],
+   "a": [
+    0.9,
+    0.45,
+    1.6
+   ],
+   "ruido": "foto",
+   "pie": "Giorgetto Giugiaro"
+  },
+  {
+   "en": [
+    1,
+    "Le"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/p/image72.jpg",
+   "de": [
+    0.5,
+    0.62,
+    1.35
+   ],
+   "a": [
+    0.46,
+    0.62,
+    1.7
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    1,
+    "Lo"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/v/ley2.mp4",
+   "s": 36,
+   "de": [
+    0.5,
+    0.5,
+    1.1
+   ]
+  },
+  {
+   "en": [
+    1,
+    "Y"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/m/curva.jpg",
+   "de": [
+    0.5,
+    0.5,
+    1
+   ],
+   "a": [
+    0.62,
+    0.5,
+    1.25
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    2
+   ],
+   "t": "3d",
+   "d": "v3/abre",
+   "pie": "El coche que dibujó un soldado"
+  },
+  {
+   "en": [
+    3
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/testudo.jpg",
+   "de": [
+    0.12,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.9,
+    0.5,
+    1.0
+   ],
+   "pie": "Nuccio Bertone y Giorgetto Giugiaro"
+  },
+  {
+   "en": [
+    3,
+    "necesita"
+   ],
+   "t": "3d",
+   "d": "v3/esquis"
+  },
+  {
+   "en": [
+    4
+   ],
+   "t": "set",
+   "set": "revista",
+   "c": {
+    "t": "pagina",
+    "pagina": "esquis",
+    "marca": []
+   },
+   "ruido": "revista",
+   "u": [
+    0,
+    0.8
+   ]
+  },
+  {
+   "en": [
+    4,
+    "trabajo",
+    0.6
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "esquis",
+    "marca": [
+     [
+      0,
+      [
+       4,
+       "necesito"
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    5
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/testudo.jpg",
+   "de": [
+    0.93,
+    0.42,
+    1.7
+   ],
+   "a": [
+    0.86,
+    0.45,
+    1.35
+   ],
+   "ruido": "foto",
+   "pie": "Giorgetto Giugiaro"
+  },
+  {
+   "en": [
+    5,
+    "Trabaja"
+   ],
+   "t": "3d",
+   "d": "v3/maqueta"
+  },
+  {
+   "en": [
+    5,
+    "Y"
+   ],
+   "t": "foto",
+   "f": "/home/user/car-collection/estudio-video/episodios/fotos/2600-rojo.jpg",
+   "ruido": "foto",
+   "pie": "Alfa Romeo 2600 Sprint, su primer Alfa"
+  },
+  {
+   "en": [
+    6
+   ],
+   "t": "set",
+   "set": "revista_izq",
+   "c": {
+    "t": "pagina",
+    "pagina": "militar",
+    "marca": [
+     [
+      0,
+      [
+       6,
+       "en"
+      ]
+     ],
+     [
+      1,
+      [
+       6,
+       "encontraré"
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista",
+   "u": [
+    0,
+    1
+   ]
+  },
+  {
+   "en": [
+    7
+   ],
+   "t": "3d",
+   "d": "v3/cuartel"
+  },
+  {
+   "en": [
+    8
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/boceto.jpg",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.1
+   ],
+   "ruido": "foto",
+   "pie": "El Giulia GT, dibujado por Giugiaro"
+  },
+  {
+   "en": [
+    8,
+    "nace"
+   ],
+   "t": "3d",
+   "d": "v3/nace"
+  },
+  {
+   "en": [
+    9
+   ],
+   "t": "3d",
+   "d": "v3/prensa"
+  },
+  {
+   "en": [
+    9,
+    "Alfa"
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "foto",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/q/ai06.jpg",
+    "bn": 1
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "Giulia Sprint GT"
+  },
+  {
+   "en": [
+    10
+   ],
+   "t": "3d",
+   "d": "v3/escalon"
+  },
+  {
+   "en": [
+    10,
+    "deja"
+   ],
+   "t": "3d",
+   "d": "v3/scalino"
+  },
+  {
+   "en": [
+    11
+   ],
+   "t": "3d",
+   "d": "v3/motor1"
+  },
+  {
+   "en": [
+    11,
+    "cinco"
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "ficha",
+    "marca": [
+     [
+      0,
+      [
+       11,
+       "cinco"
+      ]
+     ],
+     [
+      1,
+      [
+       11,
+       "cinco",
+       0.2
+      ]
+     ],
+     [
+      2,
+      [
+       11,
+       "cinco",
+       0.4
+      ]
+     ],
+     [
+      3,
+      [
+       11,
+       "frenos"
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    12
+   ],
+   "t": "3d",
+   "d": "v3/costa"
+  },
+  {
+   "en": [
+    12,
+    "Y"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/02.jpg",
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    13
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/v/good.mp4",
+   "s": 2.9,
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.1
+   ],
+   "son": 0.6,
+   "pie": "Ford Cortina Lotus, en blanco"
+  },
+  {
+   "en": [
+    13,
+    "Y"
+   ],
+   "t": "3d",
+   "d": "v3/bascula"
+  },
+  {
+   "en": [
+    14
+   ],
+   "t": "3d",
+   "d": "v3/autodelta",
+   "iguala": 0.7
+  },
+  {
+   "en": [
+    14,
+    "taller"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/m/autodelta.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.5474,
+    1
+   ],
+   "a": [
+    0.5,
+    0.56,
+    1.12
+   ],
+   "pie": "Autodelta, Milán"
+  },
+  {
+   "en": [
+    14,
+    "frente"
+   ],
+   "t": "set",
+   "set": "proyector",
+   "c": {
+    "t": "foto",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/q/au03.jpg",
+    "de": [
+     0.5,
+     0.5,
+     1.1
+    ],
+    "a": [
+     0.66,
+     0.42,
+     1.7
+    ]
+   },
+   "ruido": "proyector",
+   "pie": "Carlo Chiti, a la derecha"
+  },
+  {
+   "en": [
+    15
+   ],
+   "t": "3d",
+   "d": "v3/aluminio"
+  },
+  {
+   "en": [
+    15,
+    "Unos"
+   ],
+   "t": "3d",
+   "d": "v3/bascula2"
+  },
+  {
+   "en": [
+    16
+   ],
+   "t": "3d",
+   "d": "v3/bujias"
+  },
+  {
+   "en": [
+    16,
+    "Pasa"
+   ],
+   "t": "3d",
+   "d": "v3/peralte"
+  },
+  {
+   "en": [
+    16,
+    "ya",
+    -0.4
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/q/au08.jpg",
+   "ruido": "foto",
+   "pie": "GTA en el peralte de Monza"
+  },
+  {
+   "en": [
+    17
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "foto",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/08.jpg",
+    "de": [
+     0.5,
+     0.55,
+     1.05
+    ]
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "Giulia Sprint GTA"
+  },
+  {
+   "en": [
+    17,
+    "Nace"
+   ],
+   "t": "3d",
+   "d": "v3/letras"
+  },
+  {
+   "en": [
+    18
+   ],
+   "t": "3d",
+   "d": "v3/quinientos_b"
+  },
+  {
+   "en": [
+    18,
+    "la"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/07.jpg",
+   "ruido": "foto",
+   "pie": "Giulia Sprint GTA de calle"
+  },
+  {
+   "en": [
+    18,
+    "rines"
+   ],
+   "t": "foto",
+   "f": "/home/user/car-collection/estudio-video/episodios/fotos/gta-74-frente.jpg",
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    19
+   ],
+   "t": "3d",
+   "d": "v3/monza"
+  },
+  {
+   "en": [
+    19,
+    "Los"
+   ],
+   "t": "3d",
+   "d": "v3/monza_b"
+  },
+  {
+   "en": [
+    19,
+    "para",
+    -0.3
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/10.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.6,
+    1.1
+   ],
+   "a": [
+    0.52,
+    0.6,
+    1.35
+   ],
+   "pie": "GTA de Autodelta"
+  },
+  {
+   "en": [
+    20
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "video",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/v/seb.mov",
+    "s": 840,
+    "de": [
+     0.5,
+     0.5,
+     1
+    ]
+   },
+   "ruido": "tele",
+   "prende": 1,
+   "pie": "Sebring, años sesenta"
+  },
+  {
+   "en": [
+    20,
+    "lado",
+    0.0
+   ],
+   "t": "3d",
+   "d": "v3/transam"
+  },
+  {
+   "en": [
+    20,
+    "primera"
+   ],
+   "t": "set",
+   "set": "tele_cerca",
+   "c": {
+    "t": "video",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/v/seb.mov",
+    "s": 794.5,
+    "de": [
+     0.5,
+     0.42,
+     1.1
+    ],
+    "a": [
+     0.55,
+     0.45,
+     1.2
+    ]
+   },
+   "ruido": null,
+   "pie": "Sebring, años sesenta"
+  },
+  {
+   "en": [
+    21
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/p/img_1487-1.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.55,
+    1.1
+   ],
+   "a": [
+    0.55,
+    0.6,
+    1.45
+   ],
+   "pie": "Mustang y GTA, Longford, 1967"
+  },
+  {
+   "en": [
+    21,
+    "Darts"
+   ],
+   "t": "3d",
+   "d": "v3/mustangs"
+  },
+  {
+   "en": [
+    21,
+    "Motores"
+   ],
+   "t": "3d",
+   "d": "v3/pistones"
+  },
+  {
+   "en": [
+    22
+   ],
+   "t": "set",
+   "set": "revista_izq",
+   "c": {
+    "t": "pagina",
+    "pagina": "sebring",
+    "marca": [
+     [
+      1,
+      [
+       22,
+       "volcaron"
+      ]
+     ],
+     [
+      0,
+      [
+       23,
+       "abollado"
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    23,
+    "lo"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/sebring66c.jpg",
+   "ruido": "foto",
+   "de": [
+    0.35,
+    0.45,
+    1.1
+   ],
+   "a": [
+    0.4,
+    0.5,
+    1.4
+   ],
+   "pie": "Pits de Sebring, 1966"
+  },
+  {
+   "en": [
+    23,
+    "Corre"
+   ],
+   "t": "3d",
+   "d": "v3/solo"
+  },
+  {
+   "en": [
+    24
+   ],
+   "t": "3d",
+   "d": "v3/campeon2"
+  },
+  {
+   "en": [
+    24,
+    "No"
+   ],
+   "t": "set",
+   "set": "tele",
+   "c": {
+    "t": "3d",
+    "d": "v3/llegada",
+    "bn": 1,
+    "de": [
+     0.5,
+     0.5,
+     1
+    ],
+    "a": [
+     0.5,
+     0.5,
+     1.05
+    ]
+   },
+   "ruido": "tele",
+   "pie": "La llegada en Sebring, recreada en 3D"
+  },
+  {
+   "en": [
+    25
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "sebring",
+    "marca": [
+     [
+      2,
+      [
+       25
+      ]
+     ],
+     [
+      3,
+      [
+       25,
+       "después"
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    26
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/13.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.55,
+    0.5,
+    1.25
+   ]
+  },
+  {
+   "en": [
+    26,
+    "Lo"
+   ],
+   "t": "set",
+   "set": "revista_izq",
+   "c": {
+    "t": "pagina",
+    "pagina": "adamich",
+    "marca": []
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    27
+   ],
+   "t": "3d",
+   "d": "v3/rueda"
+  },
+  {
+   "en": [
+    28
+   ],
+   "t": "3d",
+   "d": "v3/eje"
+  },
+  {
+   "en": [
+    28,
+    "aunque",
+    -0.1
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/14.jpg",
+   "de": [
+    0.5,
+    0.55,
+    1.1
+   ],
+   "a": [
+    0.45,
+    0.6,
+    1.3
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    29
+   ],
+   "t": "3d",
+   "d": "v3/curva",
+   "iguala": 0.7,
+   "bn": 1
+  },
+  {
+   "en": [
+    29,
+    "vuela"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/m/curva.jpg",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "a": [
+    0.56,
+    0.52,
+    1.12
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    29,
+    "No"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/15.jpg",
+   "de": [
+    0.5,
+    0.55,
+    1.1
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.3
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    30
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "adamich",
+    "marca": [
+     [
+      1,
+      [
+       30,
+       "se"
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    31
+   ],
+   "t": "3d",
+   "d": "v3/calle"
+  },
+  {
+   "en": [
+    31,
+    "regresa"
+   ],
+   "t": "3d",
+   "d": "v3/calle_vacia"
+  },
+  {
+   "en": [
+    31,
+    "Se",
+    -0.6
+   ],
+   "t": "3d",
+   "d": "v3/robo"
+  },
+  {
+   "en": [
+    32
+   ],
+   "t": "3d",
+   "d": "v3/patrulla"
+  },
+  {
+   "en": [
+    32,
+    "escucha"
+   ],
+   "t": "3d",
+   "d": "v3/radio"
+  },
+  {
+   "en": [
+    32,
+    "buscan"
+   ],
+   "t": "3d",
+   "d": "v3/fuga"
+  },
+  {
+   "en": [
+    32,
+    "Era"
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "robo",
+    "marca": [
+     [
+      0,
+      [
+       32,
+       "Era"
+      ]
+     ],
+     [
+      1,
+      [
+       32,
+       "Era",
+       0.5
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    32,
+    "usar"
+   ],
+   "t": "3d",
+   "d": "v3/asalto"
+  },
+  {
+   "en": [
+    33
+   ],
+   "t": "3d",
+   "d": "v3/rodaje"
+  },
+  {
+   "en": [
+    33,
+    "quiso"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/v/ley2.mp4",
+   "s": 200.6,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "son": 0.5,
+   "pie": "«L'unica legge in cui credo», 1976"
+  },
+  {
+   "en": [
+    33,
+    "fin",
+    0.1
+   ],
+   "t": "3d",
+   "d": "v3/persecucion"
+  },
+  {
+   "en": [
+    33,
+    "fin",
+    1.7
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/v/mark.mp4",
+   "s": 56.2,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "son": 0.5,
+   "pie": "«Mark il poliziotto spara per primo», 1975"
+  },
+  {
+   "en": [
+    33,
+    "fin",
+    3.1
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/v/ley2.mp4",
+   "s": 213.5,
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "son": 0.5,
+   "pie": "«L'unica legge in cui credo», 1976"
+  },
+  {
+   "en": [
+    34
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/28.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.5,
+    1.25
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "en": [
+    34,
+    "Cuatro"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/q/ai05.jpg",
+   "de": [
+    0.5,
+    0.6,
+    1.1
+   ],
+   "pie": "GTV, ya sin escalón"
+  },
+  {
+   "en": [
+    34,
+    "cofre"
+   ],
+   "t": "foto",
+   "f": "/home/user/car-collection/estudio-video/episodios/fotos/sin-escalon-foto.jpg",
+   "de": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    35
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/20.jpg",
+   "ruido": "foto",
+   "de": [
+    0.55,
+    0.55,
+    1.05
+   ],
+   "a": [
+    0.6,
+    0.6,
+    1.3
+   ],
+   "pie": "GTA 1300 Junior"
+  },
+  {
+   "en": [
+    35,
+    "Alfa"
+   ],
+   "t": "set",
+   "set": "proyector",
+   "c": {
+    "t": "foto",
+    "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/21.jpg",
+    "de": [
+     0.5,
+     0.5,
+     1.0
+    ]
+   },
+   "ruido": "proyector",
+   "pie": "Publicidad de la época"
+  },
+  {
+   "en": [
+    35,
+    "Y"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/17.jpg",
+   "pie": "GTA 1300 Junior"
+  },
+  {
+   "en": [
+    36
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/24.jpg",
+   "ruido": "foto",
+   "pie": "1750 GTAm"
+  },
+  {
+   "en": [
+    36,
+    "Más"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/23.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.5,
+    0.55,
+    1.3
+   ],
+   "pie": "GTAm, 1970"
+  },
+  {
+   "en": [
+    36,
+    "200"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/43.jpg",
+   "ruido": "foto",
+   "de": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "a": [
+    0.45,
+    0.55,
+    1.25
+   ]
+  },
+  {
+   "en": [
+    37
+   ],
+   "t": "set",
+   "set": "revista",
+   "c": {
+    "t": "pagina",
+    "pagina": "hezemans",
+    "marca": [
+     [
+      0,
+      [
+       37,
+       "romperlos"
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista",
+   "u": [
+    0.1,
+    1
+   ]
+  },
+  {
+   "en": [
+    38
+   ],
+   "t": "set",
+   "set": "revista_der",
+   "c": {
+    "t": "pagina",
+    "pagina": "hezemans",
+    "marca": [
+     [
+      1,
+      [
+       38
+      ]
+     ]
+    ]
+   },
+   "ruido": "revista"
+  },
+  {
+   "en": [
+    38,
+    "Ese"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/h/22.jpg",
+   "ruido": "foto",
+   "pie": "GTAm en Goodwood"
+  },
+  {
+   "en": [
+    39
+   ],
+   "t": "3d",
+   "d": "v3/linea"
+  },
+  {
+   "en": [
+    39,
+    "De"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/g/boceto.jpg",
+   "de": [
+    0.5,
+    0.55,
+    1.3
+   ],
+   "a": [
+    0.5,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "en": [
+    39,
+    "más"
+   ],
+   "t": "foto",
+   "f": "/home/user/car-collection/estudio-video/episodios/fotos/museo-coupes.jpg",
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    40
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/q/gnD_01.jpg",
+   "ruido": "foto",
+   "pie": "Giulia GTA, 2020"
+  },
+  {
+   "en": [
+    40,
+    "Cuántos"
+   ],
+   "t": "foto",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/yt/q/gnD_04.jpg",
+   "de": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "a": [
+    0.5,
+    0.55,
+    1.2
+   ],
+   "ruido": "foto"
+  },
+  {
+   "en": [
+    40,
+    "Igual",
+    -0.7
+   ],
+   "t": "3d",
+   "d": "v3/quinientos"
+  },
+  {
+   "en": [
+    41
+   ],
+   "t": "3d",
+   "d": "v3/goodwood",
+   "iguala": 0.7
+  },
+  {
+   "en": [
+    41,
+    "corriendo"
+   ],
+   "t": "video",
+   "f": "/tmp/claude-0/s/740390758028/scratchpad/hist/v/good.mp4",
+   "s": 371.5,
+   "son": 1.4,
+   "de": [
+    0.513,
+    0.444,
+    1.28
+   ],
+   "a": [
+    0.513,
+    0.46,
+    1.2
+   ],
+   "pie": "Goodwood Revival, 2015"
+  },
+  {
+   "en": [
+    41,
+    "fin",
+    2.6
+   ],
+   "t": "3d",
+   "d": "v3/tarde"
+  },
+  {
+   "en": [
+    42
+   ],
+   "t": "3d",
+   "d": "v3/mesa"
+  },
+  {
+   "en": [
+    42,
+    "comprarse",
+    -0.3
+   ],
+   "t": "3d",
+   "d": "v3/esquis"
+  },
+  {
+   "en": [
+    43
+   ],
+   "t": "3d",
+   "d": "v3/final"
+  }
+ ],
+ "canciones": [
+  {
+   "f": "/home/user/car-collection/estudio-video/salida/musica/juanitos-octopussy.mp3",
+   "s": 75
+  },
+  {
+   "f": "/home/user/car-collection/estudio-video/salida/musica/Scalino 2 - Hungaria - Latche Swing.mp3",
+   "s": 2,
+   "en": [
+    3
+   ]
+  },
+  {
+   "f": "/home/user/car-collection/estudio-video/salida/musica/juanitos-octopussy.mp3",
+   "s": 20,
+   "en": [
+    13
+   ]
+  },
+  {
+   "f": "/home/user/car-collection/estudio-video/salida/musica/Scalino 1 - Strange Italian Song - Juanitos.mp3",
+   "s": 4,
+   "en": [
+    31
+   ]
+  },
+  {
+   "f": "/home/user/car-collection/estudio-video/salida/musica/juanitos-octopussy.mp3",
+   "s": 110,
+   "en": [
+    34
+   ]
+  }
+ ]
+}

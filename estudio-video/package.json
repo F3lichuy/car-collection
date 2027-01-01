@@ -1,0 +1,21 @@
+{
+  "name": "estudio-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Videos 3D de historias de coches (Reels/TikTok vertical y YouTube horizontal) a partir de un guion en JSON",
+  "type": "module",
+  "scripts": {
+    "vertical": "node render.mjs",
+    "horizontal": "node render.mjs --formato horizontal",
+    "miniaturas": "node render.mjs --miniaturas",
+    "borrador": "node render.mjs --borrador"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/montserrat": "^6.0.0",
+    "playwright": "^1.49.0",
+    "three": "^0.170.0"
+  }
+}

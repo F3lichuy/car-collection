@@ -1,0 +1,334 @@
+{
+ "titulo": "Lamborghini Miura · El coche de los ratos libres",
+ "formato": "horizontal",
+ "marca": "Bespoke Icons",
+ "estado": "guion aprobado",
+ "tomas": [
+  {
+   "texto": "Este coche se presentó sin motor. Y nadie se dio cuenta.",
+   "cap": "gancho",
+   "n": 0,
+   "tema": true
+  },
+  {
+   "texto": "Lo empezaron tres muchachos en sus ratos libres. Se quemaba. Se despegaba del piso. Y todos querían uno.",
+   "cap": "gancho",
+   "n": 1
+  },
+  {
+   "texto": "Esta es la historia del Lamborghini Miura.",
+   "cap": "gancho",
+   "n": 2,
+   "decir": "Esta es la historia del Lamborguini Miura."
+  },
+  {
+   "texto": "Italia, 1965. Ferruccio Lamborghini, fabricante de tractores, lleva dos años haciendo coches de lujo. Rápidos, cómodos y elegantes.",
+   "cap": "patron",
+   "n": 3,
+   "tema": true,
+   "decir": "Italia, mil novecientos sesenta y cinco. Ferrucho Lamborguini, fabricante de tractores, lleva dos años haciendo coches de lujo. Rápidos, cómodos y elegantes."
+  },
+  {
+   "texto": "De carreras, no quiere saber nada.",
+   "cap": "patron",
+   "n": 4
+  },
+  {
+   "texto": "Pero contrató a tres muchachos que solo piensan en eso. Gian Paolo Dallara, ingeniero. Paolo Stanzani, ingeniero. Y Bob Wallace, un piloto de pruebas de Nueva Zelanda.",
+   "cap": "patron",
+   "n": 5,
+   "decir": "Pero contrató a tres muchachos que solo piensan en eso. Yan Paolo Dalára, ingeniero. Paolo Stanzani, ingeniero. Y Bob Uálas, un piloto de pruebas de Nueva Zelanda."
+  },
+  {
+   "texto": "Ninguno ha cumplido treinta años.",
+   "cap": "patron",
+   "n": 6
+  },
+  {
+   "texto": "Verano de 1965. En sus ratos libres, empiezan a dibujar el coche que ellos quieren.",
+   "cap": "motor",
+   "n": 7,
+   "tema": true,
+   "decir": "Verano de mil novecientos sesenta y cinco. En sus ratos libres, empiezan a dibujar el coche que ellos quieren."
+  },
+  {
+   "texto": "El motor de Lamborghini es un V12 enorme. Si lo ponen detrás de los asientos, el coche queda larguísimo.",
+   "cap": "motor",
+   "n": 8,
+   "decir": "El motor de Lamborguini es un ve dóce, enorme. Si lo ponen detrás de los asientos, el coche queda larguísimo."
+  },
+  {
+   "texto": "La solución la encuentran en el coche más chiquito de la época: el Mini. Dallara lo consideraba una obra maestra.",
+   "cap": "motor",
+   "n": 9,
+   "decir": "La solución la encuentran en el coche más chiquito de la época: el Mini. Dalára lo consideraba una obra maestra."
+  },
+  {
+   "texto": "Hacen lo mismo: acuestan el motor de lado a lado. Y le funden la caja de cambios en la misma pieza.",
+   "cap": "motor",
+   "n": 10
+  },
+  {
+   "texto": "Doce cilindros, atravesados, pegados a tu espalda.",
+   "cap": "motor",
+   "n": 11
+  },
+  {
+   "texto": "Noviembre de 1965, Salón de Turín. Lamborghini enseña un chasis pelón. Sin carrocería, sin puertas, sin nada.",
+   "cap": "turin",
+   "n": 12,
+   "tema": true,
+   "decir": "Noviembre de mil novecientos sesenta y cinco, Salón de Turín. Lamborguini enseña un chasis pelón. Sin carrocería, sin puertas, sin nada."
+  },
+  {
+   "texto": "Acero lleno de agujeros para que pese menos. Y arriba, el V12.",
+   "cap": "turin",
+   "n": 13,
+   "decir": "Acero lleno de agujeros para que pese menos. Y arriba, el ve doce."
+  },
+  {
+   "texto": "Los carroceros se acercan a verlo. El último día llega Nuccio Bertone, y se queda con el trabajo.",
+   "cap": "turin",
+   "n": 14,
+   "decir": "Los carroceros se acercan a verlo. El último día llega Nucho Bertone, y se queda con el trabajo."
+  },
+  {
+   "texto": "Aquí empieza un pleito que nunca se resolvió.",
+   "cap": "dibujo",
+   "n": 15,
+   "tema": true
+  },
+  {
+   "texto": "El diseñador estrella de Bertone, Giorgetto Giugiaro, se acaba de ir. En su lugar entra un muchacho de 27 años: Marcello Gandini.",
+   "cap": "dibujo",
+   "n": 16,
+   "decir": "El diseñador estrella de Bertone, Giorgetto Giugiaro, se acaba de ir. En su lugar entra un muchacho de veintisiete años: Marchelo Gandini."
+  },
+  {
+   "texto": "Gandini lo contó así: yo hice el Miura, lo hice solo, y en tres meses.",
+   "cap": "dibujo",
+   "n": 17
+  },
+  {
+   "texto": "Giugiaro lo contó distinto: el setenta por ciento del diseño es mío.",
+   "cap": "dibujo",
+   "n": 18
+  },
+  {
+   "texto": "Lo que nadie discute es el resultado. Apenas un metro y cinco de alto. Persianas en lugar de vidrio trasero. Y unos faros con pestañas.",
+   "cap": "dibujo",
+   "n": 19
+  },
+  {
+   "texto": "Cuando Dallara vio el diseño, dijo: no le toquen nada. Solo háganlo.",
+   "cap": "dibujo",
+   "n": 20,
+   "decir": "Cuando Dalára vio el diseño, dijo: no le toquen nada. Solo háganlo."
+  },
+  {
+   "texto": "Marzo de 1966. El coche se termina días antes del Salón de Ginebra. Y descubren que nadie revisó si el motor cabía.",
+   "cap": "ginebra",
+   "n": 21,
+   "tema": true,
+   "decir": "Marzo de mil novecientos sesenta y seis. El coche se termina días antes del Salón de Ginebra. Y descubren que nadie revisó si el motor cabía."
+  },
+  {
+   "texto": "No cabe.",
+   "cap": "ginebra",
+   "n": 22
+  },
+  {
+   "texto": "Así que rellenan el hueco con peso, para que el coche se siente bien, y cierran el cofre con llave.",
+   "cap": "ginebra",
+   "n": 23
+  },
+  {
+   "texto": "Los periodistas piden ver el motor. El jefe de ventas, Ubaldo Sgarzi, les dice que no, uno por uno.",
+   "cap": "ginebra",
+   "n": 24,
+   "decir": "Los periodistas piden ver el motor. El jefe de ventas, Ubaldo Esgarzi, les dice que no, uno por uno."
+  },
+  {
+   "texto": "Nadie lo descubre. El Miura es la estrella del salón.",
+   "cap": "ginebra",
+   "n": 25
+  },
+  {
+   "texto": "Le falta un nombre. Ferruccio es Tauro, y años antes había visitado en Sevilla el rancho de don Eduardo Miura, criador de toros de lidia.",
+   "cap": "toro",
+   "n": 26,
+   "tema": true,
+   "decir": "Le falta un nombre. Ferrucho es Tauro, y años antes había visitado en Sevilla el rancho de don Eduardo Miura, criador de toros de lidia."
+  },
+  {
+   "texto": "Desde entonces, muchos Lamborghini llevan nombre de toro.",
+   "cap": "toro",
+   "n": 27,
+   "decir": "Desde entonces, muchos Lamborguini llevan nombre de toro."
+  },
+  {
+   "texto": "Mayo de 1966, fin de semana del Gran Premio de Mónaco. Ferruccio estaciona el Miura frente al casino, lo enciende y acelera.",
+   "cap": "monaco",
+   "n": 28,
+   "tema": true,
+   "decir": "Mayo de mil novecientos sesenta y seis, fin de semana del Gran Premio de Mónaco. Ferrucho estaciona el Miura frente al casino, lo enciende y acelera."
+  },
+  {
+   "texto": "La plaza se llena de gente. Un periodista de Motor Sport escribió que era el gran turismo más emocionante que se había construido.",
+   "cap": "monaco",
+   "n": 29
+  },
+  {
+   "texto": "Ese fin de semana le piden diecisiete.",
+   "cap": "monaco",
+   "n": 30
+  },
+  {
+   "texto": "Ferruccio pensaba vender unos cincuenta. Terminaron haciendo más de setecientos sesenta.",
+   "cap": "monaco",
+   "n": 31,
+   "decir": "Ferrucho pensaba vender unos cincuenta. Terminaron haciendo más de setecientos sesenta."
+  },
+  {
+   "texto": "Pero manejarlo era otra cosa.",
+   "cap": "peligro",
+   "n": 32,
+   "tema": true
+  },
+  {
+   "texto": "Arriba de doscientos cuarenta por hora, el aire se metía abajo y levantaba la trompa. La dirección se sentía ligera, justo cuando menos quieres.",
+   "cap": "peligro",
+   "n": 33
+  },
+  {
+   "texto": "Los frenos no alcanzaban. Lo admitió el propio Dallara.",
+   "cap": "peligro",
+   "n": 34,
+   "decir": "Los frenos no alcanzaban. Lo admitió el propio Dalára."
+  },
+  {
+   "texto": "Y los carburadores quedaban encima de la chispa. Si se desbordaban, la gasolina caía sobre el motor caliente. Varios Miura terminaron en llamas.",
+   "cap": "peligro",
+   "n": 35
+  },
+  {
+   "texto": "1968. Una película inglesa necesita un Miura para los Alpes. Y otro para tirarlo por el barranco.",
+   "cap": "pelicula",
+   "n": 36,
+   "tema": true,
+   "decir": "Mil novecientos sesenta y ocho. Una película inglesa necesita un Miura para los Alpes. Y otro para tirarlo por el barranco."
+  },
+  {
+   "texto": "El que tiran ya estaba destrozado, de un choque. Para manejar, uno nuevo, sacado de la línea de producción. Naranja, idéntico.",
+   "cap": "pelicula",
+   "n": 37
+  },
+  {
+   "texto": "Había un problema: tenía asientos de piel blanca, y debía volver intacto a la fábrica. Enzo Moruzzi, de la fábrica, los cambia por unos negros de pruebas.",
+   "cap": "pelicula",
+   "n": 38,
+   "decir": "Había un problema: tenía asientos de piel blanca, y debía volver intacto a la fábrica. Enzo Morutsi, de la fábrica, los cambia por unos negros de pruebas."
+  },
+  {
+   "texto": "Pero no alcanza a cambiar las cabeceras. Si ves la película, ahí siguen: asientos negros, cabeceras blancas.",
+   "cap": "pelicula",
+   "n": 39
+  },
+  {
+   "texto": "Se llamó The Italian Job. Y ese coche, después de cambiar de dueño durante décadas, apareció en una colección de Liechtenstein. En 2019, Lamborghini confirmó que era él.",
+   "cap": "pelicula",
+   "n": 40,
+   "decir": "Se llamó De Itálian Yob. Y ese coche, después de cambiar de dueño durante décadas, apareció en una colección de Líctenstain. En dos mil diecinueve, Lamborguini confirmó que era él."
+  },
+  {
+   "texto": "El Miura era el coche de las estrellas.",
+   "cap": "duenos",
+   "n": 41,
+   "tema": true
+  },
+  {
+   "texto": "Frank Sinatra tuvo uno. Miles Davis chocó el suyo en Nueva York, y se rompió los dos tobillos.",
+   "cap": "duenos",
+   "n": 42,
+   "decir": "Fránk Sinatra tuvo uno. Máils Déivis chocó el suyo en Nueva York, y se rompió los dos tobillos."
+  },
+  {
+   "texto": "Y si escuchas Panama, de Van Halen, ese motor que ruge a la mitad es el Miura de Eddie.",
+   "cap": "duenos",
+   "n": 43,
+   "decir": "Y si escuchas Panama, de Van Jéilen, ese motor que ruge a la mitad es el Miura de Edi."
+  },
+  {
+   "texto": "Bob Wallace, el piloto de pruebas, seguía soñando con carreras. En 1970, en sus sábados y domingos, construye un Miura de competencia: el Jota.",
+   "cap": "jota",
+   "n": 44,
+   "tema": true,
+   "decir": "Bob Uálas, el piloto de pruebas, seguía soñando con carreras. En mil novecientos setenta, en sus sábados y domingos, construye un Miura de competencia: el Jota."
+  },
+  {
+   "texto": "Trescientos sesenta kilos menos. Más de cuatrocientos caballos. ¿Para qué lo hizo? Él contestó: para demostrar que se podía.",
+   "cap": "jota",
+   "n": 45
+  },
+  {
+   "texto": "Solo hubo uno: rojo, con la parte baja plateada. Lo vendieron, y poco después se estrelló en una carretera de Brescia que todavía no se inauguraba. Se quemó completo.",
+   "cap": "jota",
+   "n": 46,
+   "decir": "Solo hubo uno: rojo, con la parte baja plateada. Lo vendieron, y poco después se estrelló en una carretera de Bresha que todavía no se inauguraba. Se quemó completo."
+  },
+  {
+   "texto": "Entonces otros clientes pidieron el suyo. La fábrica solo reconoció cinco, y los llamó SVJ. El primero fue para el sha de Irán: granate, con plata.",
+   "cap": "jota",
+   "n": 47,
+   "decir": "Entonces otros clientes pidieron el suyo. La fábrica solo reconoció cinco, y los llamó ese ve jota. El primero fue para el sha de Irán: granate, con plata."
+  },
+  {
+   "texto": "Se lo entregaron en secreto, en su chalet de Suiza, antes de la Navidad de 1971. Con llantas de clavos, para la nieve.",
+   "cap": "sha",
+   "n": 48,
+   "tema": true,
+   "decir": "Se lo entregaron en secreto, en su chalet de Suiza, antes de la Navidad de mil novecientos setenta y uno. Con llantas de clavos, para la nieve."
+  },
+  {
+   "texto": "Luego lo guardó en su palacio de Teherán, con guardias armados. En 1979 llega la revolución, el sha huye, y el coche se queda.",
+   "cap": "sha",
+   "n": 49,
+   "decir": "Luego lo guardó en su palacio de Teherán, con guardias armados. En mil novecientos setenta y nueve llega la revolución, el sha huye, y el coche se queda."
+  },
+  {
+   "texto": "Años después reaparece en Dubái. Y en 1997 lo compra, por teléfono, un actor de Hollywood: Nicolas Cage. Pagó casi medio millón de dólares.",
+   "cap": "sha",
+   "n": 50,
+   "decir": "Años después reaparece en Dubái. Y en mil novecientos noventa y siete lo compra, por teléfono, un actor de Hollywood: Nícolas Kéich. Pagó casi medio millón de dólares."
+  },
+  {
+   "texto": "En 1971 sale el último: el SV. Más ancho, más fuerte y por fin bien resuelto. Sin pestañas.",
+   "cap": "cierre",
+   "n": 51,
+   "tema": true,
+   "decir": "En mil novecientos setenta y uno sale el último: el ese ve. Más ancho, más fuerte y por fin bien resuelto. Sin pestañas."
+  },
+  {
+   "texto": "Dos años después se acaba. Lo reemplaza otro dibujo de Gandini: el Countach.",
+   "cap": "cierre",
+   "n": 52,
+   "decir": "Dos años después se acaba. Lo reemplaza otro dibujo de Gandini: el Cuntash."
+  },
+  {
+   "texto": "Pero el Miura cambió las reglas. Desde entonces, casi todos los superdeportivos llevan el motor detrás de ti.",
+   "cap": "cierre",
+   "n": 53
+  },
+  {
+   "texto": "Todo, por tres muchachos que dibujaron el coche que su patrón nunca les pidió.",
+   "cap": "cierre",
+   "n": 54
+  },
+  {
+   "texto": "¿Tú cuál escogerías: el primero, con pestañas, o el SV?",
+   "cap": "cierre",
+   "n": 55,
+   "decir": "¿Tú cuál escogerías: el primero, con pestañas, o el ese ve?"
+  }
+ ]
+}

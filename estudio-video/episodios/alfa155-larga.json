@@ -1,0 +1,230 @@
+{
+ "titulo": "Alfa Romeo 155 · El Fiat disfrazado",
+ "formato": "horizontal",
+ "marca": "Bespoke Icons",
+ "estado": "borrador",
+ "tomas": [
+  {
+   "texto": "A este coche, muchos fans de Alfa Romeo lo odiaron. Decían que era un Fiat disfrazado.",
+   "cap": "gancho",
+   "n": 0,
+   "tema": true
+  },
+  {
+   "texto": "Un año después, fue a Alemania, y le ganó a Mercedes en su propia casa.",
+   "cap": "gancho",
+   "n": 1
+  },
+  {
+   "texto": "Esta es la historia del Alfa Romeo 155.",
+   "cap": "gancho",
+   "n": 2,
+   "decir": "Esta es la historia del Alfa Romeo ciento cincuenta y cinco."
+  },
+  {
+   "texto": "Para entenderla, hay que ir a 1935. Nürburgring, Gran Premio de Alemania.",
+   "cap": "1935",
+   "n": 3,
+   "tema": true,
+   "decir": "Para entenderla, hay que ir a mil novecientos treinta y cinco. Niurburgrin, Gran Premio de Alemania."
+  },
+  {
+   "texto": "Mercedes y Auto Union llevan nueve coches, mucho más rápidos que los demás. Y un italiano chiquito, Tazio Nuvolari, llega con un Alfa Romeo viejo.",
+   "cap": "1935",
+   "n": 4,
+   "decir": "Mercedes y Auto Unión llevan nueve coches, mucho más rápidos que los demás. Y un italiano chiquito, Tazio Nuvolari, llega con un Alfa Romeo viejo."
+  },
+  {
+   "texto": "En la última vuelta, al Mercedes que va ganando se le revienta una llanta. Nuvolari lo pasa, y gana. Frente a toda Alemania.",
+   "cap": "1935",
+   "n": 5
+  },
+  {
+   "texto": "Guarda esa historia. La vas a necesitar.",
+   "cap": "1935",
+   "n": 6
+  },
+  {
+   "texto": "En 1992, Alfa Romeo ya es de Fiat, y presenta el 155. Es una cuña, con la cola muy levantada.",
+   "cap": "calle",
+   "n": 7,
+   "tema": true,
+   "decir": "En mil novecientos noventa y dos, Alfa Romeo ya es de Fiat, y presenta el ciento cincuenta y cinco. Es una cuña, con la cola muy levantada."
+  },
+  {
+   "texto": "Pero abajo comparte plataforma con el Fiat Tempra. Y lo peor: la tracción ya no va atrás. Va adelante. Para un alfista, eso era traición.",
+   "cap": "calle",
+   "n": 8,
+   "decir": "Pero abajo comparte plataforma con el Fiat Témpra. Y lo peor: la tracción ya no va atrás. Va adelante. Para un alfista, eso era traición."
+  },
+  {
+   "texto": "Pero Alfa tiene un as guardado. Lancia acaba de cerrar su equipo oficial de rally, después de ganarlo todo con el Delta Integrale. Y esa gente se queda sin carreras.",
+   "cap": "lancia",
+   "n": 9,
+   "tema": true,
+   "decir": "Pero Alfa tiene un as guardado. Lancha acaba de cerrar su equipo oficial de rally, después de ganarlo todo con el Delta Integrale. Y esa gente se queda sin carreras."
+  },
+  {
+   "texto": "Los mandan a Alfa. Le ponen al 155 la mecánica del Delta: turbo, y tracción en las cuatro ruedas. Lo llaman GTA, como el Giulia de los sesenta.",
+   "cap": "lancia",
+   "n": 10,
+   "decir": "Los mandan a Alfa. Le ponen al ciento cincuenta y cinco la mecánica del Delta: turbo, y tracción en las cuatro ruedas. Lo llaman ge te a, como el Yulia de los sesenta."
+  },
+  {
+   "texto": "En el campeonato italiano de 1992 corren veinte veces. Ganan diecisiete.",
+   "cap": "lancia",
+   "n": 11,
+   "decir": "En el campeonato italiano de mil novecientos noventa y dos corren veinte veces. Ganan diecisiete."
+  },
+  {
+   "texto": "Entonces, el jefe del equipo, Giorgio Pianta, mira hacia Alemania. El DTM, el campeonato de turismos más duro del mundo.",
+   "cap": "locura",
+   "n": 12,
+   "tema": true,
+   "decir": "Entonces, el jefe del equipo, Yoryo Pianta, mira hacia Alemania. El de te eme, el campeonato de turismos más duro del mundo."
+  },
+  {
+   "texto": "Y en 1993 cambian las reglas: seis cilindros, dos litros y medio, y casi todo lo demás, libre.",
+   "cap": "locura",
+   "n": 13,
+   "decir": "Y en mil novecientos noventa y tres cambian las reglas: seis cilindros, dos litros y medio, y casi todo lo demás, libre."
+  },
+  {
+   "texto": "Alfa lo hace todo nuevo. Carrocería de fibra de carbono. El motor, girado a lo largo. Tracción en las cuatro ruedas.",
+   "cap": "locura",
+   "n": 14
+  },
+  {
+   "texto": "Cuatrocientos veinte caballos, a más de once mil revoluciones. Y apenas mil cuarenta kilos.",
+   "cap": "locura",
+   "n": 15
+  },
+  {
+   "texto": "Por fuera, un 155. Por dentro, casi un Fórmula 1 con techo.",
+   "cap": "locura",
+   "n": 16,
+   "decir": "Por fuera, un ciento cincuenta y cinco. Por dentro, casi un Fórmula uno con techo."
+  },
+  {
+   "texto": "Lo manejan dos italianos a los que la Fórmula 1 dejó ir. Nicola Larini, piloto de pruebas de Ferrari. Y Alessandro Nannini.",
+   "cap": "pilotos",
+   "n": 17,
+   "tema": true,
+   "decir": "Lo manejan dos italianos a los que la Fórmula uno dejó ir. Nicola Larini, piloto de pruebas de Ferrari. Y Alessandro Nannini."
+  },
+  {
+   "texto": "Nannini ya había ganado un Gran Premio. Pero en octubre de 1990, su helicóptero se accidenta junto a su viñedo, y pierde el antebrazo derecho.",
+   "cap": "pilotos",
+   "n": 18,
+   "decir": "Nannini ya había ganado un Gran Premio. Pero en octubre de mil novecientos noventa, su helicóptero se accidenta junto a su viñedo, y pierde el antebrazo derecho."
+  },
+  {
+   "texto": "Los médicos se lo reimplantan. La Fórmula 1 se le acaba, pero vuelve a correr. Con esa mano a medias.",
+   "cap": "pilotos",
+   "n": 19,
+   "decir": "Los médicos se lo reimplantan. La Fórmula uno se le acaba, pero vuelve a correr. Con esa mano a medias."
+  },
+  {
+   "texto": "Abril de 1993. Primera fecha, en Zolder, Bélgica. Llueve. Mercedes trae un ejército de 190. Alfa, cuatro coches.",
+   "cap": "zolder",
+   "n": 20,
+   "tema": true,
+   "decir": "Abril de mil novecientos noventa y tres. Primera fecha, en Sólder, Bélgica. Llueve. Mercedes trae un ejército de ciento noventa. Alfa, cuatro coches."
+  },
+  {
+   "texto": "Primera carrera: gana Larini. Segunda carrera: Larini, Danner y Nannini. Uno, dos y tres.",
+   "cap": "zolder",
+   "n": 21,
+   "decir": "Primera carrera: gana Larini. Segunda carrera: Larini, Dáner y Nannini. Uno, dos y tres."
+  },
+  {
+   "texto": "Y llega junio. Nürburgring, el circuito largo. El mismo de Nuvolari. Más de veinte kilómetros entre árboles, donde los alemanes se saben cada curva.",
+   "cap": "ring",
+   "n": 22,
+   "tema": true,
+   "decir": "Y llega junio. Niurburgrin, el circuito largo. El mismo de Nuvolari. Más de veinte kilómetros entre árboles, donde los alemanes se saben cada curva."
+  },
+  {
+   "texto": "Larini nunca había corrido ahí. Gana la primera. Y gana la segunda.",
+   "cap": "ring",
+   "n": 23
+  },
+  {
+   "texto": "58 años después de Nuvolari, en el mismo lugar, otro Alfa rojo.",
+   "cap": "ring",
+   "n": 24,
+   "decir": "Cincuenta y ocho años después de Nuvolari, en el mismo lugar, otro Alfa rojo."
+  },
+  {
+   "texto": "Ese año, Larini gana diez de las veinte carreras. Y el título. Años después, contó que los alemanes bajaron las orejas, como el Coyote.",
+   "cap": "ring",
+   "n": 25
+  },
+  {
+   "texto": "En 1994, toca Inglaterra. Y aquí ganan con una trampa que no era trampa.",
+   "cap": "cajuela",
+   "n": 26,
+   "tema": true,
+   "decir": "En mil novecientos noventa y cuatro, toca Inglaterra. Y aquí ganan con una trampa que no era trampa."
+  },
+  {
+   "texto": "Alfa vende una edición especial, el Silverstone. En la cajuela vienen unas piezas sueltas: sirven para levantar el alerón. Como el coche de la calle las trae, el de carreras las puede usar.",
+   "cap": "cajuela",
+   "n": 27,
+   "decir": "Alfa vende una edición especial, el Sílverston. En la cajuela vienen unas piezas sueltas: sirven para levantar el alerón. Como el coche de la calle las trae, el de carreras las puede usar."
+  },
+  {
+   "texto": "Gabriele Tarquini gana las primeras cinco carreras. Los rivales explotan. El equipo de Ford hasta compra un 155, para usarlo como prueba.",
+   "cap": "cajuela",
+   "n": 28,
+   "decir": "Gabriele Tarcuini gana las primeras cinco carreras. Los rivales explotan. El equipo de Ford hasta compra un ciento cincuenta y cinco, para usarlo como prueba."
+  },
+  {
+   "texto": "En Oulton Park les ordenan bajar los alerones. Alfa contesta a su manera: recoge todo, y se va.",
+   "cap": "cajuela",
+   "n": 29,
+   "decir": "En Óulton Park les ordenan bajar los alerones. Alfa contesta a su manera: recoge todo, y se va."
+  },
+  {
+   "texto": "Luego regresan, con el alerón abajo. Y aun así, son campeones.",
+   "cap": "cajuela",
+   "n": 30
+  },
+  {
+   "texto": "Mientras tanto, el DTM se vuelve una guerra de dinero. Solo la electrónica de un 155 llegó a costar unos novecientos millones de liras. En 1996 ya dan casi quinientos caballos.",
+   "cap": "final",
+   "n": 31,
+   "tema": true,
+   "decir": "Mientras tanto, el de te eme se vuelve una guerra de dinero. Solo la electrónica de un ciento cincuenta y cinco llegó a costar unos novecientos millones de liras. En mil novecientos noventa y seis ya dan casi quinientos caballos."
+  },
+  {
+   "texto": "Ese año, Nannini, el del brazo reimplantado, gana siete carreras. Cuatro seguidas.",
+   "cap": "final",
+   "n": 32
+  },
+  {
+   "texto": "Pero ya nadie puede pagarlo. Alfa y Opel se van, y el campeonato se muere.",
+   "cap": "final",
+   "n": 33,
+   "decir": "Pero ya nadie puede pagarlo. Alfa y Ópel se van, y el campeonato se muere."
+  },
+  {
+   "texto": "El 155 de la calle desapareció sin mucho ruido, en 1998. El de carreras se fue con 38 victorias.",
+   "cap": "cierre",
+   "n": 34,
+   "tema": true,
+   "decir": "El ciento cincuenta y cinco de la calle desapareció sin mucho ruido, en mil novecientos noventa y ocho. El de carreras se fue con treinta y ocho victorias."
+  },
+  {
+   "texto": "Los fans querían un Alfa de verdad. Lo tenían enfrente. Solo que estaba en la pista.",
+   "cap": "cierre",
+   "n": 35
+  },
+  {
+   "texto": "¿Tú qué dices: el 155 fue un Fiat disfrazado, o el último Alfa que le dio miedo a Alemania?",
+   "cap": "cierre",
+   "n": 36,
+   "decir": "¿Tú qué dices: el ciento cincuenta y cinco fue un Fiat disfrazado, o el último Alfa que le dio miedo a Alemania?"
+  }
+ ]
+}

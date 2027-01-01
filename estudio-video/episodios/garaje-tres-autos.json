@@ -1,0 +1,21 @@
+{
+ "titulo": "Exótico, fin de semana y diario: ¿qué garaje escoges?",
+ "garajes": "garaje-tres-autos.json", "papeles": ["Exótico", "Fin de semana", "Diario"],
+ "tomas": [
+  {"plano": "todos", "cortes": [2, 8], "texto": "Un exótico, uno para el fin de semana y uno para diario. ¿Qué garaje escoges?"},
+  {"plano": "torre", "g": 0, "tema": true, "texto": "Garaje uno: celeste, plata y gris."},
+  {"plano": "coche", "g": 0, "k": 0, "texto": "El Aventador en Azzurro Thetis, el celeste con el que lo presentaron.", "decir": "El Aventador en Atsurro Tetis, el celeste con el que lo presentaron."},
+  {"plano": "coche", "g": 0, "k": 1, "texto": "El Lotus Elise en Aluminio, pesa menos que tus problemas.", "decir": "El Lotus Elís en Aluminio, pesa menos que tus problemas."},
+  {"plano": "coche", "g": 0, "k": 2, "texto": "Y el RS3 en Daytona Gray, cinco cilindros para ir por las tortillas.", "decir": "Y el erre ese tres en Deitona Grey, cinco cilindros para ir por las tortillas."},
+  {"plano": "torre", "g": 1, "tema": true, "texto": "Garaje dos: verde, negro y plata."},
+  {"plano": "coche", "g": 1, "k": 0, "texto": "El 296 Speciale en Verde Medio Metallizzato, para el que ya se cansó del rojo.", "decir": "El dos noventa y seis Espechiale en Verde Medio Metalidsato, para el que ya se cansó del rojo."},
+  {"plano": "coche", "g": 1, "k": 1, "texto": "El Jaguar XKR-S en Ultimate Black, el único color en que lo vendieron.", "decir": "El Jaguar equis ka erre ese en Óltimet Blac, el único color en que lo vendieron."},
+  {"plano": "coche", "g": 1, "k": 2, "texto": "Y el RS4 en Avus Silver, un V8 con espacio para los niños.", "decir": "Y el erre ese cuatro en Avus Sílver, un ve ocho con espacio para los niños."},
+  {"plano": "torre", "g": 2, "tema": true, "texto": "Garaje tres: dorado, crema y negro."},
+  {"plano": "coche", "g": 2, "k": 0, "texto": "El McLaren 720S en Aztec Gold, parece nave y corre como una.", "decir": "El Macláren siete veinte ese en Ástec Gold, parece nave y corre como una."},
+  {"plano": "coche", "g": 2, "k": 1, "texto": "El Cayman GT4 en Crayon, manual, como debe ser.", "decir": "El Caimán ge te cuatro en Créyon, manual, como debe ser."},
+  {"plano": "coche", "g": 2, "k": 2, "texto": "Y el M2 en Black Sapphire, el diario que siempre toma el camino largo.", "decir": "Y el eme dos en Blac Sáfair, el diario que siempre toma el camino largo."},
+  {"plano": "todos", "cortes": [5, 11], "tema": true, "texto": "El uno llama la atención, el dos va de traje y el tres es para manejar."},
+  {"plano": "final", "texto": "¿Con cuál te quedas: uno, dos o tres?"}
+ ]
+}

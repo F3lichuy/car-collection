@@ -1,0 +1,757 @@
+{
+  "titulo": "Alfa Romeo Giulia GTA · El coupé familiar campeón de Europa",
+  "tema": "taller",
+  "acento": "#e8b04a",
+  "marca": "Bespoke Icons",
+  "descripcion": "Un coupé de cuatro plazas que fue campeón de Europa tres veces. La historia del Giulia Sprint GT y del GTA. 🍀",
+  "hashtags": [
+    "#alfaromeo",
+    "#giulia",
+    "#gta",
+    "#bertone",
+    "#giugiaro",
+    "#bespokeicons",
+    "#carhistory"
+  ],
+  "palabrasPorSegundo": 2.9,
+  "coches": {
+    "sprint": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 1,
+      "largo": 4.08,
+      "color": "#8a0d10",
+      "metalico": 0.15,
+      "aspereza": 0.3,
+      "parrilla": [
+        [
+          0,
+          0.314,
+          0.545,
+          0.99,
+          0.185
+        ],
+        [
+          -0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ],
+        [
+          0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ]
+      ],
+      "ajuste": [
+        0.919,
+        0.992
+      ]
+    },
+    "abierto": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 2,
+      "girar": 180,
+      "largo": 4.08,
+      "color": "#8a0d10",
+      "metalico": 0.15,
+      "aspereza": 0.3,
+      "parrilla": [
+        [
+          -0.032,
+          0.323,
+          0.445,
+          0.96,
+          0.18
+        ]
+      ],
+      "ajuste": [
+        0.919,
+        0.992
+      ]
+    },
+    "gta": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 1,
+      "largo": 4.08,
+      "parrilla": [
+        [
+          0,
+          0.314,
+          0.545,
+          0.99,
+          0.185
+        ],
+        [
+          -0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ],
+        [
+          0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ]
+      ],
+      "ajuste": [
+        0.919,
+        0.992
+      ]
+    },
+    "gtam": {
+      "modelo": "../../models/alfa-pair.glb",
+      "parte": 1,
+      "largo": 4.08,
+      "color": "#a30d12",
+      "metalico": 0.15,
+      "aspereza": 0.3,
+      "ancho": {
+        "frente": 0.085,
+        "atras": 0.1
+      },
+      "siempreAncho": true,
+      "faros4": {
+        "x": 0.566,
+        "y": 0.636,
+        "z": 1.86,
+        "r": 0.118,
+        "adentro": 0.222
+      },
+      "parrilla": [
+        [
+          0,
+          0.314,
+          0.545,
+          0.99,
+          0.185
+        ],
+        [
+          -0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ],
+        [
+          0.195,
+          0.156,
+          0.547,
+          0.25,
+          0.08
+        ]
+      ],
+      "rines": "#ffe09a",
+      "rinCepillado": true,
+      "ajuste": [
+        0.919,
+        0.992
+      ]
+    }
+  },
+  "fotosReales": {
+    "gta-74-frente": {
+      "titulo": "1965 Alfa Romeo Giulia GTA",
+      "autor": "David Merrett",
+      "licencia": "CC BY 2.0",
+      "pagina": "https://www.flickr.com/photo.gne?id=6038022966"
+    },
+    "gta-museo": {
+      "titulo": "Alfa Romeo Guilia Sprint GTA",
+      "autor": "35mmMan",
+      "licencia": "CC BY 2.0",
+      "pagina": "https://www.flickr.com/photo.gne?id=33172686298"
+    },
+    "2600-rojo": {
+      "titulo": "Alfa-Romeo 2600 Sprint (1965)",
+      "autor": "Andrew Bone",
+      "licencia": "CC BY 2.0",
+      "pagina": "https://www.flickr.com/photo.gne?id=51232338812"
+    }
+  },
+  "creditosFotos": [
+    "Escenarios: panorámicas de Poly Haven (CC0)"
+  ],
+  "tomas": [
+    {
+      "tipo": "pista",
+      "camara": "rasante",
+      "velocidad": 130,
+      "entrada": "negro",
+      "subtitulo": "Alfa Romeo · 1965",
+      "titulo": "Giulia | *GTA*",
+      "zoom": 1.12,
+      "coche": "gta",
+      "texto": "Este coche tiene cuatro asientos y una cajuela para maletas,"
+    },
+    {
+      "tipo": "pista",
+      "camara": "lateral",
+      "velocidad": 130,
+      "coche": "gta",
+      "fotos": [
+        {
+          "src": "fotos/gta-74-frente.jpg",
+          "de": [
+            0.3,
+            0.5
+          ],
+          "a": [
+            0.5,
+            0.5
+          ],
+          "z": [
+            1,
+            1.12
+          ]
+        }
+      ],
+      "texto": "y aun así fue campeón de Europa tres veces, contra coches con mucho más motor."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "plaza",
+      "x": 0.2,
+      "z": 5.6,
+      "giroCoche": 148,
+      "de": [
+        -1.0,
+        1.2,
+        0.2
+      ],
+      "a": [
+        0.5,
+        1.0,
+        0.7
+      ],
+      "luego": {
+        "tipo": "pista",
+        "camara": "frontal",
+        "velocidad": 140,
+        "coche": "gta",
+        "en": "truco"
+      },
+      "texto": "¿Cómo le hizo Alfa Romeo? Con un truco que a simple vista no se nota."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "fabrica60",
+      "x": -0.6,
+      "z": 5.4,
+      "giroCoche": 180,
+      "fila": 7,
+      "sepX": 2.35,
+      "sepZ": 1.5,
+      "de": [
+        -2.6,
+        2.3,
+        -2.2
+      ],
+      "a": [
+        -1.6,
+        1.7,
+        -0.6
+      ],
+      "subtitulo": "La fábrica nueva",
+      "titulo": "*1963*",
+      "texto": "En 1963 Alfa Romeo estrenó una fábrica enorme en Arese, a las afueras de Milano.",
+      "decir": "En mil novecientos sesenta y tres Alfa Romeo estrenó una fábrica enorme en Arese, a las afueras de Milano."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "roma",
+      "mueve": "llega",
+      "x": 0.1,
+      "z": 5.4,
+      "giroCoche": 152,
+      "desde": 6,
+      "de": [
+        -0.5,
+        0.8,
+        0
+      ],
+      "a": [
+        0.3,
+        0.75,
+        0.5
+      ],
+      "texto": "Uno de los primeros coches en salir de ahí fue este coupé.",
+      "hacia": 0.12
+    },
+    {
+      "tipo": "estudio",
+      "camara": "faros",
+      "texto": "Nada de adornos, solo lo esencial y bien hecho."
+    },
+    {
+      "tipo": "boceto",
+      "distancia": 1.12,
+      "giro": 34,
+      "angulo": 60,
+      "plano": "Giorgetto Giugiaro · Bertone",
+      "texto": "Lo dibujó Giorgetto Giugiaro en Bertone, teniendo apenas 25 años.",
+      "decir": "Lo dibujó Giorgetto Giugiaro en Bertone, teniendo apenas veinticinco años."
+    },
+    {
+      "tipo": "pista",
+      "camara": "giro",
+      "cielo": "dia",
+      "velocidad": 90,
+      "fotos": [
+        {
+          "src": "fotos/2600-rojo.jpg",
+          "pie": "2600 Sprint",
+          "en": [
+            "2600",
+            "Esta"
+          ],
+          "de": [
+            0.65,
+            0.6
+          ],
+          "a": [
+            0.45,
+            0.6
+          ]
+        }
+      ],
+      "luego": {
+        "tipo": "lugar",
+        "lugar": "palermo",
+        "hacia": 0.5,
+        "x": 0.1,
+        "z": 5.4,
+        "giroCoche": 212,
+        "de": [
+          0.9,
+          0.8,
+          0.2
+        ],
+        "a": [
+          -0.6,
+          0.9,
+          0.8
+        ],
+        "en": "Esta"
+      },
+      "texto": "Antes él ya había trabajado para Alfa Romeo el 2600 Sprint. Esta era su versión más chica, más limpia y más ligera.",
+      "decir": "Antes él ya había trabajado para Alfa Romeo el dos mil seiscientos Sprint. Esta era su versión más chica, más limpia y más ligera."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "detalle",
+      "punto": "frente",
+      "subtitulo": "La firma",
+      "titulo": "*Scalino*",
+      "texto": "Y tenía un detalle raro: el cofre no llegaba hasta la nariz, dejaba un escalón."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "descenso",
+      "luego": {
+        "tipo": "estudio",
+        "camara": "detalle",
+        "punto": "perfil",
+        "en": "Al"
+      },
+      "texto": "En Italia lo llamaron scalino. Al principio a muchos no les gustó.",
+      "decir": "En Italia lo llamaron escalino. Al principio a muchos no les gustó."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "liguria",
+      "x": 0.1,
+      "z": 5.4,
+      "giroCoche": 28,
+      "de": [
+        -1.0,
+        1.1,
+        0.1
+      ],
+      "a": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "luego": {
+        "tipo": "estudio",
+        "camara": "trasera",
+        "en": "los"
+      },
+      "texto": "Años después Alfa Romeo se deshizo de este diseño, y justo por eso los coleccionistas lo buscan más que antes."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "liguria",
+      "coche": "abierto",
+      "x": 0,
+      "z": 5.8,
+      "giroCoche": 150,
+      "de": [
+        -1.4,
+        1.5,
+        0
+      ],
+      "a": [
+        1.2,
+        1.2,
+        0.5
+      ],
+      "texto": "Era un coche familiar que se manejaba como deportivo.",
+      "hacia": 0.75
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "carreras60",
+      "coche": "abierto",
+      "x": 0.3,
+      "z": 4.4,
+      "giroCoche": 128,
+      "de": [
+        -2.0,
+        1.9,
+        1.5
+      ],
+      "a": [
+        -1.35,
+        2.1,
+        2.0
+      ],
+      "miraAlto": 0.6,
+      "miraLargo": 0.27,
+      "cifra": {
+        "valor": "1.6",
+        "unidad": "L",
+        "etiqueta": "Doble árbol de levas"
+      },
+      "texto": "Debajo tenía un cuatro cilindros de aluminio con doble árbol de levas, una tecnología de carreras para un coche de calle."
+    },
+    {
+      "tipo": "pista",
+      "camara": "persecucion",
+      "cielo": "dia",
+      "velocidad": 150,
+      "radio": 160,
+      "coche": "gta",
+      "texto": "Para Alfa Romeo era importante volver a ganar carreras,"
+    },
+    {
+      "tipo": "estudio",
+      "camara": "giro360",
+      "subtitulo": "1965",
+      "titulo": "Giulia | *GTA*",
+      "coche": "gta",
+      "luego": {
+        "tipo": "pista",
+        "camara": "baja",
+        "velocidad": 140,
+        "rumbo": 95,
+        "coche": "gta",
+        "en": "un"
+      },
+      "texto": "así que en 1965 presentó el GTA, Gran Turismo Alleggerita, un coche mucho más aligerado.",
+      "decir": "así que en mil novecientos sesenta y cinco presentó el ge te á, Gran Turismo Aledyerita, un coche mucho más aligerado."
+    },
+    {
+      "tipo": "comparar",
+      "coches": [
+        "sprint",
+        "gta",
+        "gtam"
+      ],
+      "etiquetas": [
+        {
+          "arriba": "Acero",
+          "valor": "Sprint GT"
+        },
+        {
+          "arriba": "Aluminio",
+          "valor": "GTA",
+          "destacar": true
+        },
+        {
+          "arriba": "1970",
+          "valor": "GTAm"
+        }
+      ],
+      "texto": "El truco era este: cambiaron los paneles de acero por paneles de aluminio, y le quitaron alrededor de 200 kilos.",
+      "zoom": 3.65,
+      "piso": 1.95,
+      "angulo": 30,
+      "giro": 16,
+      "miraY": 0.8,
+      "niebla": [
+        14,
+        28
+      ],
+      "decir": "El truco era este: cambiaron los paneles de acero por paneles de aluminio, y le quitaron alrededor de doscientos kilos."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "cenital",
+      "exposicion": 0.42,
+      "distancia": 0.86,
+      "coche": "gta",
+      "texto": "También le pusieron una culata nueva con dos bujías por cilindro."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "circuito-recta",
+      "hacia": 0.507,
+      "x": -1.0,
+      "z": 5.6,
+      "giroCoche": 180,
+      "fila": 8,
+      "parrilla": true,
+      "sepX": 2.7,
+      "sepZ": 3.2,
+      "de": [
+        -0.6,
+        1.9,
+        -0.6
+      ],
+      "a": [
+        0.6,
+        1.5,
+        0.2
+      ],
+      "cifra": {
+        "valor": "500",
+        "etiqueta": "unidades"
+      },
+      "coche": "gta",
+      "texto": "Pero para poder correrlo, tenían que fabricar alrededor de 500 unidades.",
+      "decir": "Pero para poder correrlo, tenían que fabricar alrededor de quinientas unidades."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "carreras60",
+      "x": 0,
+      "z": 5.4,
+      "giroCoche": 155,
+      "de": [
+        -0.9,
+        1.0,
+        0.1
+      ],
+      "a": [
+        0.7,
+        1.1,
+        0.7
+      ],
+      "subtitulo": "Autodelta",
+      "titulo": "Carlo | *Chiti*",
+      "coche": "gta",
+      "luego": {
+        "tipo": "estudio",
+        "camara": "barrido",
+        "coche": "gta",
+        "en": "que"
+      },
+      "texto": "La preparación quedó en manos de Autodelta, el equipo de Carlo Chiti, que luego se volvería el departamento de carreras de Alfa Romeo.",
+      "decir": "La preparación quedó en manos de Autodelta, el equipo de Carlo Kiti, que luego se volvería el departamento de carreras de Alfa Romeo."
+    },
+    {
+      "tipo": "pista",
+      "camara": "giro",
+      "velocidad": 150,
+      "radio": -150,
+      "cifra": {
+        "valor": "160",
+        "unidad": "+",
+        "etiqueta": "caballos"
+      },
+      "coche": "gta",
+      "texto": "En su versión de carreras el motor pasaba los 160 caballos,",
+      "decir": "En su versión de carreras el motor pasaba los ciento sesenta caballos,"
+    },
+    {
+      "tipo": "pista",
+      "camara": "curva",
+      "velocidad": 95,
+      "radio": 42,
+      "tresRuedas": 0.13,
+      "muestras": 6,
+      "rumbo": 95,
+      "coche": "gta",
+      "texto": "y en las curvas hacía lo que lo volvió icónico: levantaba una de sus ruedas delanteras."
+    },
+    {
+      "tipo": "pista",
+      "camara": "helicoptero",
+      "velocidad": 130,
+      "zoom": 1.5,
+      "radio": -75,
+      "coche": "gta",
+      "texto": "Era un coche ligero, ágil y casi imposible de alcanzar en circuito con curvas."
+    },
+    {
+      "tipo": "pista",
+      "camara": "lateral",
+      "velocidad": 150,
+      "anios": [
+        {
+          "n": "1966",
+          "en": "1966"
+        },
+        {
+          "n": "1967",
+          "en": "67"
+        },
+        {
+          "n": "1968",
+          "en": "68"
+        }
+      ],
+      "coche": "gta",
+      "texto": "Ganó el campeonato europeo de turismos en 1966, 67 y 68, demostrando que era un coche muy capaz.",
+      "decir": "Ganó el campeonato europeo de turismos en mil novecientos sesenta y seis, sesenta y siete y sesenta y ocho, demostrando que era un coche muy capaz."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "circuito-recta",
+      "mueve": "pasa",
+      "x": -2.6,
+      "velocidad": 110,
+      "paso": 0.7,
+      "zoomMax": 7,
+      "encuadre": 5.2,
+      "de": [
+        0,
+        0.7,
+        0
+      ],
+      "a": [
+        0,
+        0.75,
+        0
+      ],
+      "coche": "gta",
+      "texto": "Y en Estados Unidos ganó la categoría de menos de dos litros en Trans-Am.",
+      "decir": "Y en Estados Unidos ganó la categoría de menos de dos litros en Trans Am."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "roma",
+      "mueve": "llega",
+      "x": 0,
+      "z": 5.6,
+      "giroCoche": 205,
+      "desde": 6,
+      "de": [
+        0.6,
+        1.0,
+        0
+      ],
+      "a": [
+        -0.4,
+        0.9,
+        0.4
+      ],
+      "texto": "Pocas marcas han ganado tanto con un coche que se puede utilizar de día a día.",
+      "hacia": 0.97
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "plaza",
+      "x": 0,
+      "z": 5.4,
+      "giroCoche": 150,
+      "de": [
+        -0.8,
+        0.9,
+        0
+      ],
+      "a": [
+        0.6,
+        1.0,
+        0.5
+      ],
+      "cifra": {
+        "valor": "40–90",
+        "unidad": "mil USD",
+        "etiqueta": "según su estado"
+      },
+      "texto": "Hoy un Sprint GT scalino cuesta entre 40 y 90 mil dólares, según el estado del coche.",
+      "decir": "Hoy un Sprint ge té escalino cuesta entre cuarenta y noventa mil dólares, según el estado del coche.",
+      "hacia": 0.42
+    },
+    {
+      "tipo": "estudio",
+      "camara": "alejamiento",
+      "coche": "gta",
+      "fotos": [
+        {
+          "src": "fotos/gta-museo.jpg",
+          "en": [
+            "se",
+            1
+          ],
+          "de": [
+            0.72,
+            0.6
+          ],
+          "a": [
+            0.6,
+            0.55
+          ],
+          "z": [
+            1.05,
+            1.15
+          ]
+        }
+      ],
+      "texto": "Un GTA vale mucho más que eso. Cuando aparece un coche con historial de carreras, se subasta como pieza de museo.",
+      "decir": "Un ge te á vale mucho más que eso. Cuando aparece un coche con historial de carreras, se subasta como pieza de museo."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "circuito-salida",
+      "exposicion": 1.3,
+      "x": 0.1,
+      "z": 5.4,
+      "giroCoche": 152,
+      "de": [
+        -0.9,
+        0.8,
+        0
+      ],
+      "a": [
+        0.5,
+        0.9,
+        0.6
+      ],
+      "texto": "¿Y tú qué piensas de este coche familiar?"
+    },
+    {
+      "tipo": "boceto",
+      "distancia": 1.12,
+      "giro": 20,
+      "angulo": 40,
+      "luego": {
+        "tipo": "estudio",
+        "camara": "frente",
+        "coche": "gta",
+        "en": "y"
+      },
+      "texto": "Un diseñador joven que pasa a la historia, un diseño simple pero ganador y un equipo obsesionado con el peso."
+    },
+    {
+      "tipo": "cierre",
+      "coche": "gta",
+      "marca": "Bespoke Icons",
+      "lema": "Coches hechos a medida",
+      "salida": "negro",
+      "duracion": 3.5
+    }
+  ],
+  "banda": {
+    "carreras": 14,
+    "calma": 25
+  }
+}

@@ -1,0 +1,50 @@
+{
+ "_quitar": [
+  "Knuckle_"
+ ],
+ "_copiar": [
+  {
+   "fuente": "B_wheel_",
+   "z": 2.4
+  }
+ ],
+ "Paint": {
+  "nombre": "body_paint",
+  "mapas": true,
+  "metal": 0.1,
+  "rugoso": 0.28
+ },
+ "Body": {
+  "nombre": "molduras",
+  "mapas": true
+ },
+ "Wheel": {
+  "nombre": "tire",
+  "mapas": true
+ },
+ "Interior": {
+  "nombre": "interior",
+  "mapas": true
+ },
+ "Glass": {
+  "nombre": "vidrio",
+  "color": [
+   0.01,
+   0.014,
+   0.016
+  ],
+  "rugoso": 0.03,
+  "opaco": 0.6
+ },
+ "Lights": {
+  "nombre": "faros",
+  "color": [
+   0.62,
+   0.64,
+   0.66
+  ],
+  "metal": 0.25,
+  "rugoso": 0.12
+ },
+ "Plate": null
+}

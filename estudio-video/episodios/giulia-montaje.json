@@ -1,0 +1,85 @@
+{
+ "fps": 30,
+ "alto_subtitulo": 1420,
+ "cancion": [
+  "salida/musica/juanitos-octopussy.mp3",
+  75
+ ],
+ "marca": [
+  1630,
+  "BESPOKE ICONS"
+ ],
+ "tomas": [
+  [
+   "salon-f/abre",
+   0,
+   234
+  ],
+  [
+   "salon-f/escalon",
+   234,
+   327
+  ],
+  [
+   "epoca-g/mesa",
+   327,
+   553
+  ],
+  [
+   "salon-f/scalino",
+   553,
+   657
+  ],
+  [
+   "n_autodelta/u",
+   657,
+   867,
+   0
+  ],
+  [
+   "epoca-f/aluminio",
+   867,
+   1092
+  ],
+  [
+   "epoca-f/monza",
+   1092,
+   1253
+  ],
+  [
+   "n_curva/u",
+   1253,
+   1372,
+   0
+  ],
+  [
+   "epoca-g/campeon",
+   1372,
+   1432
+  ],
+  [
+   "n_goodwood/u",
+   1432,
+   1562,
+   0
+  ],
+  [
+   "salon-g/final",
+   1562,
+   1702
+  ]
+ ],
+ "clic": [
+  741,
+  1315
+ ],
+ "barrido": [
+  234,
+  327,
+  553,
+  867,
+  1092,
+  1253,
+  1432
+ ]
+}

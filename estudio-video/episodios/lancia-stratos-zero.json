@@ -1,0 +1,499 @@
+{
+  "titulo": "Lancia Stratos Zero · Debajo de la barrera",
+  "tema": "taller",
+  "acento": "#e8823a",
+  "marca": "Bespoke Icons",
+  "descripcion": "Era tan bajo que entró a la fábrica de Lancia por debajo de la barrera. El Stratos Zero de 1970: se entra por el parabrisas, y Michael Jackson se transformó en él.",
+  "hashtags": [
+    "lancia",
+    "stratos",
+    "stratoszero",
+    "gandini",
+    "bertone",
+    "cardesign",
+    "bespokeicons"
+  ],
+  "palabrasPorSegundo": 2.5,
+  "cocheDefault": "zero",
+  "dibujo": {
+    "coche": "zero",
+    "titulo": "Stratos Zero",
+    "lineas": [
+      "Bertone · Torino",
+      "M. Gandini",
+      "Scala 1:10"
+    ]
+  },
+  "coches": {
+    "zero": {
+      "modelo": "../../models/stratos-zero.glb",
+      "largo": 3.581,
+      "ancho_real": 1.727,
+      "alto_real": 0.846,
+      "color": "#a24a18",
+      "metalico": 0.5,
+      "aspereza": 0.28,
+      "llantas": "^tire$",
+      "abre": {
+        "material": "parabrisas"
+      }
+    },
+    "miura": {
+      "modelo": "../../models/lamborghini-miura.glb",
+      "largo": 4.36,
+      "ancho_real": 1.76,
+      "alto_real": 1.05,
+      "color": "#c79a10",
+      "metalico": 0.1,
+      "aspereza": 0.25,
+      "llantas": "^tire$"
+    },
+    "countach": {
+      "modelo": "../../models/lamborghini-countach-lp400.glb",
+      "largo": 4.14,
+      "ancho_real": 1.89,
+      "alto_real": 1.07,
+      "color": "#4d6b1c",
+      "metalico": 0.1,
+      "aspereza": 0.25,
+      "llantas": "^tire$"
+    },
+    "fulvia": {
+      "modelo": "../../models/lancia-fulvia-rally.glb",
+      "largo": 3.935,
+      "ancho_real": 1.57,
+      "alto_real": 1.33,
+      "llantas": "^tire$",
+      "pintura": "^ninguna$"
+    },
+    "rally": {
+      "modelo": "../../models/lancia-stratos-rally.glb",
+      "largo": 3.71,
+      "llantas": "^tire$",
+      "pintura": "^carroceria$",
+      "aspereza": 0.28,
+      "metalico": 0.0
+    }
+  },
+  "creditosFotos": [
+    "Escenarios: panorámicas de Poly Haven (CC0)",
+    "Música: \"80s\" de David Szesztay (Free Music Archive, CC BY-NC 3.0)"
+  ],
+  "tomas": [
+    {
+      "tipo": "lugar",
+      "lugar": "porton",
+      "coche": "zero",
+      "x": -0.35,
+      "z": 5.6,
+      "giroCoche": 180,
+      "mueve": "avanza",
+      "tramo": [
+        -5.2,
+        2.4
+      ],
+      "de": [
+        -2.6,
+        0.62,
+        0.6
+      ],
+      "a": [
+        -2.3,
+        0.55,
+        0.9
+      ],
+      "mira": [
+        -0.3,
+        0.75,
+        5.6
+      ],
+      "entrada": "negro",
+      "texto": "Este coche entró a la fábrica de Lancia sin que le abrieran la puerta."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "porton",
+      "coche": "zero",
+      "x": -0.35,
+      "z": 5.6,
+      "giroCoche": 180,
+      "mueve": "avanza",
+      "tramo": [
+        -2.6,
+        1.6
+      ],
+      "de": [
+        -3.7,
+        0.5,
+        4.4
+      ],
+      "a": [
+        -3.5,
+        0.5,
+        4.7
+      ],
+      "mira": [
+        0,
+        0.62,
+        5.5
+      ],
+      "texto": "Pasó por debajo de la barrera."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "orbita",
+      "angulo": 28,
+      "giro": 40,
+      "distancia": 0.98,
+      "subtitulo": "1970",
+      "titulo": "Lancia | *Stratos Zero*",
+      "texto": "Es el Lancia Stratos Zero, de 1970,",
+      "decir": "Es el Lancia Stratos Zero, de mil novecientos setenta,",
+      "tema": true
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "comedor",
+      "coche": "zero",
+      "x": -0.95,
+      "z": 5.4,
+      "giroCoche": 90,
+      "de": [
+        -0.35,
+        1.0,
+        -1.9
+      ],
+      "a": [
+        -0.05,
+        0.92,
+        -1.5
+      ],
+      "mira": [
+        -0.2,
+        0.62,
+        5.4
+      ],
+      "cifra": {
+        "valor": "84 cm",
+        "etiqueta": "de alto"
+      },
+      "texto": "y mide 84 centímetros de alto: apenas más que una mesa.",
+      "decir": "y mide ochenta y cuatro centímetros de alto: apenas más que una mesa."
+    },
+    {
+      "tipo": "boceto",
+      "coche": "zero",
+      "distancia": 1.12,
+      "giro": 34,
+      "angulo": 60,
+      "plano": "Marcello Gandini · Bertone",
+      "texto": "Lo dibujó Marcello Gandini, el que tomó el lugar de Giugiaro en Bertone.",
+      "tema": true,
+      "luego": {
+        "tipo": "lugar",
+        "lugar": "mesaDibujo",
+        "sinCoche": true,
+        "x": 0,
+        "z": 5.4,
+        "miraAlto": -0.5,
+        "de": [
+          -1.6,
+          5.2,
+          -0.4
+        ],
+        "a": [
+          0.9,
+          4.4,
+          0.4
+        ],
+        "en": "Giugiaro"
+      }
+    },
+    {
+      "tipo": "estudio",
+      "camara": "orbita",
+      "coche": "miura",
+      "angulo": 30,
+      "giro": 26,
+      "subtitulo": "1966",
+      "titulo": "Lamborghini | *Miura*",
+      "texto": "Es el mismo del Miura"
+    },
+    {
+      "tipo": "estudio",
+      "camara": "orbita",
+      "coche": "countach",
+      "angulo": 44,
+      "giro": -22,
+      "subtitulo": "1974",
+      "titulo": "Lamborghini | *Countach*",
+      "texto": "y del Countach.",
+      "decir": "y del Cuntach."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "detalle",
+      "punto": "perfil",
+      "texto": "Y aquí todo es una sola línea, de la punta hasta la cola."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "frente",
+      "angulo": 26,
+      "altura": 0.3,
+      "distancia": 0.95,
+      "abre": [
+        0,
+        0
+      ],
+      "texto": "Era tan bajo que no le cabían puertas normales.",
+      "tema": true
+    },
+    {
+      "tipo": "estudio",
+      "camara": "frente",
+      "angulo": 34,
+      "altura": 0.34,
+      "distancia": 0.8,
+      "abre": [
+        0,
+        58
+      ],
+      "abreEn": 0.5,
+      "abreDura": 1.6,
+      "texto": "Para subirte, abrías el parabrisas, pisabas este tapete de hule y entrabas por el frente."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "liguria",
+      "coche": "zero",
+      "x": 0,
+      "z": 5.2,
+      "giroCoche": 152,
+      "mueve": "llega",
+      "desde": 7,
+      "de": [
+        -0.6,
+        0.7,
+        0.3
+      ],
+      "a": [
+        0.5,
+        0.62,
+        0.7
+      ],
+      "exposicion": 0.7,
+      "texto": "Y no era una maqueta: andaba."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "carreras60",
+      "coche": "fulvia",
+      "x": 0,
+      "z": 5.4,
+      "giroCoche": 150,
+      "de": [
+        -0.9,
+        0.95,
+        0.2
+      ],
+      "a": [
+        0.7,
+        0.95,
+        0.7
+      ],
+      "exposicion": 1.7,
+      "subtitulo": "1969",
+      "titulo": "Lancia | *Fulvia HF*",
+      "texto": "Debajo tenía el motor de un Lancia Fulvia de rally que había chocado."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "detalle",
+      "punto": "trasera",
+      "texto": "Un día, el presidente de Lancia llamó por teléfono: quería ver el coche.",
+      "tema": true
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "plaza",
+      "coche": "zero",
+      "x": 0.1,
+      "z": 5.4,
+      "giroCoche": 150,
+      "mueve": "llega",
+      "desde": 9,
+      "de": [
+        -0.9,
+        0.7,
+        0.2
+      ],
+      "a": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "exposicion": 0.72,
+      "texto": "Así que Nuccio Bertone, el dueño del estudio, se lo llevó manejando.",
+      "decir": "Así que Nuccho Bertone, el dueño del estudio, se lo llevó manejando."
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "porton",
+      "coche": "zero",
+      "x": -0.6,
+      "z": 5.6,
+      "giroCoche": 180,
+      "mueve": "avanza",
+      "tramo": [
+        -3.4,
+        2.2
+      ],
+      "de": [
+        -3.0,
+        1.75,
+        2.6
+      ],
+      "a": [
+        -2.7,
+        1.6,
+        2.9
+      ],
+      "mira": [
+        0.9,
+        0.85,
+        5.5
+      ],
+      "texto": "Y el vigilante se quedó inmóvil, viendo cómo pasaba por debajo de su barrera."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "orbita",
+      "coche": "rally",
+      "angulo": 24,
+      "giro": 44,
+      "subtitulo": "1973",
+      "titulo": "Lancia | *Stratos*",
+      "texto": "De esa visita salió un encargo: un coche nuevo para correr rallies. El Stratos.",
+      "tema": true
+    },
+    {
+      "tipo": "pista",
+      "camara": "curva",
+      "coche": "rally",
+      "cielo": "dia",
+      "velocidad": 95,
+      "radio": 42,
+      "muestras": 6,
+      "rumbo": 95,
+      "texto": "Fue campeón del mundo tres años seguidos: 74, 75 y 76.",
+      "decir": "Fue campeón del mundo tres años seguidos: setenta y cuatro, setenta y cinco y setenta y seis.",
+      "anios": [
+        {
+          "n": "1974",
+          "en": "74"
+        },
+        {
+          "n": "1975",
+          "en": "75"
+        },
+        {
+          "n": "1976",
+          "en": "76"
+        }
+      ]
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "callejon",
+      "coche": "zero",
+      "x": 0.2,
+      "z": 5.6,
+      "giroCoche": 196,
+      "de": [
+        -1.3,
+        0.8,
+        0.4
+      ],
+      "a": [
+        0.3,
+        0.62,
+        0.9
+      ],
+      "texto": "Y si sientes que ya lo habías visto, puede ser por Michael Jackson.",
+      "tema": true
+    },
+    {
+      "tipo": "lugar",
+      "lugar": "callejon",
+      "coche": "zero",
+      "x": -0.3,
+      "z": 5.4,
+      "giroCoche": 180,
+      "mueve": "avanza",
+      "tramo": [
+        -9,
+        2.6
+      ],
+      "de": [
+        1.6,
+        0.42,
+        0.6
+      ],
+      "a": [
+        1.4,
+        0.4,
+        0.9
+      ],
+      "mira": [
+        -0.3,
+        0.5,
+        6.4
+      ],
+      "miraA": [
+        -0.4,
+        0.4,
+        4.2
+      ],
+      "subtitulo": "1988",
+      "titulo": "*Moonwalker*",
+      "texto": "En su película Moonwalker, se transforma en este coche para escapar."
+    },
+    {
+      "tipo": "estudio",
+      "camara": "barrido",
+      "texto": "Han pasado más de cincuenta años, y todavía parece del futuro.",
+      "tema": true
+    },
+    {
+      "tipo": "estudio",
+      "camara": "frente",
+      "angulo": -20,
+      "altura": 0.26,
+      "distancia": 0.86,
+      "abre": [
+        0,
+        58
+      ],
+      "abreEn": 0.4,
+      "abreDura": 1.8,
+      "texto": "¿Tú te subirías a un coche por el parabrisas?"
+    },
+    {
+      "tipo": "cierre",
+      "coche": "zero",
+      "marca": "Bespoke Icons",
+      "lema": "Historias de coches",
+      "salida": "negro",
+      "duracion": 3.2
+    }
+  ],
+  "banda": {
+    "carreras": 17,
+    "calma": 20
+  },
+  "cancion": {
+    "archivo": "salida/musica/szesztay-80s.mp3",
+    "desde": 30
+  }
+}

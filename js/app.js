@@ -3036,6 +3036,8 @@ async function netFetch(input,init){
   if(p&&(!init||!init.method||init.method==="GET")&&decodeURIComponent(String(input&&input.url||input))===p.url){ window.ccPre=null; const r=await p.res; if(r&&r.ok) return r; }
   return fetch(input,init);
 }
+/* Lo que trae el enlace de un correo de Supabase. Se lee antes de crear el cliente, que borra el hash en cuanto lo usa. */
+let enlaceClave=/^#.*\btype=recovery\b/.test(location.hash), enlaceMalo=/^#.*\berror_code=/.test(location.hash);
 function initSupabase(){ try{ supa=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:netFetch}}); guardSupabase(supa); }catch(e){ supa=null; } }
 function applyAfterLoad(){
   setTimeout(autoTagGarage,0);
@@ -3575,7 +3577,7 @@ async function routeAndLoad(){
     if(!stored||stored.user.id!==session.user.id) painted=false;
     const r=await loadMyGarage(painted,seq); if(seq!==loadSeq) return;
     if(r!=="igual") applyAfterLoad(); else setTimeout(autoTagGarage,0);
-    if(!myProfile&&r!=="sin-red") promptUsername();
+    if(!myProfile&&r!=="sin-red"&&!enlaceClave) promptUsername();
     idle(()=>aligerarGarage().catch(()=>0).then(aligerarHistorias).catch(()=>{}),6000);
   } else if(stored){ cloudPending=false; myProfile=null; await loadAll(); applyAfterLoad(); }   // la sesión ya no era válida
   if(rm){ showTab("rare"); openRareFromLink(rm[1],rm[2],Number(rm[3])); }
@@ -3663,33 +3665,74 @@ async function openUserGarage(username){
 }
 function goHome(){ location.hash=""; viewing=null; readOnly=false; routeAndLoad(); }
 /* ---- auth ---- */
-function openAuth(mode){
-  const signup=mode==="signup";
+const AUTH_ERR={invalid_credentials:"Correo o contraseña incorrectos.",email_not_confirmed:"Falta confirmar tu correo: abre el enlace que te mandamos.",
+  user_already_exists:"Ese correo ya tiene cuenta. Inicia sesión.",email_exists:"Ese correo ya tiene cuenta. Inicia sesión.",
+  weak_password:"Esa contraseña es muy débil. Prueba con una más larga.",same_password:"Esa ya era tu contraseña. Escribe una distinta.",
+  over_email_send_rate_limit:"Se mandaron demasiados correos. Intenta más tarde.",over_request_rate_limit:"Demasiados intentos. Espera unos minutos.",
+  validation_failed:"Revisa que el correo esté bien escrito.",email_address_invalid:"Revisa que el correo esté bien escrito.",
+  email_address_not_authorized:"No pudimos mandar el correo. Intenta más tarde.",session_not_found:"El enlace ya caducó. Pide uno nuevo."};
+const authErr=e=>AUTH_ERR[e.code]||(e.name==="AuthSessionMissingError"?AUTH_ERR.session_not_found:e.name==="AuthRetryableFetchError"?"Error de conexión.":e.message);
+function authForm(titulo,campos,boton,accion,pie,aviso){
   $("#promptModal").innerHTML=`
-    <div class="mh"><h3>${signup?"Crear cuenta":"Iniciar sesión"}</h3><button class="iconbtn" onclick="dismissTop()">×</button></div>
-    <div class="mb">
-      <div class="field"><label>Correo</label><input id="au-email" type="email" placeholder="tu@correo.com"></div>
-      <div class="field"><label>Contraseña</label><input id="au-pass" type="password" placeholder="mínimo 6 caracteres"></div>
-      <div id="au-msg" style="font-size:13px;color:var(--ink-dim)"></div>
-      <button class="btn primary" onclick="doAuth(${signup})">${signup?"Crear cuenta":"Entrar"}</button>
-      <div style="text-align:center;font-size:13px;color:var(--ink-faint)">
-        ${signup?`¿Ya tienes cuenta? <a href="#" onclick="openAuth('login');return false">Inicia sesión</a>`
-                :`¿No tienes cuenta? <a href="#" onclick="openAuth('signup');return false">Crea una</a>`}
-      </div>
-    </div>`;
+    <div class="mh"><h3>${titulo}</h3><button class="iconbtn" onclick="dismissTop()" aria-label="Cerrar">×</button></div>
+    <form class="mb" onsubmit="event.preventDefault();${accion}">
+      ${campos}
+      <div id="au-msg" role="status" style="font-size:13px;color:var(--ink-dim)">${aviso||""}</div>
+      <button class="btn primary" id="au-ok">${boton}</button>
+      ${pie?`<div style="text-align:center;font-size:13px;color:var(--ink-faint)">${pie}</div>`:""}
+    </form>`;
   $("#promptScrim").classList.add("show");
 }
+const auCorreo=v=>`<div class="field"><label for="au-email">Correo</label><input id="au-email" type="email" autocomplete="email" placeholder="tu@correo.com" value="${esc(v||"")}"></div>`;
+const auClave=(nueva,t)=>`<div class="field"><label for="au-pass">${t||"Contraseña"}</label><input id="au-pass" type="password" autocomplete="${nueva?"new":"current"}-password" placeholder="mínimo 6 caracteres"></div>`;
+function openAuth(mode,aviso){
+  const correo=$("#au-email")?.value.trim();   // al cambiar de formulario no se vuelve a escribir
+  if(mode==="olvido") return authForm("Recuperar contraseña",auCorreo(correo),"Mandar enlace","doOlvido()",`<a href="#" onclick="openAuth('login');return false">Volver a iniciar sesión</a>`,aviso||"Te mandamos un enlace para poner una contraseña nueva.");
+  const signup=mode==="signup";
+  authForm(signup?"Crear cuenta":"Iniciar sesión",auCorreo(correo)+auClave(signup),signup?"Crear cuenta":"Entrar",`doAuth(${signup})`,
+    signup?`¿Ya tienes cuenta? <a href="#" onclick="openAuth('login');return false">Inicia sesión</a>`
+          :`<a href="#" onclick="openAuth('olvido');return false">¿Olvidaste tu contraseña?</a><br><br>¿No tienes cuenta? <a href="#" onclick="openAuth('signup');return false">Crea una</a>`,aviso);
+}
 async function doAuth(signup){
-  const email=$("#au-email").value.trim(), pass=$("#au-pass").value, msg=$("#au-msg");
+  const email=$("#au-email").value.trim(), pass=$("#au-pass").value, msg=$("#au-msg"), ok=$("#au-ok");
   if(!email||!pass){ msg.textContent="Escribe correo y contraseña."; return; }
-  msg.textContent="Conectando…";
+  msg.textContent="Conectando…"; ok.disabled=true;
   try{
     const res = signup ? await supa.auth.signUp({email,password:pass})
                        : await supa.auth.signInWithPassword({email,password:pass});
-    if(res.error){ msg.textContent=""+res.error.message; return; }
+    if(res.error){ msg.textContent=authErr(res.error); return; }
     if(signup && !res.data.session){ msg.innerHTML="✓ Cuenta creada. Revisa tu correo, confirma el enlace y luego inicia sesión."; return; }
     closeAll(); await routeAndLoad(); toast("¡Bienvenido!");
   }catch(e){ msg.textContent="Error de conexión."; }
+  finally{ ok.disabled=false; }
+}
+/* ---- recuperar contraseña: se pide el enlace, el correo regresa aquí con type=recovery y se pone la nueva ---- */
+async function doOlvido(){
+  const email=$("#au-email").value.trim(), msg=$("#au-msg"), ok=$("#au-ok");
+  if(!email){ msg.textContent="Escribe tu correo."; return; }
+  msg.textContent="Conectando…"; ok.disabled=true;
+  try{
+    const {error}=await supa.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    if(error){ msg.textContent=authErr(error); ok.disabled=false; return; }
+    msg.textContent="✓ Si ese correo tiene cuenta, te llegará un enlace. Revisa también spam.";   // el botón queda apagado: otro clic gastaría otro correo
+  }catch(e){ msg.textContent="Error de conexión."; ok.disabled=false; }
+}
+function revisarEnlace(){
+  if(enlaceMalo){ enlaceMalo=false; history.replaceState(null,"",location.pathname); return openAuth("login","Ese enlace ya caducó o ya se usó. Inicia sesión o pide uno nuevo."); }
+  if(!enlaceClave) return;
+  if(!session){ enlaceClave=false; return openAuth("olvido","El enlace ya caducó. Pide uno nuevo."); }
+  authForm("Contraseña nueva",auClave(true,"Contraseña nueva"),"Guardar contraseña","doClave()");
+}
+async function doClave(){
+  const pass=$("#au-pass").value, msg=$("#au-msg"), ok=$("#au-ok");
+  if(pass.length<6){ msg.textContent="Usa al menos 6 caracteres."; return; }
+  msg.textContent="Guardando…"; ok.disabled=true;
+  try{
+    const {error}=await supa.auth.updateUser({password:pass});
+    if(error){ msg.textContent=authErr(error); return; }
+    enlaceClave=false; closeAll(); toast("Contraseña guardada"); if(!myProfile) promptUsername();
+  }catch(e){ msg.textContent="Error de conexión."; }
+  finally{ ok.disabled=false; }
 }
 async function doLogout(){ const u=session&&session.user.id; try{ await supa.auth.signOut(); }catch(e){} if(u) kv.del("garage:"+u); cloudPending=false; loadSeq++; session=null; myProfile=null; await loadAll(); applyAfterLoad(); toast("Sesión cerrada"); }
 /* ---- onboarding: elegir usuario ---- */
@@ -4757,4 +4800,5 @@ window.addEventListener("hashchange",()=>{
   wire();
   initSupabase();
   await routeAndLoad();
+  revisarEnlace();
 })();
